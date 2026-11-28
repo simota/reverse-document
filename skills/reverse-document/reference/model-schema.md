@@ -30,6 +30,12 @@ a sentence in another form, so it needs evidence like one.
 | `events` | `B-NNN` | `name`, `direction` (`publish` or `consume`), `channel`, `description`, `producer`, `consumer`, `payload` (`name`, `type`, `description`), `ref` (its line names the event), `tags`, `covers` | Event specification |
 | `jobs` | `J-NNN` | `name`, `schedule` or `trigger`, `purpose`, `inputs`, `outputs`, `on_failure`, `ref` (its line names the job), `tags`, `covers` | Batch and job design |
 
+Use JSON booleans (`true` or `false`) for column `nullable` and `implicit`,
+and endpoint request `required`. Strings such as `"false"`, numbers and
+containers are rejected by merge, render and check. Omitted values and `null`
+remain accepted with their existing defaults: `no` for nullable, `optional`
+for required, and ordinary column-location checks for implicit.
+
 ## What evidence each element needs
 
 - **Tags are required** on every actor, entity, screen, screen item,
@@ -56,6 +62,7 @@ a sentence in another form, so it needs evidence like one.
    extracts tables, columns and references from SQL DDL (CREATE TABLE, ALTER
    TABLE ADD and DROP COLUMN, DROP TABLE, in path order), Prisma, Rails
    (`schema.rb`, migrations), Django, SQLAlchemy and TypeORM.
+   `CREATE TABLE IF NOT EXISTS` leaves an existing table's definition intact.
    Merge it, then fill each entity's `label`, `description` and `tags`, and each
    column's `meaning` and `tags` where a source records one. Correct a
    relation's `kind` where it is not many-to-one. ORMs it does not read are
@@ -70,8 +77,11 @@ a sentence in another form, so it needs evidence like one.
 4. Actors come from the requirements' actors and the outbound integrations
    (payment, mail, storage, identity providers)
 5. `python3 scripts/apispec.py <checkout> --rev <sha> --out <scratch>/api.json`
-   extracts endpoints from OpenAPI (JSON or YAML), GraphQL and protobuf. Add
-   tags, translate summaries if needed, and add by hand every route the
+   extracts endpoints from OpenAPI (JSON or YAML), GraphQL and protobuf.
+   OpenAPI scalar and array request bodies use a `$` row for the entire body,
+   with its type and required flag. GraphQL descriptions and protobuf comments
+   or string literals do not define operations. Add tags, translate summaries
+   if needed, and add by hand every route the
    inventory lists that the definition lacks: a route missing from the API
    definition is itself a gap
 6. Features come from the requirements: one per `FR-NN`, linked to the screens,

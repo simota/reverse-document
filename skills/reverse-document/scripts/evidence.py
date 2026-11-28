@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitio import GitError, Repo  # noqa: E402
+import output  # noqa: E402
 
 REF = re.compile(r"(?<![\w/&])#(\d+)\b")
 MERGE = re.compile(r"^Merge pull request #(\d+)")
@@ -46,11 +47,31 @@ def log(repo, rng, paths, limit):
         if repo.git("merge-base", "--is-ancestor", end, repo.revision, check=False).returncode:
             raise GitError("the end of --range is not reachable from --rev")
         rng = f"{start}..{end}"
-    fmt = "%x1e%H%x1f%aI%x1f%P%x1f%s%x1f%b%x1f"
-    args = ["log", f"--max-count={limit}", f"--format={fmt}", "--name-only", rng or repo.revision, "--", *paths]
-    out = repo.git(*args).stdout
-    for record in out.split("\x1e")[1:]:
-        sha, date, parents, subject, body, files = record.split("\x1f")
+    # Git messages can contain the old RS/US separators. NUL framing also
+    # makes --name-only emit literal paths instead of quoted/escaped names.
+    # A leading empty field marks each record; its five metadata fields have
+    # fixed positions, followed by nonempty paths up to the next marker.
+    fmt = "%x00%H%x00%aI%x00%P%x00%s%x00%b"
+    args = ["log", f"--max-count={limit}", "--no-show-signature", "-z", f"--format={fmt}", "--name-only",
+            rng or repo.revision, "--", *paths]
+    fields = repo.git(*args).stdout.split("\0")
+    offset = 0
+    while offset < len(fields) - 1:
+        if fields[offset] or len(fields) - offset < 6:
+            raise GitError("could not parse the NUL-delimited history")
+        sha, date, parents, subject, body = fields[offset + 1:offset + 6]
+        offset += 6
+        files = []
+        while offset < len(fields) and fields[offset]:
+            path = fields[offset]
+            if not files:
+                # The diff starts with one LF after the pretty-printed
+                # message. Remove only that LF, preserving path whitespace.
+                if not path.startswith("\n"):
+                    raise GitError("could not parse changed paths in history")
+                path = path[1:]
+            files.append(path)
+            offset += 1
         text = f"{subject}\n{body}"
         refs = sorted({int(n) for n in REF.findall(text)})
         primary = MERGE.match(subject) or SQUASH.search(subject)
@@ -60,7 +81,7 @@ def log(repo, rng, paths, limit):
             "parents": parents.split(),
             "subject": subject,
             "body": body.strip(),
-            "files": [f for f in files.strip().splitlines() if f],
+            "files": files,
             "refs": refs,
             "pr": int(primary.group(1)) if primary else None,
             "revert": subject.startswith('Revert "'),
@@ -105,8 +126,30 @@ def collection(endpoint, cwd):
     return entries, None
 
 
-def fetch(number, cwd, out, want_diff=False, kind=None, incomplete=None):
+def archive_output(out, repo_root=None):
+    """Validate every existing archive destination before replacing any evidence."""
+    out = output.directory(out, repo_root)
+    for name in ("commits.jsonl", "meta.json"):
+        output.file(out / name)
+    for name in ("prs", "issues"):
+        folder = output.directory(out / name)
+        for path in folder.glob("*"):
+            if path.suffix.lower() in (".json", ".diff"):
+                output.file(path)
+    return out
+
+
+def fetch(number, cwd, out, want_diff=False, kind=None, incomplete=None, repo_root=None):
     """Fetch #number as a pull request, else as an issue: ('pr' | 'issue' | None, error)."""
+    if repo_root is None:
+        repo_root = output.checkout(cwd)
+    return _fetch(number, cwd, archive_output(out, repo_root), want_diff, kind, incomplete)
+
+
+def _fetch(number, cwd, out, want_diff=False, kind=None, incomplete=None):
+    """Fetch into an archive already preflighted by fetch() or harvest()."""
+    if type(number) is not int or number <= 0:
+        raise ValueError("issue and pull request numbers must be positive integers")
     error = None
     incomplete = incomplete if incomplete is not None else []
 
@@ -155,6 +198,7 @@ def fetch(number, cwd, out, want_diff=False, kind=None, incomplete=None):
 
 
 def write_json(path, data):
+    path = output.file(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -162,15 +206,11 @@ def write_json(path, data):
 def harvest(args):
     try:
         repo = Repo(args.repo, args.rev)
-    except GitError as exc:
+        destination = output.directory(args.out, repo.root)
+        out = archive_output(destination / "evidence")
+    except (GitError, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    out = Path(args.out).resolve() / "evidence"
-    if out.resolve().is_relative_to(repo.root):
-        print(f"error: {out} is inside the checkout; use an output directory outside it",
-              file=sys.stderr)
-        return 2
-    out.mkdir(parents=True, exist_ok=True)
     if args.max <= 0 or any(n <= 0 for n in args.pr + args.issue):
         print("error: --max, --pr and --issue must be positive", file=sys.stderr)
         return 2
@@ -179,6 +219,7 @@ def harvest(args):
     except (GitError, ValueError) as exc:
         print(f"error: could not read history: {exc}", file=sys.stderr)
         return 2
+    out.mkdir(parents=True, exist_ok=True)
     with (out / "commits.jsonl").open("w", encoding="utf-8") as fh:
         for c in commits:
             fh.write(json.dumps(c, ensure_ascii=False) + "\n")
@@ -202,8 +243,8 @@ def harvest(args):
             meta["gh"] = "used"
             linked = set()
             for n, kind in sorted(wanted.items()):
-                got, error = fetch(n, repo.root, out, want_diff=n in args.pr, kind=kind,
-                                   incomplete=meta["incomplete"])
+                got, error = _fetch(n, repo.root, out, want_diff=n in args.pr, kind=kind,
+                                    incomplete=meta["incomplete"])
                 if got is None:
                     meta["not_found"].append({"number": n, "error": error})
                     continue
@@ -212,7 +253,7 @@ def harvest(args):
                     pr = json.loads((out / "prs" / f"{n}.json").read_text(encoding="utf-8"))
                     linked.update(i["number"] for i in pr.get("closingIssuesReferences") or [])
             for n in sorted(linked - set(meta["fetched"]["issues"])):
-                got, error = fetch(n, repo.root, out, kind="issue", incomplete=meta["incomplete"])
+                got, error = _fetch(n, repo.root, out, kind="issue", incomplete=meta["incomplete"])
                 if got:
                     meta["fetched"]["issues"].append(n)
                 else:

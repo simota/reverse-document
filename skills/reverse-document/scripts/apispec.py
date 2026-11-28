@@ -21,6 +21,7 @@ from urllib.parse import unquote
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitio import GitError, Repo  # noqa: E402
 from inventory import SKIP_DIR, TEST_PATH  # noqa: E402
+import output  # noqa: E402
 
 METHODS = ("get", "put", "post", "delete", "patch", "head", "options", "trace")
 
@@ -354,7 +355,8 @@ def openapi(path, text, spec, lines):
             body_object = body if isinstance(body, dict) else {}
             body_items = (schema_value(spec, body_object["items"], "request body items")
                           if "items" in body_object else None)
-            if isinstance(body, bool) or isinstance(body_items, bool):
+            if (isinstance(body, bool) or isinstance(body_items, bool)
+                    or body_object.get("type") in ("string", "integer", "number", "boolean", "array", "null")):
                 request.append({"name": "$", "in": "body", "type": schema_type(spec, body, "request body schema"),
                                 "required": bool(request_body.get("required")), "description": "Entire request body"})
             needed = set(array_value(body_object.get("required"), "required properties"))
@@ -380,6 +382,47 @@ PROTO_SERVICE = re.compile(r"\bservice\s+(\w+)\s*\{")
 PROTO_RPC = re.compile(r"\brpc\s+(\w+)\s*\(\s*(stream\s+)?([\w.]+)\s*\)\s*returns\s*\(\s*(stream\s+)?([\w.]+)\s*\)")
 
 
+def definition_syntax(text, graphql=False):
+    """Mask comments and strings in LF-normalized text, preserving source offsets."""
+    chars = list(text)
+    i = 0
+    while i < len(text):
+        if ((graphql and text[i] == "#")
+                or (not graphql and text.startswith("//", i))):
+            end = text.find("\n", i)
+            end = len(text) if end < 0 else end
+        elif not graphql and text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            end = len(text) if end < 0 else end + 2
+        elif graphql and text.startswith('"""', i):
+            end = i + 3
+            while end < len(text):
+                if text.startswith('\\"""', end):
+                    end += 4
+                elif text.startswith('"""', end):
+                    end += 3
+                    break
+                else:
+                    end += 1
+        elif text[i] == '"' or (not graphql and text[i] == "'"):
+            quote, end = text[i], i + 1
+            while end < len(text):
+                if text[end] == "\\":
+                    end += 2
+                elif text[end] == quote:
+                    end += 1
+                    break
+                else:
+                    end += 1
+            end = min(end, len(text))
+        else:
+            i += 1
+            continue
+        chars[i:end] = ["\n" if ch == "\n" else " " for ch in text[i:end]]
+        i = end
+    return "".join(chars)
+
+
 def body_of(text, open_at):
     depth = 0
     for i in range(open_at, len(text)):
@@ -390,9 +433,12 @@ def body_of(text, open_at):
 
 
 def graphql(path, text):
+    # Match source-location checks: CR, LF and CRLF each terminate one line.
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     out = []
-    for m in GQL_TYPE.finditer(text):
-        body, base = body_of(text, m.end() - 1)
+    syntax = definition_syntax(text, graphql=True)
+    for m in GQL_TYPE.finditer(syntax):
+        body, base = body_of(syntax, m.end() - 1)
         for f in GQL_FIELD.finditer(body):
             args = []
             for arg in filter(None, (a.strip() for a in re.split(r"[,\n]", f.group(3) or ""))):
@@ -408,9 +454,11 @@ def graphql(path, text):
 
 
 def protobuf(path, text):
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     out = []
-    for m in PROTO_SERVICE.finditer(text):
-        body, base = body_of(text, m.end() - 1)
+    syntax = definition_syntax(text)
+    for m in PROTO_SERVICE.finditer(syntax):
+        body, base = body_of(syntax, m.end() - 1)
         for r in PROTO_RPC.finditer(body):
             line = text.count("\n", 0, base + r.start(1)) + 1
             out.append({"method": "RPC", "path": r.group(1), "summary": f"{m.group(1)}.{r.group(1)}",
@@ -462,13 +510,14 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         repo = Repo(args.repo, args.rev)
-    except GitError as exc:
+        target = output.file(args.out, repo.root) if args.out else None
+    except (GitError, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     endpoints = extract(repo, args.path)
     text = json.dumps({"endpoints": endpoints}, ensure_ascii=False, indent=2) + "\n"
-    if args.out:
-        Path(args.out).write_text(text, encoding="utf-8")
+    if target:
+        target.write_text(text, encoding="utf-8")
     else:
         sys.stdout.write(text)
     print(f"{len(endpoints)} endpoints at {repo.revision[:12]}", file=sys.stderr)

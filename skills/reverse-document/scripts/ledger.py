@@ -32,6 +32,7 @@ import brand  # noqa: E402
 import diagrams  # noqa: E402
 import generated  # noqa: E402
 import model  # noqa: E402
+import output  # noqa: E402
 import report  # noqa: E402
 import slides  # noqa: E402
 from gitio import GitError, Repo  # noqa: E402
@@ -94,7 +95,7 @@ def structure_problems(data):
             return []
         return value
 
-    def fields(entry, where):
+    def fields(entry, where, boolean_fields=()):
         for field in ("tags", "sources", "covers", "intent", "actual", "participants"):
             if field in entry and entry[field] is not None:
                 strings(entry[field], f"{where}.{field}")
@@ -103,6 +104,9 @@ def structure_problems(data):
                       "access", "method", "path", "in", "change", "before", "image"):
             if field in entry and entry[field] is not None and not isinstance(entry[field], str):
                 problems.append(f"{where}.{field} must be a string")
+        for field in boolean_fields:
+            if entry.get(field) is not None and not isinstance(entry[field], bool):
+                problems.append(f"{where}.{field} must be a boolean or null")
 
     meta = data.get("meta", {})
     if not isinstance(meta, dict):
@@ -133,6 +137,8 @@ def structure_problems(data):
                         objects(value[field], f"meta.document.{field}")
     nested = {"entities": ("columns",), "screens": ("items",), "machines": ("states", "transitions"),
               "sequences": ("steps",), "endpoints": ("request", "responses")}
+    boolean_fields = {("entities", "columns"): ("nullable", "implicit"),
+                      ("endpoints", "request"): ("required",)}
     for key in ARRAYS:
         if key not in data:
             continue
@@ -155,7 +161,7 @@ def structure_problems(data):
                     if key == "endpoints" and entry[field] is None:
                         continue
                     for i, child in enumerate(objects(entry[field], f"{where}.{field}")):
-                        fields(child, f"{where}.{field}[{i}]")
+                        fields(child, f"{where}.{field}[{i}]", boolean_fields.get((key, field), ()))
     if "remove" in data:
         strings(data["remove"], "remove")
     return problems
@@ -167,11 +173,12 @@ def id_order(entry):
 
 
 def merge(ledger_path, fragments):
-    path = Path(ledger_path)
+    path = output.file(ledger_path)
     data = load(path) if path.exists() else empty()
     problems = structure_problems(data)
     if problems:
         raise ValueError("; ".join(problems))
+    original_repo = data["meta"].get("repo")
     for name in fragments:
         frag = load(name)
         problems = structure_problems(frag)
@@ -197,6 +204,7 @@ def merge(ledger_path, fragments):
             data[key] = [e for e in data[key] if e["id"] not in drop]
     for key in ARRAYS:
         data[key].sort(key=id_order)
+    path = output.file(path, [original_repo, data["meta"].get("repo")])
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     counts = ", ".join(f"{len(data[k])} {k}" for k in ARRAYS)
@@ -230,7 +238,7 @@ def page_digest(out, documents):
 PDF = "specification.pdf"
 PRINTED = {"specification.pdf": "print.html", "slides.pdf": "slides.html"}
 MANIFEST = "generated-manifest.json"
-GENERATORS = ("ledger.py", "model.py", "generated.py", "diagrams.py", "report.py", "slides.py", "labels.py", "brand.py")
+GENERATORS = ("ledger.py", "model.py", "generated.py", "diagrams.py", "report.py", "slides.py", "labels.py", "brand.py", "output.py")
 
 
 def file_sha(path):
@@ -252,11 +260,13 @@ def generated_paths(data):
 
 
 def write_manifest(out, data):
+    out = output.directory(out, data["meta"].get("repo"))
+    target = output.file(out / MANIFEST)
     record = {"version": 1, "ledger_sha256": digest(out / "ledger.json"),
               "page_sha256": page_digest(out, data["meta"]["documents"]),
               "generator_sha256": generator_digest(),
               "files": {name: file_sha(out / name) for name in generated_paths(data)}}
-    (out / MANIFEST).write_text(json.dumps(record, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    target.write_text(json.dumps(record, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
 
 def check_manifest(out, data):
@@ -463,8 +473,7 @@ def code_words(text):
 
 
 def tags_in(text):
-    for m in TAG.finditer(text):
-        yield f"{m[1]}-{m[2]}", bool(m[3])
+    yield from report.tags_in(text)
 
 
 def check(out, repo_root=None):
@@ -475,7 +484,7 @@ def check(out, repo_root=None):
 
 
 def _check(out, repo_root=None):
-    out = Path(out)
+    out = output.directory(out)
     problems = []
     miss = problems.append
     ledger_path = out / "ledger.json"
@@ -616,7 +625,7 @@ def _check(out, repo_root=None):
         text = path.read_text(encoding="utf-8")
         if name in HAND_WRITTEN:
             for line, block in blocks(text):
-                if not TAG.search(block) and not DIAGRAM_ONLY.fullmatch(block):
+                if not any(tags_in(block)) and not DIAGRAM_ONLY.fullmatch(block):
                     miss(f"spec/{name}.md:{line}: no tag; trace it, or mark navigation with {CONTEXT}")
             for line, word in code_words(text):
                 miss(f"spec/{name}.md:{line}: {word!r} reads as code; write the domain term, "
@@ -693,13 +702,18 @@ def _check(out, repo_root=None):
 
 
 def render(out):
-    out = Path(out)
+    out = output.directory(out)
     ledger_path = out / "ledger.json"
     data = load(ledger_path)
     problems = structure_problems(data)
     if problems:
         raise ValueError("; ".join(problems))
     meta = data["meta"]
+    output.directory(out, meta.get("repo"))
+    for folder in ("spec", "diagrams"):
+        output.directory(out / folder)
+    for name in [*generated_paths(data), MANIFEST]:
+        output.file(out / name)
     t, titles = TEXT[meta["lang"]], TITLES[meta["lang"]]
     stamp = f"<!-- reverse-document digest: {digest(ledger_path)} -->"
     sources = {s["id"]: s for s in data["sources"]}

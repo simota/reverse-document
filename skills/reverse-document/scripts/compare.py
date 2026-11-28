@@ -20,6 +20,8 @@ import json
 import sys
 from pathlib import Path
 
+import output
+
 TEXT = {
     "en": {"title": "Changes between restorations", "from": "From", "to": "To", "claims": "Statements",
            "added": "Added", "removed": "Removed", "regraded": "Strength changed", "conflicts_new": "New conflicts",
@@ -368,6 +370,7 @@ def main(argv=None):
             for source in (Path(args.old) / "ledger.json", Path(args.new) / "ledger.json"):
                 if target.resolve() == source.resolve() or (target.exists() and target.samefile(source)):
                     raise ValueError("--out must not overwrite an input ledger")
+            target = output.file(target, [old["meta"].get("repo"), new["meta"].get("repo")])
             target.write_text(text, encoding="utf-8")
         else:
             sys.stdout.write(text)

@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitio import GitError, Repo  # noqa: E402
+import output  # noqa: E402
 
 SKIP_DIR = re.compile(r"(^|/)(node_modules|vendor|third_party|dist|build|out|target|\.git|\.venv|venv|__pycache__|coverage)/")
 TEST_PATH = re.compile(r"(^|/)(tests?|spec|specs|__tests__|e2e|fixtures?)/|(^|/)(test_[^/]*|[^/]*_test\.\w+|[^/]*\.(test|spec)\.\w+)$")
@@ -154,14 +155,15 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         repo = Repo(args.repo, args.rev)
-    except GitError as exc:
+        target = output.file(args.out, repo.root) if args.out else None
+    except (GitError, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     items, docs, tests = scan(repo, args.path)
     fragment = {"meta": {"existing_docs": docs, "test_files": tests}, "inventory": items}
     text = json.dumps(fragment, ensure_ascii=False, indent=2) + "\n"
-    if args.out:
-        Path(args.out).write_text(text, encoding="utf-8")
+    if target:
+        target.write_text(text, encoding="utf-8")
     else:
         sys.stdout.write(text)
     counts = {}

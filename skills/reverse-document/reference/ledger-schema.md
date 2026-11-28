@@ -8,6 +8,15 @@ with any subset of the keys; `scripts/ledger.py merge` updates `meta` key by
 key, adds or replaces entries by `id`, and removes the ids listed under
 `remove`.
 
+Keep generated output and merge destinations outside the documented checkout.
+Before writing, the commands reject symbolic links, multiply linked files and
+special files in output trees, and unsafe model-derived filenames. Use ordinary
+files and directories; aliases above the output root are resolved. These
+preflight checks protect existing layouts, not concurrent filesystem changes
+by another process. The read-only `check` command can validate a completed
+restoration copied into a repository; generation and PDF printing still require
+an output directory outside it.
+
 ```json
 {
   "meta": {
@@ -76,6 +85,7 @@ if there is any:
 - Every claim's grade is backed by a source of the right kind: `stated` by written intent, `pinned` by a test, `implemented` by code, configuration, migration or UI text, `inferred` by two distinct source ids and its reasoning
 - Every source is cited; every inventory item is covered by a claim or marked out of scope
 - Every claim is tagged in its own document, in the form its grade requires (`[C-NNN]` or `[C-NNN?]`); every conflict and gap is tagged in some document; every tag names an entry in the ledger
+- Only tags rendered as evidence badges count. The replaced document title, code spans and fences, hidden comment lines, ordinary links and image labels or targets do not cite a claim; plain tags and tags inside bold text do
 - No word in the prose of a hand-written document reads as code (a camelCase or snake_case word, `name()`, `a.b(`) outside backticks
 - Every paragraph, list item and table body row of a hand-written document carries a tag, unless the line before it is `<!-- context -->` or it is only a link to a generated diagram (whose elements carry their own tags). Headings, fenced blocks and table header rows are exempt; a `mermaid`, `plantuml` or `dot` fence is refused, and a linked `diagrams/*.svg` must be one the model draws
 - Every element of the model is tagged and its schema locations name what they define (`reference/model-schema.md`)

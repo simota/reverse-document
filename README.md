@@ -101,6 +101,13 @@ Scripts are standard library only (Python 3.10+) and need `git`. Fetching pull
 requests and issues needs the GitHub CLI (`gh`) signed in; without it the
 skill works from commits, tests and code, and says so.
 
+Write restorations and fragments outside the documented checkout. Output
+trees must use ordinary files and directories: existing symbolic links,
+multiply linked files and special files are rejected before writing. An
+ancestor alias such as macOS's `/tmp` is allowed when its resolved destination
+stays outside the checkout. Use a separate output directory for generation;
+the read-only gate can also check completed restorations copied into a repository.
+
 ## Use
 
 Ask the agent to "restore the spec for this service", "write the design doc
@@ -150,13 +157,16 @@ skills/reverse-document/
     pdf.py                 print.html or slides.html to PDF through headless Chrome
     labels.py              Japanese and English labels
     gitio.py               read-only git access at one revision
+    output.py              validate output paths before writing or removing files
 tests/                     offline regression tests
 ```
 
 ## Limits
 
 - The gate checks tags on paragraphs, list items and table rows, and resolves
-  their quoted sources. It cannot prove that each sentence means what its
+  their quoted sources. Only tags that render as evidence badges count; tag
+  examples in code, ordinary links or image labels do not establish a citation.
+  It cannot prove that each sentence means what its
   source means, that a grade is honest, or that a document is at the level of
   intent; that is the cold read. Requester and external sources need an
   attribution note and are not independently fetched by the gate
@@ -178,6 +188,7 @@ tests/                     offline regression tests
 - OpenAPI local references are followed; external, missing or cyclic references
   produce a warning and leave that file for manual entry. Boolean schemas in
   parameters and request bodies retain their accept-all or reject-all meaning.
+  Scalar and array request bodies retain an entire-body row and its required flag.
   Response payload schemas and composition such as `allOf` and `oneOf` still
   need inspection
 - A foreign key with a single-column unique or primary key is one-to-one.

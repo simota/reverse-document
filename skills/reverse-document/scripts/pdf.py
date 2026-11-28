@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ledger  # noqa: E402
+import output  # noqa: E402
 
 CHROME_CANDIDATES = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -281,13 +282,19 @@ def jargon(page_html):
 
 
 def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):
-    out = Path(out).resolve()
+    out = Path(out)
     printed = tuple(f"{name} is stale" for name in ledger.PRINTED)
     problems = [p for p in ledger.check(out)[0] if not p.startswith(printed)]
     if problems:
         raise PrintError("the gate does not pass; fix these first:\n" + "\n".join(f"MISS {p}" for p in problems))
-    source = out / ledger.PRINTED[target]
     meta = ledger.load(out / "ledger.json")["meta"]
+    try:
+        out = output.directory(out, meta.get("repo"))
+        pdf = output.file(out / target)
+        sidecar = output.file(out / f"{target}.json")
+    except (OSError, ValueError) as exc:
+        raise PrintError(f"unsafe output: {exc}") from exc
+    source = out / ledger.PRINTED[target]
     found = ledger.leaks(source.read_text(encoding="utf-8"), meta, out)
     if found:
         raise PrintError(f"{source.name} contains {', '.join(found)}")
@@ -306,14 +313,13 @@ def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):
         shutil.rmtree(work, ignore_errors=True)
     if not data.startswith(b"%PDF"):
         raise PrintError("the browser did not return a PDF")
-    pdf = out / target
     pdf.write_bytes(data)
     record = {"source": source.name, "source_sha256": ledger.file_sha(source), "pdf_sha256": ledger.file_sha(pdf),
               "pages": page_count(data), "contents_numbered": bool(marks), "browser": version,
               "small_text_diagrams": small_text(source.read_text(encoding="utf-8"))}
     if target == "slides.pdf":
         record["jargon"] = jargon(source.read_text(encoding="utf-8"))
-    (out / f"{target}.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    sidecar.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return pdf, record
 
 

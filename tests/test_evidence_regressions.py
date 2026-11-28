@@ -12,6 +12,90 @@ import evidence
 
 
 class EvidenceRegression(unittest.TestCase):
+    def test_history_preserves_utf8_and_whitespace_in_changed_paths(self):
+        names = [" leading.py", "trailing.py ", "日本語.sql", "tab\tname.py",
+                 "line\nname.py", "\nfirst.py", "carriage\rreturn.py",
+                 "record\x1eseparator.py", "unit\x1fseparator.py", "a" * 40]
+        with fixture.tmpdir() as tmp:
+            root, _ = fixture.make_repo(tmp)
+            for name in names:
+                fixture.write(root / name, "example\n")
+            fixture.git(root, "add", ".")
+            fixture.git(root, "commit", "-qm", "Track unusual paths")
+            records = list(evidence.log(evidence.Repo(root), None, [], 1))
+        self.assertEqual(len(records), 1)
+        self.assertCountEqual(records[0]["files"], names)
+
+    def test_history_message_separators_do_not_split_records_or_fields(self):
+        subject = "Keep record \x1e and field \x1f separators (#23)"
+        body = "Intent includes \x1e and \x1f verbatim. Closes #17."
+        with fixture.tmpdir() as tmp:
+            root, first = fixture.make_repo(tmp)
+            fixture.git(root, "commit", "--allow-empty", "-qm", subject + "\n\n" + body)
+            last = fixture.git(root, "rev-parse", "HEAD")
+            records = list(evidence.log(evidence.Repo(root), None, [], 10))
+        self.assertEqual([r["sha"] for r in records], [last, first])
+        self.assertEqual(records[0]["subject"], subject)
+        self.assertEqual(records[0]["body"], body)
+        self.assertEqual(records[0]["refs"], [17, 23])
+        self.assertEqual(records[0]["pr"], 23)
+        self.assertEqual(records[0]["files"], [])
+        self.assertIn("src/app.js", records[1]["files"])
+
+    def test_history_keeps_merge_and_empty_commits_separate(self):
+        with fixture.tmpdir() as tmp:
+            root, first = fixture.make_repo(tmp)
+            fixture.git(root, "checkout", "-qb", "feature")
+            fixture.write(root / "feature.py", "feature\n")
+            fixture.git(root, "add", ".")
+            fixture.git(root, "commit", "-qm", "Feature")
+            feature = fixture.git(root, "rev-parse", "HEAD")
+            fixture.git(root, "checkout", "-q", "main")
+            fixture.git(root, "commit", "--allow-empty", "-qm", "Empty main change")
+            empty = fixture.git(root, "rev-parse", "HEAD")
+            fixture.git(root, "merge", "--no-ff", "-qm", "Merge feature", "feature")
+            merged = fixture.git(root, "rev-parse", "HEAD")
+            records = {r["sha"]: r for r in evidence.log(evidence.Repo(root), None, [], 10)}
+        self.assertEqual(set(records), {first, feature, empty, merged})
+        self.assertEqual(records[merged]["parents"], [empty, feature])
+        self.assertEqual(records[merged]["files"], [])
+        self.assertEqual(records[empty]["files"], [])
+        self.assertEqual(records[feature]["files"], ["feature.py"])
+        self.assertEqual(records[first]["parents"], [])
+
+    def test_history_path_filter_keeps_literal_newlines(self):
+        name = "src/filtered\nfile.py"
+        with fixture.tmpdir() as tmp:
+            root, first = fixture.make_repo(tmp)
+            fixture.write(root / name, "one\n")
+            fixture.write(root / "other.py", "other\n")
+            fixture.git(root, "add", ".")
+            fixture.git(root, "commit", "-qm", "Filtered paths")
+            last = fixture.git(root, "rev-parse", "HEAD")
+            records = list(evidence.log(evidence.Repo(root), f"{first}..{last}", [name], 10))
+        self.assertEqual([r["sha"] for r in records], [last])
+        self.assertEqual(records[0]["files"], [name])
+
+    def test_history_ignores_signature_display_configuration(self):
+        with fixture.tmpdir() as tmp:
+            root, first = fixture.make_repo(tmp)
+            raw = subprocess.check_output(["git", "-C", str(root), "cat-file", "commit", first])
+            header, message = raw.split(b"\n\n", 1)
+            # Signature validity is not under test. A signature header makes
+            # Git print verification diagnostics when log.showSignature is on.
+            raw = (header + b"\ngpgsig -----BEGIN PGP SIGNATURE-----\n "
+                   b"\n invalid test signature\n -----END PGP SIGNATURE-----\n\n" + message)
+            signed = subprocess.check_output(
+                ["git", "-C", str(root), "hash-object", "-t", "commit", "-w", "--stdin"], input=raw
+            ).decode("ascii").strip()
+            fixture.git(root, "update-ref", "refs/heads/main", signed)
+            fixture.git(root, "config", "log.showSignature", "false")
+            expected = list(evidence.log(evidence.Repo(root), None, [], 10))
+            fixture.git(root, "config", "log.showSignature", "true")
+            self.assertEqual(list(evidence.log(evidence.Repo(root), None, [], 10)), expected)
+            self.assertEqual(expected[0]["sha"], signed)
+            self.assertIn("src/app.js", expected[0]["files"])
+
     def test_range_cannot_inject_a_git_option_that_writes_to_the_checkout(self):
         with fixture.tmpdir() as tmp:
             root, _ = fixture.make_repo(tmp)

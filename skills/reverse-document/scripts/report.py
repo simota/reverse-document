@@ -383,6 +383,26 @@ def to_html(markdown, ctx, shift=1):
     return "\n".join(out)
 
 
+def document_body(markdown):
+    """The report replaces a document's leading H1 with its standard title."""
+    return re.sub(r"^#\s+.*\n", "", markdown, count=1)
+
+
+def tags_in(markdown):
+    """Evidence tags that the Markdown renderer turns into badges, not literal examples or links."""
+    found = []
+
+    class Collector(Context):
+        def tag(self, match):
+            found.append((f"{match[1]}-{match[2]}", bool(match[3])))
+            return ""
+
+    # Reuse both block and inline parsing so fences, comments, code spans,
+    # links and image labels have exactly the same meaning to the gate.
+    to_html(document_body(markdown), Collector({}, {}, {}, {}, set(), {}))
+    return iter(found)
+
+
 def cells(row):
     parts = re.split(r"(?<!\\)\|", row.strip())
     return [c.strip().replace("\\|", "|") for c in parts[1:-1]] if row.strip().endswith("|") else [c.strip() for c in parts[1:]]
@@ -416,8 +436,8 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
 
     cited = {}
     for name, markdown in docs:
-        for m in TAG.finditer(markdown):
-            where = cited.setdefault(f"{m[1]}-{m[2]}", [])
+        for tid, _ in tags_in(markdown):
+            where = cited.setdefault(tid, [])
             if name not in where:
                 where.append(name)
 
@@ -456,7 +476,7 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
                  f'<span class="open g" title="{esc(t["gaps"])}">{n_gap}</span>' if n_gap else "")
         bar = f'<span class="mini" aria-hidden="true">{segments(mine)}</span>' if mine else ""
         nav.append(f'<a class="docl" href="#doc-{esc(name)}"><span>{esc(titles.get(name, name))}</span>{badge}{bar}</a>')
-        body = re.sub(r"^#\s+.*\n", "", markdown, count=1)
+        body = document_body(markdown)
         sections.append(f'<section class="doc" id="doc-{esc(name)}"><h2>{esc(titles.get(name, name))}</h2>'
                         f"{to_html(body, ctx)}</section>")
 

@@ -8,7 +8,9 @@ import unittest
 import fixture  # Adds the scripts directory even when this module runs alone.
 import apispec
 import ledger
+import model
 import schema
+from gitio import Repo
 
 
 class Files:
@@ -29,6 +31,153 @@ def api_spec(operation=None):
 
 
 class ApiExtraction(unittest.TestCase):
+    def test_graphql_comment_ending_in_cr_keeps_the_following_definition(self):
+        text = "# comment\rtype Query { current: String }\n"
+        found = apispec.extract(Files({"schema.graphql": text}))
+        self.assertEqual([(e["method"], e["path"], e["ref"]) for e in found],
+                         [("QUERY", "current", "schema.graphql:2")])
+
+    def test_definition_line_endings_preserve_operations_and_source_refs(self):
+        definitions = {
+            "schema.graphql": (["# comment", "type Query {", "  # }", '  """',
+                                "  archived: String", '  """', "  current(id: ID!): String",
+                                "  count: Int", "}"],
+                               [("QUERY", "current", 7), ("QUERY", "count", 8)]),
+            "service.proto": (['syntax = "proto3";', "message Request {}", "message Reply {}",
+                               "// service Hidden { rpc Gone(Request) returns (Reply); }",
+                               "service Accounts {", "  // rpc Deleted(Request) returns (Reply); }",
+                               "  /* ignored }", "     rpc Removed(Request) returns (Reply); */",
+                               "  rpc Read(Request) returns (Reply);", "  rpc Write(Request) returns (Reply);", "}"],
+                              [("RPC", "Read", 9), ("RPC", "Write", 10)]),
+        }
+        endings = {"lf": ("\n",), "cr": ("\r",), "crlf": ("\r\n",), "mixed": ("\r", "\n", "\r\n")}
+        files, expected = {}, {}
+        for label, separators in endings.items():
+            for filename, (lines, operations) in definitions.items():
+                path = f"{label}/{filename}"
+                files[path] = "".join(line + separators[i % len(separators)] for i, line in enumerate(lines))
+                expected[path] = [(method, name, f"{path}:{line}") for method, name, line in operations]
+        with fixture.tmpdir() as tmp:
+            root, _ = fixture.make_repo(tmp)
+            for path, text in files.items():
+                fixture.write(root / path, text)
+            fixture.git(root, "add", ".")
+            fixture.git(root, "commit", "-q", "-m", "Record API definitions with each line ending")
+            repo = Repo(root)
+            for path, text in files.items():
+                with self.subTest(path=path):
+                    self.assertEqual(repo.file(path), text)
+                    found = apispec.extract(repo, [path])
+                    self.assertEqual([(e["method"], e["path"], e["ref"]) for e in found], expected[path])
+                    for endpoint in found:
+                        self.assertIsNone(model.located(repo, endpoint["ref"], endpoint["path"]))
+
+    def test_graphql_descriptions_and_comments_do_not_define_operations(self):
+        text = ('"""\n'
+                'type Mutation {\n  fabricated: String\n}\n'
+                '"""\n'
+                'type Query {\n'
+                '  # }\n'
+                '  """\n  archived: String\n  }\n  """\n'
+                '  current(id: ID!): String\n}\n')
+        found = apispec.extract(Files({"schema.graphql": text}))
+        self.assertEqual([(e["method"], e["path"]) for e in found], [("QUERY", "current")])
+        self.assertEqual(found[0]["ref"], "schema.graphql:12")
+        self.assertEqual(found[0]["request"][0]["name"], "id")
+        self.assertTrue(found[0]["request"][0]["required"])
+
+    def test_graphql_escaped_description_quotes_do_not_end_the_type(self):
+        descriptions = [r'"An escaped \" quote and }"',
+                        r'"""An escaped \""" delimiter and }' + '\n  archived: String\n  """']
+        for description in descriptions:
+            with self.subTest(description=description):
+                text = f"type Query {{\n  {description}\n  current: String\n}}\n"
+                found = apispec.extract(Files({"schema.graphql": text}))
+                self.assertEqual([(e["method"], e["path"]) for e in found], [("QUERY", "current")])
+
+    def test_protobuf_comments_and_strings_do_not_define_or_hide_operations(self):
+        text = ('syntax = "proto2";\n'
+                'message Request {\n'
+                '  optional string example = 1 [default = "/* service Phantom { '
+                'rpc Fabricated(Request) returns (Reply); }"];\n}\n'
+                'message Reply {}\n'
+                'service Accounts {\n'
+                '  // rpc Deleted(Request) returns (Reply);\n'
+                '  /* rpc Removed(Request) returns (Reply); } */\n'
+                '  // }\n'
+                '  rpc Read(Request) returns (Reply);\n}\n')
+        found = apispec.extract(Files({"accounts.proto": text}))
+        self.assertEqual([(e["method"], e["path"]) for e in found], [("RPC", "Read")])
+        self.assertEqual(found[0]["ref"], "accounts.proto:10")
+        self.assertEqual(found[0]["request"][0]["name"], "Request")
+        self.assertEqual(found[0]["responses"][0]["status"], "Reply")
+
+    def test_protobuf_escaped_string_quotes_do_not_define_operations(self):
+        for quote in ('"', "'"):
+            with self.subTest(quote=quote):
+                literal = quote + "escaped \\" + quote + " service Phantom { rpc Gone(Request) returns (Reply); }" + quote
+                text = ('syntax = "proto2";\n'
+                        f'message Request {{ optional string example = 1 [default = {literal}]; }}\n'
+                        'message Reply {}\nservice Accounts { rpc Read(Request) returns (Reply); }\n')
+                found = apispec.extract(Files({"accounts.proto": text}))
+                self.assertEqual([(e["method"], e["path"]) for e in found], [("RPC", "Read")])
+
+    def test_scalar_and_array_request_bodies_keep_the_entire_body(self):
+        schemas = [{"type": kind} for kind in ("string", "integer", "number", "boolean")]
+        schemas.append({"type": "array", "items": {"type": "string"}})
+        for body in schemas:
+            for required in (False, True):
+                for referenced in (False, True):
+                    with self.subTest(body=body, required=required, referenced=referenced):
+                        value = {"$ref": "#/components/schemas/Body"} if referenced else body
+                        spec = api_spec({"requestBody": {"required": required, "content": {
+                            "application/json": {"schema": value}}}})
+                        spec["components"] = {"schemas": {"Body": body}}
+                        endpoint = apispec.extract(Files({"api.json": json.dumps(spec)}))[0]
+                        self.assertEqual(endpoint["request"], [{"name": "$", "in": "body",
+                            "type": body["type"], "required": required, "description": "Entire request body"}])
+
+    def test_extracted_operations_keep_evidence_and_render_body_roots(self):
+        spec = api_spec({"summary": "Accept a value", "requestBody": {"required": True,
+            "content": {"application/json": {"schema": {"type": "array", "items": {"type": "string"}}}}},
+            "responses": {"200": {"description": "Accepted"}}})
+        files = {"api.json": json.dumps(spec, indent=2),
+                 "schema.graphql": 'type Query {\n  """\n  archived: String\n  """\n  current: String\n}\n',
+                 "service.proto": ('syntax = "proto3";\nmessage Request {}\nmessage Reply {}\n'
+                                   'service Accounts {\n  // rpc Deleted(Request) returns (Reply);\n'
+                                   '  rpc Read(Request) returns (Reply);\n}\n')}
+        with fixture.tmpdir() as tmp:
+            root, sha = fixture.make_repo(tmp)
+            out = fixture.make_out(tmp, root, sha)
+            for path, contents in files.items():
+                fixture.write(root / path, contents)
+            fixture.git(root, "add", ".")
+            fixture.git(root, "commit", "-q", "-m", "Describe API definitions")
+            repo = Repo(root)
+            data = fixture.with_more(json.loads((out / "ledger.json").read_text(encoding="utf-8")))
+            data["meta"]["revision"] = repo.revision
+            data["endpoints"] = apispec.extract(repo)
+            self.assertEqual({e["path"] for e in data["endpoints"]}, {"/health", "current", "Read"})
+            for index, endpoint in enumerate(data["endpoints"], 6):
+                claim_id, source_id = f"C-{index:03d}", f"S-{index + 2:03d}"
+                path, line = endpoint["ref"].rsplit(":", 1)
+                data["sources"].append({"id": source_id, "kind": "code", "ref": endpoint["ref"],
+                    "quote": files[path].splitlines()[int(line) - 1].strip()})
+                data["claims"].append({"id": claim_id, "doc": "api", "grade": "implemented",
+                    "statement": f"The interface defines `{endpoint['path']}`.", "sources": [source_id]})
+                endpoint["tags"] = [claim_id]
+            fixture.write(out / "ledger.json", data)
+            with contextlib.redirect_stdout(io.StringIO()):
+                ledger.render(out)
+            self.assertEqual(ledger.check(out)[0], [])
+            rendered = (out / "spec" / "api.md").read_text(encoding="utf-8")
+            self.assertIn("| `$` | body | `array` | required | Entire request body |", rendered)
+            self.assertNotIn("archived", rendered)
+            self.assertNotIn("Deleted", rendered)
+            for endpoint in data["endpoints"]:
+                self.assertIn(f"`{endpoint['ref']}`", rendered)
+                self.assertIn(f"[{endpoint['tags'][0]}?]", rendered)
+
     def test_json_formatting_does_not_change_discovery(self):
         for indent in (None, 2):
             for name in ("openapi.json", "openapi.yaml"):
@@ -247,6 +396,37 @@ class SchemaExtraction(unittest.TestCase):
         names = {e["id"]: e["name"] for e in entities}
         links = {(names[r["from"]], r["via"], names[r["to"]]): r for r in relations}
         return by_name, links
+
+    def test_if_not_exists_preserves_existing_columns_constraints_and_relations(self):
+        files = {"migrations/001_init.sql": (
+                    "CREATE TABLE parents (id INTEGER PRIMARY KEY);\n"
+                    "CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT NOT NULL,\n"
+                    "  parent_id INTEGER UNIQUE REFERENCES parents(id));\n"),
+                 "migrations/002_retry.sql": "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY);\n"}
+        with sqlite3.connect(":memory:") as database:
+            for path in sorted(files):
+                database.executescript(files[path])
+            expected = {row[1] for row in database.execute("PRAGMA table_info(users)")}
+        entities, relations = schema.extract(Files(files))
+        users = next(e for e in entities if e["name"] == "users")
+        columns = {c["name"]: c for c in users["columns"]}
+        self.assertEqual(set(columns), expected)
+        self.assertEqual(users["ref"], "migrations/001_init.sql:2")
+        self.assertFalse(columns["email"]["nullable"])
+        self.assertEqual(columns["parent_id"]["key"], "UK,FK")
+        self.assertEqual(len(relations), 1)
+        self.assertEqual(relations[0]["kind"], "one-to-one")
+        self.assertEqual(relations[0]["ref"], "migrations/001_init.sql:3")
+
+    def test_if_not_exists_creates_a_missing_or_previously_dropped_table(self):
+        for setup in ("", "CREATE TABLE users (obsolete TEXT);\nDROP TABLE users;\n"):
+            with self.subTest(setup=setup):
+                ddl = setup + "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, email TEXT);\n"
+                with sqlite3.connect(":memory:") as database:
+                    database.executescript(ddl)
+                    expected = {row[1] for row in database.execute("PRAGMA table_info(users)")}
+                columns, _ = self.extract({"schema.sql": ddl})
+                self.assertEqual(set(columns["users"]), expected)
 
     def test_alter_constraints_are_not_columns_and_unique_fk_is_one_to_one(self):
         columns, links = self.extract({"schema.sql": (

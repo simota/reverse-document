@@ -88,6 +88,10 @@ the result:
 - **Blame**: `git blame -w -C <path>` on a rule's line leads to the commit, and
   from there to its PR
 
+Changed paths retain their UTF-8 names, including whitespace, tabs and
+newlines; the JSON escapes are decoded back to the original path. Control
+characters in a commit message do not split its record or fields.
+
 Without `gh`, or when the history was squashed or imported, harvest still
 writes the commits. Say what was unavailable in `meta.limitations`.
 

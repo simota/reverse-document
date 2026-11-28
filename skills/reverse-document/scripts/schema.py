@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitio import GitError, Repo  # noqa: E402
 from inventory import SKIP_DIR, TEST_PATH  # noqa: E402
+import output  # noqa: E402
 
 IDENT = r'[`"\[]?(\w+(?:\.\w+)?)[`"\]]?'
 CREATE = re.compile(r"CREATE\s+(?:TEMP(?:ORARY)?\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?" + IDENT + r"\s*\(", re.I)
@@ -196,6 +197,8 @@ def sql(path, text, tables, refs):
     for _, kind, m in sorted(events, key=lambda e: e[0]):
         name = m.group(1).split(".")[-1]
         if kind == "create":
+            if name.lower() in tables and re.search(r"\bIF\s+NOT\s+EXISTS\b", m.group(0), re.I):
+                continue
             open_at = m.end() - 1
             end = closing(text, open_at)
             if end == len(text):
@@ -619,13 +622,14 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         repo = Repo(args.repo, args.rev)
-    except GitError as exc:
+        target = output.file(args.out, repo.root) if args.out else None
+    except (GitError, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     entities, relations = extract(repo, args.path)
     text = json.dumps({"entities": entities, "relations": relations}, ensure_ascii=False, indent=2) + "\n"
-    if args.out:
-        Path(args.out).write_text(text, encoding="utf-8")
+    if target:
+        target.write_text(text, encoding="utf-8")
     else:
         sys.stdout.write(text)
     columns = sum(len(e["columns"]) for e in entities)

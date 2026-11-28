@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitio import GitError, Repo  # noqa: E402
 from inventory import SKIP_DIR, TEST_PATH  # noqa: E402
+import output  # noqa: E402
 
 HEX = r"#(?:[0-9a-fA-F]{3}){1,2}\b"
 ROLE = r"(primary|brand|accent|main|theme)"
@@ -115,11 +116,12 @@ def copy_logo(repo, brand, out):
     logo = brand.get("logo")
     if not logo:
         return
+    out = output.directory(out, repo.root)
     data = repo.blob(logo["ref"])
     if data is None:
         del brand["logo"]
         return
-    target = Path(out) / "brand" / Path(logo["ref"]).name
+    target = output.file(out / "brand" / output.filename(Path(logo["ref"]).name))
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
     logo["path"] = f"brand/{target.name}"
@@ -202,17 +204,19 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         repo = Repo(args.repo, args.rev)
-    except GitError as exc:
+        out = output.directory(args.out, repo.root)
+        fragment = output.file(args.fragment, repo.root) if args.fragment else None
+        found = scan(repo, args.path)
+        brand = choose(found)
+        copy_logo(repo, brand, out)
+        text = json.dumps({"meta": {"brand": brand, "brand_candidates": found}}, ensure_ascii=False, indent=2) + "\n"
+        if fragment:
+            fragment.write_text(text, encoding="utf-8")
+        else:
+            sys.stdout.write(text)
+    except (GitError, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    found = scan(repo, args.path)
-    brand = choose(found)
-    copy_logo(repo, brand, args.out)
-    text = json.dumps({"meta": {"brand": brand, "brand_candidates": found}}, ensure_ascii=False, indent=2) + "\n"
-    if args.fragment:
-        Path(args.fragment).write_text(text, encoding="utf-8")
-    else:
-        sys.stdout.write(text)
     summary = ", ".join(f"{k} {v.get('value', v.get('path', v.get('ref')))}" for k, v in brand.items()) or "no brand found"
     print(f"{summary} ({len(found['colors'])} colours, {len(found['fonts'])} fonts, {len(found['logos'])} logos "
           f"at {repo.revision[:12]})", file=sys.stderr)

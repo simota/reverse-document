@@ -1,7 +1,6 @@
 """The documents generated from the model: spec/database.md and spec/screens.md, and the diagrams."""
-from pathlib import Path
-
 import diagrams
+import output
 from model import ACTOR_KINDS, RELATION_KINDS, status, tag_text
 
 
@@ -50,20 +49,24 @@ def diagram_set(data):
     if data.get("screens"):
         names["screens.svg"] = ("screens", None)
     for m in data.get("machines", []):
-        names[f"state-{m['id']}.svg"] = ("machine", m)
+        names[output.filename(f"state-{m['id']}.svg")] = ("machine", m)
     for q in data.get("sequences", []):
-        names[f"sequence-{q['id']}.svg"] = ("sequence", q)
+        names[output.filename(f"sequence-{q['id']}.svg")] = ("sequence", q)
     return names
 
 
 def write_diagrams(out, data, claims, t, stamp):
-    folder = Path(out) / "diagrams"
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = output.directory(out, data.get("meta", {}).get("repo")) / "diagrams"
     data = resolvable(data)
     def traced(tags):
         return status(tags, claims)
 
     wanted = diagram_set(data)
+    stale = [path for path in folder.glob("*.svg") if path.name not in wanted]
+    output.directory(folder)
+    for path in [*(folder / name for name in wanted), *stale]:
+        output.file(path)
+    folder.mkdir(parents=True, exist_ok=True)
     for name, (kind, element) in wanted.items():
         if kind == "context":
             svg = diagrams.context(data["meta"].get("title") or data["meta"]["scope"], data["actors"], traced, t, stamp)
@@ -76,9 +79,8 @@ def write_diagrams(out, data, claims, t, stamp):
         else:
             svg = diagrams.machine(element, traced, t, stamp)
         (folder / name).write_text(svg, encoding="utf-8")
-    for stale in folder.glob("*.svg"):
-        if stale.name not in wanted:
-            stale.unlink()
+    for path in stale:
+        path.unlink()
     return sorted(wanted)
 
 

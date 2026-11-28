@@ -72,7 +72,7 @@ is the requirement, and the skill shows where someone wrote it down.
   report.html             start here: everything on one page, diagrams inline, every tag linked
   print.html              the A4 client edition: cover, contents, page numbers
   specification.pdf       print.html as a PDF to submit, with bookmarks (scripts/pdf.py)
-  slides.html, slides.pdf the 16:9 summary deck for a client meeting: purpose, features, screens, points to confirm
+  slides.html, slides.pdf the 16:9 summary deck for the client's business side: purpose, features, screens, decisions to ask, likely defects
   index.md                documents, counts per grade, tag legend
   spec/<document>.md      the restored documents
   spec/screens.md         screen specification (generated from the model)
@@ -166,9 +166,11 @@ tests/                     offline regression tests
   title and the classification use CSS page margin boxes (Chrome 131 or later).
   The contents get page numbers from a second print, read from the first
   print's bookmarks
-- Overview claims are split across slides. If a long description or screen
-  table still overflows a fixed slide, `pdf.py --slides` refuses to print and
-  names the slides to split; it does not silently cut their content
+- Overview claims, features, screen items and points are split across slides
+  by their estimated height. If a slide still overflows, `pdf.py --slides`
+  refuses to print and names the slides to split; it does not silently cut
+  their content. It also warns about words on the slides that read as code, a
+  setting or a file name
 - Screen images are not captured by the skill; they come from the running
   application when one can be started
 - `schema.py` and `apispec.py` use regular expressions and a small YAML reader

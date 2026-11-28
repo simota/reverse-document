@@ -198,20 +198,22 @@ class Slides(unittest.TestCase):
         self.assertNotIn("INTEGER", deck)
         self.assertIn('<span class="mark">Confidential</span>', deck)
 
-    def test_points_slide_opens_with_the_share_and_lists_statements_to_confirm(self):
+    def test_points_slide_asks_for_decisions_and_leaves_statements_to_the_specification(self):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         points = deck[deck.index("<h2>Points to confirm</h2>"):]
-        # oracle: 6 claims, C-001 and C-009 stated, C-002..C-005 implemented
-        self.assertIn('<div class="verdict-strip"><b>33%</b>', points)
-        self.assertIn('<div class="unrecorded"><b>The limit defaults to 500 and is set by CREDIT_LIMIT.</b>'
-                      "<span>to confirm · Business rules</span></div>", points)
-        self.assertEqual(points.count('<div class="unrecorded">'), 4)
+        self.assertIn('<div class="gap"><b>Which currency is the limit in?</b>', points)
+        self.assertNotIn("verdict-strip", deck)
+        self.assertNotIn('<div class="unrecorded">', deck)
+        self.assertNotIn("The limit defaults to 500 and is set by CREDIT_LIMIT.", deck)
+        # oracle: C-002..C-005 are implemented, so four statements are read only from the code
+        self.assertIn('<p class="more-note">4 statements read only from the code, with no record of the intent, '
+                      "are listed in the specification.</p>", deck[deck.index("<h2>Details</h2>"):])
         report = (self.out / "report.html").read_text(encoding="utf-8")
         statements = ["The limit defaults to 500", "The order form places an order.", "An order records its total.",
                       "POST /orders answers 422"]
-        for page in (points, report[report.index('id="review"'):]):
-            positions = [page.index(text) for text in statements]
-            self.assertEqual(positions, sorted(positions))
+        review = report[report.index('id="review"'):]
+        positions = [review.index(text) for text in statements]
+        self.assertEqual(positions, sorted(positions))
 
     def test_slides_pdf_is_written_and_gated(self):
         target, record = pdf.make_pdf(self.out, browser=FakeBrowser, target="slides.pdf")
@@ -276,11 +278,12 @@ class Many(unittest.TestCase):
         self.assertIn('<ol class="todo" start="13">', folded)
         self.assertEqual(folded.count("<li class="), 29)
 
-    def test_deck_lists_ten_statements_and_points_to_the_specification_for_the_rest(self):
+    def test_deck_counts_the_statements_read_from_the_code_instead_of_listing_them(self):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
-        self.assertEqual(deck.count('<div class="unrecorded">'), 10)
-        self.assertIn("30 more statements to confirm are listed in the specification.", deck)
-        self.assertEqual(deck.count("<h2>Points to confirm"), 3)
+        self.assertEqual(deck.count('<div class="unrecorded">'), 0)
+        # 4 fixture statements + 36 synthetic
+        self.assertIn("40 statements read only from the code, with no record of the intent, are listed in the specification.", deck)
+        self.assertEqual(deck.count("<h2>Points to confirm"), 1)
 
     def test_client_edition_tabulates_every_point(self):
         page = (self.out / "print.html").read_text(encoding="utf-8")

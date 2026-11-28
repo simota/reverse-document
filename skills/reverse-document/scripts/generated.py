@@ -66,7 +66,7 @@ def write_diagrams(out, data, claims, t, stamp):
     wanted = diagram_set(data)
     for name, (kind, element) in wanted.items():
         if kind == "context":
-            svg = diagrams.context(data["meta"]["scope"], data["actors"], traced, t, stamp)
+            svg = diagrams.context(data["meta"].get("title") or data["meta"]["scope"], data["actors"], traced, t, stamp)
         elif kind == "er":
             svg = diagrams.er(data["entities"], data.get("relations", []), traced, t, stamp)
         elif kind == "screens":

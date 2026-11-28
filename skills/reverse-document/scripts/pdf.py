@@ -40,6 +40,13 @@ class PrintError(Exception):
     pass
 
 
+DECK_JARGON = ledger.CODE_LIKE + [
+    re.compile(r"`[^`]+`"),
+    re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"),
+    re.compile(r"[\w./-]+\.(?:c|cs|css|go|html|java|js|json|jsx|kt|md|php|py|rb|rs|scss|sql|swift|toml|ts|tsx|vue|yaml|yml)\b"),
+]
+
+
 def find_chrome():
     named = os.environ.get("CHROME")
     for candidate in [named] if named else CHROME_CANDIDATES:
@@ -266,6 +273,13 @@ def small_text(page_html):
             re.finditer(r'<figure class="wide">.*?<figcaption>(.*?)</figcaption>', page_html, re.S)]
 
 
+def jargon(page_html):
+    """Words on the slides that read as code, a setting or a file name; routes and diagrams are left out."""
+    text = re.sub(r"<(style|svg|code)\b.*?</\1>", " ", page_html, flags=re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    return sorted({m.group(0) for pattern in DECK_JARGON for m in pattern.finditer(text)})
+
+
 def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):
     out = Path(out).resolve()
     printed = tuple(f"{name} is stale" for name in ledger.PRINTED)
@@ -297,6 +311,8 @@ def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):
     record = {"source": source.name, "source_sha256": ledger.file_sha(source), "pdf_sha256": ledger.file_sha(pdf),
               "pages": page_count(data), "contents_numbered": bool(marks), "browser": version,
               "small_text_diagrams": small_text(source.read_text(encoding="utf-8"))}
+    if target == "slides.pdf":
+        record["jargon"] = jargon(source.read_text(encoding="utf-8"))
     (out / f"{target}.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return pdf, record
 
@@ -316,6 +332,10 @@ def main(argv=None):
     for caption in record["small_text_diagrams"]:
         print(f"warning: {caption} is too wide to print its text at 8pt; split it (a feature-mode restoration) "
               "or check it in report.html", file=sys.stderr)
+    if record.get("jargon"):
+        print("warning: the slides show words a business reader cannot act on: " + ", ".join(record["jargon"])
+              + "; say it in the client's terms in the conflict summary, gap question or model text "
+              "(file and setting names stay in the sources)", file=sys.stderr)
     return 0
 
 

@@ -74,14 +74,17 @@ page and the page number foots it. Diagrams print at up to
 their own size; `scripts/pdf.py` warns about one wider than 1140 px, whose
 smallest text would print below 8pt.
 `scripts/pdf.py` prints it to `specification.pdf` with a bookmark per heading.
-`slides.html` is the summary deck (16:9, one slide per page when printed): a
-cover, the purpose with the context diagram and the counts, the features as
-cards, the screen transition diagram, one slide per screen (route, purpose,
-image if any, items, where it leads; more than ten items continue on the next
-slide), the points to confirm and a closing slide. It carries no database
-design, API, job or evidence id; an element whose record is weaker than stated
-carries "to confirm", "differs from intent" or "not recorded". The purpose
-slide comes from the claims of `overview`.
+`slides.html` is the summary deck for the client's business side (16:9, one
+slide per page when printed): a cover titled with `meta.title` (else
+`meta.scope`), the purpose with the context diagram, the features as cards, the
+screen transition diagram, one slide per screen (route, purpose, image if any,
+items, where it leads; items that would run off the slide continue on the
+next), the points to confirm (conflicts not read as a bug, then gaps), the
+likely defects (conflicts read as a bug) and a closing slide that counts the
+statements read only from the code. It carries no database design, API, job,
+evidence id, screen id or count by grade; an element whose record is weaker
+than stated carries "to confirm", "differs from intent" or "not recorded". The
+purpose slide comes from the claims of `overview`.
 Write the hand-written documents knowing a client may read them: no internal
 jokes, names of colleagues or guesses about who caused a defect.
 

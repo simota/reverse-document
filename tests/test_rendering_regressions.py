@@ -107,13 +107,56 @@ class SlideRegression(unittest.TestCase):
         data["claims"] += [{"id": f"C-{100 + n}", "doc": "overview", "grade": "stated", "statement": value}
                            for n, value in enumerate(statements)]
         svg = '<svg><text>Context marker</text></svg>'
-        rendered = slides.deck(data, {"context.svg": svg}, {}, labels.TEXT["en"], labels.TITLES["en"], "", "2026-11-28")
+        rendered = slides.deck(data, {"context.svg": svg}, {}, labels.TEXT["en"], "", "2026-11-28")
         purpose = [part for part in rendered.split('<section class="slide ') if '<h2>What the system is for' in part]
         self.assertEqual([part.count("<li>") for part in purpose], [3, 3, 2])
         for statement in statements:
             self.assertEqual(rendered.count(statement), 1)
         self.assertEqual(rendered.count("Context marker"), 1)
         self.assertTrue(all("Context marker" not in part for part in purpose))
+
+
+    def deck(self, data):
+        return slides.deck(data, {}, {}, labels.TEXT["en"], "", "2026-11-28")
+
+    def test_likely_defects_get_their_own_slide_after_the_decisions(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["conflicts"] = [
+            {"id": "D-001", "summary": "Refusal marker differs.", "intent": [], "actual": [], "reading": "bug"},
+            {"id": "D-002", "summary": "Limit marker differs.", "intent": [], "actual": [], "reading": "unknown"},
+        ]
+        rendered = self.deck(data)
+        decide = rendered.index("<h2>Points to confirm</h2>")
+        defects = rendered.index("<h2>Likely defects</h2>")
+        self.assertLess(decide, defects)
+        self.assertIn("Limit marker differs.", rendered[decide:defects])
+        self.assertIn("Refusal marker differs.", rendered[defects:])
+        self.assertEqual(rendered.count("Refusal marker differs."), 1)
+
+    def test_the_title_replaces_the_scope_on_every_slide(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["meta"]["scope"] = "orders (abc1234 vs develop def5678) diff"
+        data["meta"]["title"] = "Ordering"
+        rendered = self.deck(data)
+        self.assertNotIn("abc1234", rendered)
+        self.assertIn("<h1>Ordering</h1>", rendered)
+        self.assertIn("<title>Ordering Summary</title>", rendered)
+        self.assertEqual(rendered.count("<span>Ordering — Summary</span>"), rendered.count("<footer>"))
+
+    def test_long_screen_items_continue_on_the_next_slide_without_omitting_any(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        screen = data["screens"][0]
+        screen["items"] = [{"name": f"Field {n}", "kind": "input", "spec": f"Rule {n}. " + "Long rule text. " * 20}
+                           for n in range(6)]
+        rendered = self.deck(data)
+        self.assertGreater(rendered.count(f"<h2>{screen['name']} (continued)</h2>"), 0)
+        for n in range(6):
+            self.assertEqual(rendered.count(f"<td>Field {n}</td>"), 1)
+
+    def test_jargon_names_code_settings_and_files_but_not_routes_or_diagrams(self):
+        page = ("<p>The check in OrderForm.tsx misses `limit`; CREDIT_LIMIT is unset and createdAt is late.</p>"
+                "<code>/orders/new_item</code><svg><text>snake_case</text></svg>")
+        self.assertEqual(pdf.jargon(page), ["CREDIT_LIMIT", "OrderForm.tsx", "`limit`", "createdAt"])
 
 
 class DiagramRegression(unittest.TestCase):

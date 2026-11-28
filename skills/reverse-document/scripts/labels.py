@@ -183,7 +183,8 @@ SLIDE_TEXT = {
         "conflict_head": "Where the code departs from the recorded intent", "gap_head": "Not recorded anywhere",
         "continued": "continued", "closing": "Details", "closing_text": "Every statement here is traced to its source in the full specification.",
         "chip_unrecorded": "to confirm", "chip_conflict": "differs from intent", "chip_gap": "not recorded",
-        "goes_to": "Goes to", "screens_of": "Screens", "status_line": "Status of the record",
+        "goes_to": "Goes to", "screens_of": "Screens",
+        "bugs_slide": "Likely defects", "bugs_lead": "The code departs from what was decided here; each reads as a defect rather than a change of intent.",
         "chip_legend": "Labels: “to confirm” is read from the code with no record of the intent; “differs from intent” is a place where the code departs from what was decided; “not recorded” is something nobody wrote down.",
     },
     "ja": {
@@ -192,7 +193,8 @@ SLIDE_TEXT = {
         "conflict_head": "記録された意図とコードが食い違う点", "gap_head": "どこにも記録がない点",
         "continued": "続き", "closing": "詳細について", "closing_text": "本資料の内容はすべて、仕様書本編で根拠まで確認できます。",
         "chip_unrecorded": "要確認", "chip_conflict": "意図と相違", "chip_gap": "記録なし",
-        "goes_to": "遷移先", "screens_of": "関連する画面", "status_line": "記録の状況",
+        "goes_to": "遷移先", "screens_of": "関連する画面",
+        "bugs_slide": "不具合の可能性が高い箇所", "bugs_lead": "決められた意図と実装が食い違っており、意図の変更ではなく不具合と読める箇所です。",
         "chip_legend": "ラベルの意味：「要確認」はコードから読み取ったもので意図の記録がないもの、「意図と相違」は決められた意図とコードが食い違う箇所、「記録なし」は誰も書き残していないことです。",
     },
 }
@@ -203,16 +205,14 @@ REVIEW_TEXT = {
            "cited_in": "Cited in", "first_point": "Settle first", "all_points": "all {n} points",
            "more_points": "{n} more points", "share_line": "Statements backed by recorded intent: {pct}% ({backed} of {total}).",
            "settle_table": "Points to settle", "col_point": "Point", "col_answer": "Who answers · source", "settle_note": "Who answers comes from the ledger; where it names nobody, the column says so. For a statement to confirm, say whether the behaviour was intended (read from the code only) or whether the inference holds.", "col_reply": "Answer (to be filled in)", "ask_none": "not recorded in the ledger",
-           "deck_share": "{pct}% of the statements rest on recorded intent; the rest are read from the code.",
-           "deck_more": "{n} more statements to confirm are listed in the specification."},
+           "deck_more": "{n} statements read only from the code, with no record of the intent, are listed in the specification."},
     "ja": {"backed": "意図の記録による裏付け", "statements": "件の記述",
            "review_first": "先に確認すること",
            "review_lead": "食い違いと記録なしは誰かの回答が要ります。コードだけから読んだ記述は、頼る前に確認が要ります。",
            "cited_in": "参照箇所", "first_point": "最初に確認すること", "all_points": "全 {n} 件を見る",
            "more_points": "残り {n} 件", "share_line": "記録された意図に裏付けられた記述: {pct}%（{total} 件中 {backed} 件）。",
            "settle_table": "確認事項一覧", "col_point": "確認する内容", "col_answer": "確認先・根拠", "settle_note": "確認先は台帳に記録がある場合だけ示し、ない場合は「台帳に記録なし」と書いています。要確認の行は、コードの動作が意図したものか（実装のみ）、推定が妥当か（推定）をご回答ください。", "col_reply": "回答（ご記入ください）", "ask_none": "台帳に記録なし",
-           "deck_share": "記述の {pct}% が記録された意図に裏付けられています。残りはコードから読み取ったものです。",
-           "deck_more": "ほか {n} 件の要確認の記述は、仕様書本編に記載しています。"},
+           "deck_more": "意図の記録がなくコードから読み取っただけの記述 {n} 件は、仕様書本編に記載しています。"},
 }
 for _lang, _extra in REVIEW_TEXT.items():
     TEXT[_lang].update(_extra)

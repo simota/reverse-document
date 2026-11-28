@@ -108,7 +108,7 @@ def structure_problems(data):
     if not isinstance(meta, dict):
         problems.append("meta must be an object")
     else:
-        for key in ("repo", "revision", "lang", "mode", "scope"):
+        for key in ("repo", "revision", "lang", "mode", "scope", "title"):
             if key in meta and not isinstance(meta[key], str):
                 problems.append(f"meta.{key} must be a string")
         if "documents" in meta:
@@ -821,8 +821,7 @@ def render(out):
     issued = datetime.date.today().isoformat()
     (out / "print.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, edition="print",
                                                 issued=issued, **extra), encoding="utf-8")
-    (out / "slides.html").write_text(slides.deck(data, svgs, images, t, titles, page_stamp, issued, pal, logo,
-                                                     order=[n for n, _ in docs]),
+    (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo),
                                      encoding="utf-8")
     write_manifest(out, data)
     print(f"rendered {out / 'report.html'}, {out / 'index.md'}, {out / 'evidence.md'}, "

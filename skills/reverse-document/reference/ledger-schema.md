@@ -53,6 +53,7 @@ key, adds or replaces entries by `id`, and removes the ids listed under
 | `meta` | `not_applicable` | Every document name in `reference/documents.md` is in exactly one of `documents` and `not_applicable`, and each one left out has a reason |
 | `meta` | `readers`, `assessor`, `limitations` | Recorded for the handoff; `limitations` lists what was not read or not reachable |
 | `meta` | `prepared_for`, `prepared_by`, `issued` | Optional; printed on the cover of the client edition. `issued` defaults to the day of rendering |
+| `meta` | `brand`, `brand_candidates` | Optional, written by `scripts/brand.py`: `primary`, `accent`, `font`, `name` (each `value`, `ref`, `quote`) and `logo` (`ref` in the repository, `path` of its copy under `brand/`) (`reference/brand.md`) |
 | `meta` | `document` | Optional document control for the client edition: `version`, `classification` (printed on every page), `history` (`version`, `date`, `author`, `summary`), `approvals` (`role`, `name`; empty rows to sign) |
 | `inventory` | `kind`, `name`, `where`, `out_of_scope` | From `scripts/inventory.py`, plus items added by hand. `out_of_scope` is `null` or the reason |
 | `sources` | `kind`, `ref`, `quote`, `note` | `kind` and `ref` per `reference/evidence.md` §Quoting. `note` is required for `requester` and `external` |
@@ -78,6 +79,7 @@ if there is any:
 - Every paragraph, list item and table body row of a hand-written document carries a tag, unless the line before it is `<!-- context -->` or it is only a link to a generated diagram (whose elements carry their own tags). Headings, fenced blocks and table header rows are exempt; a `mermaid`, `plantuml` or `dot` fence is refused, and a linked `diagrams/*.svg` must be one the model draws
 - Every element of the model is tagged and its schema locations name what they define (`reference/model-schema.md`)
 - `index.md`, `evidence.md`, `spec/open-questions.md`, `spec/database.md`, `spec/screens.md` and `diagrams/*.svg` were rendered from the current ledger, and `report.html` and `print.html` from the current ledger and documents
+- `meta.brand`, when present: every value's line names it, and the logo copy matches the repository's file
 - `report.html` and `print.html` carry no local path: not the checkout, the output folder, the home directory or a `file://` link
 - `specification.pdf`, when present, was printed from the current `print.html` (its digests are in `specification.pdf.json`)
 

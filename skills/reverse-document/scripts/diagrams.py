@@ -16,7 +16,16 @@ import unicodedata
 FONT = '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Segoe UI",sans-serif'
 INK, MUTED, AMBER, RED, GREY = "#16191f", "#5f6775", "#a15c00", "#b42318", "#8b929c"
 ACCENT, ACCENT_SOFT, LINE = "#2f5bd3", "#eef2fd", "#cfd4dc"
-STYLE = f""".rd{{font:14px {FONT}}}.rd .bg{{fill:#fff}}
+
+
+def theme(accent=ACCENT, soft=ACCENT_SOFT):
+    """Set the colour of the neutral boxes, keys and step numbers; the evidence colours never change."""
+    global STYLE
+    STYLE = style(accent, soft)
+
+
+def style(ACCENT, ACCENT_SOFT):
+    return f""".rd{{font:14px {FONT}}}.rd .bg{{fill:#fff}}
 .rd .box{{fill:#fff;stroke:#4b5563;stroke-width:1.4}}.rd .head{{fill:{ACCENT_SOFT}}}.rd .system>.box{{fill:{ACCENT_SOFT};stroke:{ACCENT};stroke-width:1.8}}
 .rd .unrecorded>.box{{stroke:{AMBER};stroke-dasharray:6 4;fill:#fffbf3}}.rd .conflict>.box{{stroke:{RED};stroke-width:2.4;fill:#fff7f6}}
 .rd .gap>.box{{stroke:{GREY};stroke-dasharray:2 3;fill:#f6f7f8}}.rd .gap .title{{fill:#4b5563}}
@@ -28,6 +37,9 @@ STYLE = f""".rd{{font:14px {FONT}}}.rd .bg{{fill:#fff}}
 .rd .num{{fill:{ACCENT}}}.rd .numtext{{fill:#fff;font-size:12px;font-weight:700}}
 .rd .lifeline{{stroke:{LINE};stroke-dasharray:5 5}}
 .rd .dot{{fill:{INK}}}.rd .legend{{font-size:12px;fill:{MUTED}}}"""
+
+
+STYLE = style(ACCENT, ACCENT_SOFT)
 PAD, GAP, VGAP, LEGEND_H = 24, 120, 36, 36
 
 

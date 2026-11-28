@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Print the client edition (print.html) to <out>/specification.pdf.
+"""Print the client edition (print.html) to <out>/specification.pdf, or the summary deck
+(slides.html, 16:9) to <out>/slides.pdf.
 
-    pdf.py <out> [--timeout SECONDS]
+    pdf.py <out> [--slides] [--timeout SECONDS]
 
 Refuses unless `ledger.py check <out>` passes and print.html carries no local
 path, since the PDF travels alone. Drives headless Chrome or Chromium ($CHROME
@@ -228,23 +229,24 @@ def small_text(page_html):
             re.finditer(r'<figure class="wide">.*?<figcaption>(.*?)</figcaption>', page_html, re.S)]
 
 
-def make_pdf(out, timeout=120.0, browser=Browser):
+def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):
     out = Path(out).resolve()
-    problems = [p for p in ledger.check(out)[0] if not p.startswith(f"{ledger.PDF} is stale")]
+    printed = tuple(f"{name} is stale" for name in ledger.PRINTED)
+    problems = [p for p in ledger.check(out)[0] if not p.startswith(printed)]
     if problems:
         raise PrintError("the gate does not pass; fix these first:\n" + "\n".join(f"MISS {p}" for p in problems))
-    source = out / "print.html"
+    source = out / ledger.PRINTED[target]
     meta = ledger.load(out / "ledger.json")["meta"]
     found = ledger.leaks(source.read_text(encoding="utf-8"), meta, out)
     if found:
-        raise PrintError(f"print.html contains {', '.join(found)}")
+        raise PrintError(f"{source.name} contains {', '.join(found)}")
     chrome = browser(timeout)
     work = tempfile.mkdtemp(prefix="reverse-document-print-")
     try:
         data = chrome.print_pdf(source.as_uri())
-        marks = outline(data)
+        marks = outline(data) if target == ledger.PDF else []
         if marks:
-            numbered = Path(work) / "print.html"
+            numbered = Path(work) / source.name
             numbered.write_text(number_contents(source.read_text(encoding="utf-8"), marks), encoding="utf-8")
             data = chrome.print_pdf(numbered.as_uri())
         version = chrome.version
@@ -253,12 +255,12 @@ def make_pdf(out, timeout=120.0, browser=Browser):
         shutil.rmtree(work, ignore_errors=True)
     if not data.startswith(b"%PDF"):
         raise PrintError("the browser did not return a PDF")
-    pdf = out / ledger.PDF
+    pdf = out / target
     pdf.write_bytes(data)
-    record = {"source": "print.html", "source_sha256": ledger.file_sha(source), "pdf_sha256": ledger.file_sha(pdf),
+    record = {"source": source.name, "source_sha256": ledger.file_sha(source), "pdf_sha256": ledger.file_sha(pdf),
               "pages": page_count(data), "contents_numbered": bool(marks), "browser": version,
               "small_text_diagrams": small_text(source.read_text(encoding="utf-8"))}
-    (out / f"{ledger.PDF}.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    (out / f"{target}.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return pdf, record
 
 
@@ -266,9 +268,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("out")
     parser.add_argument("--timeout", type=float, default=120.0)
+    parser.add_argument("--slides", action="store_true", help="print the summary deck to slides.pdf instead")
     args = parser.parse_args(argv)
     try:
-        pdf, record = make_pdf(args.out, args.timeout)
+        pdf, record = make_pdf(args.out, args.timeout, target="slides.pdf" if args.slides else ledger.PDF)
     except PrintError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

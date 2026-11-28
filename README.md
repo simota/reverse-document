@@ -70,6 +70,7 @@ is the requirement, and the skill shows where someone wrote it down.
   report.html             start here: everything on one page, diagrams inline, every tag linked
   print.html              the A4 client edition: cover, contents, page numbers
   specification.pdf       print.html as a PDF to submit, with bookmarks (scripts/pdf.py)
+  slides.html, slides.pdf the 16:9 summary deck for a client meeting: purpose, features, screens, points to confirm
   index.md                documents, counts per grade, tag legend
   spec/<document>.md      the restored documents
   spec/screens.md         screen specification (generated from the model)
@@ -113,7 +114,9 @@ python3 $S/ledger.py merge /tmp/rd/ledger.json /tmp/rd-inventory.json /tmp/rd-sc
 python3 $S/ledger.py render /tmp/rd
 python3 $S/ledger.py check /tmp/rd
 python3 $S/pdf.py /tmp/rd        # needs Chrome or Chromium; CHROME names the binary
+python3 $S/pdf.py /tmp/rd --slides   # the summary deck
 python3 $S/compare.py /tmp/rd-v1 /tmp/rd   # what changed since an earlier restoration
+python3 $S/brand.py ~/src/shop --out /tmp/rd --fragment /tmp/rd-brand.json   # the product's colours, typeface, logo
 ```
 
 ## Layout
@@ -125,6 +128,7 @@ skills/reverse-document/
     evidence.md            where intent survives, grades, quoting, harvesting, the surface
     documents.md           the eleven documents, diagrams, altitude, how to write a section
     model-schema.md        screens, tables, state machines and actors as data
+    brand.md               wearing the product's brand without changing what the colours of evidence mean
     reconcile.md           intent against implementation, accidental behaviour, gaps
     ledger-schema.md       the ledger format and what the gate enforces
   scripts/
@@ -133,12 +137,14 @@ skills/reverse-document/
     schema.py              tables, columns and references from SQL, Prisma, Rails, Django, SQLAlchemy, TypeORM
     apispec.py             endpoints from OpenAPI (JSON, YAML), GraphQL and protobuf
     compare.py             the difference between two restorations
+    brand.py               the product's name, colours, typeface and logo, and the colour arithmetic
     ledger.py              merge fragments, render generated files, check
     model.py               validation of the model
     generated.py           the screen specification, the DB design document, the diagram set
     diagrams.py            SVG layout of the context, ER, screen, state and sequence diagrams
     report.py              report.html, print.html and the Markdown converter
-    pdf.py                 print.html to specification.pdf through headless Chrome
+    slides.py              slides.html, the 16:9 summary deck
+    pdf.py                 print.html or slides.html to PDF through headless Chrome
     labels.py              Japanese and English labels
     gitio.py               read-only git access at one revision
 tests/                     offline regression tests

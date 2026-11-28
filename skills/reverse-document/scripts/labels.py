@@ -169,3 +169,26 @@ MORE_TEXT = {
 }
 for _lang, _extra in MORE_TEXT.items():
     TEXT[_lang].update(_extra)
+
+SLIDE_TEXT = {
+    "en": {
+        "deck": "Summary", "purpose": "What the system is for", "features_slide": "What it does",
+        "flow_slide": "How the screens connect", "screen_slide": "Screen", "open_slide": "Points to confirm",
+        "conflict_head": "Where the code departs from the recorded intent", "gap_head": "Not recorded anywhere",
+        "continued": "continued", "closing": "Details", "closing_text": "Every statement here is traced to its source in the full specification.",
+        "chip_unrecorded": "to confirm", "chip_conflict": "differs from intent", "chip_gap": "not recorded",
+        "goes_to": "Goes to", "screens_of": "Screens", "status_line": "Status of the record",
+        "chip_legend": "Labels: “to confirm” is read from the code with no record of the intent; “differs from intent” is a place where the code departs from what was decided; “not recorded” is something nobody wrote down.",
+    },
+    "ja": {
+        "deck": "要点サマリー", "purpose": "このシステムの目的", "features_slide": "できること",
+        "flow_slide": "画面のつながり", "screen_slide": "画面", "open_slide": "確認させていただきたいこと",
+        "conflict_head": "記録された意図とコードが食い違う点", "gap_head": "どこにも記録がない点",
+        "continued": "続き", "closing": "詳細について", "closing_text": "本資料の内容はすべて、仕様書本編で根拠まで確認できます。",
+        "chip_unrecorded": "要確認", "chip_conflict": "意図と相違", "chip_gap": "記録なし",
+        "goes_to": "遷移先", "screens_of": "関連する画面", "status_line": "記録の状況",
+        "chip_legend": "ラベルの意味：「要確認」はコードから読み取ったもので意図の記録がないもの、「意図と相違」は決められた意図とコードが食い違う箇所、「記録なし」は誰も書き残していないことです。",
+    },
+}
+for _lang, _extra in SLIDE_TEXT.items():
+    TEXT[_lang].update(_extra)

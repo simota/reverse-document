@@ -28,9 +28,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brand  # noqa: E402
+import diagrams  # noqa: E402
 import generated  # noqa: E402
 import model  # noqa: E402
 import report  # noqa: E402
+import slides  # noqa: E402
 from gitio import GitError, Repo  # noqa: E402
 from labels import GENERATED, TEXT, TITLES  # noqa: E402
 
@@ -119,19 +122,21 @@ def digest(ledger_path):
 def page_digest(out, documents):
     """Digest of the ledger and the hand-written documents, which report.html both contains."""
     h = hashlib.sha256(digest(Path(out) / "ledger.json").encode("ascii"))
-    for name in documents:
+    for name in sorted(documents):
         path = Path(out) / "spec" / f"{name}.md"
         if name in HAND_WRITTEN and path.exists():
             h.update(name.encode("utf-8") + b"\0" + path.read_bytes())
-    shots = Path(out) / "screens"
-    if shots.is_dir():
-        for path in sorted(shots.iterdir()):
-            if path.is_file():
-                h.update(path.name.encode("utf-8") + b"\0" + path.read_bytes())
+    for folder in ("screens", "brand"):
+        shots = Path(out) / folder
+        if shots.is_dir():
+            for path in sorted(shots.iterdir()):
+                if path.is_file():
+                    h.update(f"{folder}/{path.name}".encode("utf-8") + b"\0" + path.read_bytes())
     return h.hexdigest()
 
 
 PDF = "specification.pdf"
+PRINTED = {"specification.pdf": "print.html", "slides.pdf": "slides.html"}
 
 
 def file_sha(path):
@@ -148,6 +153,43 @@ def leaks(text, meta, out):
     if "file://" in text:
         found.append("a file:// link")
     return found
+
+
+def data_uri(out, rel):
+    if not rel:
+        return None
+    path = Path(out) / rel
+    if not path.is_file():
+        return None
+    mime = {".svg": "image/svg+xml", ".png": "image/png"}.get(path.suffix.lower())
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii") if mime else None
+
+
+def check_brand(info, repo, out):
+    """The brand is evidence: every value names the line it came from, and the logo is the repository's file."""
+    problems = []
+    if not info:
+        return problems
+    for key in ("primary", "accent", "font", "name"):
+        entry = info.get(key)
+        if entry is None:
+            continue
+        if key in ("primary", "accent") and not re.fullmatch(r"#[0-9a-f]{6}", str(entry.get("value", ""))):
+            problems.append(f"meta.brand.{key}: value {entry.get('value')!r} is not a #rrggbb colour")
+        why = model.located(repo, entry.get("ref"), entry.get("quote") or entry.get("value"))
+        if why:
+            problems.append(f"meta.brand.{key}: {why}")
+    logo = info.get("logo")
+    if logo:
+        original = repo.blob(str(logo.get("ref", "")))
+        copy = Path(out) / str(logo.get("path", ""))
+        if original is None:
+            problems.append(f"meta.brand.logo: {logo.get('ref')} does not exist at {repo.revision[:12]}")
+        elif not str(logo.get("path", "")).startswith("brand/") or not copy.is_file():
+            problems.append("meta.brand.logo: the copy must be in brand/ in the output folder (brand.py copies it)")
+        elif copy.read_bytes() != original:
+            problems.append(f"meta.brand.logo: {logo['path']} differs from {logo['ref']} at the revision")
+    return problems
 
 
 def norm(text):
@@ -377,6 +419,7 @@ def check(out, repo_root=None):
             if not str(gap.get(key, "")).strip():
                 miss(f"{gid}: no {key}")
 
+    problems += check_brand(meta.get("brand"), repo, out)
     found, model_used, model_covered = model.check(data, ids, repo, documents, out)
     problems += found
     used |= model_used
@@ -456,7 +499,7 @@ def check(out, repo_root=None):
     drawn = {p.name for p in folder.glob("*.svg")} if folder.exists() else set()
     for name in sorted(drawn - set(diagram_names)):
         miss(f"diagrams/{name} is not in the model any more; run ledger.py render")
-    for page_name in ("report.html", "print.html"):
+    for page_name in ("report.html", "print.html", "slides.html"):
         page_path = out / page_name
         text = page_path.read_text(encoding="utf-8") if page_path.exists() else ""
         m = DIGEST.search(text)
@@ -464,14 +507,16 @@ def check(out, repo_root=None):
             miss(f"{page_name} is missing or stale; run ledger.py render")
         for leak in leaks(text, meta, out):
             miss(f"{page_name} contains {leak}; it is meant to be shared")
-    pdf = out / PDF
-    if pdf.exists():
-        sidecar = out / f"{PDF}.json"
+    for name, source in PRINTED.items():
+        pdf = out / name
+        if not pdf.exists():
+            continue
+        sidecar = out / f"{name}.json"
         record = load(sidecar) if sidecar.exists() else {}
-        printed = out / "print.html"
+        printed = out / source
         if (not printed.exists() or record.get("source_sha256") != file_sha(printed)
                 or record.get("pdf_sha256") != file_sha(pdf)):
-            miss(f"{PDF} is stale; run pdf.py")
+            miss(f"{name} is stale; run pdf.py{' --slides' if name == 'slides.pdf' else ''}")
 
     counts = {g: sum(1 for c in claims.values() if c.get("grade") == g) for g in GRADES}
     counts.update(conflicts=len(ids["conflicts"]), gaps=len(ids["gaps"]), inventory=len(ids["inventory"]))
@@ -497,6 +542,11 @@ def render(out):
         return f"[{claim['id']}{'?' if claim.get('grade') in UNRECORDED else ''}]"
 
     claims = {c["id"]: c for c in data["claims"]}
+    pal = brand.palette(meta.get("brand"))
+    if pal.get("diagram"):
+        diagrams.theme(pal["accent_text"], pal["accent_soft"])
+    else:
+        diagrams.theme()
     drawn = generated.write_diagrams(out, data, claims, t, stamp)
     (out / "spec").mkdir(parents=True, exist_ok=True)
     writers = {
@@ -587,11 +637,15 @@ def render(out):
         if v.get("image") and path.is_file():
             mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
             images[v["image"]] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
-    extra = {"images": images, "delta": delta}
+    logo = data_uri(out, ((meta.get("brand") or {}).get("logo") or {}).get("path"))
+    extra = {"images": images, "delta": delta, "pal": pal, "logo": logo}
     (out / "report.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, **extra),
                                      encoding="utf-8")
+    issued = datetime.date.today().isoformat()
     (out / "print.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, edition="print",
-                                                issued=datetime.date.today().isoformat(), **extra), encoding="utf-8")
+                                                issued=issued, **extra), encoding="utf-8")
+    (out / "slides.html").write_text(slides.deck(data, svgs, images, t, titles, page_stamp, issued, pal, logo),
+                                     encoding="utf-8")
     print(f"rendered {out / 'report.html'}, {out / 'index.md'}, {out / 'evidence.md'}, "
           f"{len(drawn)} diagram(s) in {out / 'diagrams'}")
 

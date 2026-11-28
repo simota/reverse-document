@@ -39,6 +39,11 @@ class Repo:
             self._files[path] = result.stdout if result.returncode == 0 else None
         return self._files[path]
 
+    def blob(self, path):
+        """Bytes of path at the revision, or None when it does not exist there."""
+        result = subprocess.run(["git", "-C", str(self.root), "show", f"{self.revision}:{path}"], capture_output=True)
+        return result.stdout if result.returncode == 0 else None
+
     def read_many(self, paths, max_bytes=1_000_000):
         """Yield (path, text) for each path at the revision, through one git process."""
         proc = subprocess.Popen(

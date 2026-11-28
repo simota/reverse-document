@@ -20,7 +20,7 @@ LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 DOC_LINK = re.compile(r"^(?:\.\./)?(?:spec/)?([\w-]+)\.md(?:#[\w-]*)?$")
 
 CSS = """:root{--bg:#f4f5f7;--panel:#fff;--ink:#16191f;--ink-2:#3d4451;--muted:#5f6775;--line:#e3e6eb;--line-2:#cfd4dc;
---accent:#2f5bd3;--accent-soft:#eef2fd;--code:#f1f3f6;--zebra:#fafbfc;
+--accent:#2f5bd3;--accent-soft:#eef2fd;--brand:#2f5bd3;--code:#f1f3f6;--zebra:#fafbfc;
 --stated:#2f5bd3;--stated-bg:#eef2fd;--unrecorded:#8a4b00;--unrecorded-bg:#fff4e0;
 --conflict:#b42318;--conflict-bg:#fdecea;--gap:#4b5563;--gap-bg:#f1f2f4;
 --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Segoe UI",sans-serif;
@@ -37,6 +37,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 var(--sans);f
 letter-spacing:.01em;-webkit-font-smoothing:antialiased}
 header{background:var(--panel);border-bottom:1px solid var(--line)}
 header .inner{max-width:1320px;margin:0 auto;padding:36px 40px 28px}
+header .logo{display:block;max-height:36px;max-width:220px;margin:0 0 14px}header .wordmark{font-weight:800;font-size:18px;color:var(--brand)}
 header .kicker{margin:0 0 6px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em}
 header h1{margin:0;font-size:30px;line-height:1.35;letter-spacing:.01em}
 header .meta{margin:10px 0 0;color:var(--muted);font-size:13px}header .meta code{font-size:12px}
@@ -100,12 +101,13 @@ body.print{background:#fff;color:#16191f;font-size:9.8pt;line-height:1.8;-webkit
 .print h3{font-size:12.5pt;margin:8mm 0 3mm;break-after:avoid}.print h4{font-size:10.5pt;break-after:avoid}
 .print p,.print li{max-width:190mm}
 .print .cover{min-height:170mm;display:grid;grid-template-columns:1.1fr 1fr;column-gap:14mm;align-content:end;
-border-top:5mm solid #2f5bd3;padding-top:14mm}.print .cover>*{grid-column:1}
+border-top:5mm solid var(--brand);padding-top:14mm}.print .cover>*{grid-column:1}
 .print .cover>dl,.print .cover>.counts{grid-column:2}.print .cover>dl{grid-row:1 / span 3;align-self:end}
 .print .cover>.counts{grid-row:4}.print .cover>.about{grid-column:1 / span 2;margin-top:8mm}
 .print .reading{display:grid;grid-template-columns:1.4fr 1fr;gap:12mm;margin-top:10mm;padding-top:6mm;border-top:.75pt solid #cfd4dc}
 .print .reading h3{border:none;padding:0;margin:0 0 3mm;font-size:10.5pt}.print .reading ul{font-size:9pt;margin:0}
-.print .cover .kicker{color:#2f5bd3;font-size:10pt;font-weight:700;letter-spacing:.12em;margin:0 0 3mm}
+.print .cover .logo{display:block;max-height:16mm;max-width:70mm;margin:0 0 8mm}.print .cover .wordmark{font-size:16pt;font-weight:800;color:var(--brand)}
+.print .cover .kicker{color:var(--accent);font-size:10pt;font-weight:700;letter-spacing:.12em;margin:0 0 3mm}
 .print .cover h1{font-size:30pt;margin:0;line-height:1.3}.print .cover .subtitle{font-size:14pt;color:#3d4451;margin:3mm 0 14mm}
 .print .cover dl{display:grid;grid-template-columns:max-content 1fr;gap:2.2mm 10mm;margin:0 0 10mm;font-size:10pt;
 padding:6mm 0;border-top:.75pt solid #cfd4dc;border-bottom:.75pt solid #cfd4dc}
@@ -142,6 +144,31 @@ def legend(t):
         kind = {"C": "unrecorded" if m[2] else "stated", "D": "conflict", "G": "gap"}[m[1]]
         rows.append(f'<li><span class="tag {kind}">{m[1]}-001{m[2] or ""}</span> {esc(m[3])}</li>')
     return '<ul class="legend">' + "".join(rows) + "</ul>"
+
+
+SAFE_FONT = re.compile(r"^[\w\s\"',.\-]+$")
+
+
+def brand_css(pal):
+    """Overrides that dress a page in the documented product's colours and typeface; evidence colours stay."""
+    if not pal:
+        return ""
+    css = (f":root{{--brand:{pal['accent']};--accent:{pal['accent_text']};--accent-soft:{pal['accent_soft']}}}"
+           f"@media (prefers-color-scheme:dark){{:root:not([data-theme=\"light\"]){{--accent:{pal['accent_dark']};"
+           f"--accent-soft:{pal['accent_dark_soft']}}}}}"
+           f":root[data-theme=\"dark\"]{{--accent:{pal['accent_dark']};--accent-soft:{pal['accent_dark_soft']}}}")
+    font = pal.get("font")
+    if font and SAFE_FONT.match(font):
+        css += f":root{{--sans:{font},-apple-system,BlinkMacSystemFont,\"Hiragino Sans\",\"Noto Sans JP\",\"Yu Gothic UI\",sans-serif}}"
+    return css
+
+
+def logo_html(logo, name, cls="logo"):
+    if logo:
+        return f'<img class="{cls}" src="{logo}" alt="{esc(name or "")}">'
+    if name:
+        return f'<span class="{cls} wordmark">{esc(name)}</span>'
+    return ""
 
 
 def css_string(text):
@@ -291,7 +318,8 @@ def table(rows, ctx):
     return "".join(out)
 
 
-def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issued=None, images=None, delta=None):
+def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issued=None, images=None, delta=None,
+         pal=None, logo=None):
     """docs: [(name, markdown)] in reading order. edition "print" is the A4 client edition behind the PDF."""
     meta = data["meta"]
     claims = {c["id"]: c for c in data["claims"]}
@@ -365,18 +393,22 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
     sections.append("".join(ev))
 
     if edition == "print":
-        return print_page(meta, sections[1:], nav[1:], counts, t, titles, stamp, issued)
+        return print_page(meta, sections[1:], nav[1:], counts, t, titles, stamp, issued, pal, logo)
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f"<title>{esc(meta['scope'])} {esc(t['title'])}</title>\n{stamp}\n<style>{CSS}</style>\n</head>\n<body>\n"
-            f"<header><div class=\"inner\"><p class=\"kicker\">{esc(t['title'])}</p><h1>{esc(meta['scope'])}</h1>"
+            f"<title>{esc(meta['scope'])} {esc(t['title'])}</title>\n{stamp}\n<style>{CSS}{brand_css(pal)}</style>\n</head>\n<body>\n"
+            f"<header><div class=\"inner\">{logo_html(logo, brand_name(meta))}<p class=\"kicker\">{esc(t['title'])}</p><h1>{esc(meta['scope'])}</h1>"
             f"<p class=\"meta\">{esc(t['revision'])} <code>{esc(meta['revision'])}</code></p>"
             f"<div class=\"counts\">{''.join(counts)}</div></div></header>\n"
             f'<div class="layout"><nav aria-label="{esc(t["contents"])}"><p>{esc(t["contents"])}</p>{"".join(nav)}</nav>\n<main>\n'
             + "\n".join(sections) + "\n</main></div>\n</body>\n</html>\n")
 
 
-def print_page(meta, sections, nav, counts, t, titles, stamp, issued):
+def brand_name(meta):
+    return ((meta.get("brand") or {}).get("name") or {}).get("value")
+
+
+def print_page(meta, sections, nav, counts, t, titles, stamp, issued, pal=None, logo=None):
     doc = meta.get("document") or {}
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
             (t["version"], doc.get("version")), (t["issued"], meta.get("issued") or issued),
@@ -384,7 +416,7 @@ def print_page(meta, sections, nav, counts, t, titles, stamp, issued):
             (t["revision"], meta["revision"])]
     dl = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v)
     na = meta.get("not_applicable") or {}
-    cover = (f'<section class="cover"><p class="kicker">{esc(t["title"])}</p><h1>{esc(meta["scope"])}</h1>'
+    cover = (f'<section class="cover">{logo_html(logo, brand_name(meta))}<p class="kicker">{esc(t["title"])}</p><h1>{esc(meta["scope"])}</h1>'
              f'<p class="subtitle">{esc(doc.get("version") and t["version"] + " " + doc["version"] or "")}</p>'
              f'<dl>{dl}</dl><div class="counts">{"".join(counts)}</div><p class="about">{esc(t["about"])}</p></section>')
     reading = (f'<div class="reading"><div><h3>{esc(t["legend"])}</h3>{legend(t)}</div>'
@@ -416,6 +448,6 @@ def print_page(meta, sections, nav, counts, t, titles, stamp, issued):
     marking = css_string(doc.get("classification") or "")
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}" data-theme="light">\n<head>\n<meta charset="utf-8">\n'
             f"<title>{esc(meta['scope'])} {esc(t['title'])}</title>\n{stamp}\n"
-            f"<style>{CSS}\n{PRINT_CSS.replace('%(running)s', running).replace('%(marking)s', marking)}</style>\n"
+            f"<style>{CSS}\n{PRINT_CSS.replace('%(running)s', running).replace('%(marking)s', marking)}{brand_css(pal)}</style>\n"
             f"</head>\n<body class=\"print\">\n"
             f"<main>\n{cover}\n{control}\n{toc}\n" + "\n".join(sections) + "\n</main>\n</body>\n</html>\n")

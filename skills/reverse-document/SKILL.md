@@ -89,6 +89,8 @@ Phases: `SCOPE → HARVEST → MAP → RESTORE → RECONCILE → WRITE → CHECK
 | History | Read the history, not only the tree: the commits and pull requests that introduced, changed or reverted each behaviour are where its intent was written down. `scripts/evidence.py harvest` collects them |
 | Language | The documents and the chat summary follow the requester's language (`meta.lang`, `ja` or `en`): a language named in the request, otherwise the user's set language, otherwise the language of the request. Quotes stay in their source language |
 | Client PDF | `scripts/pdf.py <out>` prints `print.html` (the A4 client edition `render` writes: cover, contents, every document, open questions, evidence) to `specification.pdf` with headless Chrome. It refuses while the gate fails or while the page carries a local path. Who it is for, who prepared it and the issue date come from `meta.prepared_for`, `meta.prepared_by` and `meta.issued`, and the version, classification, revision history and approval rows from `meta.document`, all given by the requester, never guessed. The contents page gets page numbers from a second print |
+| Brand | When the documents should wear the product's brand, `scripts/brand.py` takes its name, colours, typeface and logo from the repository at the revision into `meta.brand`, each with the line it came from, and the gate checks them like sources. The brand dresses covers, headings, links, the deck and the neutral parts of diagrams; the evidence colours never change (`reference/brand.md`) |
+| Summary deck | `render` also writes `slides.html`, a 16:9 deck for a client meeting: purpose and context, what the system does, how the screens connect, each screen's items and where it leads, and the points to confirm. It leaves out the database, APIs, jobs and evidence ids; an element weaker than stated carries a short label instead. `scripts/pdf.py <out> --slides` prints it to `slides.pdf` under the same gate |
 | Gate | `scripts/ledger.py check <out>` must pass before HAND OVER. Report its `MISS` lines as they are if it cannot pass |
 
 ## Phases
@@ -118,6 +120,8 @@ Phases: `SCOPE → HARVEST → MAP → RESTORE → RECONCILE → WRITE → CHECK
 | A test and a PR description disagree | That is a conflict between two records of intent; record both, and the newer one usually wins only when the history shows the change was deliberate |
 | The requester states intent in the conversation | A source of kind `requester` with their words as the quote and a note of when they said it; graded `stated` |
 | Asked for one document only (for example, only the data model) | Declare that document, put the rest in `not_applicable` with "not requested", and keep every other rule |
+| Asked to match the product's brand or design | `python3 scripts/brand.py <checkout> --rev <sha> --out <out> --fragment <scratch>/brand.json`, merge, check the chosen candidates against `meta.brand_candidates`, render. A colour, typeface or logo the repository does not contain is never used (`reference/brand.md`) |
+| Asked for slides or a summary for a client | Fill the overview claims (the purpose slide) and the model's features, screens with their items and transitions, render, then `python3 scripts/pdf.py <out> --slides`. Look at every slide: text that overflows a slide means too much on one screen; split items across screens or shorten specs, never cut evidence labels |
 | Asked for a PDF to submit to a client | PDF phase. Ask for the recipient and the author if they are not in the request; leave them out rather than invent them. The PDF shows the tags and the open questions on purpose: they tell the client what is confirmed and what is not. No Chrome or Chromium: say so and give the command, never print another way |
 | Asked to put the documents in the repository | After CHECK passes, copy `spec/` and `index.md` where the requester names; keep `ledger.json` and `evidence.md` beside them or in the output directory, as asked. Do not commit unless asked |
 | The application has no screens, or no database | Declare `screens` or `database` not applicable with that reason; the other diagrams are still drawn |
@@ -147,7 +151,7 @@ Phases: `SCOPE → HARVEST → MAP → RESTORE → RECONCILE → WRITE → CHECK
 In the requester's language, with full absolute paths: `report.html` (the
 integrated page: start here), `index.md`, the `spec/` folder with each restored
 document, the `diagrams/` folder, `spec/open-questions.md`, `evidence.md` and
-`ledger.json`, and `specification.pdf` when one was made, then the gate result. First line: status and
+`ledger.json`, and `specification.pdf` and `slides.pdf` when they were made, then the gate result. First line: status and
 the counts by grade, conflicts and gaps. Then the conflicts read as `bug`, one
 per line, and the gaps a person must answer before the documents can be
 relied on. Name what was not reachable (pull requests without `gh`, unread

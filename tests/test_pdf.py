@@ -103,3 +103,53 @@ class Print(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Slides(unittest.TestCase):
+    def setUp(self):
+        self.tmp = fixture.tmpdir()
+        root, sha = fixture.make_repo(self.tmp.name)
+        self.out = fixture.make_out(self.tmp.name, root, sha)
+        data = fixture.with_more(json.loads((self.out / "ledger.json").read_text(encoding="utf-8")))
+        data["meta"].update(prepared_for="Example Client")
+        data["meta"]["documents"].append("overview")
+        del data["meta"]["not_applicable"]["overview"]
+        data["claims"].append({"id": "C-009", "doc": "overview", "statement": "The shop takes orders within a credit limit.",
+                               "grade": "stated", "sources": ["S-001"]})
+        fixture.write(self.out / "spec" / "overview.md", "# Overview\n\nThe shop takes orders within a credit limit [C-009].\n")
+        fixture.write(self.out / "ledger.json", data)
+        quiet(ledger.render, self.out)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_deck_covers_screens_and_features_without_database_or_ids(self):
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        self.assertNotIn("<script", deck)
+        self.assertIn("@page{size:338.67mm 190.5mm", deck)
+        self.assertEqual(deck.count('<section class="slide'), 7)
+        for text in ("<h1>the shop</h1>", "<dd>Example Client</dd>", "<h2>What the system is for</h2>",
+                     "<li>The shop takes orders within a credit limit.</li>", 'aria-label="Context diagram"',
+                     "<h3>Place an order</h3>", "<h2>How the screens connect</h2>", "<h2>Order form</h2>",
+                     "<td>Place order</td>", "Points to confirm", "Which currency is the limit in?"):
+            self.assertIn(text, deck)
+        self.assertIn('<span class="chip unrecorded">to confirm</span>', deck)
+        self.assertNotRegex(deck, r"\[?[CDG]-\d{3}\??\]?")
+        self.assertNotIn("er.svg", deck)
+        self.assertNotIn("INTEGER", deck)
+        self.assertIn('<span class="mark">Confidential</span>', deck)
+
+    def test_slides_pdf_is_written_and_gated(self):
+        target, record = pdf.make_pdf(self.out, browser=FakeBrowser, target="slides.pdf")
+        self.assertEqual(target.name, "slides.pdf")
+        self.assertEqual(record["source"], "slides.html")
+        self.assertTrue(FakeBrowser.printed[-1].endswith("slides.html"))
+        self.assertEqual(ledger.check(self.out)[0], [])
+        data = json.loads((self.out / "ledger.json").read_text(encoding="utf-8"))
+        data["screens"][0]["purpose"] = "Place an order quickly"
+        fixture.write(self.out / "ledger.json", data)
+        quiet(ledger.render, self.out)
+        self.assertIn("slides.pdf is stale; run pdf.py --slides", ledger.check(self.out)[0])
+        pdf.make_pdf(self.out, browser=FakeBrowser)
+        pdf.make_pdf(self.out, browser=FakeBrowser, target="slides.pdf")
+        self.assertEqual(ledger.check(self.out)[0], [])

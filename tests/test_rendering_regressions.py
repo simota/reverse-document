@@ -169,6 +169,51 @@ class DiagramRegression(unittest.TestCase):
         self.assertNotIn("<script>", rendered)
         self.assertIn("&lt;script&gt;", rendered)
 
+    def screen_geometry(self):
+        """Boxes and labels of a screen diagram with two separate flows and returns between neighbouring screens."""
+        screens = [{"id": i, "name": name, "route": "/" + i.lower()} for i, name in
+                   (("A", "Form"), ("B", "Confirm"), ("C", "Done"), ("X", "Inbox list"), ("Y", "Inbox detail"),
+                    ("Z", "Inbox settings"))]
+        moves = [(None, "A", "Open directly"), ("A", "B", "Check"), ("B", "A", "Fix"), ("B", "C", "Send"),
+                 (None, "X", "Open the menu"), ("X", "Y", "Click a row"), ("Y", "X", "Close"),
+                 ("X", "Z", "Settings"), ("Z", "X", "Back to the list")]
+        svg = diagrams.screens(screens, [{"from": f, "to": to, "trigger": why} for f, to, why in moves],
+                               lambda tags: "stated", labels.TEXT["en"], "")
+        boxes, words = {}, []
+
+        def walk(node, dx, dy):
+            if node.tag.endswith("g") and node.get("transform", "").startswith("translate("):
+                tx, ty = node.get("transform")[10:-1].split(",")
+                dx, dy = dx + float(tx), dy + float(ty)
+            rect = next((c for c in node if c.tag.endswith("rect") and c.get("class") == "box"), None)
+            if rect is not None:
+                title = next(c.text for c in node if c.get("class") == "title")
+                boxes[title] = (float(rect.get("x")) + dx, float(rect.get("y")) + dy,
+                                float(rect.get("width")), float(rect.get("height")))
+            if node.tag.endswith("text") and node.get("class") == "label":
+                w = diagrams.width(node.text, 12.5) + 8
+                words.append((float(node.get("x")) + dx - w / 2, float(node.get("y")) + dy - 13, w, 17))
+            for child in node:
+                walk(child, dx, dy)
+        walk(ET.fromstring(svg), 0, 0)
+        return boxes, words
+
+    def test_separate_flows_get_separate_bands(self):
+        boxes, _ = self.screen_geometry()
+        first = max(boxes[n][1] + boxes[n][3] for n in ("Form", "Confirm", "Done"))
+        self.assertGreater(min(boxes[n][1] for n in ("Inbox list", "Inbox detail", "Inbox settings")), first)
+
+    def test_labels_clear_every_box_and_each_other(self):
+        def overlaps(a, b):
+            return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+        boxes, words = self.screen_geometry()
+        self.assertEqual(len(words), 9)
+        for n, word in enumerate(words):
+            for box in boxes.values():
+                self.assertFalse(overlaps(word, box), (word, box))
+            for other in words[n + 1:]:
+                self.assertFalse(overlaps(word, other), (word, other))
+
 
 class PDFRegression(unittest.TestCase):
     def browser(self, overflow):

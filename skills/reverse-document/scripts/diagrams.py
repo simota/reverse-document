@@ -5,6 +5,12 @@ er       entities with their columns, references drawn with crow's-foot ends
 screens  screen transitions, left to right in the order a user reaches them
 machine  one state machine
 
+Screens and states that no transition joins (an admin flow beside the user's)
+are drawn in bands of their own, one under the other. A line to the next or the
+previous column runs through the gap between them and meets its box at its own
+point on the side; each label moves up or down until it clears every box, every
+arrowhead and every other label.
+
 Every box and arrow is drawn in the style of its evidence: solid for stated or
 pinned, dashed amber for implemented only or inferred, red for a conflict with
 intent, dotted grey for something no source records; arrowheads and crow's-feet take
@@ -13,6 +19,7 @@ message has an open arrowhead instead). Text is always escaped and
 the drawings run no script.
 """
 import html
+import re
 import unicodedata
 
 FONT = '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Segoe UI",sans-serif'
@@ -159,12 +166,16 @@ def layered(nodes, edges):
     return pos, x - GAP + PAD, tallest + PAD * 2, {n: rank[n] for n in order}
 
 
-def _route(a, b, span, k, depth, ceiling):
+def _route(a, b, span, k, depth, ceiling, ports=None):
     """Path, label point and extent for an edge from box a to box b.
 
-    span is how many columns the edge moves right: 1 runs straight across, more
-    arcs over the top so it does not cross the boxes between, 0 or less (same column
-    or backwards) loops underneath. k separates parallel edges.
+    span is how many columns the edge moves: 1 runs across to the next column and
+    -1 back to the previous one, each through the gap between them; more arcs over
+    the top so it does not cross the boxes between; 0 or further back loops
+    underneath (k keeps the arcs and loops apart). For 1 and -1, ports are the right edge of a's column and the left
+    edge of b's (for -1, the left of a's and the right of b's) and the heights where
+    the line leaves a and meets b: it runs level along its box's row until it leaves
+    the column, so it never crosses a box stacked above or below.
     """
     (ax, ay, aw, ah), (bx, by, bw, bh) = a, b
     if a == b:
@@ -176,45 +187,133 @@ def _route(a, b, span, k, depth, ceiling):
         mx, my = _bezier_mid(p0, (p0[0], high), (p3[0], high), p3)
         return (f"M{p0[0]:.0f},{p0[1]:.0f} C{p0[0]:.0f},{high:.0f} {p3[0]:.0f},{high:.0f} {p3[0]:.0f},{p3[1]:.0f}",
                 (mx, my - 6), high)
-    if span == 1:
-        p0, p3 = (ax + aw, ay + ah / 2 + 8 * k), (bx, by + bh / 2 + 8 * k)
-        dx = max(40, (p3[0] - p0[0]) / 2)
-        p1, p2 = (p0[0] + dx, p0[1]), (p3[0] - dx, p3[1])
-        mx, my = _bezier_mid(p0, p1, p2, p3)
-        return (f"M{p0[0]:.0f},{p0[1]:.0f} C{p1[0]:.0f},{p1[1]:.0f} {p2[0]:.0f},{p2[1]:.0f} {p3[0]:.0f},{p3[1]:.0f}",
-                (mx, my - 6 - 14 * k), None)
+    if span in (1, -1):
+        out, into, y0, y3 = ports
+        p0, p3 = ((ax + aw, y0), (bx, y3)) if span == 1 else ((ax, y0), (bx + bw, y3))
+        q0, q3 = (out, p0[1]), (into, p3[1])
+        dx = (q3[0] - q0[0]) / 2
+        q1, q2 = (q0[0] + dx, q0[1]), (q3[0] - dx, q3[1])
+        mx, my = _bezier_mid(q0, q1, q2, q3)
+        tail = f" L{p3[0]:.0f},{p3[1]:.0f}" if round(p3[0]) != round(q3[0]) else ""
+        return (f"M{p0[0]:.0f},{p0[1]:.0f} L{q0[0]:.0f},{q0[1]:.0f} C{q1[0]:.0f},{q1[1]:.0f} {q2[0]:.0f},{q2[1]:.0f} "
+                f"{q3[0]:.0f},{q3[1]:.0f}{tail}", (mx, my - 6 if span == 1 else my + 16), None)
     p0, p3 = (ax + aw / 2, ay + ah), (bx + bw / 2, by + bh)
     low = depth + 30 + 18 * k
     mx, my = _bezier_mid(p0, (p0[0], low), (p3[0], low), p3)
     return f"M{p0[0]:.0f},{p0[1]:.0f} C{p0[0]:.0f},{low:.0f} {p3[0]:.0f},{low:.0f} {p3[0]:.0f},{p3[1]:.0f}", (mx, my + 4), low
 
 
-def _graph(title, nodes, edges, t, prefix, stamp, draw_node):
-    """Nodes: {id, w, h, cls, ...}; edges: {from, to, label, cls}."""
+def _groups(nodes, edges):
+    """The nodes joined by edges, group by group, in the order each group's first node is listed."""
+    root = {n["id"]: n["id"] for n in nodes}
+
+    def find(i):
+        while root[i] != i:
+            root[i] = root[root[i]]
+            i = root[i]
+        return i
+    for e in edges:
+        root[find(e["from"])] = find(e["to"])
+    groups = {}
+    for n in nodes:
+        groups.setdefault(find(n["id"]), []).append(n)
+    return list(groups.values())
+
+
+def _overlaps(a, b):
+    return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+
+
+def _place_labels(labels, boxes):
+    """Each label moved up or down to the nearest spot clear of the boxes and the labels placed before it."""
+    placed, out = [], []
+    for x, y, text in labels:
+        if not text:
+            continue
+        w = width(text, 12.5) + 8
+        for dy in (0, -14, 14, -28, 28, -42, 42, -56, 56):
+            rect = (x - w / 2, y + dy - 13, w, 17)
+            if not any(_overlaps(rect, o) for o in boxes + placed):
+                break
+        else:
+            dy, rect = 0, (x - w / 2, y - 13, w, 17)
+        placed.append(rect)
+        out.append((_label(x, y + dy, text), rect))
+    return out
+
+
+def _ports(edges, box, rank):
+    """Where each edge to the next or previous column meets the side of its box: the edges on one side are
+    spread over it in the order of the other end's height, so lines into and out of one box do not cross."""
+    sides = {}
+    for i, e in enumerate(edges):
+        span = rank[e["to"]] - rank[e["from"]]
+        if span not in (1, -1):
+            continue
+        forward = span == 1
+        for end, node, other in (("from", e["from"], e["to"]), ("to", e["to"], e["from"])):
+            side = "right" if (end == "from") == forward else "left"
+            ox, oy, ow, oh = box[other]
+            sides.setdefault((node, side), []).append((oy + oh / 2, not forward, i, end))
+    port = {}
+    for (node, _), ends in sides.items():
+        _, y, _, h = box[node]
+        for n, (_, _, i, end) in enumerate(sorted(ends)):
+            port[(i, end)] = y + h * (n + 1) / (len(ends) + 1)
+    return port
+
+
+def _band(nodes, edges, prefix, draw_node):
+    """One group of connected nodes: its drawing with its top at 0, its width and its height."""
     pos, w, h, rank = layered(nodes, [(e["from"], e["to"]) for e in edges])
     box = {n["id"]: (*pos[n["id"]], n["w"], n["h"]) for n in nodes}
-    body, labels, seen, bottom, top = [], [], {}, h - PAD, 0
-    for e in edges:
-        pair = (e["from"], e["to"])
-        k = seen.get(pair, 0)
-        seen[pair] = k + 1
+    left, right = {}, {}
+    for n in nodes:
+        r, (x, _, nw, _) = rank[n["id"]], box[n["id"]]
+        left[r], right[r] = min(left.get(r, x), x), max(right.get(r, x + nw), x + nw)
+    port = _ports(edges, box, rank)
+    body, labels, lanes, bottom, top = [], [], {"over": 0, "under": 0}, h - PAD, 0
+    for i, e in enumerate(edges):
         span = rank[e["to"]] - rank[e["from"]]
-        path, (lx, ly), extent = _route(box[e["from"]], box[e["to"]], span, k, h - PAD, PAD)
+        lane = "over" if e["from"] == e["to"] or span > 1 else None if span in (1, -1) else "under"
+        k = lanes[lane] if lane else 0
+        if lane:
+            lanes[lane] += 1
+        ports = None
+        if span == 1:
+            ports = (right[rank[e["from"]]], left[rank[e["to"]]], port[(i, "from")], port[(i, "to")])
+        elif span == -1:
+            ports = (left[rank[e["from"]]], right[rank[e["to"]]], port[(i, "from")], port[(i, "to")])
+        path, (lx, ly), extent = _route(box[e["from"]], box[e["to"]], span, k, h - PAD, PAD, ports)
         if extent is not None:
-            if e["from"] == e["to"] or span > 1:
+            if lane == "over":
                 top = min(top, extent - 20)
             else:
                 bottom = max(bottom, extent)
         body.append(f'<g class="edge {e["cls"]}"><path d="{path}" marker-end="url(#{esc(prefix)}-arrow-{e["cls"]})"/></g>')
-        labels.append(_label(lx, ly, e.get("label")))
+        labels.append((lx, ly, e.get("label")))
+    heads = [(float(x) - 12, float(y) - 12, 24, 24) for x, y in (re.findall(r"(-?[\d.]+),(-?[\d.]+)", g)[-1] for g in body)]
+    placed = _place_labels(labels, [box[n["id"]] for n in nodes if not n.get("dot")] + heads)
+    for _, (_, ly, _, lh) in placed:
+        top, bottom = min(top, ly - 4), max(bottom, ly + lh)
     shift = -top
-    nodes_svg = [draw_node(n, box[n["id"]]) for n in nodes]
-    legend, legend_w = _legend(bottom + shift + 22, t)
-    total_w, total_h = max(w, legend_w), bottom + shift + 22 + LEGEND_H
+    svg = (f'<g transform="translate(0,{shift:.0f})">' + "\n".join(body + [draw_node(n, box[n["id"]]) for n in nodes]
+                                                               + [text for text, _ in placed]) + "</g>")
+    return svg, w, bottom + shift
+
+
+def _graph(title, nodes, edges, t, prefix, stamp, draw_node):
+    """Nodes: {id, w, h, cls, ...}; edges: {from, to, label, cls}. Each group of connected nodes gets its own band."""
+    bands, y, w = [], 0, 0
+    for group in _groups(nodes, edges):
+        ids = {n["id"] for n in group}
+        svg, bw, bh = _band(group, [e for e in edges if e["from"] in ids], prefix, draw_node)
+        bands.append(f'<g transform="translate(0,{y:.0f})">{svg}</g>')
+        y, w = y + bh + PAD, max(w, bw)
+    legend, legend_w = _legend(y - PAD + 22, t)
+    total_w, total_h = max(w, legend_w), y - PAD + 22 + LEGEND_H
     out = _open(total_w, total_h, title, prefix, stamp)
-    out.append(f'<g transform="translate(0,{shift:.0f})">')
-    out += body + nodes_svg + labels
-    out += ["</g>", legend, "</svg>"]
+    out += bands + [legend, "</svg>"]
     return "\n".join(out) + "\n"
 
 
@@ -247,14 +346,12 @@ def _box_node(nid, title, sub, cls, tags=None):
 
 
 def screens(screens_, transitions, status, t, stamp):
-    nodes, edges = [], []
-    if any(tr.get("from") is None for tr in transitions):
-        nodes.append({"id": "entry", "w": 16, "h": 16, "dot": True})
+    entries = [tr["to"] for tr in transitions if tr.get("from") is None]
+    nodes = [{"id": f"entry:{to}", "w": 16, "h": 16, "dot": True} for to in dict.fromkeys(entries)]
     for v in screens_:
         nodes.append(_box_node(v["id"], v["name"], v.get("route") or v["id"], status(v.get("tags")), v.get("tags")))
-    for tr in transitions:
-        edges.append({"from": tr.get("from") or "entry", "to": tr["to"], "label": tr.get("trigger"),
-                      "cls": status(tr.get("tags"))})
+    edges = [{"from": tr.get("from") or f"entry:{tr['to']}", "to": tr["to"], "label": tr.get("trigger"),
+              "cls": status(tr.get("tags"))} for tr in transitions]
     return _graph(t["screen_flow"], nodes, edges, t, "scr", stamp,
                   lambda n, b: _dot(b) if n.get("dot") else _linked(_two_line_box(n, b), n["tags"], n["cls"], t))
 

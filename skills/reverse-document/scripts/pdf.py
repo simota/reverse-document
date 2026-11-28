@@ -55,10 +55,12 @@ class Browser:
     def __init__(self, timeout):
         if os.name != "posix":
             raise PrintError("pdf.py drives Chrome over a pipe and needs a POSIX host")
+        executable = find_chrome()
         self.timeout = timeout
         self.profile = tempfile.mkdtemp(prefix="reverse-document-chrome-")
-        to_child_r, self.to_child = os.pipe()
-        self.from_child, from_child_w = os.pipe()
+        self.proc, self.to_child, self.from_child = None, None, None
+        self.buffer, self.next_id, self.events = b"", 0, []
+        to_child_r = from_child_w = None
 
         def wire():
             # Chrome reads commands on fd 3 and answers on fd 4. Park the
@@ -71,19 +73,31 @@ class Browser:
 
         root = ["--no-sandbox"] if os.geteuid() == 0 else []
         try:
+            to_child_r, self.to_child = os.pipe()
+            self.from_child, from_child_w = os.pipe()
             self.proc = subprocess.Popen(
-                [find_chrome(), "--headless=new", "--remote-debugging-pipe", "--disable-gpu", "--no-first-run",
+                [executable, "--headless=new", "--remote-debugging-pipe", "--disable-gpu", "--no-first-run",
                  "--no-default-browser-check", f"--user-data-dir={self.profile}", *root, "about:blank"],
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 preexec_fn=wire, pass_fds=(3, 4), close_fds=True)
-        finally:
             os.close(to_child_r)
             os.close(from_child_w)
-        self.buffer, self.next_id, self.events = b"", 0, []
-        self.version = self.call("Browser.getVersion").get("product", "")
-        target = self.call("Target.createTarget", {"url": "about:blank"})["targetId"]
-        self.session = self.call("Target.attachToTarget", {"targetId": target, "flatten": True})["sessionId"]
-        self.call("Page.enable", session=True)
+            to_child_r = from_child_w = None
+            self.version = self.call("Browser.getVersion").get("product", "")
+            target = self.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+            self.session = self.call("Target.attachToTarget", {"targetId": target, "flatten": True})["sessionId"]
+            self.call("Page.enable", session=True)
+        except BaseException as exc:
+            # A failed handshake must not leave a Chrome process, profile or
+            # pipe behind. Do not wait for another handshake during cleanup.
+            self.close(graceful=False)
+            if isinstance(exc, OSError):
+                raise PrintError(f"cannot start the browser: {exc}") from exc
+            raise
+        finally:
+            for fd in (to_child_r, from_child_w):
+                if fd is not None:
+                    os.close(fd)
 
     def _read(self, deadline):
         while b"\0" not in self.buffer:
@@ -124,12 +138,27 @@ class Browser:
 
     def print_pdf(self, url):
         self.events.clear()
+        self.call("Emulation.setEmulatedMedia", {"media": "print"}, session=True)
         result = self.call("Page.navigate", {"url": url}, session=True)
         if result.get("errorText"):
             raise PrintError(f"cannot load {url}: {result['errorText']}")
         self.wait_event("Page.loadEventFired")
         self.call("Runtime.evaluate", {"expression": "document.fonts.ready.then(() => true)", "awaitPromise": True},
                   session=True)
+        layout = self.call("Runtime.evaluate", {"expression": """(() => {
+            if (!document.body.classList.contains('deck')) return [];
+            return [...document.querySelectorAll('.slide')].flatMap((slide, index) => {
+                const boxes = [...slide.querySelectorAll('.in, .body')];
+                return boxes.some(box => box.scrollHeight > box.clientHeight + 2 ||
+                                         box.scrollWidth > box.clientWidth + 2) ? [index + 1] : [];
+            });
+        })()""", "returnByValue": True}, session=True)
+        overflow = layout.get("result", {}).get("value")
+        if "exceptionDetails" in layout or not isinstance(overflow, list):
+            raise PrintError("cannot verify the slide layout before printing")
+        if overflow:
+            raise PrintError("content overflows slide(s) " + ", ".join(map(str, overflow))
+                             + "; split long statements, feature descriptions or screen items before printing")
         result = self.call("Page.printToPDF", {
             "printBackground": True, "preferCSSPageSize": True, "displayHeaderFooter": False,
             "generateDocumentOutline": True, "generateTaggedPDF": True,
@@ -137,17 +166,25 @@ class Browser:
         }, session=True)
         return base64.b64decode(result["data"])
 
-    def close(self):
-        try:
-            self.call("Browser.close")
-        except (PrintError, OSError):
-            pass
-        try:
-            self.proc.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            self.proc.kill()
-        for fd in (self.to_child, self.from_child):
-            os.close(fd)
+    def close(self, graceful=True):
+        if self.proc is not None and self.proc.poll() is None:
+            if graceful:
+                try:
+                    self.call("Browser.close")
+                except (PrintError, OSError, ValueError):
+                    pass
+            else:
+                self.proc.kill()
+            try:
+                self.proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.wait(timeout=10)
+        for name in ("to_child", "from_child"):
+            fd = getattr(self, name, None)
+            if fd is not None:
+                os.close(fd)
+                setattr(self, name, None)
         shutil.rmtree(self.profile, ignore_errors=True)
 
 

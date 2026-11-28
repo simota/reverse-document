@@ -78,6 +78,89 @@ def empty():
     return {"meta": {}, **{key: [] for key in ARRAYS}}
 
 
+def structure_problems(data):
+    """Reject malformed containers before validating their meaning or reading assets."""
+    if not isinstance(data, dict):
+        return ["the ledger or fragment must be a JSON object"]
+    problems = []
+
+    def strings(value, where):
+        if not isinstance(value, list) or any(not isinstance(x, str) for x in value):
+            problems.append(f"{where} must be an array of strings")
+
+    def objects(value, where):
+        if not isinstance(value, list) or any(not isinstance(x, dict) for x in value):
+            problems.append(f"{where} must be an array of objects")
+            return []
+        return value
+
+    def fields(entry, where):
+        for field in ("tags", "sources", "covers", "intent", "actual", "participants"):
+            if field in entry and entry[field] is not None:
+                strings(entry[field], f"{where}.{field}")
+        for field in ("id", "name", "kind", "ref", "quote", "note", "doc", "grade", "statement", "reasoning",
+                      "reading", "question", "why", "ask", "from", "to", "via", "entity", "role", "target",
+                      "access", "method", "path", "in", "change", "before", "image"):
+            if field in entry and entry[field] is not None and not isinstance(entry[field], str):
+                problems.append(f"{where}.{field} must be a string")
+
+    meta = data.get("meta", {})
+    if not isinstance(meta, dict):
+        problems.append("meta must be an object")
+    else:
+        for key in ("repo", "revision", "lang", "mode", "scope"):
+            if key in meta and not isinstance(meta[key], str):
+                problems.append(f"meta.{key} must be a string")
+        if "documents" in meta:
+            strings(meta["documents"], "meta.documents")
+        if "not_applicable" in meta and (not isinstance(meta["not_applicable"], dict)
+                or any(not isinstance(v, str) for v in meta["not_applicable"].values())):
+            problems.append("meta.not_applicable must map document names to reasons")
+        for key in ("brand", "document"):
+            value = meta.get(key)
+            if value is None:
+                continue
+            if not isinstance(value, dict):
+                problems.append(f"meta.{key} must be an object")
+                continue
+            if key == "brand":
+                for field in ("primary", "accent", "font", "name", "logo"):
+                    if value.get(field) is not None and not isinstance(value[field], dict):
+                        problems.append(f"meta.brand.{field} must be an object")
+            else:
+                for field in ("history", "approvals"):
+                    if field in value:
+                        objects(value[field], f"meta.document.{field}")
+    nested = {"entities": ("columns",), "screens": ("items",), "machines": ("states", "transitions"),
+              "sequences": ("steps",), "endpoints": ("request", "responses")}
+    for key in ARRAYS:
+        if key not in data:
+            continue
+        for index, entry in enumerate(objects(data[key], key)):
+            where = f"{key}[{index}]"
+            if not isinstance(entry.get("id"), str):
+                problems.append(f"{where} needs a string id")
+            fields(entry, where)
+            if key == "features":
+                for field in ("screens", "endpoints", "sequences"):
+                    if field in entry and entry[field] is not None:
+                        strings(entry[field], f"{where}.{field}")
+                crud = entry.get("crud")
+                if crud is not None and (not isinstance(crud, dict) or any(not isinstance(v, str) for v in crud.values())):
+                    problems.append(f"{where}.crud must map entity ids to CRUD strings")
+            for field in nested.get(key, ()):
+                if field in entry:
+                    # The endpoint model and renderer treat null request and
+                    # response lists as unrecorded, just like omitted lists.
+                    if key == "endpoints" and entry[field] is None:
+                        continue
+                    for i, child in enumerate(objects(entry[field], f"{where}.{field}")):
+                        fields(child, f"{where}.{field}[{i}]")
+    if "remove" in data:
+        strings(data["remove"], "remove")
+    return problems
+
+
 def id_order(entry):
     m = re.match(r"^[A-Z]-(\d+)$", str(entry.get("id", "")))
     return (0, int(m.group(1))) if m else (1, str(entry.get("id")))
@@ -86,8 +169,14 @@ def id_order(entry):
 def merge(ledger_path, fragments):
     path = Path(ledger_path)
     data = load(path) if path.exists() else empty()
+    problems = structure_problems(data)
+    if problems:
+        raise ValueError("; ".join(problems))
     for name in fragments:
         frag = load(name)
+        problems = structure_problems(frag)
+        if problems:
+            raise ValueError(f"{name}: " + "; ".join(problems))
         unknown = set(frag) - {"meta", "remove", *ARRAYS}
         if unknown:
             raise SystemExit(f"{name}: unknown keys {sorted(unknown)}")
@@ -129,18 +218,66 @@ def page_digest(out, documents):
     for folder in ("screens", "brand"):
         shots = Path(out) / folder
         if shots.is_dir():
-            for path in sorted(shots.iterdir()):
+            model.asset_path(out, f"{folder}/asset", folder)
+            for path in sorted(shots.rglob("*")):
                 if path.is_file():
-                    h.update(f"{folder}/{path.name}".encode("utf-8") + b"\0" + path.read_bytes())
+                    rel = path.relative_to(out).as_posix()
+                    safe = model.asset_path(out, rel, folder)
+                    h.update(rel.encode("utf-8") + b"\0" + safe.read_bytes())
     return h.hexdigest()
 
 
 PDF = "specification.pdf"
 PRINTED = {"specification.pdf": "print.html", "slides.pdf": "slides.html"}
+MANIFEST = "generated-manifest.json"
+GENERATORS = ("ledger.py", "model.py", "generated.py", "diagrams.py", "report.py", "slides.py", "labels.py", "brand.py")
 
 
 def file_sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def generator_digest():
+    h = hashlib.sha256()
+    for name in GENERATORS:
+        h.update(name.encode("ascii") + b"\0" + Path(__file__).with_name(name).read_bytes())
+    return h.hexdigest()
+
+
+def generated_paths(data):
+    documents = data["meta"]["documents"]
+    return sorted(["index.md", "evidence.md", f"spec/{GENERATED}.md", "report.html", "print.html", "slides.html"]
+                  + [f"spec/{name}.md" for name in FROM_MODEL if name in documents]
+                  + [f"diagrams/{name}" for name in generated.diagram_set(data)])
+
+
+def write_manifest(out, data):
+    record = {"version": 1, "ledger_sha256": digest(out / "ledger.json"),
+              "page_sha256": page_digest(out, data["meta"]["documents"]),
+              "generator_sha256": generator_digest(),
+              "files": {name: file_sha(out / name) for name in generated_paths(data)}}
+    (out / MANIFEST).write_text(json.dumps(record, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+
+
+def check_manifest(out, data):
+    try:
+        record = load(out / MANIFEST)
+    except (OSError, ValueError):
+        return [f"{MANIFEST} is missing or invalid; run ledger.py render"]
+    expected = generated_paths(data)
+    if (not isinstance(record, dict) or record.get("version") != 1
+            or not isinstance(record.get("files"), dict) or set(record["files"]) != set(expected)):
+        return [f"{MANIFEST} does not describe the generated files; run ledger.py render"]
+    problems = []
+    if (record.get("ledger_sha256") != digest(out / "ledger.json")
+            or record.get("page_sha256") != page_digest(out, data["meta"]["documents"])
+            or record.get("generator_sha256") != generator_digest()):
+        problems.append(f"{MANIFEST} is stale; run ledger.py render")
+    for name in expected:
+        path = out / name
+        if not path.is_file() or record["files"][name] != file_sha(path):
+            problems.append(f"{name} differs from the rendered content; run ledger.py render")
+    return problems
 
 
 def leaks(text, meta, out):
@@ -158,7 +295,7 @@ def leaks(text, meta, out):
 def data_uri(out, rel):
     if not rel:
         return None
-    path = Path(out) / rel
+    path = model.asset_path(out, rel, "brand")
     if not path.is_file():
         return None
     mime = {".svg": "image/svg+xml", ".png": "image/png"}.get(path.suffix.lower())
@@ -182,10 +319,14 @@ def check_brand(info, repo, out):
     logo = info.get("logo")
     if logo:
         original = repo.blob(str(logo.get("ref", "")))
-        copy = Path(out) / str(logo.get("path", ""))
+        try:
+            copy = model.asset_path(out, logo.get("path", ""), "brand")
+        except (ValueError, OSError, RuntimeError) as exc:
+            problems.append(f"meta.brand.logo: {exc}")
+            return problems
         if original is None:
             problems.append(f"meta.brand.logo: {logo.get('ref')} does not exist at {repo.revision[:12]}")
-        elif not str(logo.get("path", "")).startswith("brand/") or not copy.is_file():
+        elif not copy.is_file():
             problems.append("meta.brand.logo: the copy must be in brand/ in the output folder (brand.py copies it)")
         elif copy.read_bytes() != original:
             problems.append(f"meta.brand.logo: {logo['path']} differs from {logo['ref']} at the revision")
@@ -203,10 +344,20 @@ def evidence_text(out, kind, ref):
     path = Path(out) / "evidence" / ("prs" if kind == "pr" else "issues") / f"{m.group(1)}.json"
     if not path.exists():
         return None, f"{path.relative_to(out)} was not harvested (evidence.py harvest --pr/--issue)"
-    data = load(path)
+    try:
+        data = load(path)
+    except (OSError, ValueError) as exc:
+        return None, f"{path.relative_to(out)} is invalid: {exc}"
+    if not isinstance(data, dict):
+        return None, f"{path.relative_to(out)} must contain an object"
     parts = [data.get("title", ""), data.get("body", "")]
-    for key in ("comments", "reviews"):
-        parts += [c.get("body", "") for c in data.get(key) or []]
+    for key in ("comments", "reviews", "reviewComments"):
+        entries = data.get(key) or []
+        if not isinstance(entries, list) or any(not isinstance(c, dict) for c in entries):
+            return None, f"{path.relative_to(out)}: {key} must be an array of objects"
+        parts += [c.get("body", "") for c in entries]
+    if any(p is not None and not isinstance(p, str) for p in parts):
+        return None, f"{path.relative_to(out)}: evidence text must be a string"
     return "\n".join(p or "" for p in parts), None
 
 
@@ -269,7 +420,7 @@ def blocks(text):
             continue
         if fence:
             continue
-        if not s or s.startswith("#"):
+        if not s or report.HEADING.match(s):
             yield from flush()
             continue
         if s == CONTEXT:
@@ -317,6 +468,13 @@ def tags_in(text):
 
 
 def check(out, repo_root=None):
+    try:
+        return _check(out, repo_root)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError) as exc:
+        return [f"invalid restoration: {exc}"], {}
+
+
+def _check(out, repo_root=None):
     out = Path(out)
     problems = []
     miss = problems.append
@@ -324,6 +482,9 @@ def check(out, repo_root=None):
     if not ledger_path.exists():
         return [f"{ledger_path} does not exist"], {}
     data = load(ledger_path)
+    problems += structure_problems(data)
+    if problems:
+        return problems, {}
     meta = data.get("meta", {})
     for key in ("repo", "revision", "lang", "mode", "scope", "documents"):
         if not meta.get(key):
@@ -342,7 +503,11 @@ def check(out, repo_root=None):
         return problems + [str(exc)], {}
 
     documents = list(meta["documents"])
+    if len(set(documents)) != len(documents):
+        miss("meta.documents contains a duplicate document")
     na = meta.get("not_applicable") or {}
+    for name in set(na) - set(DOCS):
+        miss(f"meta.not_applicable names unknown document {name!r}")
     for name in documents:
         if name not in DOCS:
             miss(f"meta.documents names {name!r}, which is not one of {DOCS}")
@@ -391,7 +556,7 @@ def check(out, repo_root=None):
             miss(f"{cid}: pinned needs a test source")
         elif grade == "implemented" and not kinds & IMPL_KINDS:
             miss(f"{cid}: implemented needs a source of kind {sorted(IMPL_KINDS)}")
-        elif grade == "inferred" and (len(refs) < 2 or not str(claim.get("reasoning") or "").strip()):
+        elif grade == "inferred" and (len(set(refs)) < 2 or not str(claim.get("reasoning") or "").strip()):
             miss(f"{cid}: inferred needs at least two sources and its reasoning")
         for iid in claim.get("covers") or []:
             if iid not in ids["inventory"]:
@@ -428,7 +593,9 @@ def check(out, repo_root=None):
         miss(f"a model element covers unknown inventory item {iid}")
 
     for iid, item in ids["inventory"].items():
-        if item.get("out_of_scope"):
+        if item.get("out_of_scope") is not None:
+            if not isinstance(item["out_of_scope"], str) or not item["out_of_scope"].strip():
+                miss(f"{iid}: out_of_scope must be a non-empty reason")
             continue
         if iid not in covered:
             miss(f"{iid} ({item.get('kind')} {item.get('name')} at {item.get('where')}): "
@@ -507,6 +674,7 @@ def check(out, repo_root=None):
             miss(f"{page_name} is missing or stale; run ledger.py render")
         for leak in leaks(text, meta, out):
             miss(f"{page_name} contains {leak}; it is meant to be shared")
+    problems += check_manifest(out, data)
     for name, source in PRINTED.items():
         pdf = out / name
         if not pdf.exists():
@@ -528,6 +696,9 @@ def render(out):
     out = Path(out)
     ledger_path = out / "ledger.json"
     data = load(ledger_path)
+    problems = structure_problems(data)
+    if problems:
+        raise ValueError("; ".join(problems))
     meta = data["meta"]
     t, titles = TEXT[meta["lang"]], TITLES[meta["lang"]]
     stamp = f"<!-- reverse-document digest: {digest(ledger_path)} -->"
@@ -561,6 +732,10 @@ def render(out):
     for name in FROM_MODEL:
         if name in documents:
             (out / "spec" / f"{name}.md").write_text(writers[name](), encoding="utf-8")
+        else:
+            stale = out / "spec" / f"{name}.md"
+            if stale.is_file() and DIGEST.search(stale.read_text(encoding="utf-8")):
+                stale.unlink()
 
     index = [f"# {t['title']}", "", stamp, f"<!-- {t['generated']} -->", "",
              f"- {t['scope']}: {meta['scope']}", f"- {t['mode']}: {meta['mode']}",
@@ -633,8 +808,10 @@ def render(out):
     page_stamp = f"<!-- reverse-document digest: {page_digest(out, documents)} -->"
     images = {}
     for v in data.get("screens", []):
-        path = out / str(v.get("image") or "")
-        if v.get("image") and path.is_file():
+        if not v.get("image"):
+            continue
+        path = model.asset_path(out, v["image"], "screens")
+        if path.is_file():
             mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
             images[v["image"]] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
     logo = data_uri(out, ((meta.get("brand") or {}).get("logo") or {}).get("path"))
@@ -647,11 +824,12 @@ def render(out):
     (out / "slides.html").write_text(slides.deck(data, svgs, images, t, titles, page_stamp, issued, pal, logo,
                                                      order=[n for n, _ in docs]),
                                      encoding="utf-8")
+    write_manifest(out, data)
     print(f"rendered {out / 'report.html'}, {out / 'index.md'}, {out / 'evidence.md'}, "
           f"{len(drawn)} diagram(s) in {out / 'diagrams'}")
 
 
-def main(argv=None):
+def _main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
     m = sub.add_parser("merge")
@@ -677,6 +855,14 @@ def main(argv=None):
         return 1
     print("check ok - " + ", ".join(f"{n} {k}" for k, n in counts.items()))
     return 0
+
+
+def main(argv=None):
+    try:
+        return _main(argv)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError, GitError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

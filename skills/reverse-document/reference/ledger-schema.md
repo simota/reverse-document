@@ -72,24 +72,29 @@ if there is any:
 - The revision exists in the checkout (`--repo` overrides `meta.repo`)
 - The document declarations are complete and each declared `spec/<name>.md` exists; no undeclared document is in `spec/`
 - Every source resolves at the revision and its quote is found there (whitespace collapsed); a pull request or issue was harvested
-- Every claim's grade is backed by a source of the right kind: `stated` by written intent, `pinned` by a test, `implemented` by code, configuration, migration or UI text, `inferred` by two sources and its reasoning
+- Every claim's grade is backed by a source of the right kind: `stated` by written intent, `pinned` by a test, `implemented` by code, configuration, migration or UI text, `inferred` by two distinct source ids and its reasoning
 - Every source is cited; every inventory item is covered by a claim or marked out of scope
 - Every claim is tagged in its own document, in the form its grade requires (`[C-NNN]` or `[C-NNN?]`); every conflict and gap is tagged in some document; every tag names an entry in the ledger
 - No word in the prose of a hand-written document reads as code (a camelCase or snake_case word, `name()`, `a.b(`) outside backticks
 - Every paragraph, list item and table body row of a hand-written document carries a tag, unless the line before it is `<!-- context -->` or it is only a link to a generated diagram (whose elements carry their own tags). Headings, fenced blocks and table header rows are exempt; a `mermaid`, `plantuml` or `dot` fence is refused, and a linked `diagrams/*.svg` must be one the model draws
 - Every element of the model is tagged and its schema locations name what they define (`reference/model-schema.md`)
-- `index.md`, `evidence.md`, `spec/open-questions.md`, `spec/database.md`, `spec/screens.md` and `diagrams/*.svg` were rendered from the current ledger, and `report.html` and `print.html` from the current ledger and documents
+- All generated documents, diagrams and HTML match the content hashes in `generated-manifest.json`. The manifest also records the ledger, hand-written documents, nested screen/brand assets and generator digests; any edit or generator update requires a new render
 - `meta.brand`, when present: every value's line names it, and the logo copy matches the repository's file
 - `report.html` and `print.html` carry no local path: not the checkout, the output folder, the home directory or a `file://` link
-- `specification.pdf`, when present, was printed from the current `print.html` (its digests are in `specification.pdf.json`)
+- `specification.pdf` and `slides.pdf`, when present, were printed from their current HTML (their digests are in the corresponding `.pdf.json` file)
+- Images and logos stay under `screens/` and `brand/`, including after resolving symlinks; path traversal is rejected before their bytes are embedded
 
-The gate checks that every sentence is traced to something real. It cannot
-check that the sentence says what the source means, that the grade is the
-honest one, or that the altitude is right; the cold read in CHECK does.
+The gate checks traceability at the paragraph, list-item and table-row level.
+It cannot check that every sentence says what its source means, that a grade
+is honest, or that the altitude is right; the cold read in CHECK does.
+Requester and external evidence requires an attribution note; the gate does
+not independently retrieve it. Content hashes detect accidental edits to
+generated files, not a deliberate rewrite of the ledger and its manifest.
 
 ## Correcting
 
 Fix a source, claim, conflict or gap by merging a fragment with the same `id`
 (the entry is replaced whole). Drop one with `{"remove": ["C-014"]}`. After any
-merge, run `scripts/ledger.py render <out>` again: the generated files carry a
-digest of the ledger and the gate rejects stale ones.
+merge or generator update, run `scripts/ledger.py render <out>` again. Keep
+`generated-manifest.json` with the output; a missing manifest, changed generated
+content or stale inputs causes the gate to fail.

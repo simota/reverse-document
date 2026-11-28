@@ -6,9 +6,9 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import fixture
 import apispec
 import compare
-import fixture
 import ledger
 import pdf
 import schema
@@ -150,7 +150,9 @@ class More(unittest.TestCase):
         self.assertIn('src="data:image/png;base64,', (self.out / "report.html").read_text(encoding="utf-8"))
         data["screens"][0]["image"] = "../secret.png"
         self.save(data)
-        self.assertMiss("must be a path under screens/")
+        with self.assertRaisesRegex(ValueError, "must be a path under screens/"):
+            quiet(ledger.render, self.out)
+        self.assertTrue(any("must be a path under screens/" in p for p in ledger.check(self.out)[0]))
 
     def test_change_list(self):
         data = self.data()
@@ -191,8 +193,8 @@ class More(unittest.TestCase):
         self.assertIn("## Statements: Added\n\n- Orders above the limit go to review.", text)
         self.assertIn("## Statements: Removed\n\n- An order above the credit limit is refused.", text)
         self.assertIn("implemented → inferred", text)
-        self.assertIn("## Open points answered\n\n- Which currency is the limit in?", text)
-        self.assertIn("- ~ entities `orders` columns: +note", text)
+        self.assertIn("## Open points no longer found\n\n- Which currency is the limit in?", text)
+        self.assertIn("- ~ entities `orders` `columns.note`: not recorded →", text)
 
 
 class Extraction(unittest.TestCase):

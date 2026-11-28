@@ -16,6 +16,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitio import GitError, Repo  # noqa: E402
@@ -32,22 +33,75 @@ class Map(dict):
         self.lines = {}
 
 
+def yaml_colon(text, index, quoted_key=False):
+    return (text[index] == ":" and (quoted_key or index + 1 == len(text)
+            or text[index + 1].isspace() or text[index + 1] in ",[]{}"))
+
+
+def flow_parts(text, separator=",", maxsplit=-1):
+    """Split YAML flow values without splitting quoted or nested values."""
+    parts, stack, quote, start, i = [], [], None, 0, 0
+    scalar_start, quoted_scalar = True, False
+    while i < len(text):
+        ch = text[i]
+        colon = yaml_colon(text, i, quoted_scalar)
+        if quote:
+            if ch == "\\" and quote == '"':
+                i += 2
+                continue
+            if ch == quote:
+                if quote == "'" and i + 1 < len(text) and text[i + 1] == "'":
+                    i += 2
+                    continue
+                quote = None
+        elif ch in "\"'" and scalar_start:
+            quote = ch
+            scalar_start, quoted_scalar = False, True
+        elif ch in "[{":
+            stack.append(ch)
+            scalar_start, quoted_scalar = True, False
+        elif ch in "]}":
+            if not stack or stack.pop() != {"]": "[", "}": "{"}[ch]:
+                raise ValueError("unbalanced YAML flow value")
+            scalar_start, quoted_scalar = False, False
+        elif (ch == separator and (ch != ":" or colon) and not stack
+              and (maxsplit < 0 or len(parts) < maxsplit)):
+            parts.append(text[start:i])
+            start = i + 1
+            scalar_start, quoted_scalar = True, False
+        elif ch == "," or colon:
+            scalar_start, quoted_scalar = True, False
+        elif not ch.isspace():
+            scalar_start, quoted_scalar = False, False
+        i += 1
+    if quote or stack:
+        raise ValueError("unclosed YAML flow value")
+    return parts + [text[start:]]
+
+
 def scalar(text):
     text = text.strip()
     if not text or text in ("~", "null"):
         return None
     if text[0] in "\"'" and text[-1] == text[0] and len(text) > 1:
         return text[1:-1].replace("''", "'") if text[0] == "'" else json.loads(text)
+    if text.startswith(("&", "*", "!")):
+        raise ValueError("YAML anchors, aliases and tags are not supported")
     if text in ("true", "false"):
         return text == "true"
     if text.startswith("[") and text.endswith("]"):
         inner = text[1:-1].strip()
-        return [scalar(x) for x in re.split(r",\s*", inner)] if inner else []
+        return [scalar(x) for x in flow_parts(inner) if x.strip()] if inner else []
     if text.startswith("{") and text.endswith("}"):
         out = Map()
-        for part in filter(None, (x.strip() for x in text[1:-1].split(","))):
-            k, _, v = part.partition(":")
-            out[scalar(k)] = scalar(v)
+        for part in filter(None, (x.strip() for x in flow_parts(text[1:-1]))):
+            pair = flow_parts(part, ":", maxsplit=1)
+            if len(pair) != 2:
+                raise ValueError("a YAML flow mapping entry needs a colon")
+            key = scalar(pair[0])
+            if key in out:
+                raise ValueError(f"duplicate YAML key: {key!r}")
+            out[key] = scalar(pair[1])
         return out
     if re.fullmatch(r"-?\d+", text):
         return int(text)
@@ -55,14 +109,31 @@ def scalar(text):
 
 
 def strip_comment(line):
-    quote = None
-    for i, ch in enumerate(line):
+    quote, scalar_start, i = None, True, 0
+    quoted_scalar = False
+    while i < len(line):
+        ch = line[i]
         if quote:
-            quote = None if ch == quote else quote
-        elif ch in "\"'":
+            if ch == "\\" and quote == '"':
+                i += 2
+                continue
+            if ch == quote:
+                if quote == "'" and i + 1 < len(line) and line[i + 1] == "'":
+                    i += 2
+                    continue
+                quote = None
+        elif ch in "\"'" and scalar_start:
             quote = ch
+            scalar_start, quoted_scalar = False, True
         elif ch == "#" and (i == 0 or line[i - 1] in " \t"):
             return line[:i].rstrip()
+        elif ch in "[{," or yaml_colon(line, i, quoted_scalar):
+            scalar_start, quoted_scalar = True, False
+        elif ch == "-" and scalar_start and i + 1 < len(line) and line[i + 1].isspace():
+            pass  # A block sequence marker is followed by a new scalar.
+        elif not ch.isspace():
+            scalar_start, quoted_scalar = False, False
+        i += 1
     return line.rstrip()
 
 
@@ -90,7 +161,9 @@ def parse_yaml(text):
                 continue
             rows.append((indent, body, i + 1))
         i += 1
-    value, _ = node(rows, 0, rows[0][0] if rows else 0)
+    value, end = node(rows, 0, rows[0][0] if rows else 0)
+    if end != len(rows):
+        raise ValueError(f"unsupported YAML structure at line {rows[end][2]}")
     return value
 
 
@@ -114,7 +187,9 @@ def node(rows, i, indent):
                 while j < len(rows) and rows[j][0] > indent:
                     sub.append(rows[j])
                     j += 1
-                value, _ = node(sub, 0, indent + 2)
+                value, end = node(sub, 0, indent + 2)
+                if end != len(sub):
+                    raise ValueError(f"unsupported YAML structure at line {sub[end][2]}")
                 items.append(value)
                 i = j
             else:
@@ -127,6 +202,8 @@ def node(rows, i, indent):
         if not m:
             return scalar(rows[i][1]), i + 1
         key, rest, line = scalar(m.group(1)), m.group(2), rows[i][2]
+        if key in out:
+            raise ValueError(f"duplicate YAML key at line {line}: {key!r}")
         out.lines[key] = line
         if rest is None or rest == "":
             if i + 1 < len(rows) and rows[i + 1][0] > indent:
@@ -151,48 +228,148 @@ def json_lines(text, data):
     return lines
 
 
-def resolve(spec, ref):
-    node_ = spec
-    for part in ref.lstrip("#/").split("/"):
-        node_ = (node_ or {}).get(part)
-    return node_ or {}
+def resolve(spec, ref, allow_boolean=False):
+    """Resolve a local Reference Object chain without following recursive schemas."""
+    seen = set()
+    while True:
+        if not isinstance(ref, str) or not ref.startswith("#/"):
+            raise ValueError(f"only local JSON Pointer references are supported: {ref!r}")
+        pointer = unquote(ref[2:])
+        if pointer in seen:
+            raise ValueError(f"cyclic reference: {ref}")
+        seen.add(pointer)
+        node_ = spec
+        for part in pointer.split("/"):
+            if re.search(r"~(?![01])", part):
+                raise ValueError(f"invalid JSON Pointer: {ref}")
+            part = part.replace("~1", "/").replace("~0", "~")
+            if isinstance(node_, dict) and part in node_:
+                node_ = node_[part]
+            elif isinstance(node_, list) and re.fullmatch(r"0|[1-9]\d*", part) and int(part) < len(node_):
+                node_ = node_[int(part)]
+            else:
+                raise ValueError(f"unresolved reference: {ref}")
+        if allow_boolean and isinstance(node_, bool):
+            return node_
+        if not isinstance(node_, dict):
+            raise ValueError(f"reference does not name an object: {ref}")
+        if "$ref" not in node_:
+            return node_
+        ref = node_["$ref"]
+
+
+def mapping_value(value, label):
+    """Validate a dictionary of named values; its keys are not schema keywords."""
+    if value is None:
+        return {}
+    if not isinstance(value, dict):
+        raise ValueError(f"{label} must be an object")
+    return value
+
+
+def object_value(spec, value, label):
+    value = mapping_value(value, label)
+    if "$ref" in value:
+        return resolve(spec, value["$ref"])
+    return value
+
+
+def schema_value(spec, value, label):
+    """Schema Objects alone may be booleans (JSON Schema 2020-12 section 4.3.2)."""
+    if isinstance(value, bool):
+        return value
+    value = mapping_value(value, label)
+    if "$ref" in value:
+        return resolve(spec, value["$ref"], allow_boolean=True)
+    return value
+
+
+def schema_type(spec, value, label):
+    if isinstance(value, bool):
+        return "JSON Schema true (any value)" if value else "JSON Schema false (no valid value)"
+    result = value.get("type")
+    if "items" in value:
+        items = schema_value(spec, value["items"], f"{label} items")
+        if isinstance(items, bool):
+            return f"{result or 'unspecified type'}; items: {schema_type(spec, items, label)}"
+    # Do not descend into object-valued items: a recursive schema may refer to itself.
+    return result
+
+
+def array_value(value, label):
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        raise ValueError(f"{label} must be an array")
+    return value
+
+
+def authentication(value):
+    """Keep alternatives and simultaneous requirements distinct in the display text."""
+    alternatives = []
+    for requirement in array_value(value, "security"):
+        if not isinstance(requirement, dict):
+            raise ValueError("a security requirement must be an object")
+        schemes = []
+        for name, scopes in requirement.items():
+            scopes = array_value(scopes, "security scopes")
+            if not all(isinstance(scope, str) for scope in scopes):
+                raise ValueError("security scopes must be strings")
+            schemes.append(str(name) + (f" ({', '.join(scopes)})" if scopes else ""))
+        alternatives.append(" AND ".join(schemes) or "anonymous")
+    return " OR ".join(f"({a})" if " AND " in a and len(alternatives) > 1 else a
+                       for a in alternatives) or None
 
 
 def openapi(path, text, spec, lines):
     out = []
-    global_auth = [next(iter(s), "") for s in spec.get("security") or [] if s]
-    for api_path, item in (spec.get("paths") or {}).items():
-        if not isinstance(item, dict):
+    global_auth = authentication(spec.get("security"))
+    for api_path, item in mapping_value(spec.get("paths"), "paths").items():
+        if str(api_path).startswith("x-"):
             continue
-        shared = item.get("parameters") or []
+        item = object_value(spec, item, f"path {api_path}")
+        shared = array_value(item.get("parameters"), "path parameters")
         for method in METHODS:
             op = item.get(method)
-            if not isinstance(op, dict):
+            if op is None:
                 continue
+            op = object_value(spec, op, f"{method} {api_path}")
             request = []
-            for prm in shared + (op.get("parameters") or []):
-                if isinstance(prm, dict) and "$ref" in prm:
-                    prm = resolve(spec, prm["$ref"])
-                if not isinstance(prm, dict) or not prm.get("name"):
-                    continue
-                schema = prm.get("schema") or {}
+            parameters = {}
+            for prm in shared + array_value(op.get("parameters"), "operation parameters"):
+                prm = object_value(spec, prm, "parameter")
+                if not isinstance(prm.get("name"), str) or not isinstance(prm.get("in"), str):
+                    raise ValueError("a parameter needs a name and a location")
+                parameters[(prm["in"], prm["name"])] = prm
+            for prm in parameters.values():
+                schema = schema_value(spec, prm.get("schema"), "parameter schema")
                 request.append({"name": prm["name"], "in": prm.get("in", "query"),
-                                "type": schema.get("type") or prm.get("type"), "required": bool(prm.get("required")),
+                                "type": schema_type(spec, schema, "parameter schema") or prm.get("type"),
+                                "required": bool(prm.get("required")),
                                 "description": prm.get("description")})
-            body = (((op.get("requestBody") or {}).get("content") or {}).get("application/json") or {}).get("schema") or {}
-            if "$ref" in body:
-                body = resolve(spec, body["$ref"])
-            needed = set(body.get("required") or [])
-            for name, prop in (body.get("properties") or {}).items():
-                prop = prop if isinstance(prop, dict) else {}
-                request.append({"name": name, "in": "body", "type": prop.get("type"), "required": name in needed,
-                                "description": prop.get("description")})
-            responses = [{"status": str(code), "meaning": (r or {}).get("description") if isinstance(r, dict) else None}
-                         for code, r in (op.get("responses") or {}).items()]
-            auth = [next(iter(s), "") for s in op["security"] if s] if "security" in op else global_auth
+            request_body = object_value(spec, op.get("requestBody"), "request body")
+            content = mapping_value(request_body.get("content"), "request body content")
+            media = mapping_value(content.get("application/json"), "JSON media type")
+            body = schema_value(spec, media.get("schema"), "request body schema")
+            body_object = body if isinstance(body, dict) else {}
+            body_items = (schema_value(spec, body_object["items"], "request body items")
+                          if "items" in body_object else None)
+            if isinstance(body, bool) or isinstance(body_items, bool):
+                request.append({"name": "$", "in": "body", "type": schema_type(spec, body, "request body schema"),
+                                "required": bool(request_body.get("required")), "description": "Entire request body"})
+            needed = set(array_value(body_object.get("required"), "required properties"))
+            for name, prop in mapping_value(body_object.get("properties"), "body properties").items():
+                prop = schema_value(spec, prop, "property schema")
+                request.append({"name": name, "in": "body", "type": schema_type(spec, prop, "property schema"),
+                                "required": name in needed,
+                                "description": prop.get("description") if isinstance(prop, dict) else None})
+            responses = [{"status": str(code), "meaning": object_value(spec, r, "response").get("description")}
+                         for code, r in mapping_value(op.get("responses"), "responses").items()
+                         if not str(code).startswith("x-")]
+            auth = authentication(op["security"]) if "security" in op else global_auth
             out.append({"method": method.upper(), "path": api_path,
                         "summary": op.get("summary") or op.get("operationId") or op.get("description"),
-                        "auth": ", ".join(a for a in auth if a) or None, "request": request, "responses": responses,
+                        "auth": auth, "request": request, "responses": responses,
                         "ref": f"{path}:{lines.get(api_path, 1)}"})
     return out
 
@@ -256,16 +433,21 @@ def extract(repo, prefixes=()):
             found += graphql(path, text)
         elif suffix == ".proto":
             found += protobuf(path, text)
-        elif re.search(r"""^\s*["']?(openapi|swagger)["']?\s*:""", text, re.M):
+        else:
+            candidate = re.search(r"""["']?\b(openapi|swagger)["']?\s*:""", text)
+            if suffix != ".json" and not candidate:
+                continue
             try:
-                spec = json.loads(text) if suffix == ".json" else parse_yaml(text)
-            except (ValueError, IndexError) as exc:
-                print(f"warning: {path}: could not parse ({exc}); enter its endpoints by hand", file=sys.stderr)
-                continue
-            if not isinstance(spec, dict):
-                continue
-            lines = json_lines(text, spec) if suffix == ".json" else getattr(spec.get("paths"), "lines", {})
-            found += openapi(path, text, spec, lines)
+                contents = text.lstrip("\ufeff")
+                is_json = suffix == ".json" or contents.lstrip().startswith("{")
+                spec = json.loads(contents) if is_json else parse_yaml(contents)
+                if not isinstance(spec, dict) or not ("openapi" in spec or "swagger" in spec):
+                    continue
+                lines = json_lines(text, spec) if is_json else getattr(spec.get("paths"), "lines", {})
+                found += openapi(path, text, spec, lines)
+            except (ValueError, TypeError, IndexError) as exc:
+                if candidate:
+                    print(f"warning: {path}: could not extract ({exc}); enter its endpoints by hand", file=sys.stderr)
     for i, e in enumerate(found, 1):
         e.update(id=f"N-{i:03d}", tags=[], covers=[])
     return found

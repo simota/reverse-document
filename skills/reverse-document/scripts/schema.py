@@ -28,12 +28,10 @@ from inventory import SKIP_DIR, TEST_PATH  # noqa: E402
 
 IDENT = r'[`"\[]?(\w+(?:\.\w+)?)[`"\]]?'
 CREATE = re.compile(r"CREATE\s+(?:TEMP(?:ORARY)?\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?" + IDENT + r"\s*\(", re.I)
-ALTER_ADD = re.compile(r"ALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?" + IDENT + r"\s+ADD\s+(?:COLUMN\s+)?(?:IF\s+NOT\s+EXISTS\s+)?([^;]+);", re.I)
-ALTER_DROP = re.compile(r"ALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?" + IDENT + r"\s+DROP\s+(?:COLUMN\s+)?(?:IF\s+EXISTS\s+)?" + IDENT, re.I)
+ALTER = re.compile(r"ALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?" + IDENT + r"\s+([^;]+)(?:;|\Z)", re.I)
 DROP = re.compile(r"DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?" + IDENT, re.I)
-TABLE_CONSTRAINT = re.compile(r"^(CONSTRAINT\s+\w+\s+)?(PRIMARY\s+KEY|FOREIGN\s+KEY|UNIQUE|CHECK|INDEX|KEY|EXCLUDE)\b", re.I)
+TABLE_CONSTRAINT = re.compile(r'^(?:CONSTRAINT\s+(?:"(?:[^"]|"")*"|`[^`]*`|\[[^]]*\]|\w+)\s+)?(PRIMARY\s+KEY|FOREIGN\s+KEY|UNIQUE|CHECK|INDEX|KEY|EXCLUDE)\b', re.I)
 REFERENCES = re.compile(r"REFERENCES\s+" + IDENT + r"\s*(?:\(\s*[`\"]?(\w+)[`\"]?\s*\))?", re.I)
-DEFAULT = re.compile(r"\bDEFAULT\s+('(?:[^']|'')*'|\([^)]*\)|[^\s,]+)", re.I)
 CHECK = re.compile(r"\bCHECK\s*(\((?:[^()]|\([^()]*\))*\))", re.I)
 COLUMN_STOP = re.compile(r"\s(NOT\s+NULL|NULL|PRIMARY|UNIQUE|DEFAULT|REFERENCES|CHECK|CONSTRAINT|GENERATED|COLLATE|AUTO_INCREMENT|AUTOINCREMENT)\b", re.I)
 PRISMA_MODEL = re.compile(r"^model\s+(\w+)\s*\{(.*?)^\}", re.M | re.S)
@@ -44,70 +42,170 @@ def line_of(text, offset):
     return text.count("\n", 0, offset) + 1
 
 
+def warning(path, line, message):
+    print(f"warning: {path}:{line}: {message}; confirm the schema by hand", file=sys.stderr)
+
+
+def quoted_end(text, start):
+    """End of an SQL literal/quoted identifier, or None when not at one."""
+    ch = text[start]
+    if ch == "$":
+        tag = re.match(r"\$(?:[A-Za-z_]\w*)?\$", text[start:])
+        if not tag:
+            return None
+        close = text.find(tag[0], start + len(tag[0]))
+        return close + len(tag[0]) if close >= 0 else len(text)
+    if ch not in "'\"`[":
+        return None
+    close = "]" if ch == "[" else ch
+    escaped = (ch == "'" and start > 0 and text[start - 1] in "Ee"
+               and (start == 1 or not (text[start - 2].isalnum() or text[start - 2] in "_$")))
+    i = start + 1
+    while i < len(text):
+        if text[i] == "\\" and escaped:
+            i += 2
+        elif text[i] == close:
+            if i + 1 < len(text) and text[i + 1] == close:
+                i += 2
+            else:
+                return i + 1
+        else:
+            i += 1
+    return len(text)
+
+
+def sql_text(text, hide_literals=False):
+    """Mask comments (and optionally literals) without changing source offsets."""
+    chars = list(text)
+    i = 0
+    while i < len(text):
+        hidden = False
+        if text.startswith("--", i):
+            end = text.find("\n", i)
+            end = len(text) if end < 0 else end
+            hidden = True
+        elif text.startswith("/*", i):
+            depth, end = 1, i + 2
+            while end < len(text) and depth:
+                if text.startswith("/*", end):
+                    depth, end = depth + 1, end + 2
+                elif text.startswith("*/", end):
+                    depth, end = depth - 1, end + 2
+                else:
+                    end += 1
+            hidden = True
+        else:
+            end = quoted_end(text, i)
+            if end is None:
+                i += 1
+                continue
+            hidden = hide_literals and text[i] in "'$"
+        if hidden:
+            chars[i:end] = ["\n" if c == "\n" else " " for c in text[i:end]]
+        i = end
+    return "".join(chars)
+
+
 def split_top(body):
     """Split on commas outside parentheses and quotes, keeping each part's offset."""
-    parts, depth, start, quote = [], 0, 0, None
-    for i, ch in enumerate(body):
-        if quote:
-            quote = None if ch == quote else quote
-        elif ch in "'\"":
-            quote = ch
-        elif ch == "(":
+    parts, depth, start, i = [], 0, 0, 0
+    while i < len(body):
+        end = quoted_end(body, i)
+        if end is not None:
+            i = end
+            continue
+        ch = body[i]
+        if ch == "(":
             depth += 1
         elif ch == ")":
             depth -= 1
         elif ch == "," and depth == 0:
             parts.append((start, body[start:i]))
             start = i + 1
+        i += 1
     parts.append((start, body[start:]))
     return parts
 
 
 def closing(text, open_at):
-    depth = 0
-    for i in range(open_at, len(text)):
+    depth, i = 0, open_at
+    while i < len(text):
+        end = quoted_end(text, i)
+        if end is not None:
+            i = end
+            continue
         if text[i] == "(":
             depth += 1
         elif text[i] == ")":
             depth -= 1
             if depth == 0:
                 return i
+        i += 1
     return len(text)
+
+
+def default_value(text, syntax):
+    keyword = re.search(r"\bDEFAULT\b", syntax, re.I)
+    if not keyword:
+        return None
+    start = keyword.end()
+    while start < len(text) and text[start].isspace():
+        start += 1
+    if start == len(text):
+        return None
+    quote = start + 1 if text[start:start + 2].lower() == "e'" else start
+    end = quoted_end(text, quote)
+    if end is not None:
+        return text[start:end]
+    if text[start] == "(":
+        return text[start:closing(text, start) + 1]
+    return re.match(r"[^\s,]+", text[start:])[0]
 
 
 def column(definition, path, line):
     m = re.match(r'\s*[`"\[]?(\w+)[`"\]]?\s+(.*)', definition, re.S)
     if not m:
         return None, None
-    name, rest = m.group(1), " " + " ".join(m.group(2).split())
-    stop = COLUMN_STOP.search(rest)
-    ctype = (rest[:stop.start()] if stop else rest).strip()
-    upper = rest.upper()
-    keys = [k for k, hit in (("PK", "PRIMARY KEY" in upper), ("UK", re.search(r"\bUNIQUE\b", upper)),
-                             ("FK", "REFERENCES" in upper)) if hit]
-    default = DEFAULT.search(rest)
-    check = CHECK.search(rest)
-    ref = REFERENCES.search(rest)
-    col = {"name": name, "type": ctype or "?", "nullable": "NOT NULL" not in upper and "PRIMARY KEY" not in upper,
-           "key": ",".join(keys), "default": default.group(1) if default else None,
-           "constraint": f"CHECK {check.group(1)}" if check else None,
+    name, rest = m.group(1), " " + m.group(2).strip()
+    if (definition.lstrip()[0] not in '`"[' and name.upper() in
+            {"CONSTRAINT", "PRIMARY", "FOREIGN", "UNIQUE", "CHECK", "INDEX", "KEY", "EXCLUDE",
+             "LIKE", "FULLTEXT", "SPATIAL", "PARTITION", "PERIOD"}):
+        return None, None
+    syntax = sql_text(rest, hide_literals=True)
+    stop = COLUMN_STOP.search(syntax)
+    ctype = " ".join((rest[:stop.start()] if stop else rest).split())
+    primary = bool(re.search(r"\bPRIMARY\s+KEY\b", syntax, re.I))
+    not_null = bool(re.search(r"\bNOT\s+NULL\b", syntax, re.I))
+    keys = [k for k, hit in (("PK", primary), ("UK", re.search(r"\bUNIQUE\b", syntax, re.I)),
+                             ("FK", re.search(r"\bREFERENCES\b", syntax, re.I))) if hit]
+    check = CHECK.search(syntax)
+    ref = REFERENCES.search(syntax)
+    col = {"name": name, "type": ctype or "?", "nullable": not (not_null or primary),
+           "key": ",".join(keys), "default": default_value(rest, syntax),
+           "constraint": f"CHECK {rest[check.start(1):check.end(1)]}" if check else None,
            "ref": f"{path}:{line}", "meaning": None, "tags": []}
     return col, (ref.group(1), ref.group(2)) if ref else None
 
 
 def sql(path, text, tables, refs):
-    events = [(m.start(), "create", m) for m in CREATE.finditer(text)]
-    events += [(m.start(), "add", m) for m in ALTER_ADD.finditer(text)]
-    events += [(m.start(), "dropcol", m) for m in ALTER_DROP.finditer(text)]
-    events += [(m.start(), "drop", m) for m in DROP.finditer(text)]
+    text = sql_text(text)
+    syntax = sql_text(text, hide_literals=True)
+    events = [(m.start(), "create", m) for m in CREATE.finditer(syntax)]
+    events += [(m.start(), "alter", m) for m in ALTER.finditer(syntax)]
+    events += [(m.start(), "drop", m) for m in DROP.finditer(syntax)]
     for _, kind, m in sorted(events, key=lambda e: e[0]):
         name = m.group(1).split(".")[-1]
         if kind == "create":
             open_at = m.end() - 1
-            body = text[open_at + 1:closing(text, open_at)]
+            end = closing(text, open_at)
+            if end == len(text):
+                warning(path, line_of(text, m.start()), "unclosed CREATE TABLE definition")
+                continue
+            body = text[open_at + 1:end]
             table = {"name": name, "ref": f"{path}:{line_of(text, m.start())}", "columns": []}
             tables[name.lower()] = table
             refs[:] = [r for r in refs if r["from"] != name.lower()]
+            constraints = []
             for offset, part in split_top(body):
                 stripped = part.strip()
                 if not stripped:
@@ -115,7 +213,7 @@ def sql(path, text, tables, refs):
                 at = open_at + 1 + offset + (len(part) - len(part.lstrip()))
                 line = line_of(text, at)
                 if TABLE_CONSTRAINT.match(stripped):
-                    table_constraint(stripped, table, refs, name, f"{path}:{line}")
+                    constraints.append((stripped, f"{path}:{line}"))
                     continue
                 col, ref = column(stripped, path, line)
                 if col:
@@ -123,37 +221,79 @@ def sql(path, text, tables, refs):
                     if ref:
                         refs.append({"from": name.lower(), "via": col["name"], "to": ref[0].split(".")[-1].lower(),
                                      "ref": col["ref"]})
-        elif kind == "add" and name.lower() in tables:
-            col, ref = column(m.group(2), path, line_of(text, m.start(2)))
-            if col:
-                table = tables[name.lower()]
-                table["columns"] = [c for c in table["columns"] if c["name"] != col["name"]] + [col]
-                if ref:
-                    refs.append({"from": name.lower(), "via": col["name"], "to": ref[0].split(".")[-1].lower(),
-                                 "ref": col["ref"]})
-        elif kind == "dropcol" and name.lower() in tables:
-            gone = m.group(2)
-            table = tables[name.lower()]
-            table["columns"] = [c for c in table["columns"] if c["name"] != gone]
-            refs[:] = [r for r in refs if not (r["from"] == name.lower() and r["via"] == gone)]
+                else:
+                    warning(path, line, "unsupported CREATE TABLE element")
+            for definition, location in constraints:
+                table_constraint(definition, table, refs, name, location)
+        elif kind == "alter" and name.lower() in tables:
+            for offset, part in split_top(text[m.start(2):m.end(2)]):
+                line = line_of(text, m.start(2) + offset + len(part) - len(part.lstrip()))
+                alter(part.strip(), tables[name.lower()], refs, name, path, line)
         elif kind == "drop":
             tables.pop(name.lower(), None)
             refs[:] = [r for r in refs if name.lower() not in (r["from"], r["to"])]
 
 
+def alter(action, table, refs, name, path, line):
+    add = re.match(r"ADD\s+(?:COLUMN\s+)?(IF\s+NOT\s+EXISTS\s+)?(.*)", action, re.I | re.S)
+    drop = re.fullmatch(r"DROP\s+(?:COLUMN\s+)?(?:IF\s+EXISTS\s+)?" + IDENT + r"(?:\s+(?:CASCADE|RESTRICT))?", action, re.I)
+    if add:
+        definition = add.group(2)
+        definition_line = line + action.count("\n", 0, add.start(2))
+        if TABLE_CONSTRAINT.match(definition):
+            table_constraint(definition, table, refs, name, f"{path}:{definition_line}")
+            return
+        if re.match(r"(?:CONSTRAINT|PARTITION|PERIOD)\b", definition, re.I):
+            warning(path, line, "unsupported ADD clause")
+            return
+        col, target = column(definition, path, definition_line)
+        if col:
+            if add.group(1) and any(c["name"] == col["name"] for c in table["columns"]):
+                return
+            table["columns"] = [c for c in table["columns"] if c["name"] != col["name"]] + [col]
+            refs[:] = [r for r in refs if not (r["from"] == name.lower() and r["via"] == col["name"])]
+            if target:
+                refs.append({"from": name.lower(), "via": col["name"], "to": target[0].split(".")[-1].lower(),
+                             "ref": col["ref"]})
+            return
+    elif drop:
+        gone = drop.group(1)
+        table["columns"] = [c for c in table["columns"] if c["name"] != gone]
+        refs[:] = [r for r in refs if not (r["from"] == name.lower() and r["via"] == gone)]
+        return
+    warning(path, line, "unsupported ALTER TABLE clause")
+
+
 def table_constraint(text, table, refs, name, ref):
-    upper = text.upper()
+    match = TABLE_CONSTRAINT.match(text)
+    if not match:
+        return
+    kind = " ".join(match.group(1).upper().split())
     cols = re.search(r"\(([^)]*)\)", text)
-    names = [c.strip(' `"[]') for c in cols.group(1).split(",")] if cols else []
-    key = "PK" if "PRIMARY KEY" in upper else "FK" if "FOREIGN KEY" in upper else "UK" if "UNIQUE" in upper else None
+    names = [c.strip().strip('`"[]') for c in cols.group(1).split(",")] if cols else []
+    key = {"PRIMARY KEY": "PK", "FOREIGN KEY": "FK", "UNIQUE": "UK"}.get(kind)
+    if key is None:
+        path, line = ref.rsplit(":", 1)
+        warning(path, line, f"{kind} table constraint is not represented")
+        return
     for c in table["columns"]:
         if c["name"] in names and key:
-            c["key"] = ",".join(sorted(set(filter(None, c["key"].split(","))) | {key}))
+            if key != "UK" or len(names) == 1:
+                c["key"] = ",".join(sorted(set(filter(None, c["key"].split(","))) | {key}))
+            if len(names) > 1:
+                c["constraint"] = "; ".join(filter(None, [c.get("constraint"), text]))
             if key == "PK":
                 c["nullable"] = False
     if key == "FK" and names:
+        if len(names) > 1:
+            path, line = ref.rsplit(":", 1)
+            warning(path, line, "composite foreign key needs a manual relation")
+            return
         target = REFERENCES.search(text)
         if target:
+            path, line = ref.rsplit(":", 1)
+            offset = cols.start(1) + len(cols.group(1)) - len(cols.group(1).lstrip())
+            ref = f"{path}:{int(line) + text.count(chr(10), 0, offset)}"
             refs.append({"from": name.lower(), "via": names[0], "to": target.group(1).split(".")[-1].lower(), "ref": ref})
 
 
@@ -164,13 +304,19 @@ def prisma(path, text, tables, refs):
         mapped = re.search(r'@@map\(\s*"(\w+)"', body)
         table = {"name": model, "ref": f"{path}:{line_of(text, m.start())}", "columns": [],
                  "table": mapped.group(1) if mapped else None}
+        compound_refs = []
         for f in PRISMA_FIELD.finditer(body):
             fname, ftype, many, optional, attrs = f.groups()
             line = line_of(text, base + f.start(1))
             if ftype in models:
-                rel = re.search(r"fields:\s*\[\s*(\w+)", attrs)
+                rel = re.search(r"fields:\s*\[([^]]+)\]", attrs)
                 if rel and not many:
-                    refs.append({"from": model.lower(), "via": rel.group(1), "to": ftype.lower(), "ref": f"{path}:{line}"})
+                    fields = [field.strip() for field in rel.group(1).split(",")]
+                    if len(fields) > 1:
+                        compound_refs.append((fields, attrs.strip()))
+                        warning(path, line, "composite foreign key needs a manual relation")
+                    else:
+                        refs.append({"from": model.lower(), "via": fields[0], "to": ftype.lower(), "ref": f"{path}:{line}"})
                 continue
             keys = [k for k, hit in (("PK", "@id" in attrs), ("UK", "@unique" in attrs)) if hit]
             default = re.search(r"@default\(((?:[^()]|\([^()]*\))*)\)", attrs)
@@ -178,6 +324,15 @@ def prisma(path, text, tables, refs):
                                      "key": ",".join(keys), "default": default.group(1) if default else None,
                                      "constraint": None, "ref": f"{path}:{line}", "meaning": None, "tags": []})
         tables[model.lower()] = table
+        for fields, constraint in compound_refs:
+            for c in table["columns"]:
+                if c["name"] in fields:
+                    c["key"] = ",".join(filter(None, [c["key"], "FK"]))
+                    c["constraint"] = constraint
+        for compound in re.finditer(r"@@(id|unique)\(\s*\[([^]]+)\]", body):
+            key = "PRIMARY KEY" if compound.group(1) == "id" else "UNIQUE"
+            table_constraint(f"{key} ({compound.group(2)})", table, refs, model,
+                             f"{path}:{line_of(text, base + compound.start())}")
     for r in refs:
         if r["from"] in tables:
             for c in tables[r["from"]]["columns"]:
@@ -260,17 +415,21 @@ def python_models(path, text, tables, refs):
                 line = line_of(text, body_start + f.start(1))
                 if kind in ("ManyToManyField",):
                     continue
-                nullable = "null=True" in args
+                primary = kwarg(args, "primary_key") == "True"
+                unique = kwarg(args, "unique") == "True"
+                explicit_pk |= primary
+                nullable = kwarg(args, "null") == "True" and not primary
                 if kind in ("ForeignKey", "OneToOneField"):
                     target = re.match(r"\s*['\"]?(?:\w+\.)?(\w+)", args)
+                    key = ",".join(k for k, hit in (("FK", True), ("UK", kind == "OneToOneField" or unique),
+                                                    ("PK", primary)) if hit)
                     columns.append(col(f"{fname}_id", "integer", path, line, nullable,
-                                       "FK,UK" if kind == "OneToOneField" else "FK", field=fname))
+                                       key, field=fname))
                     if target:
                         refs.append({"from": m.group(1).lower(), "via": f"{fname}_id", "to": target.group(1).lower(),
                                      "ref": f"{path}:{line}"})
                     continue
-                key = "PK" if "primary_key=True" in args else "UK" if "unique=True" in args else ""
-                explicit_pk |= key == "PK"
+                key = "PK" if primary else "UK" if unique else ""
                 columns.append(col(fname, kind, path, line, nullable, key, kwarg(args, "default")))
             if not explicit_pk:
                 columns.insert(0, col("id", "AutoField", path, head_line, False, "PK", implicit=True))
@@ -284,12 +443,18 @@ def python_models(path, text, tables, refs):
                 ctype = re.match(r"\s*(\w+)", args)
                 ctype = ctype.group(1) if ctype and ctype.group(1) != "ForeignKey" else (annotation or "").strip()
                 fk = re.search(r"ForeignKey\(\s*['\"](\w+)\.", args)
-                if kind == "mapped_column" and annotation:
+                primary = kwarg(args, "primary_key") == "True"
+                nullable_arg = kwarg(args, "nullable")
+                if primary:
+                    nullable = False
+                elif nullable_arg in ("True", "False"):
+                    nullable = nullable_arg == "True"
+                elif kind == "mapped_column" and annotation:
                     nullable = "Optional" in annotation or "None" in annotation
                 else:
-                    nullable = "nullable=False" not in args and "primary_key=True" not in args
-                key = ",".join(k for k, hit in (("PK", "primary_key=True" in args), ("FK", fk),
-                                                ("UK", "unique=True" in args)) if hit)
+                    nullable = True
+                key = ",".join(k for k, hit in (("PK", primary), ("FK", fk),
+                                                ("UK", kwarg(args, "unique") == "True")) if hit)
                 columns.append(col(fname, ctype, path, line, nullable, key, kwarg(args, "default")))
                 if fk:
                     refs.append({"from": name.lower(), "via": fname, "to": fk.group(1).lower(), "ref": f"{path}:{line}"})
@@ -298,8 +463,62 @@ def python_models(path, text, tables, refs):
 
 
 TS_ENTITY = re.compile(r"@Entity\(\s*(?:['\"](\w+)['\"])?[^)]*\)\s*(?:export\s+)?(?:default\s+)?class\s+(\w+)[^{]*\{")
-TS_COLUMN = re.compile(r"@(PrimaryGeneratedColumn|PrimaryColumn|Column|CreateDateColumn|UpdateDateColumn|ManyToOne|OneToOne)"
-                       r"\(([^)]*(?:\([^)]*\)[^)]*)*)\)\s*(?:@\w+\([^)]*\)\s*)*(\w+)[!?]?\s*:\s*([\w\[\]<>|\s]+?)\s*[;=]")
+TS_DECORATOR = re.compile(r"@(\w+)\s*\(")
+TS_PROPERTY = re.compile(r"(\w+)[!?]?\s*:\s*([\w\[\]<>|\s]+?)\s*[;=]")
+TS_COLUMNS = {"PrimaryGeneratedColumn", "PrimaryColumn", "Column", "CreateDateColumn",
+              "UpdateDateColumn", "ManyToOne", "OneToOne"}
+
+
+def ts_closing(text, start):
+    """Match a decorator call's parentheses, respecting JavaScript string escapes."""
+    depth, quote, i = 0, None, start
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in "'\"`":
+            quote = ch
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return None
+
+
+def decorated_properties(body):
+    """Yield a property's whole decorator block, independent of decorator order."""
+    cursor = 0
+    while match := TS_DECORATOR.search(body, cursor):
+        decorators = []
+        while match:
+            end = ts_closing(body, match.end() - 1)
+            if end is None:
+                return
+            decorators.append((match.group(1), body[match.end():end]))
+            cursor = end + 1
+            while cursor < len(body):
+                if body[cursor].isspace():
+                    cursor += 1
+                elif body.startswith("//", cursor):
+                    end = body.find("\n", cursor + 2)
+                    cursor = len(body) if end < 0 else end
+                elif body.startswith("/*", cursor):
+                    end = body.find("*/", cursor + 2)
+                    cursor = len(body) if end < 0 else end + 2
+                else:
+                    break
+            match = TS_DECORATOR.match(body, cursor)
+        prop = TS_PROPERTY.match(body, cursor)
+        if prop:
+            yield decorators, prop
+            cursor = prop.end()
 
 
 def typeorm(path, text, tables, refs):
@@ -313,13 +532,21 @@ def typeorm(path, text, tables, refs):
         body = text[m.end():end]
         classes = {}
         columns = []
-        for c in TS_COLUMN.finditer(body):
-            deco, args, prop, tstype = c.groups()
-            line = line_of(text, m.end() + c.start(3))
+        for decorators, prop_match in decorated_properties(body):
+            column_decorator = next(((name, args) for name, args in decorators if name in TS_COLUMNS), None)
+            if column_decorator is None:
+                continue
+            deco, args = column_decorator
+            prop, tstype = prop_match.groups()
+            line = line_of(text, m.end() + prop_match.start(1))
             nullable = "nullable: true" in args
             if deco in ("ManyToOne", "OneToOne"):
+                join_args = next((value for name, value in decorators if name == "JoinColumn"), None)
+                if deco == "OneToOne" and join_args is None:
+                    # Only the owning side stores the foreign key.
+                    continue
                 target = re.search(r"=>\s*(\w+)", args)
-                join = re.search(r"@JoinColumn\(\s*\{[^}]*name:\s*['\"](\w+)", body[c.start():c.end()])
+                join = re.search(r"\bname:\s*['\"](\w+)", join_args or "")
                 cname = join.group(1) if join else f"{prop}Id"
                 columns.append(col(cname, "fk", path, line, nullable, "FK" if deco == "ManyToOne" else "FK,UK",
                                    field=prop))
@@ -368,11 +595,18 @@ def extract(repo, prefixes=()):
         entities.append({"id": ids[key], "name": t["name"], "label": None, "description": None,
                          "ref": t["ref"], "columns": t["columns"], "tags": [], "covers": []})
     relations, seen = [], set()
+    unique_columns = {}
+    for key, table in tables.items():
+        primary = {c["name"] for c in table["columns"] if "PK" in c["key"].split(",")}
+        unique_columns[key] = {c["name"] for c in table["columns"] if "UK" in c["key"].split(",")}
+        if len(primary) == 1:
+            unique_columns[key].update(primary)
     for r in refs:
         if r["from"] in ids and r["to"] in ids and (r["from"], r["via"], r["to"]) not in seen:
             seen.add((r["from"], r["via"], r["to"]))
             relations.append({"id": f"K-{len(relations) + 1:03d}", "from": ids[r["from"]], "to": ids[r["to"]],
-                              "kind": "many-to-one", "via": r["via"], "label": None, "ref": r["ref"], "tags": []})
+                              "kind": "one-to-one" if r["via"] in unique_columns[r["from"]] else "many-to-one",
+                              "via": r["via"], "label": None, "ref": r["ref"], "tags": []})
     return entities, relations
 
 

@@ -60,6 +60,7 @@ EVIDENCE = {"stated": "#4b5563", "unrecorded": AMBER, "conflict": RED, "gap": GR
 
 def _markers(prefix):
     """Arrowheads and crow's-feet in the colour of each kind of evidence, so an end never reads stronger than its line."""
+    prefix = esc(prefix)
     out = []
     for cls, colour in EVIDENCE.items():
         out.append(f'<marker id="{prefix}-arrow-{cls}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" '
@@ -204,7 +205,7 @@ def _graph(title, nodes, edges, t, prefix, stamp, draw_node):
                 top = min(top, extent - 20)
             else:
                 bottom = max(bottom, extent)
-        body.append(f'<g class="edge {e["cls"]}"><path d="{path}" marker-end="url(#{prefix}-arrow-{e["cls"]})"/></g>')
+        body.append(f'<g class="edge {e["cls"]}"><path d="{path}" marker-end="url(#{esc(prefix)}-arrow-{e["cls"]})"/></g>')
         labels.append(_label(lx, ly, e.get("label")))
     shift = -top
     nodes_svg = [draw_node(n, box[n["id"]]) for n in nodes]
@@ -415,7 +416,7 @@ def sequence(q, status, t, stamp):
             continue
         cls = status(s.get("tags"))
         # a return is told apart by its open arrowhead; a dashed line would read as "implemented only"
-        head = f'url(#seq{q["id"][2:]}-{"open" if s.get("kind") == "return" else "arrow"}-{cls})'
+        head = f'url(#seq{esc(q["id"][2:])}-{"open" if s.get("kind") == "return" else "arrow"}-{cls})'
         label = s.get("message", "")
         if a == b:
             path = f"M{a:.0f},{y - 6:.0f} h46 v18 h-42"

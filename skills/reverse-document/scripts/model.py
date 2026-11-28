@@ -1,6 +1,6 @@
 """The structured model behind the generated documents and diagrams.
 
-Six arrays in ledger.json, each element carrying `tags` (ids of claims, conflicts
+Twelve arrays in ledger.json, each element carrying `tags` (ids of claims, conflicts
 or gaps) so every box, column, row and arrow is traced like a sentence:
 
   actors       A-NNN  people and external systems around the system (context diagram)
@@ -105,22 +105,37 @@ def located(repo, ref, name, *alternatives):
     if not 1 <= n <= len(lines):
         return f"line {n} is outside {m['path']}"
     line = lines[n - 1].lower()
-    if not any(str(x).lower() in line for x in (name, *alternatives) if x):
+    if not any(re.search(r"(?<!\w)" + re.escape(str(x).lower()) + r"(?!\w)", line)
+               for x in (name, *alternatives) if x):
         return f"{ref} does not mention {name!r}"
     return None
 
 
-def miss_image(miss, vid, image, out):
+def asset_path(out, image, folder):
+    """Resolve a local asset without allowing traversal or symlink escapes."""
     rel = Path(str(image))
-    if rel.is_absolute() or ".." in rel.parts or not rel.parts or rel.parts[0] != "screens":
-        miss(f"{vid}: image {image!r} must be a path under screens/ in the output folder")
+    if (out is None or rel.is_absolute() or ".." in rel.parts or len(rel.parts) < 2
+            or rel.parts[0] != folder):
+        raise ValueError(f"{image!r} must be a path under {folder}/ in the output folder")
+    base = Path(out).resolve()
+    path = base / rel
+    if not path.resolve().is_relative_to(base / folder):
+        raise ValueError(f"{image!r} escapes {folder}/ in the output folder")
+    return path
+
+
+def miss_image(miss, vid, image, out):
+    try:
+        path = asset_path(out, image, "screens")
+    except (ValueError, OSError, RuntimeError) as exc:
+        miss(f"{vid}: image {exc}")
         return
-    path = Path(out) / rel if out else None
-    if path is None or not path.is_file():
+    if not path.is_file():
         miss(f"{vid}: image {image} does not exist")
         return
     head = path.read_bytes()[:8]
-    if not any(head.startswith(sig) and rel.suffix.lower() in (ext, ".jpeg") for sig, ext in IMAGE_TYPES.items()):
+    if not any(head.startswith(sig) and path.suffix.lower() in ((".jpg", ".jpeg") if ext == ".jpg" else (ext,))
+               for sig, ext in IMAGE_TYPES.items()):
         miss(f"{vid}: image {image} is not a PNG or JPEG matching its extension")
 
 

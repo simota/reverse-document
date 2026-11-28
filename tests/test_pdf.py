@@ -228,6 +228,25 @@ class Slides(unittest.TestCase):
         pdf.make_pdf(self.out, browser=FakeBrowser, target="slides.pdf")
         self.assertEqual(ledger.check(self.out)[0], [])
 
+    @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1", "set REVERSE_DOCUMENT_LIVE_CHROME=1")
+    def test_live_chrome_slides_and_overflow(self):
+        target, record = pdf.make_pdf(self.out, target="slides.pdf")
+        original = target.read_bytes()
+        self.assertTrue(original.startswith(b"%PDF"))
+        self.assertEqual(record["pages"], 7)
+        self.assertEqual(ledger.check(self.out)[0], [])
+
+        # A long, valid model value must be refused rather than silently
+        # clipped. Failure must preserve the last successfully printed PDF.
+        data = json.loads((self.out / "ledger.json").read_text(encoding="utf-8"))
+        data["screens"][0]["purpose"] = "Long screen purpose. " * 400
+        fixture.write(self.out / "ledger.json", data)
+        quiet(ledger.render, self.out)
+        with self.assertRaisesRegex(pdf.PrintError, r"content overflows slide\(s\)"):
+            pdf.make_pdf(self.out, target="slides.pdf")
+        self.assertEqual(target.read_bytes(), original)
+        self.assertEqual(json.loads((self.out / "slides.pdf.json").read_text(encoding="utf-8")), record)
+
 
 class Many(unittest.TestCase):
     """A ledger with 40 statements to confirm (36 of them synthetic test data): long lists fold, page and stay counted."""

@@ -26,7 +26,8 @@ is the requirement, and the skill shows where someone wrote it down.
   `change` (the spec delta a pull request, branch or range should have come with)
 - **Harvest** collects commits with their `#N` references and reverts, and,
   through the GitHub CLI, the pull requests and issues they mention with their
-  comments and reviews (`scripts/evidence.py`)
+  comments, reviews and inline review replies, reading every conversation page
+  and recording partial failures (`scripts/evidence.py`)
 - **Map** lists the surface a reader could ask about: routes, CLI commands and
   options, environment variables, tables and models, from the tracked files at
   the revision (`scripts/inventory.py`). Every item is covered by a claim or
@@ -61,7 +62,8 @@ is the requirement, and the skill shows where someone wrote it down.
   right kind and tagged in the form it requires, no paragraph is untraced,
   every document is written or declared not applicable, every model element is
   tagged and every schema location names its table or column, no diagram is drawn
-  by hand, and the generated files are current
+  by hand, and the generated files match their recorded content hashes and the
+  current inputs and generator
 
 ## Output
 
@@ -79,6 +81,7 @@ is the requirement, and the skill shows where someone wrote it down.
   diagrams/*.svg          context, ER, screen transition and state diagrams (generated)
   evidence.md             every claim with its sources and quotes (generated)
   ledger.json             the record everything is checked against
+  generated-manifest.json content hashes, input digests and generator digest (generated)
   evidence/               harvested commits, pull requests and issues
 ```
 
@@ -126,7 +129,7 @@ skills/reverse-document/
   SKILL.md                 phases, run contract, decisions
   reference/
     evidence.md            where intent survives, grades, quoting, harvesting, the surface
-    documents.md           the eleven documents, diagrams, altitude, how to write a section
+    documents.md           the sixteen documents, diagrams, altitude, how to write a section
     model-schema.md        screens, tables, state machines and actors as data
     brand.md               wearing the product's brand without changing what the colours of evidence mean
     reconcile.md           intent against implementation, accidental behaviour, gaps
@@ -152,28 +155,55 @@ tests/                     offline regression tests
 
 ## Limits
 
-- The gate proves that every sentence is traced to a real, quoted location. It
-  cannot prove that the sentence means what the source means, that a grade is
-  honest, or that a document is at the level of intent; that is the cold read
+- The gate checks tags on paragraphs, list items and table rows, and resolves
+  their quoted sources. It cannot prove that each sentence means what its
+  source means, that a grade is honest, or that a document is at the level of
+  intent; that is the cold read. Requester and external sources need an
+  attribution note and are not independently fetched by the gate
 - Diagrams use a simple layered layout: readable for tens of boxes, crowded for
   hundreds. Split a large system into features (`feature` mode) to keep them legible
 - The PDF needs Chrome or Chromium on a POSIX host. Page numbers, the running
   title and the classification use CSS page margin boxes (Chrome 131 or later).
   The contents get page numbers from a second print, read from the first
   print's bookmarks
+- Overview claims are split across slides. If a long description or screen
+  table still overflows a fixed slide, `pdf.py --slides` refuses to print and
+  names the slides to split; it does not silently cut their content
 - Screen images are not captured by the skill; they come from the running
   application when one can be started
 - `schema.py` and `apispec.py` use regular expressions and a small YAML reader
   (no anchors or tags); ORMs and definitions they do not read are entered by hand
-- `inventory.py` uses regular expressions for common frameworks. Message
-  consumers, jobs, webhooks, screens and unfamiliar frameworks are added by hand
+- OpenAPI local references are followed; external, missing or cyclic references
+  produce a warning and leave that file for manual entry. Boolean schemas in
+  parameters and request bodies retain their accept-all or reject-all meaning.
+  Response payload schemas and composition such as `allOf` and `oneOf` still
+  need inspection
+- A foreign key with a single-column unique or primary key is one-to-one.
+  Composite uniqueness is kept as a combined constraint. SQL and Prisma
+  composite foreign keys keep their column constraints but need their relations
+  entered by hand; the extractor warns instead of drawing a partial relation
+- `inventory.py` uses regular expressions for common frameworks. Add the routes,
+  screens, consumers, jobs and integrations those patterns miss by hand
 - Pull request and issue evidence comes from GitHub through `gh` only; other
-  trackers are cited as `external` sources with a note
+  trackers are cited as `external` sources with a note. Conversations are snapshots
+  at collection time, not historical reconstructions at the code revision;
+  record unavailable conversation parts from `evidence/meta.json` in the limitations
+- `compare.py` matches model elements by natural keys and reports their changed
+  attributes. A renamed key is an addition and a removal; ambiguous duplicate
+  keys are errors. Source line numbers and image filenames are not specification
+  changes. A missing conflict or question is not assumed to be resolved
 - Quotes are matched after collapsing whitespace, case-sensitively, within the
   cited lines; a quote spanning a reformatted region needs its line range widened
+- Tracked filenames must be valid UTF-8. An unsupported name stops collection
+  before the output is opened, so an existing fragment is preserved
 
 ## Develop
 
 ```sh
 make check    # tests plus skill consistency checks
+REVERSE_DOCUMENT_LIVE_CHROME=1 make check    # also print through a real Chrome/Chromium
 ```
+
+After updating the generator, run `ledger.py render` again before checking old
+outputs. Keep `generated-manifest.json` with the restoration; it detects edits
+to generated Markdown, SVG and HTML as well as stale inputs.

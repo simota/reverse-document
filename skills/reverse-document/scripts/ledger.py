@@ -150,6 +150,10 @@ def structure_problems(data):
                     problems.append(f"{where}.crud must map entity ids to CRUD strings")
             for field in nested.get(key, ()):
                 if field in entry:
+                    # The endpoint model and renderer treat null request and
+                    # response lists as unrecorded, just like omitted lists.
+                    if key == "endpoints" and entry[field] is None:
+                        continue
                     for i, child in enumerate(objects(entry[field], f"{where}.{field}")):
                         fields(child, f"{where}.{field}[{i}]")
     if "remove" in data:

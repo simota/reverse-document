@@ -7,6 +7,7 @@ import unittest
 
 import fixture  # Adds the scripts directory even when this module runs alone.
 import apispec
+import ledger
 import schema
 
 
@@ -142,6 +143,101 @@ class ApiExtraction(unittest.TestCase):
                 self.assertEqual(params["$ref"]["type"], "string")
                 self.assertTrue(params["$ref"]["required"])
                 self.assertEqual(params["other"]["type"], "integer")
+
+    def test_boolean_parameter_schemas_keep_other_operations(self):
+        for value in (False, True):
+            for referenced in (False, True):
+                with self.subTest(value=value, referenced=referenced):
+                    parameter_schema = {"$ref": "#/components/schemas/Alias"} if referenced else value
+                    spec = api_spec()
+                    spec["openapi"] = "3.1.0"
+                    spec["components"] = {"schemas": {"Value": value, "Alias": {"$ref": "#/components/schemas/Value"}}}
+                    spec["paths"]["/foo"] = {"get": {"parameters": [
+                        {"name": "q", "in": "query", "schema": parameter_schema},
+                        {"name": "flag", "in": "query", "schema": {"type": "boolean"}}],
+                        "responses": {"200": {"description": "OK", "content": {
+                            "application/json": {"schema": parameter_schema}}}}}}
+                    endpoints = apispec.extract(Files({"api.json": json.dumps(spec, indent=2)}))
+                    by_path = {endpoint["path"]: endpoint for endpoint in endpoints}
+                    self.assertEqual(set(by_path), {"/health", "/foo"})
+                    params = {p["name"]: p for p in by_path["/foo"]["request"]}
+                    self.assertIn("JSON Schema true" if value else "JSON Schema false", params["q"]["type"])
+                    self.assertIn("any value" if value else "no valid value", params["q"]["type"])
+                    self.assertEqual(params["flag"]["type"], "boolean")
+                    self.assertEqual(by_path["/foo"]["responses"], [{"status": "200", "meaning": "OK"}])
+
+    def test_boolean_body_and_property_schemas_keep_meaning(self):
+        for value in (False, True):
+            for referenced in (False, True):
+                with self.subTest(value=value, referenced=referenced):
+                    value_schema = {"$ref": "#/components/schemas/Value"} if referenced else value
+                    spec = api_spec()
+                    spec["openapi"] = "3.1.0"
+                    spec["components"] = {"schemas": {"Value": value}}
+                    for path, body in (("/body", value_schema), ("/object", {"type": "object",
+                                       "required": ["field"], "properties": {"field": value_schema}})):
+                        spec["paths"][path] = {"post": {"requestBody": {"required": True,
+                            "content": {"application/json": {"schema": body}}}}}
+                    endpoints = {e["path"]: e for e in apispec.extract(Files({"api.json": json.dumps(spec)}))}
+                    self.assertEqual(set(endpoints), {"/health", "/body", "/object"})
+                    for path, name in (("/body", "$"), ("/object", "field")):
+                        row = endpoints[path]["request"][0]
+                        self.assertEqual((row["name"], row["in"], row["required"]), (name, "body", True))
+                        self.assertIn("any value" if value else "no valid value", row["type"])
+
+    def test_boolean_items_preserve_constraints_without_recursing_through_objects(self):
+        spec = api_spec()
+        spec["openapi"] = "3.1.0"
+        spec["components"] = {"schemas": {
+            "NoItems": False, "Recursive": {"type": "array", "items": {"$ref": "#/components/schemas/Recursive"}}}}
+        spec["paths"]["/arrays"] = {"post": {
+            "parameters": [{"name": "values", "in": "query", "schema": {"type": "array", "items": True}},
+                           {"name": "recursive", "in": "query", "schema": {"$ref": "#/components/schemas/Recursive"}}],
+            "requestBody": {"content": {"application/json": {"schema": {
+                "type": "array", "prefixItems": [{"type": "string"}],
+                "items": {"$ref": "#/components/schemas/NoItems"}}}}}}}
+        spec["paths"]["/properties"] = {"post": {"requestBody": {"content": {"application/json": {
+            "schema": {"type": "object", "properties": {"values": {"type": "array", "items": False}}}}}}}}
+        endpoints = {e["path"]: e for e in apispec.extract(Files({"api.json": json.dumps(spec)}))}
+        self.assertEqual(set(endpoints), {"/health", "/arrays", "/properties"})
+        rows = {p["name"]: p for p in endpoints["/arrays"]["request"]}
+        self.assertIn("items: JSON Schema true", rows["values"]["type"])
+        self.assertIn("items: JSON Schema false", rows["$"]["type"])
+        self.assertNotIn("empty array", rows["$"]["type"])
+        self.assertEqual(rows["recursive"]["type"], "array")
+        self.assertIn("items: JSON Schema false", endpoints["/properties"]["request"][0]["type"])
+
+    def test_boolean_support_is_limited_to_schema_objects(self):
+        ref = {"$ref": "#/components/schemas/False"}
+        cases = [{"parameters": [False]}, {"parameters": [ref]}, {"requestBody": False},
+                 {"requestBody": ref}, {"responses": {"200": False}}, {"responses": {"200": ref}},
+                 {"parameters": [{"name": "q", "in": "query", "schema": 1}]},
+                 {"parameters": [{"name": "q", "in": "query", "schema": "false"}]}]
+        for operation in cases:
+            with self.subTest(operation=operation):
+                spec = api_spec(operation)
+                spec["openapi"] = "3.1.0"
+                spec["components"] = {"schemas": {"False": False}}
+                errors = io.StringIO()
+                with contextlib.redirect_stderr(errors):
+                    self.assertEqual(apispec.extract(Files({"api.json": json.dumps(spec)})), [])
+                self.assertIn("could not extract", errors.getvalue())
+
+    def test_boolean_body_root_renders_and_passes_the_gate(self):
+        spec = api_spec({"requestBody": {"required": True, "content": {"application/json": {"schema": False}}}})
+        spec["openapi"] = "3.1.0"
+        endpoint = apispec.extract(Files({"api.json": json.dumps(spec)}))[0]
+        with fixture.tmpdir() as tmp:
+            root, sha = fixture.make_repo(tmp)
+            out = fixture.make_out(tmp, root, sha)
+            data = fixture.with_more(json.loads((out / "ledger.json").read_text(encoding="utf-8")))
+            data["endpoints"][0]["request"] = endpoint["request"]
+            fixture.write(out / "ledger.json", data)
+            with contextlib.redirect_stdout(io.StringIO()):
+                ledger.render(out)
+            self.assertEqual(ledger.check(out)[0], [])
+            rendered = (out / "spec" / "api.md").read_text(encoding="utf-8")
+            self.assertIn("| `$` | body | `JSON Schema false (no valid value)` | required | Entire request body |", rendered)
 
 
 class SchemaExtraction(unittest.TestCase):

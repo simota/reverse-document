@@ -174,8 +174,10 @@ tests/                     offline regression tests
 - `schema.py` and `apispec.py` use regular expressions and a small YAML reader
   (no anchors or tags); ORMs and definitions they do not read are entered by hand
 - OpenAPI local references are followed; external, missing or cyclic references
-  produce a warning and leave that file for manual entry. Schema composition
-  such as `allOf` and `oneOf` still needs inspection
+  produce a warning and leave that file for manual entry. Boolean schemas in
+  parameters and request bodies retain their accept-all or reject-all meaning.
+  Response payload schemas and composition such as `allOf` and `oneOf` still
+  need inspection
 - A foreign key with a single-column unique or primary key is one-to-one.
   Composite uniqueness is kept as a combined constraint. SQL and Prisma
   composite foreign keys keep their column constraints but need their relations

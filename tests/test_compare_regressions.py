@@ -353,6 +353,8 @@ class ValidNullRestorations(unittest.TestCase):
                 (("entities", 0, "columns", 0), "tags"),
                 (("features", 0), "crud"),
                 (("features", 0), "sequences"),
+                (("endpoints", 0), "request"),
+                (("endpoints", 0), "responses"),
                 (("events", 0), "payload"),
                 (("actors", 0), "direction"),
             )

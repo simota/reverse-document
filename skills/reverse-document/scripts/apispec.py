@@ -228,7 +228,7 @@ def json_lines(text, data):
     return lines
 
 
-def resolve(spec, ref):
+def resolve(spec, ref, allow_boolean=False):
     """Resolve a local Reference Object chain without following recursive schemas."""
     seen = set()
     while True:
@@ -249,6 +249,8 @@ def resolve(spec, ref):
                 node_ = node_[int(part)]
             else:
                 raise ValueError(f"unresolved reference: {ref}")
+        if allow_boolean and isinstance(node_, bool):
+            return node_
         if not isinstance(node_, dict):
             raise ValueError(f"reference does not name an object: {ref}")
         if "$ref" not in node_:
@@ -270,6 +272,28 @@ def object_value(spec, value, label):
     if "$ref" in value:
         return resolve(spec, value["$ref"])
     return value
+
+
+def schema_value(spec, value, label):
+    """Schema Objects alone may be booleans (JSON Schema 2020-12 section 4.3.2)."""
+    if isinstance(value, bool):
+        return value
+    value = mapping_value(value, label)
+    if "$ref" in value:
+        return resolve(spec, value["$ref"], allow_boolean=True)
+    return value
+
+
+def schema_type(spec, value, label):
+    if isinstance(value, bool):
+        return "JSON Schema true (any value)" if value else "JSON Schema false (no valid value)"
+    result = value.get("type")
+    if "items" in value:
+        items = schema_value(spec, value["items"], f"{label} items")
+        if isinstance(items, bool):
+            return f"{result or 'unspecified type'}; items: {schema_type(spec, items, label)}"
+    # Do not descend into object-valued items: a recursive schema may refer to itself.
+    return result
 
 
 def array_value(value, label):
@@ -318,19 +342,27 @@ def openapi(path, text, spec, lines):
                     raise ValueError("a parameter needs a name and a location")
                 parameters[(prm["in"], prm["name"])] = prm
             for prm in parameters.values():
-                schema = object_value(spec, prm.get("schema"), "parameter schema")
+                schema = schema_value(spec, prm.get("schema"), "parameter schema")
                 request.append({"name": prm["name"], "in": prm.get("in", "query"),
-                                "type": schema.get("type") or prm.get("type"), "required": bool(prm.get("required")),
+                                "type": schema_type(spec, schema, "parameter schema") or prm.get("type"),
+                                "required": bool(prm.get("required")),
                                 "description": prm.get("description")})
             request_body = object_value(spec, op.get("requestBody"), "request body")
             content = mapping_value(request_body.get("content"), "request body content")
             media = mapping_value(content.get("application/json"), "JSON media type")
-            body = object_value(spec, media.get("schema"), "request body schema")
-            needed = set(array_value(body.get("required"), "required properties"))
-            for name, prop in mapping_value(body.get("properties"), "body properties").items():
-                prop = object_value(spec, prop, "property schema")
-                request.append({"name": name, "in": "body", "type": prop.get("type"), "required": name in needed,
-                                "description": prop.get("description")})
+            body = schema_value(spec, media.get("schema"), "request body schema")
+            body_object = body if isinstance(body, dict) else {}
+            body_items = (schema_value(spec, body_object["items"], "request body items")
+                          if "items" in body_object else None)
+            if isinstance(body, bool) or isinstance(body_items, bool):
+                request.append({"name": "$", "in": "body", "type": schema_type(spec, body, "request body schema"),
+                                "required": bool(request_body.get("required")), "description": "Entire request body"})
+            needed = set(array_value(body_object.get("required"), "required properties"))
+            for name, prop in mapping_value(body_object.get("properties"), "body properties").items():
+                prop = schema_value(spec, prop, "property schema")
+                request.append({"name": name, "in": "body", "type": schema_type(spec, prop, "property schema"),
+                                "required": name in needed,
+                                "description": prop.get("description") if isinstance(prop, dict) else None})
             responses = [{"status": str(code), "meaning": object_value(spec, r, "response").get("description")}
                          for code, r in mapping_value(op.get("responses"), "responses").items()
                          if not str(code).startswith("x-")]

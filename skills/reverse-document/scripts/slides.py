@@ -9,9 +9,10 @@ short label (to confirm, differs from intent, not recorded) instead of a tag id.
 Text is escaped; the page runs no script and loads nothing from the network.
 """
 import html
+import re
 
 from model import status
-from report import CSS as BASE_CSS, brand_css, brand_name, logo_html
+from report import CSS as BASE_CSS, brand_css, brand_name, logo_html, share
 
 PER_SCREEN = 10
 PER_FEATURE_SLIDE = 9
@@ -66,7 +67,11 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .qa{display:grid;gap:calc(var(--u)*12)}
 .qa div{border:1px solid #e3e6eb;border-radius:calc(var(--u)*10);padding:calc(var(--u)*12) calc(var(--u)*18)}
 .qa b{display:block;font-size:calc(var(--u)*17)}.qa span{font-size:calc(var(--u)*14);color:#5f6775}
-.qa .conflict{border-left:calc(var(--u)*5) solid #b42318}.qa .gap{border-left:calc(var(--u)*5) dotted #6b7280}
+.qa .conflict{border-left:calc(var(--u)*5) solid #b42318}.qa .gap{border-left:calc(var(--u)*5) dotted #6b7280}.qa .unrecorded{border-left:calc(var(--u)*5) dashed #a15c00}
+.verdict-strip{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*6) calc(var(--u)*20);align-items:center;margin:0 0 calc(var(--u)*18)}
+.verdict-strip b{grid-row:span 2;font-size:calc(var(--u)*44);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.verdict-strip .bar{height:calc(var(--u)*14)}.verdict-strip span{font-size:calc(var(--u)*15);color:#3d4451}
+.more-note{font-size:calc(var(--u)*14);color:#5f6775;margin:calc(var(--u)*10) 0 0}
 @media print{body.deck{background:#fff;padding:0}.slide{width:100vw;margin:0;box-shadow:none;border-radius:0;break-after:page}}"""
 
 
@@ -84,7 +89,10 @@ def chip(cls, t):
     return ""
 
 
-def deck(data, svgs, images, t, titles, stamp, issued, pal=None, logo=None):
+def deck(data, svgs, images, t, titles, stamp, issued, pal=None, logo=None, order=()):
+    """order: the documents in reading order, so points to confirm follow the report."""
+    # the deck shows no ids and has no evidence section: a box in a diagram drops its link and its tag tooltip
+    svgs = {name: re.sub(r'<a href="#[\w-]+"><title>[^<]*</title>|</a>', "", svg) for name, svg in svgs.items()}
     meta = data["meta"]
     doc = meta.get("document") or {}
     claims = {c["id"]: c for c in data["claims"]}
@@ -162,12 +170,26 @@ def deck(data, svgs, images, t, titles, stamp, issued, pal=None, logo=None):
 
     points = ([("conflict", d["summary"], t["readings"].get(d.get("reading"), "")) for d in data["conflicts"]]
               + [("gap", g["question"], g.get("ask") and f'{t["ask"]}: {g["ask"]}') for g in data["gaps"]])
-    for n, group in enumerate(chunks(points, PER_POINT_SLIDE)):
+    order = {name: i for i, name in enumerate(order)}
+    unsure = sorted((c for c in data["claims"] if c.get("grade") in ("implemented", "inferred")),
+                    key=lambda c: order.get(c.get("doc"), len(order)))
+    shown = unsure[:PER_POINT_SLIDE * 2]
+    points += [("unrecorded", c["statement"], titles.get(c.get("doc"), c.get("doc"))) for c in shown]
+    backed, total, pct = share(claims)
+    strip = (f'<div class="verdict-strip"><b>{pct}%</b><div class="bar" role="img" aria-label="{pct}%">'
+             + "".join(f'<i class="g-{g}" style="flex:{k}"></i>' for g in ("stated", "pinned", "implemented", "inferred")
+                       for k in [sum(1 for c in claims.values() if c.get("grade") == g)] if k)
+             + f'</div><span>{esc(t["deck_share"].format(pct=pct))}</span></div>') if total else ""
+    more = (f'<p class="more-note">{esc(t["deck_more"].format(n=len(unsure) - len(shown)))}</p>'
+            if len(unsure) > len(shown) else "")
+    groups = chunks(points, PER_POINT_SLIDE)
+    for n, group in enumerate(groups):
         if not group:
             break
-        slide('<div class="qa">' + "".join(
+        slide((strip if not n else "") + '<div class="qa">' + "".join(
             f'<div class="{cls}"><b>{esc(text)}</b><span>{esc(t["chip_" + cls])}{" · " + esc(note) if note else ""}</span></div>'
-            for cls, text, note in group) + "</div>", t["open_slide"] + (f" ({t['continued']})" if n else ""))
+            for cls, text, note in group) + "</div>" + (more if n == len(groups) - 1 else ""),
+            t["open_slide"] + (f" ({t['continued']})" if n else ""))
 
     slide(f'<p class="lead">{esc(t["closing_text"])}</p><p class="legend-note">{esc(t["chip_legend"])}</p>',
           t["closing"], meta["scope"])

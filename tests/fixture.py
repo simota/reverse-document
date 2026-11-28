@@ -194,3 +194,20 @@ def with_more(data):
     data["jobs"] = [{"id": "J-001", "name": "purgeOld", "schedule": "0 3 * * *", "purpose": "Purge old orders",
                      "ref": "src/jobs.js:1", "tags": ["G-001"], "covers": []}]
     return data
+
+
+def with_many(data, out, n=36):
+    """with_more plus n synthetic statements read only from the code, to see long lists page and fold.
+
+    Synthetic test data: the statements are numbered placeholders, not a restoration of anything."""
+    data = with_more(data)
+    lines = []
+    for i in range(1, n + 1):
+        cid = f"C-{100 + i:03d}"
+        data["claims"].append({"id": cid, "doc": "rules", "grade": "implemented", "sources": ["S-003"],
+                               "statement": f"Synthetic statement {i} read only from the code (test data)."})
+        lines.append(f"- Synthetic statement {i} read only from the code (test data) [{cid}?]")
+    rules = out / "spec" / "rules.md"
+    rules.write_text(rules.read_text(encoding="utf-8") + "\n## Synthetic statements\n\n" + "\n".join(lines) + "\n",
+                     encoding="utf-8")
+    return data

@@ -40,7 +40,7 @@ header .inner{max-width:1320px;margin:0 auto;padding:36px 40px 28px}
 header .logo{display:block;max-height:36px;max-width:220px;margin:0 0 14px}header .wordmark{font-weight:800;font-size:18px;color:var(--brand)}
 header .kicker{margin:0 0 6px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em}
 header h1{margin:0;font-size:30px;line-height:1.35;letter-spacing:.01em}
-header .meta{margin:10px 0 0;color:var(--muted);font-size:13px}header .meta code{font-size:12px}
+header .meta{margin:10px 0 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}header .meta code{font-size:12px}
 .counts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .stat{display:flex;align-items:baseline;gap:8px;padding:10px 16px 10px 14px;border:1px solid var(--line);border-radius:10px;
 background:var(--panel);border-left:4px solid var(--c,var(--line-2));font-size:13px;color:var(--ink-2);min-width:120px}
@@ -48,7 +48,7 @@ background:var(--panel);border-left:4px solid var(--c,var(--line-2));font-size:1
 .stat.stated{--c:var(--stated)}.stat.unrecorded{--c:var(--unrecorded)}.stat.conflict{--c:var(--conflict)}.stat.gap{--c:var(--gap)}
 .layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:8px;max-width:1320px;margin:0 auto;padding:0 24px}
 nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 8px 28px 16px;font-size:13.5px}
-nav p{margin:0 0 8px 10px;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.08em}
+nav p{margin:0 0 8px 10px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em}
 nav a{display:block;color:var(--ink-2);text-decoration:none;padding:5px 10px;border-radius:6px;line-height:1.5}
 nav a:hover{background:var(--panel);color:var(--accent)}
 main{padding:20px 16px 80px;min-width:0}
@@ -58,7 +58,7 @@ section.doc>h2{font-size:23px;line-height:1.4;margin:24px 0 18px;padding-bottom:
 h3{font-size:18px;line-height:1.5;margin:34px 0 10px;padding-left:12px;border-left:3px solid var(--accent)}
 h4{font-size:15.5px;margin:24px 0 8px;color:var(--ink-2)}
 p,li{max-width:46em}p{margin:10px 0}ul,ol{padding-left:22px}li{margin:3px 0}
-code{font-family:var(--mono);font-size:.86em;background:var(--code);border-radius:4px;padding:.1em .4em}
+code{font-family:var(--mono);font-size:max(.86em,12px);background:var(--code);border-radius:4px;padding:.1em .4em}
 pre{font-family:var(--mono);background:var(--code);padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px}pre code{padding:0;background:none}
 .table{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;font-size:13.5px;line-height:1.65;min-width:100%}
@@ -71,7 +71,7 @@ figure svg{display:block;max-width:100%;height:auto;margin:0 auto}
 figure.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 1px 4px rgba(16,24,40,.12)}
 figcaption{color:#5f6775;font-size:12px;margin-top:8px;text-align:center}
 a{color:var(--accent);text-underline-offset:2px}
-.tag{display:inline-block;font:700 10.5px/1.6 var(--mono);letter-spacing:0;text-decoration:none;white-space:nowrap;
+.tag{display:inline-block;font:700 12px/1.5 var(--mono);letter-spacing:0;text-decoration:none;white-space:nowrap;
 border:1px solid transparent;border-radius:999px;padding:0 7px;margin:0 2px;vertical-align:1px}
 .tag.stated{color:var(--stated);background:var(--stated-bg)}
 .tag.unrecorded{color:var(--unrecorded);background:var(--unrecorded-bg);border-color:currentColor;border-style:dashed}
@@ -87,6 +87,52 @@ blockquote{margin:12px 0;padding:8px 16px;border-left:3px solid var(--line-2);co
 nav{position:static;max-height:none;border-bottom:1px solid var(--line);padding:16px}
 main{padding:16px 16px 48px}header .inner{padding:24px 16px 20px}header h1{font-size:24px}
 section.doc{padding:4px 18px 20px;border-radius:12px}.stat{min-width:0;flex:1 1 40%}}
+header .verdict{display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:16px 28px;align-items:center;margin-top:22px;
+padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--zebra)}
+.verdict .score{display:flex;flex-direction:column;line-height:1.25;min-width:9em}
+.verdict .score span{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ink-2);max-width:15em}
+.verdict .score b{font-size:42px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.verdict .score small{font-size:12px;color:var(--muted)}
+.verdict .dist{display:grid;gap:10px;min-width:0}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--gap-bg);gap:2px}
+.bar i,.mini i{display:block;min-width:3px}
+.g-stated{background:var(--stated)}.g-pinned{background:var(--stated);opacity:.55}
+.g-implemented{background:var(--unrecorded)}
+.g-inferred{background:repeating-linear-gradient(135deg,var(--unrecorded) 0 3px,var(--unrecorded-bg) 3px 6px)}
+.keys{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--ink-2);max-width:none}
+.keys li{margin:0;display:flex;align-items:center;gap:6px;white-space:nowrap}.keys i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.keys b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.keys .k-conflict i{background:var(--conflict-bg);border:2px solid var(--conflict)}.keys .k-gap i{background:var(--gap-bg);border:2px dotted var(--gap)}
+.first{border-left:4px solid var(--c);padding:2px 0 2px 14px;min-width:0}
+.first.conflict{--c:var(--conflict)}.first.gap{--c:var(--gap)}.first.unrecorded{--c:var(--unrecorded)}
+.first p{margin:0;max-width:none}.first .lbl{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ink-2)}
+.first .lbl a{font-weight:400;margin-left:8px;white-space:nowrap}
+.first .what{font-weight:600;line-height:1.55;margin:4px 0 2px}.first .note{font-size:12.5px;color:var(--muted)}
+.lead{color:var(--muted);font-size:13.5px;margin-top:-4px}
+.todo{padding:0;margin:12px 0;max-width:none;display:grid;gap:6px;list-style:none}
+.todo>li{max-width:none;margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:2px 16px;padding:7px 14px;align-items:baseline;
+border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;background:var(--panel)}
+.todo>li.conflict{--c:var(--conflict)}.todo>li.gap{--c:var(--gap)}.todo>li.unrecorded{--c:var(--unrecorded)}
+.todo .kind{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--c);white-space:nowrap}
+.todo .what{font-weight:600;color:var(--ink)}
+.todo .where{font-size:12.5px;color:var(--muted);line-height:1.5;max-width:17em}.todo .why{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}.todo .where a{color:var(--ink-2);white-space:nowrap}
+details.more summary{cursor:pointer;color:var(--accent);font-size:13.5px;padding:4px 0}
+nav a.docl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}
+nav .mini{grid-column:1/-1;display:flex;height:4px;border-radius:999px;overflow:hidden;gap:1px;margin:3px 0 2px;background:var(--line)}
+nav .open{grid-column:2;grid-row:1;font:700 12px/1.6 var(--mono);color:var(--conflict);background:var(--conflict-bg);border-radius:999px;padding:0 7px}
+nav .open.g{color:var(--gap);background:var(--gap-bg)}
+.entry .cited{color:var(--muted)}
+@media screen and (max-width:1100px){header .verdict{grid-template-columns:auto minmax(0,1fr)}.first{grid-column:1/-1}
+.todo>li{grid-template-columns:5.5em minmax(0,1fr)}.todo .where{grid-column:2;max-width:none}}
+@media screen and (max-width:860px){header .inner{padding:18px 16px 16px}header .kicker{margin-bottom:2px}
+header .meta{margin-top:4px;font-size:12px}header .meta code{font-size:12px}
+header .verdict{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px;padding:12px 14px}
+.verdict .score{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 10px}.verdict .score span{order:3;max-width:none;flex-basis:100%}
+.verdict .score b{font-size:30px;margin:0}.first{padding-left:12px}
+nav{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:8px 12px;position:sticky;top:0;z-index:2;background:var(--bg)}
+nav p{display:none}nav a,nav a.docl{display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+nav .mini{display:none}.todo>li{grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:8px 12px}.todo .where{grid-column:2}}
+@media screen and (max-width:480px){.todo>li{grid-template-columns:minmax(0,1fr)}.todo .where{grid-column:auto}}
 @media print{nav{display:none}.layout{display:block}section.doc{break-inside:auto;border:none;box-shadow:none}}"""
 
 PRINT_CSS = """@page{size:A4 landscape;margin:20mm 16mm 15mm;
@@ -139,6 +185,15 @@ border-top:.6pt solid #5f6775;border-left:.6pt solid #5f6775}
 .print figure.shot img{max-height:190mm;width:auto}
 .print td code{white-space:nowrap}.print td:last-child code{white-space:normal}
 .print .legend{font-size:9pt;gap:1.5mm}
+.print .share{font-weight:700;margin:3mm 0 0}
+.print table.settle{table-layout:fixed;line-height:1.35}
+.print table.settle th,.print table.settle td{padding:1.1mm 2mm}
+.print table.settle td:nth-child(1){text-align:right;font-variant-numeric:tabular-nums}
+.print table.settle td:nth-child(2),.print table.settle td:nth-child(3){white-space:nowrap}
+.print table.settle td:nth-child(4){font-weight:600}.print table.settle .why{display:block;font-weight:400;color:#3d4451}
+.print table.settle td:nth-child(5){color:#16191f}.print table.settle .who{font-weight:600}
+.print table.settle .who.none{font-weight:400;color:#5f6775}.print table.settle .basis{color:#3d4451;font-size:7.6pt}
+.print .settle-note{font-size:8.5pt;color:#3d4451;margin:1mm 0 2mm}.print table.settle td.reply{height:7mm;background:#fff}
 .print .entry{padding:2.5mm 4mm;border-radius:0;border-color:#9aa2ae;margin:2.5mm 0}"""
 WIDE = 1140  # wider than this, a diagram's 12px text prints below 8pt on the A4 landscape page (1017px wide)
 
@@ -342,16 +397,28 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
         return (f"<li><code>{esc(sid)}</code> {esc(s.get('kind'))} <code>{esc(s.get('ref'))}</code> "
                 f"<span class=\"quote\">“{esc(' '.join(str(s.get('quote', '')).split()))}”</span></li>")
 
-    def stat(cls, label, n):
-        return f'<span class="stat {cls}"><b>{n}</b>{esc(label)}</span>'
+    cited = {}
+    for name, markdown in docs:
+        for m in TAG.finditer(markdown):
+            where = cited.setdefault(f"{m[1]}-{m[2]}", [])
+            if name not in where:
+                where.append(name)
+
+    def where_links(tid):
+        return ", ".join(f'<a href="#doc-{n}">{esc(titles.get(n, n))}</a>' for n in cited.get(tid, []))
+
+    def segments(mine):
+        return "".join(f'<i class="g-{g}" style="flex:{n}" title="{esc(t["grade"][g])} {n}"></i>'
+                       for g in grade_order for n in [sum(1 for c in mine if c.get("grade") == g)] if n)
 
     tally = [("unrecorded" if g in UNRECORDED else "stated", t["grade"][g],
               sum(1 for c in claims.values() if c.get("grade") == g)) for g in grade_order]
     tally += [("conflict", t["conflicts"], len(conflicts)), ("gap", t["gaps"], len(gaps))]
-    counts = [stat(*row) for row in tally]
+    todo = pending(claims, conflicts, gaps, docs)
     nav = [f'<a href="#summary">{esc(t["title"])}</a>']
     sections = []
     summary = [f'<section class="doc" id="summary"><h2>{esc(t["title"])}</h2>']
+    summary.append(review(todo, ctx, t, titles, where_links))
     if "context.svg" in svgs and not any("diagrams/context.svg" in markdown for _, markdown in docs):
         summary.append(f'<figure>{svgs["context.svg"]}<figcaption>{esc(t["context"])}</figcaption></figure>')
     summary.append(f"<h3>{esc(t['legend'])}</h3>{legend(t)}")
@@ -365,21 +432,30 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
         nav.append(f'<a href="#delta">{esc(t["delta"])}</a>')
         sections.append(f'<section class="doc" id="delta">{to_html(chr(10).join(delta), ctx, shift=0)}</section>')
     for name, markdown in docs:
-        nav.append(f'<a href="#doc-{name}">{esc(titles.get(name, name))}</a>')
+        mine = [c for c in claims.values() if c.get("doc") == name]
+        n_conflict = sum(1 for d in conflicts if name in cited.get(d, []))
+        n_gap = sum(1 for g in gaps if name in cited.get(g, []))
+        badge = (f'<span class="open" title="{esc(t["conflicts"])}">{n_conflict}</span>' if n_conflict else
+                 f'<span class="open g" title="{esc(t["gaps"])}">{n_gap}</span>' if n_gap else "")
+        bar = f'<span class="mini" aria-hidden="true">{segments(mine)}</span>' if mine else ""
+        nav.append(f'<a class="docl" href="#doc-{name}"><span>{esc(titles.get(name, name))}</span>{badge}{bar}</a>')
         body = re.sub(r"^#\s+.*\n", "", markdown, count=1)
         sections.append(f'<section class="doc" id="doc-{name}"><h2>{esc(titles.get(name, name))}</h2>'
                         f"{to_html(body, ctx)}</section>")
+
+    def cited_li(tid):
+        return f'<li class="cited">{esc(t["cited_in"])}: {where_links(tid)}</li>' if cited.get(tid) else ""
 
     oq = [f'<section class="doc" id="open-questions"><h2>{esc(t["questions"])}</h2><h3>{esc(t["conflicts"])}</h3>']
     oq += [f'<div class="entry" id="{esc(d["id"])}"><div class="head">{ctx.badge(d["id"])} '
            f'{esc(d["summary"])}</div><ul><li>{esc(t["reading"])}: {esc(t["readings"].get(d["reading"], d["reading"]))}</li>'
            + "".join(cite(s).replace("<li>", f"<li>{esc(t['intent'])}: ", 1) for s in d.get("intent", []))
            + "".join(cite(s).replace("<li>", f"<li>{esc(t['actual'])}: ", 1) for s in d.get("actual", []))
-           + "</ul></div>" for d in conflicts.values()] or [f"<p>{esc(t['none'])}</p>"]
+           + cited_li(d["id"]) + "</ul></div>" for d in conflicts.values()] or [f"<p>{esc(t['none'])}</p>"]
     oq.append(f"<h3>{esc(t['gaps'])}</h3>")
     oq += [f'<div class="entry" id="{esc(g["id"])}"><div class="head">{ctx.badge(g["id"])} '
            f'{esc(g["question"])}</div><ul><li>{esc(t["why"])}: {esc(g["why"])}</li>'
-           + (f"<li>{esc(t['ask'])}: {esc(g['ask'])}</li>" if g.get("ask") else "") + "</ul></div>"
+           + (f"<li>{esc(t['ask'])}: {esc(g['ask'])}</li>" if g.get("ask") else "") + cited_li(g["id"]) + "</ul></div>"
            for g in gaps.values()] or [f"<p>{esc(t['none'])}</p>"]
     oq.append("</section>")
     nav.append(f'<a href="#open-questions">{esc(t["questions"])}</a>')
@@ -397,21 +473,130 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
                       f'</div><p>{esc(c.get("statement", ""))}</p><ul>'
                       + "".join(cite(s) for s in c.get("sources", []))
                       + (f"<li>{esc(t['reasoning'])}: {esc(c['reasoning'])}</li>" if c.get("reasoning") else "")
-                      + "</ul></div>")
+                      + cited_li(c["id"]) + "</ul></div>")
     ev.append("</section>")
     nav.append(f'<a href="#evidence">{esc(t["evidence"])}</a>')
     sections.append("".join(ev))
 
     if edition == "print":
-        return print_page(meta, sections[1:], tally, t, titles, stamp, issued, pal, logo)
+        return print_page(meta, sections[1:], tally, t, titles, stamp, issued, pal, logo,
+                          settle=settle_table(todo, claims, ctx, t, titles, cited, sources))
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<title>{esc(meta['scope'])} {esc(t['title'])}</title>\n{stamp}\n<style>{CSS}{brand_css(pal)}</style>\n</head>\n<body>\n"
             f"<header><div class=\"inner\">{logo_html(logo, brand_name(meta))}<p class=\"kicker\">{esc(t['title'])}</p><h1>{esc(meta['scope'])}</h1>"
-            f"<p class=\"meta\">{esc(t['revision'])} <code>{esc(meta['revision'])}</code></p>"
-            f"<div class=\"counts\">{''.join(counts)}</div></div></header>\n"
+            f"<p class=\"meta\">{esc(t['revision'])} <code>{esc(meta['revision'][:20])}<wbr>{esc(meta['revision'][20:])}</code></p>"
+            f"{verdict(claims, conflicts, gaps, todo, ctx, t, grade_order, segments)}</div></header>\n"
             f'<div class="layout"><nav aria-label="{esc(t["contents"])}"><p>{esc(t["contents"])}</p>{"".join(nav)}</nav>\n<main>\n'
             + "\n".join(sections) + "\n</main></div>\n</body>\n</html>\n")
+
+
+def pending(claims, conflicts, gaps, docs):
+    """What to settle, most pressing first: conflicts, then gaps, then statements read only from the code."""
+    order = {name: i for i, (name, _) in enumerate(docs)}
+    unsure = sorted((c for c in claims.values() if c.get("grade") in UNRECORDED),
+                    key=lambda c: order.get(c.get("doc"), len(order)))
+    return ([("conflict", d) for d in conflicts.values()] + [("gap", g) for g in gaps.values()]
+            + [("unrecorded", c) for c in unsure])
+
+
+def point_text(kind, entry):
+    return entry["summary"] if kind == "conflict" else entry["question"] if kind == "gap" else entry.get("statement", "")
+
+
+def point_note(kind, entry, t, titles):
+    """Who or what settles the point: the reading of a conflict, who can answer a gap, the grade of a statement."""
+    if kind == "conflict":
+        return f'{t["reading"]}: {t["readings"].get(entry["reading"], entry["reading"])}'
+    if kind == "gap":
+        return f'{t["ask"]}: {entry["ask"]}' if entry.get("ask") else ""
+    return t["grade"].get(entry.get("grade"), entry.get("grade"))
+
+
+def share(claims):
+    backed = sum(1 for c in claims.values() if c.get("grade") not in UNRECORDED)
+    return backed, len(claims), round(100 * backed / len(claims)) if claims else 0
+
+
+def verdict(claims, conflicts, gaps, todo, ctx, t, grade_order, segments):
+    """The header of the screen edition: how far the specification can be trusted, and the first point to settle."""
+    backed, total, pct = share(claims)
+    keys = "".join(f'<li><i class="g-{g}"></i>{esc(t["grade"][g])} <b>{n}</b></li>'
+                   for g in grade_order for n in [sum(1 for c in claims.values() if c.get("grade") == g)])
+    keys += (f'<li class="k-conflict"><i></i>{esc(t["conflicts"])} <b>{len(conflicts)}</b></li>'
+             f'<li class="k-gap"><i></i>{esc(t["gaps"])} <b>{len(gaps)}</b></li>')
+    out = (f'<div class="verdict"><div class="score"><span>{esc(t["backed"])}</span><b>{pct}%</b>'
+           f'<small>{backed} / {total} {esc(t["statements"])}</small></div>'
+           f'<div class="dist"><div class="bar" role="img" aria-label="{esc(t["backed"])} {pct}%">'
+           f'{segments(list(claims.values()))}</div><ul class="keys">{keys}</ul></div>')
+    if todo:
+        kind, entry = todo[0]
+        note = point_note(kind, entry, t, {})
+        out += (f'<div class="first {kind}"><p class="lbl">{esc(t["first_point"])} <a href="#review">'
+                f'{esc(t["all_points"].format(n=len(todo)))}</a></p>'
+                f'<p class="what">{ctx.badge(entry["id"], kind == "unrecorded")} {esc(point_text(kind, entry))}</p>'
+                + (f'<p class="note">{esc(note)}</p>' if note else "")
+                + (f'<p class="note">{esc(t["why"])}: {esc(entry["why"])}</p>' if kind == "gap" and entry.get("why") else "")
+                + "</div>")
+    return out + "</div>"
+
+
+SHOWN = 12
+
+
+def review(todo, ctx, t, titles, where_links):
+    """The list of points to settle on the screen edition; the first SHOWN are open, the rest fold away."""
+    if not todo:
+        return ""
+
+    def item(kind, entry):
+        where = where_links(entry["id"]) if kind != "unrecorded" else (
+            f'<a href="#doc-{esc(entry.get("doc"))}">{esc(titles.get(entry.get("doc"), entry.get("doc")))}</a>')
+        note = " · ".join(x for x in (esc(point_note(kind, entry, t, titles)), where) if x)
+        why = f'<span class="why">{esc(t["why"])}: {esc(entry["why"])}</span>' if kind == "gap" and entry.get("why") else ""
+        return (f'<li class="{kind}"><span class="kind">{esc(t["chip_" + kind])}</span><span class="what">'
+                f'{ctx.badge(entry["id"], kind == "unrecorded")} {esc(point_text(kind, entry))}{why}</span>'
+                f'<span class="where">{note}</span></li>')
+
+    out = [f'<h3 id="review">{esc(t["review_first"])}</h3><p class="lead">{esc(t["review_lead"])}</p>',
+           '<ol class="todo">' + "".join(item(*p) for p in todo[:SHOWN]) + "</ol>"]
+    if len(todo) > SHOWN:
+        out.append(f'<details class="more"><summary>{esc(t["more_points"].format(n=len(todo) - SHOWN))}</summary>'
+                   f'<ol class="todo" start="{SHOWN + 1}">' + "".join(item(*p) for p in todo[SHOWN:]) + "</ol></details>")
+    return "".join(out)
+
+
+def settle_table(todo, claims, ctx, t, titles, cited, sources):
+    """The client edition's list of points to settle, after the record status in the introduction."""
+    backed, total, pct = share(claims)
+    out = f'<p class="share">{esc(t["share_line"].format(pct=pct, backed=backed, total=total))}</p>'
+    if not todo:
+        return out
+    rows = []
+    for n, (kind, entry) in enumerate(todo, 1):
+        where = [entry.get("doc")] if kind == "unrecorded" else cited.get(entry["id"], [])
+        if kind == "gap":
+            extra = f'{t["why"]}: {entry["why"]}' if entry.get("why") else ""
+        elif kind == "unrecorded":
+            extra = ""  # what to do with a statement read from the code is said once, above the table
+        else:
+            extra = f'{t["reading"]}: {t["readings"].get(entry["reading"], entry["reading"])}'
+        # only the ledger says who can answer: a gap may name someone; for anything else the ledger names nobody
+        who = entry["ask"] if kind == "gap" and entry.get("ask") else t["ask_none"]
+        ids = entry.get("sources") or (entry.get("intent", []) + entry.get("actual", []))
+        refs = ", ".join(f'{sid} {sources.get(sid, {}).get("ref", "")}'.strip() for sid in ids[:2])
+        basis = " · ".join(x for x in (refs, ", ".join(titles.get(w, w) for w in where)) if x)
+        rows.append(f'<tr class="{kind}"><td>{n}</td><td><span class="swatch {kind}"></span>{esc(t["chip_" + kind])}</td>'
+                    f'<td>{ctx.badge(entry["id"], kind == "unrecorded")}</td><td>{esc(point_text(kind, entry))}'
+                    + (f'<span class="why">{esc(extra)}</span>' if extra else "") + "</td>"
+                    f'<td><span class="who{"" if kind == "gap" and entry.get("ask") else " none"}">{esc(who)}</span>'
+                    f' <span class="basis">{esc(basis)}</span></td><td class="reply"></td></tr>')
+    # fixed widths keep the point on one line where it fits; the last column is left blank for the client's answer
+    cols = "".join(f'<col style="width:{w}">' for w in ("8mm", "19mm", "19mm", "auto", "78mm", "42mm"))
+    note = f'<p class="settle-note">{esc(t["settle_note"])}</p>'
+    return (out + f'<h4>{esc(t["settle_table"])}</h4>{note}<div class="table"><table class="settle"><colgroup>{cols}</colgroup><thead><tr>'
+            + "".join(f"<th>{esc(h)}</th>" for h in ("#", t["col_category"], "ID", t["col_point"], t["col_answer"], t["col_reply"]))
+            + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>")
 
 
 def brand_name(meta):
@@ -460,7 +645,7 @@ def number_sections(sections, t):
     return out, toc
 
 
-def print_page(meta, sections, tally, t, titles, stamp, issued, pal=None, logo=None):
+def print_page(meta, sections, tally, t, titles, stamp, issued, pal=None, logo=None, settle=""):
     doc = meta.get("document") or {}
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
             (t["version"], doc.get("version")), (t["issued"], meta.get("issued") or issued),
@@ -498,7 +683,7 @@ def print_page(meta, sections, tally, t, titles, stamp, issued, pal=None, logo=N
              f'<h4>{esc(t["record_status"])}</h4><div class="table"><table class="tally"><thead><tr>'
              f'<th>{esc(t["col_category"])}</th><th>{esc(t["col_count"])}</th></tr></thead><tbody>'
              + "".join(f'<tr><td><span class="swatch {cls}"></span>{esc(name)}</td><td>{n}</td></tr>'
-                       for cls, name, n in tally) + "</tbody></table></div></section>")
+                       for cls, name, n in tally) + "</tbody></table></div>" + settle + "</section>")
     body, lines = number_sections([intro] + sections, t)
     toc = (f'<section class="toc"><h2>{esc(t["contents"])}</h2><ol>'
            + "".join(f'<li class="{lvl}"><a href="#{hid}">{esc(text)}</a></li>' for lvl, hid, text in lines)

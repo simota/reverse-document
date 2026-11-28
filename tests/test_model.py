@@ -71,6 +71,53 @@ class Model(unittest.TestCase):
         self.assertIn('<a class="tag gap" href="#G-001"', page)
         self.assertEqual(page.count("<svg"), 4)
 
+    def page(self):
+        self.assertEqual(self.problems(), [])
+        return (self.out / "report.html").read_text(encoding="utf-8")
+
+    def test_report_header_shows_the_share_backed_by_intent_instead_of_count_cards(self):
+        header = self.page().split("<header>", 1)[1].split("</header>", 1)[0]
+        # oracle: with_model has 5 claims, C-001 stated and C-002..C-005 implemented; one gap, no conflict
+        self.assertIn("<b>20%</b>", header)
+        self.assertIn("1 / 5 statements", header)
+        self.assertIn('<i class="g-stated" style="flex:1"', header)
+        self.assertIn('<i class="g-implemented" style="flex:4"', header)
+        self.assertIn('<li class="k-gap"><i></i>Not recorded anywhere <b>1</b></li>', header)
+        self.assertNotIn('class="stat', header)
+
+    def test_report_header_names_the_first_point_to_settle_and_who_answers_it(self):
+        header = self.page().split("<header>", 1)[1].split("</header>", 1)[0]
+        self.assertIn('<div class="first gap">', header)
+        self.assertIn('<a href="#review">all 5 points</a>', header)
+        self.assertIn('href="#G-001"', header)
+        self.assertIn("Which currency is the limit in?", header)
+        self.assertIn('<p class="note">Who can answer: the product owner</p>', header)
+
+    def test_report_says_why_the_first_gap_matters_in_the_header_and_the_list(self):
+        page = self.page()
+        header = page.split("<header>", 1)[1].split("</header>", 1)[0]
+        self.assertIn('<p class="note">Why it matters: the rule cannot be applied without it</p>', header)
+        self.assertIn('Which currency is the limit in?<span class="why">Why it matters: the rule cannot be applied without it</span>',
+                      page[page.index('id="review"'):])
+
+    def test_report_lists_each_statement_to_confirm_in_reading_order(self):
+        page = self.page()
+        top = page[page.index('id="summary"'):page.index('id="doc-')]
+        self.assertIn('<li class="gap"><span class="kind">not recorded</span>', top)
+        self.assertIn('<a href="#doc-rules">Business rules</a>', top)
+        statements = ["The limit defaults to 500", "The order form places an order.", "An order records its total.",
+                      "POST /orders answers 422"]
+        positions = [top.index(text) for text in statements]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('<span class="kind">to confirm</span><span class="what"><a class="tag unrecorded" href="#C-003"', top)
+        self.assertIn("implemented only · <a href=\"#doc-rules\">Business rules</a>", top)
+        self.assertNotIn("<details", top)
+
+    def test_report_contents_carry_grade_mix_and_open_count_and_entries_link_back(self):
+        page = self.page()
+        self.assertIn('<a class="docl" href="#doc-rules"><span>Business rules</span><span class="open g"', page)
+        self.assertIn('<li class="cited">Cited in: <a href="#doc-rules">Business rules</a>', page)
+
     def test_report_goes_stale_when_a_document_changes(self):
         self.assertEqual(self.problems(), [])
         path = self.out / "spec" / "rules.md"

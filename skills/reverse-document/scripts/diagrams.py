@@ -7,7 +7,9 @@ machine  one state machine
 
 Every box and arrow is drawn in the style of its evidence: solid for stated or
 pinned, dashed amber for implemented only or inferred, red for a conflict with
-intent, dotted grey for something no source records. Text is always escaped and
+intent, dotted grey for something no source records; arrowheads and crow's-feet take
+the colour of their line, and a line's dash means nothing but its evidence (a return
+message has an open arrowhead instead). Text is always escaped and
 the drawings run no script.
 """
 import html
@@ -53,19 +55,32 @@ def width(text, size=14):
     return cells * size * 0.56
 
 
+EVIDENCE = {"stated": "#4b5563", "unrecorded": AMBER, "conflict": RED, "gap": GREY}
+
+
+def _markers(prefix):
+    """Arrowheads and crow's-feet in the colour of each kind of evidence, so an end never reads stronger than its line."""
+    out = []
+    for cls, colour in EVIDENCE.items():
+        out.append(f'<marker id="{prefix}-arrow-{cls}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" '
+                   f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{colour}"/></marker>'
+                   f'<marker id="{prefix}-open-{cls}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" '
+                   f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" '
+                   f'stroke="{colour}" stroke-width="1.6"/></marker>'
+                   f'<marker id="{prefix}-many-{cls}" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" '
+                   f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,7 L14,0 M0,7 L14,7 M0,7 L14,14" '
+                   f'fill="none" stroke="{colour}" stroke-width="1.5"/></marker>'
+                   f'<marker id="{prefix}-one-{cls}" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" '
+                   f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M8,0 L8,14 M0,7 L14,7" '
+                   f'fill="none" stroke="{colour}" stroke-width="1.5"/></marker>')
+    return "".join(out)
+
+
 def _open(w, h, title, prefix, stamp):
     return [f'<svg xmlns="http://www.w3.org/2000/svg" class="rd" width="{w:.0f}" height="{h:.0f}" '
             f'viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="{esc(title)}">',
             f"<title>{esc(title)}</title>", stamp, f"<style>{STYLE}</style>",
-            "<defs>"
-            f'<marker id="{prefix}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" '
-            f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{MUTED}"/></marker>'
-            f'<marker id="{prefix}-many" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" '
-            f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,7 L14,0 M0,7 L14,7 M0,7 L14,14" '
-            f'fill="none" stroke="{MUTED}" stroke-width="1.5"/></marker>'
-            f'<marker id="{prefix}-one" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" '
-            f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M8,0 L8,14 M0,7 L14,7" '
-            f'fill="none" stroke="{MUTED}" stroke-width="1.5"/></marker>'
+            "<defs>" + _markers(prefix) +
             "</defs>", f'<rect class="bg" width="{w:.0f}" height="{h:.0f}"/>']
 
 
@@ -189,7 +204,7 @@ def _graph(title, nodes, edges, t, prefix, stamp, draw_node):
                 top = min(top, extent - 20)
             else:
                 bottom = max(bottom, extent)
-        body.append(f'<g class="edge {e["cls"]}"><path d="{path}" marker-end="url(#{prefix}-arrow)"/></g>')
+        body.append(f'<g class="edge {e["cls"]}"><path d="{path}" marker-end="url(#{prefix}-arrow-{e["cls"]})"/></g>')
         labels.append(_label(lx, ly, e.get("label")))
     shift = -top
     nodes_svg = [draw_node(n, box[n["id"]]) for n in nodes]
@@ -212,14 +227,22 @@ def _two_line_box(n, b, rx=8):
             + "".join(lines) + "</g>")
 
 
+def _linked(svg, tags, cls, t):
+    """A box that leads to its evidence: a link to its first tag, and the tags and their strength on hover."""
+    if not tags:
+        return svg
+    tip = f'{" ".join(tags)} — {t["legend_" + cls]}' if cls in ("stated", "unrecorded", "conflict", "gap") else " ".join(tags)
+    return f'<a href="#{esc(tags[0])}"><title>{esc(tip)}</title>{svg}</a>'
+
+
 def _dot(b):
     x, y, w, h = b
     return f'<circle class="dot" cx="{x + w / 2:.0f}" cy="{y + h / 2:.0f}" r="7"/>'
 
 
-def _box_node(nid, title, sub, cls):
+def _box_node(nid, title, sub, cls, tags=None):
     w = max(width(title) + 40, width(sub or "", 12) + 40, 132)
-    return {"id": nid, "title": title, "sub": sub, "cls": cls, "w": w, "h": 60 if sub else 44}
+    return {"id": nid, "title": title, "sub": sub, "cls": cls, "w": w, "h": 60 if sub else 44, "tags": tags or []}
 
 
 def screens(screens_, transitions, status, t, stamp):
@@ -227,12 +250,12 @@ def screens(screens_, transitions, status, t, stamp):
     if any(tr.get("from") is None for tr in transitions):
         nodes.append({"id": "entry", "w": 16, "h": 16, "dot": True})
     for v in screens_:
-        nodes.append(_box_node(v["id"], v["name"], v.get("route") or v["id"], status(v.get("tags"))))
+        nodes.append(_box_node(v["id"], v["name"], v.get("route") or v["id"], status(v.get("tags")), v.get("tags")))
     for tr in transitions:
         edges.append({"from": tr.get("from") or "entry", "to": tr["to"], "label": tr.get("trigger"),
                       "cls": status(tr.get("tags"))})
     return _graph(t["screen_flow"], nodes, edges, t, "scr", stamp,
-                  lambda n, b: _dot(b) if n.get("dot") else _two_line_box(n, b))
+                  lambda n, b: _dot(b) if n.get("dot") else _linked(_two_line_box(n, b), n["tags"], n["cls"], t))
 
 
 def machine(m, status, t, stamp):
@@ -242,7 +265,8 @@ def machine(m, status, t, stamp):
         nodes.append({"id": start, "w": 16, "h": 16, "dot": True})
     for s in m.get("states", []):
         label = s.get("label") or s["name"]
-        nodes.append(_box_node(s["name"], label, s["name"] if label != s["name"] else None, status(s.get("tags"))))
+        nodes.append(_box_node(s["name"], label, s["name"] if label != s["name"] else None, status(s.get("tags")),
+                               s.get("tags")))
     if any(tr["to"] == "[*]" for tr in trans):
         nodes.append({"id": end, "w": 16, "h": 16, "dot": True})
     for tr in trans:
@@ -250,7 +274,7 @@ def machine(m, status, t, stamp):
                       "to": end if tr["to"] == "[*]" else tr["to"],
                       "label": tr.get("event"), "cls": status(tr.get("tags"))})
     return _graph(f'{t["states"]}: {m["name"]}', nodes, edges, t, f"st{m['id'][2:]}", stamp,
-                  lambda n, b: _dot(b) if n.get("dot") else _two_line_box(n, b, rx=22))
+                  lambda n, b: _dot(b) if n.get("dot") else _linked(_two_line_box(n, b, rx=22), n["tags"], n["cls"], t))
 
 
 ROW_H, HEAD_H = 24, 50
@@ -268,13 +292,14 @@ def er(entities, relations, status, t, stamp):
     body = []
     for n in nodes:
         e, (x, y, bw, bh) = n["e"], box[n["id"]]
-        body.append(f'<g class="{status(e.get("tags"))}"><rect class="box" x="{x:.0f}" y="{y:.0f}" '
+        cls = status(e.get("tags"))
+        body.append(_linked(f'<g class="{cls}"><rect class="box" x="{x:.0f}" y="{y:.0f}" '
                     f'width="{bw:.0f}" height="{bh:.0f}" rx="8"/>'
                     f'<rect class="head" x="{x + .7:.1f}" y="{y + .7:.1f}" width="{bw - 1.4:.1f}" height="{HEAD_H - .7:.1f}" rx="7.3"/>'
                     f'<rect class="head" x="{x + .7:.1f}" y="{y + HEAD_H / 2:.0f}" width="{bw - 1.4:.1f}" height="{HEAD_H / 2:.0f}"/>'
                     f'<line class="sep" x1="{x:.0f}" y1="{y + HEAD_H:.0f}" x2="{x + bw:.0f}" y2="{y + HEAD_H:.0f}"/>'
                     f'<text class="title" x="{x + 14:.0f}" y="{y + 22:.0f}">{esc(e["label"])}</text>'
-                    f'<text class="sub" x="{x + 14:.0f}" y="{y + 40:.0f}">{esc(e["name"])}</text></g>')
+                    f'<text class="sub" x="{x + 14:.0f}" y="{y + 40:.0f}">{esc(e["name"])}</text></g>', e.get("tags"), cls, t))
         for i, c in enumerate(e.get("columns", [])):
             ry = y + HEAD_H + ROW_H * i + 18
             key = c.get("key") or ""
@@ -301,9 +326,10 @@ def er(entities, relations, status, t, stamp):
         p2 = (p3[0] + (bend if d <= 0 else -bend), p3[1])
         near, far = r["kind"].split("-to-")
         mx, my = _bezier_mid(p0, p1, p2, p3)
-        edges.append(f'<g class="edge {status(r.get("tags"))}"><path d="M{p0[0]:.0f},{p0[1]:.0f} C{p1[0]:.0f},{p1[1]:.0f} '
-                     f'{p2[0]:.0f},{p2[1]:.0f} {p3[0]:.0f},{p3[1]:.0f}" marker-start="url(#er-{near})" '
-                     f'marker-end="url(#er-{far})"/></g>' + _label(mx, my - 6, r.get("label")))
+        cls = status(r.get("tags"))
+        edges.append(f'<g class="edge {cls}"><path d="M{p0[0]:.0f},{p0[1]:.0f} C{p1[0]:.0f},{p1[1]:.0f} '
+                     f'{p2[0]:.0f},{p2[1]:.0f} {p3[0]:.0f},{p3[1]:.0f}" marker-start="url(#er-{near}-{cls})" '
+                     f'marker-end="url(#er-{far}-{cls})"/></g>' + _label(mx, my - 6, r.get("label")))
     legend, legend_w = _legend(h + 4, t)
     out = _open(max(w + 60, legend_w), h + 4 + LEGEND_H, t["er"], "er", stamp)
     out += edges + body + [legend, "</svg>"]
@@ -335,14 +361,15 @@ def context(system, actors, status, t, stamp):
             aw, ah = size(a)
             ax = PAD + lw - aw if is_left else rx
             cls = status(a.get("tags"))
-            parts.append(f'<g class="{cls}"><rect class="box" x="{ax:.0f}" y="{y:.0f}" width="{aw:.0f}" height="{ah}" rx="{20 if is_left else 4}"/>'
-                         f'<text class="title" x="{ax + aw / 2:.0f}" y="{y + 25:.0f}" text-anchor="middle">{esc(a["name"])}</text></g>')
+            parts.append(_linked(f'<g class="{cls}"><rect class="box" x="{ax:.0f}" y="{y:.0f}" width="{aw:.0f}" height="{ah}" rx="{20 if is_left else 4}"/>'
+                         f'<text class="title" x="{ax + aw / 2:.0f}" y="{y + 25:.0f}" text-anchor="middle">{esc(a["name"])}</text></g>',
+                         a.get("tags"), cls, t))
             cy = y + ah / 2
             x0, x1 = (ax + aw, sx) if is_left else (sx + sw, ax)
             direction = a.get("direction") or ("in" if is_left else "out")
             arrow_at_end = (direction == "in") == is_left
-            start = "" if direction != "both" and arrow_at_end else f' marker-start="url(#ctx-arrow)"'
-            end = "" if direction != "both" and not arrow_at_end else f' marker-end="url(#ctx-arrow)"'
+            start = "" if direction != "both" and arrow_at_end else f' marker-start="url(#ctx-arrow-{cls})"'
+            end = "" if direction != "both" and not arrow_at_end else f' marker-end="url(#ctx-arrow-{cls})"'
             parts.append(f'<g class="edge {cls}"><path d="M{x0:.0f},{cy:.0f} L{x1:.0f},{cy:.0f}"{start}{end}/></g>'
                          + _label((x0 + x1) / 2, cy - 8, a.get("interaction")))
             y += ah + VGAP
@@ -387,17 +414,18 @@ def sequence(q, status, t, stamp):
         if a is None or b is None:
             continue
         cls = status(s.get("tags"))
-        dash = ' stroke-dasharray="6 4"' if s.get("kind") == "return" else ""
+        # a return is told apart by its open arrowhead; a dashed line would read as "implemented only"
+        head = f'url(#seq{q["id"][2:]}-{"open" if s.get("kind") == "return" else "arrow"}-{cls})'
         label = s.get("message", "")
         if a == b:
             path = f"M{a:.0f},{y - 6:.0f} h46 v18 h-42"
-            parts.append(f'<g class="edge {cls}"><path d="{path}"{dash} marker-end="url(#seq{q["id"][2:]}-arrow)"/></g>'
+            parts.append(f'<g class="edge {cls}"><path d="{path}" marker-end="{head}"/></g>'
                          f'<text class="label" x="{a + 56:.0f}" y="{y + 7:.0f}">{esc(label)}</text>' + _number(a - 14, y - 6, i))
             continue
         end = b - 3 if b > a else b + 3
         start = a + 18 if b > a else a - 18
-        parts.append(f'<g class="edge {cls}"><path d="M{start:.0f},{y:.0f} L{end:.0f},{y:.0f}"{dash} '
-                     f'marker-end="url(#seq{q["id"][2:]}-arrow)"/></g>' + _label((a + b) / 2, y - 8, label) + _number(a, y, i))
+        parts.append(f'<g class="edge {cls}"><path d="M{start:.0f},{y:.0f} L{end:.0f},{y:.0f}" '
+                     f'marker-end="{head}"/></g>' + _label((a + b) / 2, y - 8, label) + _number(a, y, i))
     legend, legend_w = _legend(bottom + 16, t)
     out = _open(max(total_w, legend_w), bottom + 16 + LEGEND_H, f'{t["sequence"]}: {q["name"]}', f"seq{q['id'][2:]}", stamp)
     out += parts + [legend, "</svg>"]

@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -56,6 +57,40 @@ class More(unittest.TestCase):
         found = self.problems()
         self.assertTrue(any(fragment in p for p in found), f"{fragment!r} not in {found}")
 
+    def test_every_box_in_a_diagram_leads_to_its_evidence_in_the_report(self):
+        self.save(self.data())
+        quiet(ledger.render, self.out)
+        page = (self.out / "report.html").read_text(encoding="utf-8")
+        links = re.findall(r'<a href="#([CDG]-\d{3})"><title>([^<]*)</title><g class="(\w+)">', page)
+        # context: Customer; screens: Order form; state: placed, void; er: orders
+        self.assertEqual(sorted(t for t, _, _ in links), ["C-001", "C-001", "C-004", "C-005", "G-001"])
+        for tid, tip, cls in links:
+            self.assertIn(f'id="{tid}"', page)
+        self.assertIn(("C-005", "C-005 — implemented only or inferred", "unrecorded"), links)
+        self.assertIn(("G-001", "G-001 — not recorded", "gap"), links)
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        self.assertNotIn('<a href="#', deck)
+
+    def test_every_arrowhead_and_crow_foot_takes_the_evidence_of_its_line(self):
+        data = self.data()
+        data["entities"].append({"id": "E-002", "name": "customers", "label": "Customer", "ref": "db/schema.sql:1",
+                                 "tags": ["G-001"], "covers": [], "columns": [
+                                     {"name": "id", "type": "INTEGER", "nullable": False, "key": "PK", "ref": "db/schema.sql:1"}]})
+        data["relations"] = [{"id": "K-001", "from": "E-001", "to": "E-002", "kind": "many-to-one", "via": "id",
+                              "label": "placed by", "tags": ["G-001"]}]
+        self.save(data)
+        quiet(ledger.render, self.out)
+        ends = 0
+        for path in sorted((self.out / "diagrams").glob("*.svg")):
+            svg = path.read_text(encoding="utf-8")
+            for cls, body in re.findall(r'<g class="edge (\w+)">(<path [^>]*>)</g>', svg):
+                for marker in re.findall(r'marker-(?:start|end)="url\(#[\w-]+-(\w+)\)"', body):
+                    ends += 1
+                    self.assertEqual(marker, cls, f"{path.name}: {body}")
+            self.assertNotIn('stroke-dasharray="', svg, path.name)
+        # context 1, screens 1, state 2, sequence 2, er 2 (both ends of K-001)
+        self.assertEqual(ends, 8)
+
     def test_everything_renders_and_passes(self):
         self.assertEqual(self.problems(), [])
         features = (self.out / "spec" / "features.md").read_text(encoding="utf-8")
@@ -74,7 +109,9 @@ class More(unittest.TestCase):
         self.assertIn('text-anchor="middle">POST /orders</text>', svg)
         self.assertRegex(svg, r'class="numtext"[^>]*>1</text>')
         self.assertRegex(svg, r'class="numtext"[^>]*>2</text>')
-        self.assertIn('stroke-dasharray="6 4"', svg)
+        # the return step is told apart by an open arrowhead, not by a dash that means "implemented only"
+        self.assertIn('<path d="M222,144 L91,144" marker-end="url(#seq001-open-unrecorded)"/>', svg)
+        self.assertNotIn('stroke-dasharray="', svg)
         page = (self.out / "print.html").read_text(encoding="utf-8")
         self.assertIn("<h2>Revision history</h2>", page)
         self.assertIn("<td>Approver</td>", page)

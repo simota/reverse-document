@@ -61,6 +61,41 @@ class Print(unittest.TestCase):
         numbered = pdf.number_contents(page, [("1.1 Purpose of this document", 4)])
         self.assertIn('1.1 Purpose of this document</a><span class="leader"></span><span class="pg">4</span>', numbered)
 
+    def test_client_edition_introduction_lists_the_points_to_settle(self):
+        page = (self.out / "print.html").read_text(encoding="utf-8")
+        intro = page[page.index('id="intro"'):page.index("</section>", page.index('id="intro"'))]
+        self.assertIn('<p class="share">Statements backed by recorded intent: 20% (1 of 5).</p>', intro)
+        self.assertIn("<h4>1.3.2 Points to settle</h4>", intro)
+        self.assertIn('<tr class="gap"><td>1</td><td><span class="swatch gap"></span>not recorded</td>', intro)
+        self.assertIn('<span class="who">the product owner</span> <span class="basis">Business rules, Database design</span>', intro)
+        self.assertIn('<tr class="unrecorded"><td>2</td><td><span class="swatch unrecorded"></span>to confirm</td>', intro)
+        self.assertEqual(intro[intro.index('class="settle"'):].count("<tr class="), 5)
+
+    def test_points_to_settle_leave_a_blank_answer_for_the_client_and_keep_fixed_widths(self):
+        page = (self.out / "print.html").read_text(encoding="utf-8")
+        table = page[page.index('class="settle"'):]
+        table = table[:table.index("</table>")]
+        self.assertIn('<colgroup><col style="width:8mm"><col style="width:19mm"><col style="width:19mm">'
+                      '<col style="width:auto"><col style="width:78mm"><col style="width:42mm"></colgroup>', table)
+        self.assertIn("<th>Answer (to be filled in)</th>", table)
+        self.assertEqual(table.count('<td class="reply"></td></tr>'), 5)
+        self.assertIn('Which currency is the limit in?<span class="why">Why it matters: the rule cannot be applied without it</span>',
+                      table)
+        self.assertIn(".print table.settle{table-layout:fixed;line-height:1.35}", page)
+
+    def test_each_point_names_who_answers_from_the_ledger_or_says_the_ledger_names_nobody(self):
+        page = (self.out / "print.html").read_text(encoding="utf-8")
+        table = page[page.index('class="settle"'):]
+        table = table[:table.index("</table>")]
+        # oracle: G-001 asks "the product owner"; claims carry no one to ask, so the ledger names nobody for them
+        self.assertIn('<span class="who">the product owner</span>', table)
+        self.assertEqual(table.count('<span class="who none">not recorded in the ledger</span>'), 4)
+        self.assertIn('<td>The limit defaults to 500 and is set by CREDIT_LIMIT.</td>', table)
+        self.assertIn('<span class="who none">not recorded in the ledger</span> <span class="basis">S-004 src/app.js:3 · Business rules</span>',
+                      table)
+        self.assertIn('<th>Who answers · source</th>', table)
+        self.assertIn('<p class="settle-note">Who answers comes from the ledger; where it names nobody, the column says so.', page)
+
     def test_contents_line_matches_a_heading_with_markup_characters(self):
         import report
         ctx = report.Context({}, {}, {}, {}, set(), {})
@@ -163,6 +198,21 @@ class Slides(unittest.TestCase):
         self.assertNotIn("INTEGER", deck)
         self.assertIn('<span class="mark">Confidential</span>', deck)
 
+    def test_points_slide_opens_with_the_share_and_lists_statements_to_confirm(self):
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        points = deck[deck.index("<h2>Points to confirm</h2>"):]
+        # oracle: 6 claims, C-001 and C-009 stated, C-002..C-005 implemented
+        self.assertIn('<div class="verdict-strip"><b>33%</b>', points)
+        self.assertIn('<div class="unrecorded"><b>The limit defaults to 500 and is set by CREDIT_LIMIT.</b>'
+                      "<span>to confirm · Business rules</span></div>", points)
+        self.assertEqual(points.count('<div class="unrecorded">'), 4)
+        report = (self.out / "report.html").read_text(encoding="utf-8")
+        statements = ["The limit defaults to 500", "The order form places an order.", "An order records its total.",
+                      "POST /orders answers 422"]
+        for page in (points, report[report.index('id="review"'):]):
+            positions = [page.index(text) for text in statements]
+            self.assertEqual(positions, sorted(positions))
+
     def test_slides_pdf_is_written_and_gated(self):
         target, record = pdf.make_pdf(self.out, browser=FakeBrowser, target="slides.pdf")
         self.assertEqual(target.name, "slides.pdf")
@@ -177,3 +227,48 @@ class Slides(unittest.TestCase):
         pdf.make_pdf(self.out, browser=FakeBrowser)
         pdf.make_pdf(self.out, browser=FakeBrowser, target="slides.pdf")
         self.assertEqual(ledger.check(self.out)[0], [])
+
+
+class Many(unittest.TestCase):
+    """A ledger with 40 statements to confirm (36 of them synthetic test data): long lists fold, page and stay counted."""
+
+    def setUp(self):
+        self.tmp = fixture.tmpdir()
+        self.root, self.sha = fixture.make_repo(self.tmp.name)
+        self.out = fixture.make_out(self.tmp.name, self.root, self.sha)
+        data = json.loads((self.out / "ledger.json").read_text(encoding="utf-8"))
+        fixture.write(self.out / "ledger.json", fixture.with_many(data, self.out))
+        quiet(ledger.render, self.out)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_the_ledger_passes_the_gate(self):
+        self.assertEqual(ledger.check(self.out)[0], [])
+
+    def test_report_shows_twelve_points_and_folds_the_other_twenty_nine(self):
+        page = (self.out / "report.html").read_text(encoding="utf-8")
+        review = page[page.index('id="review"'):page.index('id="doc-')]
+        # 1 gap + 4 fixture statements + 36 synthetic = 41 points
+        self.assertIn('<a href="#review">all 41 points</a>', page)
+        shown, folded = review.split('<details class="more">', 1)
+        self.assertEqual(shown.count("<li class="), 12)
+        self.assertIn("<summary>29 more points</summary>", folded)
+        self.assertIn('<ol class="todo" start="13">', folded)
+        self.assertEqual(folded.count("<li class="), 29)
+
+    def test_deck_lists_ten_statements_and_points_to_the_specification_for_the_rest(self):
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        self.assertEqual(deck.count('<div class="unrecorded">'), 10)
+        self.assertIn("30 more statements to confirm are listed in the specification.", deck)
+        self.assertEqual(deck.count("<h2>Points to confirm"), 3)
+
+    def test_client_edition_tabulates_every_point(self):
+        page = (self.out / "print.html").read_text(encoding="utf-8")
+        table = page[page.index('class="settle"'):]
+        table = table[:table.index("</table>")]
+        self.assertEqual(table.count("<tr class="), 41)
+        self.assertIn("<td>41</td>", table)
+        self.assertEqual(table.count('<span class="who">the product owner</span>'), 1)
+        self.assertEqual(table.count('<span class="who none">not recorded in the ledger</span>'), 40)
+        self.assertIn(".print tr,.print .entry{break-inside:avoid}", page)

@@ -1,15 +1,17 @@
 """Diagrams drawn from the ledger's model, as self-contained SVG.
 
-context  the system in the middle, people on the left, external systems on the right
+context  the system in the middle, people on the left, external systems on the right;
+         a long interaction wraps above its arrow
 er       entities with their columns, references drawn with crow's-foot ends
 screens  screen transitions, left to right in the order a user reaches them
 machine  one state machine
 
 Screens and states that no transition joins (an admin flow beside the user's)
 are drawn in bands of their own, one under the other. A line to the next or the
-previous column runs through the gap between them and meets its box at its own
-point on the side; each label moves up or down until it clears every box, every
-arrowhead and every other label.
+previous column runs through the gap between them, which is widened to hold its
+label, and meets its box at its own point on the side; each label stays inside
+the drawing and moves up or down until it clears every box, every arrowhead and
+every other label.
 
 Every box and arrow is drawn in the style of its evidence: solid for stated or
 pinned, dashed amber for implemented only or inferred, red for a conflict with
@@ -107,12 +109,26 @@ def _bezier_mid(p0, p1, p2, p3):
     return ((p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8)
 
 
+def wrap(text, limit, size=12.5):
+    """Lines of text no wider than limit, broken after the last space or Japanese punctuation that fits."""
+    lines, line = [], ""
+    for ch in str(text or ""):
+        if line and width(line + ch, size) > limit:
+            cut = max(line.rfind(" "), line.rfind("、"), line.rfind("・"), line.rfind("，"))
+            head, line = (line[:cut + 1], line[cut + 1:]) if cut > len(line) // 2 else (line, "")
+            lines.append(head.rstrip())
+        line += ch
+    return lines + [line] if line else lines
+
+
 def _label(x, y, text):
     return f'<text class="label" x="{x:.0f}" y="{y:.0f}" text-anchor="middle">{esc(text)}</text>' if text else ""
 
 
-def layered(nodes, edges):
-    """Place nodes in columns by longest path from the roots; returns {id: (x, y)}, width, height, columns."""
+def layered(nodes, edges, gaps=None):
+    """Place nodes in columns by longest path from the roots; returns {id: (x, y)}, width, height, columns.
+
+    gaps widens the space after a column (by its index) beyond GAP."""
     order = [n["id"] for n in nodes]
     size = {n["id"]: (n["w"], n["h"]) for n in nodes}
     succ = {i: [] for i in order}
@@ -156,14 +172,15 @@ def layered(nodes, edges):
         columns[c].sort(key=centre)
     heights = [sum(size[n][1] for n in col) + VGAP * (len(col) - 1) for col in columns]
     tallest = max(heights, default=0)
+    space = [max(GAP, (gaps or {}).get(c, 0)) for c in range(len(columns))]
     pos, x = {}, PAD
-    for col, h in zip(columns, heights):
+    for col, h, after in zip(columns, heights, space):
         y = PAD + (tallest - h) / 2
         for n in col:
             pos[n] = (x, y)
             y += size[n][1] + VGAP
-        x += max((size[n][0] for n in col), default=0) + GAP
-    return pos, x - GAP + PAD, tallest + PAD * 2, {n: rank[n] for n in order}
+        x += max((size[n][0] for n in col), default=0) + after
+    return pos, x - space[-1] + PAD, tallest + PAD * 2, {n: rank[n] for n in order}
 
 
 def _route(a, b, span, k, depth, ceiling, ports=None):
@@ -224,13 +241,19 @@ def _overlaps(a, b):
     return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
 
 
-def _place_labels(labels, boxes):
-    """Each label moved up or down to the nearest spot clear of the boxes and the labels placed before it."""
+def _label_width(text):
+    return width(text, 12.5) + 8
+
+
+def _place_labels(labels, boxes, right):
+    """Each label kept between 0 and right and moved up or down to the nearest spot clear of the boxes
+    and the labels placed before it."""
     placed, out = [], []
     for x, y, text in labels:
         if not text:
             continue
-        w = width(text, 12.5) + 8
+        w = _label_width(text)
+        x = min(max(x, w / 2), right - w / 2)
         for dy in (0, -14, 14, -28, 28, -42, 42, -56, 56):
             rect = (x - w / 2, y + dy - 13, w, 17)
             if not any(_overlaps(rect, o) for o in boxes + placed):
@@ -265,7 +288,14 @@ def _ports(edges, box, rank):
 
 def _band(nodes, edges, prefix, draw_node):
     """One group of connected nodes: its drawing with its top at 0, its width and its height."""
-    pos, w, h, rank = layered(nodes, [(e["from"], e["to"]) for e in edges])
+    pairs = [(e["from"], e["to"]) for e in edges]
+    rank = layered(nodes, pairs)[3]
+    gaps = {}
+    for e in edges:
+        if e.get("label") and abs(rank[e["to"]] - rank[e["from"]]) == 1:
+            c = min(rank[e["to"]], rank[e["from"]])
+            gaps[c] = max(gaps.get(c, 0), _label_width(e["label"]) + 32)
+    pos, w, h, rank = layered(nodes, pairs, gaps)
     box = {n["id"]: (*pos[n["id"]], n["w"], n["h"]) for n in nodes}
     left, right = {}, {}
     for n in nodes:
@@ -293,7 +323,7 @@ def _band(nodes, edges, prefix, draw_node):
         body.append(f'<g class="edge {e["cls"]}"><path d="{path}" marker-end="url(#{esc(prefix)}-arrow-{e["cls"]})"/></g>')
         labels.append((lx, ly, e.get("label")))
     heads = [(float(x) - 12, float(y) - 12, 24, 24) for x, y in (re.findall(r"(-?[\d.]+),(-?[\d.]+)", g)[-1] for g in body)]
-    placed = _place_labels(labels, [box[n["id"]] for n in nodes if not n.get("dot")] + heads)
+    placed = _place_labels(labels, [box[n["id"]] for n in nodes if not n.get("dot")] + heads, w)
     for _, (_, ly, _, lh) in placed:
         top, bottom = min(top, ly - 4), max(bottom, ly + lh)
     shift = -top
@@ -434,28 +464,41 @@ def er(entities, relations, status, t, stamp):
     return "\n".join(out) + "\n"
 
 
+CONTEXT_LABEL = 300
+LINE_H = 15
+
+
 def context(system, actors, status, t, stamp):
+    """The system in the middle; a long interaction wraps above its arrow instead of widening the drawing."""
     left = [a for a in actors if a["kind"] == "person"]
     right = [a for a in actors if a["kind"] == "external"]
+    said = {id(a): wrap(a.get("interaction", ""), CONTEXT_LABEL) for a in actors}
+
     def size(a):
         return max(width(a["name"]) + 32, 130), 40
-    col_h = [sum(size(a)[1] for a in side) + VGAP * max(len(side) - 1, 0) for side in (left, right)]
+
+    def gap(a):
+        return max(VGAP, LINE_H * len(said[id(a)]) - 20)
+    col_h = [sum(size(a)[1] for a in side) + sum(gap(a) for a in side[1:]) for side in (left, right)]
     sys_h = max(col_h + [80])
     lw = max([size(a)[0] for a in left], default=0)
     rw = max([size(a)[0] for a in right], default=0)
     sw = max(width(system) + 40, 160)
+
     def room(side):
-        return max([width(a.get("interaction", ""), 12.5) for a in side] + [80]) + 28
+        return max([width(line, 12.5) for a in side for line in said[id(a)]] + [80]) + 28
     sx = PAD + (lw + room(left) if left else 0)
     rx = sx + sw + room(right)
-    top = PAD + 14
+    top = PAD + 14 + LINE_H * max([len(lines) - 1 for lines in said.values()] + [0])
     out_w = rx + rw + PAD if right else sx + sw + PAD
     parts = [f'<g class="system"><rect class="box" x="{sx:.0f}" y="{top:.0f}" width="{sw:.0f}" height="{sys_h:.0f}" rx="8"/>'
              f'<text class="title" x="{sx + sw / 2:.0f}" y="{top + sys_h / 2:.0f}" text-anchor="middle">{esc(system)}</text>'
              f'<text class="sub" x="{sx + sw / 2:.0f}" y="{top + sys_h / 2 + 18:.0f}" text-anchor="middle">{esc(t["system"])}</text></g>']
     for side, h_side, is_left in ((left, col_h[0], True), (right, col_h[1], False)):
         y = top + (sys_h - h_side) / 2
-        for a in side:
+        for n, a in enumerate(side):
+            if n:
+                y += gap(a)
             aw, ah = size(a)
             ax = PAD + lw - aw if is_left else rx
             cls = status(a.get("tags"))
@@ -468,9 +511,11 @@ def context(system, actors, status, t, stamp):
             arrow_at_end = (direction == "in") == is_left
             start = "" if direction != "both" and arrow_at_end else f' marker-start="url(#ctx-arrow-{cls})"'
             end = "" if direction != "both" and not arrow_at_end else f' marker-end="url(#ctx-arrow-{cls})"'
+            lines = said[id(a)]
             parts.append(f'<g class="edge {cls}"><path d="M{x0:.0f},{cy:.0f} L{x1:.0f},{cy:.0f}"{start}{end}/></g>'
-                         + _label((x0 + x1) / 2, cy - 8, a.get("interaction")))
-            y += ah + VGAP
+                         + "".join(_label((x0 + x1) / 2, cy - 8 - LINE_H * (len(lines) - 1 - k), line)
+                                   for k, line in enumerate(lines)))
+            y += ah
     bottom = top + sys_h + 16
     legend, legend_w = _legend(bottom, t)
     out = _open(max(out_w, legend_w), bottom + LEGEND_H, t["context"], "ctx", stamp)

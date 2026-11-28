@@ -109,11 +109,30 @@ class SlideRegression(unittest.TestCase):
         svg = '<svg><text>Context marker</text></svg>'
         rendered = slides.deck(data, {"context.svg": svg}, {}, labels.TEXT["en"], "", "2026-11-28")
         purpose = [part for part in rendered.split('<section class="slide ') if '<h2>What the system is for' in part]
-        self.assertEqual([part.count("<li>") for part in purpose], [3, 3, 2])
+        # oracle: a one-line statement is 42 + 32 high against a 480 budget, so six fit a slide
+        self.assertEqual([part.count("<li>") for part in purpose], [6, 2])
         for statement in statements:
             self.assertEqual(rendered.count(statement), 1)
         self.assertEqual(rendered.count("Context marker"), 1)
         self.assertTrue(all("Context marker" not in part for part in purpose))
+
+    def test_a_short_purpose_shares_its_slide_with_the_context_diagram(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["claims"] += [{"id": "C-100", "doc": "overview", "grade": "stated", "statement": "Shop marker."}]
+        rendered = slides.deck(data, {"context.svg": "<svg><text>Context marker</text></svg>"}, {},
+                               labels.TEXT["en"], "", "2026-11-28")
+        purpose = [part for part in rendered.split('<section class="slide ') if '<h2>What the system is for' in part]
+        self.assertEqual(len(purpose), 1)
+        self.assertIn("Context marker", purpose[0])
+        self.assertNotIn("<h2>Context", rendered)
+
+    def test_code_spans_show_as_code_and_the_route_stays_apart(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["gaps"][0]["question"] = "Should `/contact` keep its option?"
+        rendered = slides.deck(data, {}, {}, labels.TEXT["en"], "", "2026-11-28")
+        self.assertIn("<b>Should <code>/contact</code> keep its option?</b>", rendered)
+        self.assertNotIn("`", rendered)
+        self.assertIn('<code class="route">', rendered)
 
 
     def deck(self, data):
@@ -154,9 +173,9 @@ class SlideRegression(unittest.TestCase):
             self.assertEqual(rendered.count(f"<td>Field {n}</td>"), 1)
 
     def test_jargon_names_code_settings_and_files_but_not_routes_or_diagrams(self):
-        page = ("<p>The check in OrderForm.tsx misses `limit`; CREDIT_LIMIT is unset and createdAt is late.</p>"
-                "<code>/orders/new_item</code><svg><text>snake_case</text></svg>")
-        self.assertEqual(pdf.jargon(page), ["CREDIT_LIMIT", "OrderForm.tsx", "`limit`", "createdAt"])
+        page = ("<p>The check in OrderForm.tsx misses <code>limit</code>; CREDIT_LIMIT is unset and createdAt is late.</p>"
+                '<code class="route">/orders/new_item</code><svg><text>snake_case</text></svg>')
+        self.assertEqual(pdf.jargon(page), ["CREDIT_LIMIT", "OrderForm.tsx", "createdAt", "limit"])
 
 
 class DiagramRegression(unittest.TestCase):
@@ -169,14 +188,14 @@ class DiagramRegression(unittest.TestCase):
         self.assertNotIn("<script>", rendered)
         self.assertIn("&lt;script&gt;", rendered)
 
-    def screen_geometry(self):
+    def screen_geometry(self, wordy=""):
         """Boxes and labels of a screen diagram with two separate flows and returns between neighbouring screens."""
         screens = [{"id": i, "name": name, "route": "/" + i.lower()} for i, name in
                    (("A", "Form"), ("B", "Confirm"), ("C", "Done"), ("X", "Inbox list"), ("Y", "Inbox detail"),
                     ("Z", "Inbox settings"))]
-        moves = [(None, "A", "Open directly"), ("A", "B", "Check"), ("B", "A", "Fix"), ("B", "C", "Send"),
-                 (None, "X", "Open the menu"), ("X", "Y", "Click a row"), ("Y", "X", "Close"),
-                 ("X", "Z", "Settings"), ("Z", "X", "Back to the list")]
+        moves = [(None, "A", "Open directly" + wordy), ("A", "B", "Check"), ("B", "A", "Fix"), ("B", "C", "Send"),
+                 (None, "X", "Open the menu" + wordy), ("X", "Y", "Click a row" + wordy), ("Y", "X", "Close" + wordy),
+                 ("X", "Z", "Settings" + wordy), ("Z", "X", "Back to the list" + wordy)]
         svg = diagrams.screens(screens, [{"from": f, "to": to, "trigger": why} for f, to, why in moves],
                                lambda tags: "stated", labels.TEXT["en"], "")
         boxes, words = {}, []
@@ -204,9 +223,16 @@ class DiagramRegression(unittest.TestCase):
         self.assertGreater(min(boxes[n][1] for n in ("Inbox list", "Inbox detail", "Inbox settings")), first)
 
     def test_labels_clear_every_box_and_each_other(self):
+        self.assert_labels_clear(*self.screen_geometry())
+
+    def test_labels_longer_than_the_column_gap_clear_every_box_and_stay_in_the_drawing(self):
+        boxes, words = self.screen_geometry(" from the header of the page that lists every inquiry")
+        self.assert_labels_clear(boxes, words)
+        self.assertGreaterEqual(min(word[0] for word in words), 0)
+
+    def assert_labels_clear(self, boxes, words):
         def overlaps(a, b):
             return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
-        boxes, words = self.screen_geometry()
         self.assertEqual(len(words), 9)
         for n, word in enumerate(words):
             for box in boxes.values():

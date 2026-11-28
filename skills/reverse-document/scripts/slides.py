@@ -18,7 +18,8 @@ import re
 from model import status
 from report import CSS as BASE_CSS, brand_css, brand_name, logo_html
 
-PER_PURPOSE_SLIDE = 3
+PURPOSE_HEIGHT = 480
+PURPOSE_WITH_PICTURE = 220
 PER_FEATURE_ROW = 3
 FEATURES_HEIGHT = 480
 ITEMS_HEIGHT = 430
@@ -81,8 +82,9 @@ def esc(value):
     return html.escape(str(value if value is not None else ""), quote=True)
 
 
-def chunks(items, size):
-    return [items[i:i + size] for i in range(0, len(items), size)] or [[]]
+def prose(value):
+    """Escaped text whose `code spans` show as code instead of as backticks."""
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(value))
 
 
 def lines(text, per_line):
@@ -107,6 +109,10 @@ def fill(entries, height, budget):
 
 def item_height(item):
     return 16 + 22.5 * max(lines(item.get("name"), 11), lines(f'{item.get("spec") or ""}　要確認要', 24))
+
+
+def purpose_height(claim):
+    return 42 + 32 * lines(claim["statement"], 54)
 
 
 def point_height(point):
@@ -153,13 +159,13 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
 
     purpose = [c for c in data["claims"] if c.get("doc") == "overview"]
     if purpose:
-        picture = f'<div class="fig">{svgs["context.svg"]}</div>' if "context.svg" in svgs else '<div class="fig"></div>'
-        groups = chunks(purpose, PER_PURPOSE_SLIDE)
-        for n, group in enumerate(groups):
-            slide('<ul class="points">' + "".join(f"<li>{esc(c['statement'])}{claim_chip(c)}</li>" for c in group)
-                  + "</ul>" + (picture if len(groups) == 1 else ""),
+        picture = f'<div class="fig">{svgs["context.svg"]}</div>' if "context.svg" in svgs else ""
+        together = sum(map(purpose_height, purpose)) <= PURPOSE_WITH_PICTURE
+        for n, group in enumerate(fill(purpose, purpose_height, PURPOSE_HEIGHT)):
+            slide('<ul class="points">' + "".join(f"<li>{prose(c['statement'])}{claim_chip(c)}</li>" for c in group)
+                  + "</ul>" + (picture if together else ""),
                   t["purpose"] + (f" ({t['continued']})" if n else ""), title)
-        if len(groups) > 1 and "context.svg" in svgs:
+        if picture and not together:
             slide(picture, t["context"], title)
     elif "context.svg" in svgs:
         slide(f'<div class="fig">{svgs["context.svg"]}</div>', t["context"], title)
@@ -180,7 +186,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
             cards.append(f'<div class="card"><span class="lbl">{esc(f.get("label") or f["id"])}</span>'
                          f'<h3>{esc(f["name"])}{mark(f.get("tags"))}</h3>'
                          + (f"<p>{esc(f['_screens'])}</p>" if f["_screens"] else "")
-                         + (f"<p>{esc(f['description'])}</p>" if f.get("description") else "") + "</div>")
+                         + (f"<p>{prose(f['description'])}</p>" if f.get("description") else "") + "</div>")
         slide('<div class="grid">' + "".join(cards) + "</div>",
               t["features_slide"] + (f" ({t['continued']})" if n else ""), t["col_feature"])
 
@@ -191,11 +197,11 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
     for v in data.get("screens", []):
         outgoing = [tr for tr in transitions if tr.get("from") == v["id"]]
         nxt = ("<p class=\"next\"><b>" + esc(t["goes_to"]) + "</b>　"
-               + "　/　".join(f"{esc(tr['trigger'])} → {esc(screens[tr['to']]['name'])}{mark(tr.get('tags'))}" for tr in outgoing)
+               + "　/　".join(f"{prose(tr['trigger'])} → {esc(screens[tr['to']]['name'])}{mark(tr.get('tags'))}" for tr in outgoing)
                + "</p>") if outgoing else ""
         for n, items in enumerate(fill(v.get("items", []), item_height, ITEMS_HEIGHT)):
-            facts = (f'<dl class="facts"><dt>{esc(t["col_route"])}</dt><dd><code>{esc(v.get("route") or "—")}</code></dd>'
-                     f'<dt>{esc(t["col_purpose"])}</dt><dd>{esc(v.get("purpose"))}{mark(v.get("tags"))}</dd></dl>')
+            facts = (f'<dl class="facts"><dt>{esc(t["col_route"])}</dt><dd><code class="route">{esc(v.get("route") or "—")}</code></dd>'
+                     f'<dt>{esc(t["col_purpose"])}</dt><dd>{prose(v.get("purpose"))}{mark(v.get("tags"))}</dd></dl>')
             shot = images.get(v.get("image") or "")
             left = facts + (f'<img class="shot" src="{esc(shot)}" alt="{esc(v["name"])}">' if shot else "") + (nxt if not n else "")
             table = ""
@@ -203,7 +209,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
                 table = (f'<table class="items"><colgroup><col class="c-name"><col class="c-kind"><col></colgroup><thead><tr><th>{esc(t["col_item"])}</th><th>{esc(t["col_item_kind"])}</th>'
                          f'<th>{esc(t["col_spec"])}</th></tr></thead><tbody>'
                          + "".join(f'<tr><td>{esc(i["name"])}</td><td><span class="kind">{esc(t["item_kinds"].get(i.get("kind"), i.get("kind")))}</span></td>'
-                                   f'<td>{esc(i.get("spec"))}{mark(i.get("tags"))}</td></tr>' for i in items)
+                                   f'<td>{prose(i.get("spec"))}{mark(i.get("tags"))}</td></tr>' for i in items)
                          + "</tbody></table>")
             slide(f'<div class="split"><div>{left}</div><div>{table}</div></div>',
                   v["name"] + (f" ({t['continued']})" if n else ""), t["screen_slide"])
@@ -214,7 +220,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
             if not group:
                 break
             slide('<div class="qa">' + "".join(
-                f'<div class="{cls}"><b>{esc(text)}</b><span>{esc(t["chip_" + cls])}{" · " + esc(note) if note else ""}</span></div>'
+                f'<div class="{cls}"><b>{prose(text)}</b><span>{esc(t["chip_" + cls])}{" · " + prose(note) if note else ""}</span></div>'
                 for cls, text, note in group) + "</div>", head + (f" ({t['continued']})" if n else ""),
                 lead=None if n else lead)
 

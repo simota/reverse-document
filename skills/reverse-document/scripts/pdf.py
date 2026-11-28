@@ -42,7 +42,6 @@ class PrintError(Exception):
 
 
 DECK_JARGON = ledger.CODE_LIKE + [
-    re.compile(r"`[^`]+`"),
     re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"),
     re.compile(r"[\w./-]+\.(?:c|cs|css|go|html|java|js|json|jsx|kt|md|php|py|rb|rs|scss|sql|swift|toml|ts|tsx|vue|yaml|yml)\b"),
 ]
@@ -275,10 +274,11 @@ def small_text(page_html):
 
 
 def jargon(page_html):
-    """Words on the slides that read as code, a setting or a file name; routes and diagrams are left out."""
-    text = re.sub(r"<(style|svg|code)\b.*?</\1>", " ", page_html, flags=re.S)
-    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
-    return sorted({m.group(0) for pattern in DECK_JARGON for m in pattern.finditer(text)})
+    """Words on the slides that read as code, a setting or a file name; a screen's route and diagrams are left out."""
+    text = re.sub(r"<(style|svg)\b.*?</\1>|<code class=\"route\">.*?</code>", " ", page_html, flags=re.S)
+    spans = {html.unescape(m) for m in re.findall(r"<code>(.*?)</code>", text, flags=re.S)}
+    text = html.unescape(re.sub(r"<code>.*?</code>|<[^>]+>", " ", text, flags=re.S))
+    return sorted(spans | {m.group(0) for pattern in DECK_JARGON for m in pattern.finditer(text)})
 
 
 def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):

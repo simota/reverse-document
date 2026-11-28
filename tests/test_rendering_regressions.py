@@ -176,4 +176,3 @@ class PDFRegression(unittest.TestCase):
             for fd in opened:
                 with self.assertRaises(OSError):
                     os.fstat(fd)
-

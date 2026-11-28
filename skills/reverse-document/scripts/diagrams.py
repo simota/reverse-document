@@ -9,9 +9,10 @@ machine  one state machine
 Screens and states that no transition joins (an admin flow beside the user's)
 are drawn in bands of their own, one under the other. A line to the next or the
 previous column runs through the gap between them, which is widened to hold its
-label, and meets its box at its own point on the side; each label stays inside
-the drawing and moves up or down until it clears every box, every arrowhead and
-every other label.
+label, and meets its box at its own point on the side; a box that many lines meet
+grows to spread them, and a label sits by the end where fewer lines meet. Each
+label stays inside the drawing and moves up or down until it clears every box,
+every arrowhead and every other label.
 
 Every box and arrow is drawn in the style of its evidence: solid for stated or
 pinned, dashed amber for implemented only or inferred, red for a conflict with
@@ -190,8 +191,9 @@ def _route(a, b, span, k, depth, ceiling, ports=None):
     -1 back to the previous one, each through the gap between them; more arcs over
     the top so it does not cross the boxes between; 0 or further back loops
     underneath (k keeps the arcs and loops apart). For 1 and -1, ports are the right edge of a's column and the left
-    edge of b's (for -1, the left of a's and the right of b's) and the heights where
-    the line leaves a and meets b: it runs level along its box's row until it leaves
+    edge of b's (for -1, the left of a's and the right of b's), the heights where
+    the line leaves a and meets b, which end its label sits by ("from", "to" or
+    "mid") and the label's width: it runs level along its box's row until it leaves
     the column, so it never crosses a box stacked above or below.
     """
     (ax, ay, aw, ah), (bx, by, bw, bh) = a, b
@@ -205,12 +207,16 @@ def _route(a, b, span, k, depth, ceiling, ports=None):
         return (f"M{p0[0]:.0f},{p0[1]:.0f} C{p0[0]:.0f},{high:.0f} {p3[0]:.0f},{high:.0f} {p3[0]:.0f},{p3[1]:.0f}",
                 (mx, my - 6), high)
     if span in (1, -1):
-        out, into, y0, y3 = ports
+        out, into, y0, y3, anchor, lw = ports
         p0, p3 = ((ax + aw, y0), (bx, y3)) if span == 1 else ((ax, y0), (bx + bw, y3))
         q0, q3 = (out, p0[1]), (into, p3[1])
         dx = (q3[0] - q0[0]) / 2
         q1, q2 = (q0[0] + dx, q0[1]), (q3[0] - dx, q3[1])
         mx, my = _bezier_mid(q0, q1, q2, q3)
+        if anchor == "from":
+            mx, my = q0[0] + span * (lw / 2 + 6), q0[1]
+        elif anchor == "to":
+            mx, my = q3[0] - span * (lw / 2 + 12), q3[1]
         tail = f" L{p3[0]:.0f},{p3[1]:.0f}" if round(p3[0]) != round(q3[0]) else ""
         return (f"M{p0[0]:.0f},{p0[1]:.0f} L{q0[0]:.0f},{q0[1]:.0f} C{q1[0]:.0f},{q1[1]:.0f} {q2[0]:.0f},{q2[1]:.0f} "
                 f"{q3[0]:.0f},{q3[1]:.0f}{tail}", (mx, my - 6 if span == 1 else my + 16), None)
@@ -265,19 +271,33 @@ def _place_labels(labels, boxes, right):
     return out
 
 
+PORT_GAP = 14
+
+
+def _ends(edges, rank):
+    """Each end of an edge to the next or previous column: (edge index, end, node, other node, side, forward)."""
+    for i, e in enumerate(edges):
+        span = rank[e["to"]] - rank[e["from"]]
+        if span in (1, -1):
+            for end, node, other in (("from", e["from"], e["to"]), ("to", e["to"], e["from"])):
+                yield i, end, node, other, "right" if (end == "from") == (span == 1) else "left", span == 1
+
+
+def _crowd(edges, rank):
+    """How many lines meet each side of each box: {(node, side): count}."""
+    count = {}
+    for _, _, node, _, side, _ in _ends(edges, rank):
+        count[(node, side)] = count.get((node, side), 0) + 1
+    return count
+
+
 def _ports(edges, box, rank):
     """Where each edge to the next or previous column meets the side of its box: the edges on one side are
     spread over it in the order of the other end's height, so lines into and out of one box do not cross."""
     sides = {}
-    for i, e in enumerate(edges):
-        span = rank[e["to"]] - rank[e["from"]]
-        if span not in (1, -1):
-            continue
-        forward = span == 1
-        for end, node, other in (("from", e["from"], e["to"]), ("to", e["to"], e["from"])):
-            side = "right" if (end == "from") == forward else "left"
-            ox, oy, ow, oh = box[other]
-            sides.setdefault((node, side), []).append((oy + oh / 2, not forward, i, end))
+    for i, end, node, other, side, forward in _ends(edges, rank):
+        ox, oy, ow, oh = box[other]
+        sides.setdefault((node, side), []).append((oy + oh / 2, not forward, i, end))
     port = {}
     for (node, _), ends in sides.items():
         _, y, _, h = box[node]
@@ -290,6 +310,10 @@ def _band(nodes, edges, prefix, draw_node):
     """One group of connected nodes: its drawing with its top at 0, its width and its height."""
     pairs = [(e["from"], e["to"]) for e in edges]
     rank = layered(nodes, pairs)[3]
+    crowd = _crowd(edges, rank)
+    nodes = [n if n.get("dot") else {**n, "h": max(n["h"], PORT_GAP * (1 + max(crowd.get((n["id"], "left"), 0),
+                                                                                 crowd.get((n["id"], "right"), 0))))}
+             for n in nodes]
     gaps = {}
     for e in edges:
         if e.get("label") and abs(rank[e["to"]] - rank[e["from"]]) == 1:
@@ -310,10 +334,13 @@ def _band(nodes, edges, prefix, draw_node):
         if lane:
             lanes[lane] += 1
         ports = None
-        if span == 1:
-            ports = (right[rank[e["from"]]], left[rank[e["to"]]], port[(i, "from")], port[(i, "to")])
-        elif span == -1:
-            ports = (left[rank[e["from"]]], right[rank[e["to"]]], port[(i, "from")], port[(i, "to")])
+        if span in (1, -1):
+            near = crowd[(e["from"], "right" if span == 1 else "left")]
+            far = crowd[(e["to"], "left" if span == 1 else "right")]
+            anchor = "from" if far > near else "to" if near > far else "mid"
+            exits = ((right[rank[e["from"]]], left[rank[e["to"]]]) if span == 1
+                     else (left[rank[e["from"]]], right[rank[e["to"]]]))
+            ports = (*exits, port[(i, "from")], port[(i, "to")], anchor, _label_width(e.get("label") or ""))
         path, (lx, ly), extent = _route(box[e["from"]], box[e["to"]], span, k, h - PAD, PAD, ports)
         if extent is not None:
             if lane == "over":
@@ -349,10 +376,10 @@ def _graph(title, nodes, edges, t, prefix, stamp, draw_node):
 
 def _two_line_box(n, b, rx=8):
     x, y, w, h = b
-    lines = [f'<text class="title" x="{x + w / 2:.0f}" y="{y + (26 if n.get("sub") else h / 2 + 5):.0f}" '
+    lines = [f'<text class="title" x="{x + w / 2:.0f}" y="{y + h / 2 + (-4 if n.get("sub") else 5):.0f}" '
              f'text-anchor="middle">{esc(n["title"])}</text>']
     if n.get("sub"):
-        lines.append(f'<text class="sub" x="{x + w / 2:.0f}" y="{y + 46:.0f}" text-anchor="middle">{esc(n["sub"])}</text>')
+        lines.append(f'<text class="sub" x="{x + w / 2:.0f}" y="{y + h / 2 + 16:.0f}" text-anchor="middle">{esc(n["sub"])}</text>')
     return (f'<g class="{n["cls"]}"><rect class="box" x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{rx}"/>'
             + "".join(lines) + "</g>")
 

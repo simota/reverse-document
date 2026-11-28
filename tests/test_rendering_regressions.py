@@ -126,11 +126,35 @@ class SlideRegression(unittest.TestCase):
         self.assertIn("Context marker", purpose[0])
         self.assertNotIn("<h2>Context", rendered)
 
+    def test_a_conflict_chip_names_the_points_it_concerns(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["conflicts"] = [{"id": "D-001", "summary": "Limit marker differs.", "intent": [], "actual": [], "reading": "bug"}]
+        data["features"][0]["tags"].append("D-001")
+        rendered = self.deck(data)
+        # oracle: the one gap is point 1, the defect after it is point 2
+        self.assertIn('<h3>Place an order<span class="chip conflict">differs from intent 2</span></h3>', rendered)
+        self.assertIn('<b><span class="no">2</span>Limit marker differs.</b>', rendered)
+
+    def test_small_screens_share_a_slide_and_a_large_one_keeps_its_own(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["screens"] += [{"id": f"V-00{n}", "name": f"Entry {n}", "route": f"/entry/{n}", "purpose": "Leads to the form.",
+                             "items": [{"name": "Banner", "kind": "action", "spec": "Opens the form."}], "tags": []}
+                            for n in (2, 3)]
+        data["screens"].append({"id": "V-004", "name": "Long list", "route": "/list", "purpose": "Lists orders.", "tags": [],
+                                "items": [{"name": f"Column {n}", "kind": "display", "spec": "Long rule text. " * 12}
+                                          for n in range(8)]})
+        rendered = self.deck(data)
+        self.assertIn("<h2>Order form and 2 more</h2>", rendered)
+        for name in ("Order form", "Entry 2", "Entry 3"):
+            self.assertEqual(rendered.count(f'<section class="panel"><h3>{name}</h3>'), 1)
+        self.assertIn("<h2>Long list</h2>", rendered)
+        self.assertNotIn('<h3>Long list</h3>', rendered)
+
     def test_code_spans_show_as_code_and_the_route_stays_apart(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         data["gaps"][0]["question"] = "Should `/contact` keep its option?"
         rendered = slides.deck(data, {}, {}, labels.TEXT["en"], "", "2026-11-28")
-        self.assertIn("<b>Should <code>/contact</code> keep its option?</b>", rendered)
+        self.assertIn('<b><span class="no">1</span>Should <code>/contact</code> keep its option?</b>', rendered)
         self.assertNotIn("`", rendered)
         self.assertIn('<code class="route">', rendered)
 
@@ -216,6 +240,22 @@ class DiagramRegression(unittest.TestCase):
                 walk(child, dx, dy)
         walk(ET.fromstring(svg), 0, 0)
         return boxes, words
+
+    def test_a_box_many_lines_meet_grows_and_each_label_sits_by_its_own_source(self):
+        screens = [{"id": "L", "name": "Landing", "route": "/lp"}] + [
+            {"id": f"S{n}", "name": f"Source {n}", "route": f"/s{n}"} for n in range(6)]
+        svg = diagrams.screens(screens, [{"from": f"S{n}", "to": "L", "trigger": f"Banner {n}"} for n in range(6)],
+                               lambda tags: "stated", labels.TEXT["en"], "")
+        root = ET.fromstring(svg)
+        boxes = {g.find("{*}text").text: g.find("{*}rect") for g in root.iter("{http://www.w3.org/2000/svg}g")
+                 if g.find("{*}rect") is not None and g.find("{*}rect").get("class") == "box"}
+        self.assertGreaterEqual(float(boxes["Landing"].get("height")), diagrams.PORT_GAP * 7)
+        words = {t.text: float(t.get("x")) for t in root.iter("{http://www.w3.org/2000/svg}text") if t.get("class") == "label"}
+        landing = float(boxes["Landing"].get("x"))
+        for n in range(6):
+            source = boxes[f"Source {n}"]
+            self.assertLess(words[f"Banner {n}"] - float(source.get("x")) - float(source.get("width")),
+                            landing - words[f"Banner {n}"])
 
     def test_separate_flows_get_separate_bands(self):
         boxes, _ = self.screen_geometry()

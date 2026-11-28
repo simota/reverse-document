@@ -7,8 +7,10 @@ APIs, jobs, the evidence trail, the counts by grade and the statements read only
 from the code stay in the specification. Nothing is written by hand: every line
 comes from a claim or a model element, and an element whose record is weaker than
 stated carries a short label (to confirm, differs from intent, not recorded)
-instead of a tag id. Screen items and points fill a slide by their estimated
-height, so long text continues on the next slide instead of running off it.
+instead of a tag id, and a "differs from intent" label names the numbers of the
+points it concerns. Screen items and points fill a slide by their estimated
+height, so long text continues on the next slide instead of running off it, and
+screens small enough share a slide.
 Text is escaped; the page runs no script and loads nothing from the network.
 """
 import html
@@ -23,6 +25,7 @@ PURPOSE_WITH_PICTURE = 220
 PER_FEATURE_ROW = 3
 FEATURES_HEIGHT = 480
 ITEMS_HEIGHT = 430
+SCREENS_HEIGHT = 470
 POINTS_HEIGHT = 500
 LEAD_HEIGHT = 56
 
@@ -59,6 +62,10 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .fig svg{width:100%;height:100%}
 .split{display:grid;grid-template-columns:1fr 1.7fr;gap:calc(var(--u)*32);flex:1;min-height:0}
+.stack{display:grid;gap:calc(var(--u)*16)}
+.panel h3{font-size:calc(var(--u)*20);margin:0 0 calc(var(--u)*8);border:none;padding:0}
+.panel .split{flex:none}.panel .facts{margin:0}
+.qa .no{display:inline-block;min-width:calc(var(--u)*26);margin-right:calc(var(--u)*8);color:var(--accent);font-weight:800}
 .split .shot{max-width:100%;max-height:calc(var(--u)*380);border:1px solid #e3e6eb;border-radius:calc(var(--u)*8)}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:calc(var(--u)*6) calc(var(--u)*18);margin:0 0 calc(var(--u)*18);font-size:calc(var(--u)*16)}
 .facts dt{color:#5f6775}.facts dd{margin:0}.facts code{font-size:calc(var(--u)*15)}
@@ -116,7 +123,7 @@ def purpose_height(claim):
 
 
 def point_height(point):
-    return 62 + 27.2 * lines(point[1], 60)
+    return 62 + 27.2 * lines(point[2], 58)
 
 
 def feature_row_height(row):
@@ -124,10 +131,17 @@ def feature_row_height(row):
                     + 24 * lines(f.get("description"), 20) * bool(f.get("description")) for f in row)
 
 
-def chip(cls, t):
+def chip(cls, t, refs=()):
+    """The label of an element weaker than stated; refs are the numbers of the points it concerns."""
     if cls in ("unrecorded", "conflict", "gap"):
-        return f'<span class="chip {cls}">{esc(t["chip_" + cls])}</span>'
+        return f'<span class="chip {cls}">{esc(" ".join([t["chip_" + cls], "・".join(map(str, refs))]).strip())}</span>'
     return ""
+
+
+def screen_height(v, nxt):
+    left = 26 + 6 + 25.6 * lines(v.get("purpose"), 26) + (16 + 24 * lines(nxt, 30) if nxt else 0)
+    table = 35 + sum(map(item_height, v.get("items", []))) if v.get("items") else 0
+    return 40 + max(left, table) + 16
 
 
 def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
@@ -138,8 +152,14 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
     doc = meta.get("document") or {}
     claims = {c["id"]: c for c in data["claims"]}
 
+    decide = [d for d in data["conflicts"] if d.get("reading") != "bug"] + data["gaps"]
+    defects = [d for d in data["conflicts"] if d.get("reading") == "bug"]
+    number = {p["id"]: n for n, p in enumerate(decide + defects, 1)}
+
     def mark(tags):
-        return chip(status(tags, claims), t)
+        cls = status(tags, claims)
+        kind = "D-" if cls == "conflict" else "G-" if cls == "gap" else None
+        return chip(cls, t, sorted(number[g] for g in tags or [] if kind and g.startswith(kind) and g in number))
 
     def claim_chip(c):
         return chip("unrecorded" if c.get("grade") in ("implemented", "inferred") else "stated", t)
@@ -194,25 +214,58 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
         slide(f'<div class="fig">{svgs["screens.svg"]}</div>', t["flow_slide"], t["col_screen"])
 
     transitions = [tr for tr in data.get("transitions", []) if tr.get("to") in screens]
-    for v in data.get("screens", []):
+
+    def goes_to(v):
         outgoing = [tr for tr in transitions if tr.get("from") == v["id"]]
-        nxt = ("<p class=\"next\"><b>" + esc(t["goes_to"]) + "</b>　"
-               + "　/　".join(f"{prose(tr['trigger'])} → {esc(screens[tr['to']]['name'])}{mark(tr.get('tags'))}" for tr in outgoing)
-               + "</p>") if outgoing else ""
+        return ("　/　".join(f"{tr['trigger']} → {screens[tr['to']]['name']}" for tr in outgoing),
+                ("<p class=\"next\"><b>" + esc(t["goes_to"]) + "</b>　"
+                 + "　/　".join(f"{prose(tr['trigger'])} → {esc(screens[tr['to']]['name'])}{mark(tr.get('tags'))}"
+                               for tr in outgoing) + "</p>") if outgoing else "")
+
+    def facts(v):
+        return (f'<dl class="facts"><dt>{esc(t["col_route"])}</dt><dd><code class="route">{esc(v.get("route") or "—")}</code></dd>'
+                f'<dt>{esc(t["col_purpose"])}</dt><dd>{prose(v.get("purpose"))}{mark(v.get("tags"))}</dd></dl>')
+
+    def table(items):
+        if not items:
+            return ""
+        return (f'<table class="items"><colgroup><col class="c-name"><col class="c-kind"><col></colgroup><thead><tr><th>{esc(t["col_item"])}</th><th>{esc(t["col_item_kind"])}</th>'
+                f'<th>{esc(t["col_spec"])}</th></tr></thead><tbody>'
+                + "".join(f'<tr><td>{esc(i["name"])}</td><td><span class="kind">{esc(t["item_kinds"].get(i.get("kind"), i.get("kind")))}</span></td>'
+                          f'<td>{prose(i.get("spec"))}{mark(i.get("tags"))}</td></tr>' for i in items)
+                + "</tbody></table>")
+
+    def small(v):
+        return not images.get(v.get("image") or "") and screen_height(v, goes_to(v)[0]) <= SCREENS_HEIGHT
+
+    def screen_slides(v):
+        nxt = goes_to(v)[1]
+        shot = images.get(v.get("image") or "")
         for n, items in enumerate(fill(v.get("items", []), item_height, ITEMS_HEIGHT)):
-            facts = (f'<dl class="facts"><dt>{esc(t["col_route"])}</dt><dd><code class="route">{esc(v.get("route") or "—")}</code></dd>'
-                     f'<dt>{esc(t["col_purpose"])}</dt><dd>{prose(v.get("purpose"))}{mark(v.get("tags"))}</dd></dl>')
-            shot = images.get(v.get("image") or "")
-            left = facts + (f'<img class="shot" src="{esc(shot)}" alt="{esc(v["name"])}">' if shot else "") + (nxt if not n else "")
-            table = ""
-            if items:
-                table = (f'<table class="items"><colgroup><col class="c-name"><col class="c-kind"><col></colgroup><thead><tr><th>{esc(t["col_item"])}</th><th>{esc(t["col_item_kind"])}</th>'
-                         f'<th>{esc(t["col_spec"])}</th></tr></thead><tbody>'
-                         + "".join(f'<tr><td>{esc(i["name"])}</td><td><span class="kind">{esc(t["item_kinds"].get(i.get("kind"), i.get("kind")))}</span></td>'
-                                   f'<td>{prose(i.get("spec"))}{mark(i.get("tags"))}</td></tr>' for i in items)
-                         + "</tbody></table>")
-            slide(f'<div class="split"><div>{left}</div><div>{table}</div></div>',
+            left = facts(v) + (f'<img class="shot" src="{esc(shot)}" alt="{esc(v["name"])}">' if shot else "") + (nxt if not n else "")
+            slide(f'<div class="split"><div>{left}</div><div>{table(items)}</div></div>',
                   v["name"] + (f" ({t['continued']})" if n else ""), t["screen_slide"])
+
+    run = []
+
+    def flush():
+        for group in fill(run, lambda v: screen_height(v, goes_to(v)[0]), SCREENS_HEIGHT):
+            if len(group) == 1:
+                screen_slides(group[0])
+            elif group:
+                slide('<div class="stack">' + "".join(
+                    f'<section class="panel"><h3>{esc(v["name"])}</h3><div class="split"><div>{facts(v)}{goes_to(v)[1]}</div>'
+                    f'<div>{table(v.get("items", []))}</div></div></section>' for v in group) + "</div>",
+                    t["screens_group"].format(name=group[0]["name"], n=len(group) - 1), t["screen_slide"])
+        run.clear()
+
+    for v in data.get("screens", []):
+        if small(v):
+            run.append(v)
+            continue
+        flush()
+        screen_slides(v)
+    flush()
 
     def point_slides(points, head, lead=None):
         budget = POINTS_HEIGHT - (LEAD_HEIGHT if lead else 0)
@@ -220,16 +273,15 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
             if not group:
                 break
             slide('<div class="qa">' + "".join(
-                f'<div class="{cls}"><b>{prose(text)}</b><span>{esc(t["chip_" + cls])}{" · " + prose(note) if note else ""}</span></div>'
-                for cls, text, note in group) + "</div>", head + (f" ({t['continued']})" if n else ""),
+                f'<div class="{cls}"><b><span class="no">{number[pid]}</span>{prose(text)}</b>'
+                f'<span>{esc(t["chip_" + cls])}{" · " + prose(note) if note else ""}</span></div>'
+                for pid, cls, text, note in group) + "</div>", head + (f" ({t['continued']})" if n else ""),
                 lead=None if n else lead)
 
-    point_slides([("conflict", d["summary"], t["readings"].get(d.get("reading"), ""))
-                  for d in data["conflicts"] if d.get("reading") != "bug"]
-                 + [("gap", g["question"], g.get("ask") and f'{t["ask"]}: {g["ask"]}') for g in data["gaps"]],
+    point_slides([(d["id"], "conflict", d["summary"], t["readings"].get(d.get("reading"), "")) if d["id"].startswith("D-")
+                  else (d["id"], "gap", d["question"], d.get("ask") and f'{t["ask"]}: {d["ask"]}') for d in decide],
                  t["open_slide"])
-    point_slides([("conflict", d["summary"], "") for d in data["conflicts"] if d.get("reading") == "bug"],
-                 t["bugs_slide"], t["bugs_lead"])
+    point_slides([(d["id"], "conflict", d["summary"], "") for d in defects], t["bugs_slide"], t["bugs_lead"])
 
     unsure = sum(1 for c in data["claims"] if c.get("grade") in ("implemented", "inferred"))
     more = f'<p class="more-note">{esc(t["deck_more"].format(n=unsure))}</p>' if unsure else ""

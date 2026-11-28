@@ -79,11 +79,13 @@ slide per page when printed): a cover titled with `meta.title` (else
 `meta.scope`), the purpose with the context diagram, the features as cards, the
 screen transition diagram, one slide per screen (route, purpose, image if any,
 items, where it leads; items that would run off the slide continue on the
-next), the points to confirm (conflicts not read as a bug, then gaps), the
-likely defects (conflicts read as a bug) and a closing slide that counts the
+next, and screens small enough share a slide), the points to confirm
+(conflicts not read as a bug, then gaps), the likely defects (conflicts read as
+a bug), numbered in that order, and a closing slide that counts the
 statements read only from the code. It carries no database design, API, job,
 evidence id, screen id or count by grade; an element whose record is weaker
-than stated carries "to confirm", "differs from intent" or "not recorded". The
+than stated carries "to confirm", "differs from intent" or "not recorded", and a
+"differs from intent" label names the numbers of the points it concerns. The
 purpose slide comes from the claims of `overview`.
 Write the hand-written documents knowing a client may read them: no internal
 jokes, names of colleagues or guesses about who caused a defect.

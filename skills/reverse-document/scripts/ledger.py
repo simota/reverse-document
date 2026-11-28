@@ -1,0 +1,628 @@
+#!/usr/bin/env python3
+"""The claim ledger behind a restored specification.
+
+    ledger.py merge  <out>/ledger.json <fragment.json>...
+    ledger.py render <out>
+    ledger.py check  <out> [--repo <checkout>]
+
+merge   adds or replaces entries by id (and drops the ids listed in "remove").
+render  writes the generated files: index.md, evidence.md, spec/open-questions.md,
+        spec/database.md and spec/screens.md when declared, diagrams/*.svg from the
+        model, and report.html with everything on one page.
+check   is the gate: every source resolves at the recorded revision and contains
+        its quote, every claim's grade matches its sources and its tag, every
+        paragraph of the hand-written documents carries a tag, every element of
+        the model is tagged and every schema location names its table or column,
+        every inventory item is covered or ruled out, and the generated files are current.
+
+The format is in reference/ledger-schema.md and reference/model-schema.md.
+"""
+import argparse
+import base64
+import datetime
+import hashlib
+import os
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import generated  # noqa: E402
+import model  # noqa: E402
+import report  # noqa: E402
+from gitio import GitError, Repo  # noqa: E402
+from labels import GENERATED, TEXT, TITLES  # noqa: E402
+
+ARRAYS = ("inventory", "sources", "claims", "conflicts", "gaps") + model.MODEL
+PREFIX = {"inventory": "I", "sources": "S", "claims": "C", "conflicts": "D", "gaps": "G", **model.MODEL_PREFIX}
+DOCS = ("overview", "glossary", "requirements", "features", "rules", "screens", "flows", "data-model", "database",
+        "interfaces", "api", "events", "jobs", "non-functional", "decisions", "history")
+FROM_MODEL = tuple(model.DOC_SOURCE)
+HAND_WRITTEN = tuple(d for d in DOCS if d not in FROM_MODEL)
+DIAGRAM_LINK = re.compile(r"!\[[^\]]*\]\((?:\.\./)?diagrams/([\w.-]+\.svg)\)")
+DIAGRAM_ONLY = re.compile(r"(?:\s*!\[[^\]]*\]\((?:\.\./)?diagrams/[\w.-]+\.svg\)\s*)+")
+CODE_LIKE = [
+    re.compile(r"\b[A-Za-z_]\w*\.[a-z_]\w*\("),
+    re.compile(r"\b\w+\(\)"),
+    re.compile(r"\b[a-z]{2,}(?:[A-Z][a-z0-9]+)+\b"),
+    re.compile(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b"),
+]
+PROSE_ONLY = re.compile(r"`[^`]*`|!?\[[^\]]*\]\([^)]*\)|<!--.*?-->|https?://\S+")
+DRAWN_BY_HAND = re.compile(r"^\s*(```|~~~)\s*(mermaid|plantuml|puml|dot|graphviz)\b", re.M | re.I)
+GRADES = ("stated", "pinned", "implemented", "inferred")
+UNRECORDED = {"implemented", "inferred"}
+LOCATED = {"code", "test", "config", "migration", "doc", "ui"}
+KINDS = LOCATED | {"commit", "pr", "issue", "requester", "external"}
+INTENT_KINDS = {"pr", "issue", "commit", "doc", "requester", "external"}
+IMPL_KINDS = {"code", "config", "migration", "ui"}
+MODES = ("system", "feature", "change")
+READINGS = ("bug", "spec-change", "unknown")
+TAG = re.compile(r"\[([CDG])-(\d{3,})(\?)?\]")
+LOC = re.compile(r"^(?P<path>[^:]+):(?P<a>\d+)(?:-(?P<b>\d+))?$")
+DIGEST = re.compile(r"<!-- reverse-document digest: ([0-9a-f]{64}) -->")
+SEPARATOR = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$")
+ITEM = re.compile(r"^([-*+]|\d+[.)])\s")
+CONTEXT = "<!-- context -->"
+
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def empty():
+    return {"meta": {}, **{key: [] for key in ARRAYS}}
+
+
+def id_order(entry):
+    m = re.match(r"^[A-Z]-(\d+)$", str(entry.get("id", "")))
+    return (0, int(m.group(1))) if m else (1, str(entry.get("id")))
+
+
+def merge(ledger_path, fragments):
+    path = Path(ledger_path)
+    data = load(path) if path.exists() else empty()
+    for name in fragments:
+        frag = load(name)
+        unknown = set(frag) - {"meta", "remove", *ARRAYS}
+        if unknown:
+            raise SystemExit(f"{name}: unknown keys {sorted(unknown)}")
+        data["meta"].update(frag.get("meta", {}))
+        for key in ARRAYS:
+            data.setdefault(key, [])
+            index = {e["id"]: i for i, e in enumerate(data[key])}
+            for entry in frag.get(key, []):
+                if not isinstance(entry, dict) or "id" not in entry:
+                    raise SystemExit(f"{name}: an entry in {key} has no id")
+                if entry["id"] in index:
+                    data[key][index[entry["id"]]] = entry
+                else:
+                    index[entry["id"]] = len(data[key])
+                    data[key].append(entry)
+        drop = set(frag.get("remove", []))
+        for key in ARRAYS:
+            data[key] = [e for e in data[key] if e["id"] not in drop]
+    for key in ARRAYS:
+        data[key].sort(key=id_order)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    counts = ", ".join(f"{len(data[k])} {k}" for k in ARRAYS)
+    print(f"merged {len(fragments)} fragment(s) -> {path}: {counts}")
+
+
+def digest(ledger_path):
+    canonical = json.dumps(load(ledger_path), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def page_digest(out, documents):
+    """Digest of the ledger and the hand-written documents, which report.html both contains."""
+    h = hashlib.sha256(digest(Path(out) / "ledger.json").encode("ascii"))
+    for name in documents:
+        path = Path(out) / "spec" / f"{name}.md"
+        if name in HAND_WRITTEN and path.exists():
+            h.update(name.encode("utf-8") + b"\0" + path.read_bytes())
+    shots = Path(out) / "screens"
+    if shots.is_dir():
+        for path in sorted(shots.iterdir()):
+            if path.is_file():
+                h.update(path.name.encode("utf-8") + b"\0" + path.read_bytes())
+    return h.hexdigest()
+
+
+PDF = "specification.pdf"
+
+
+def file_sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def leaks(text, meta, out):
+    """Local paths a shared page must not carry: the checkout, the output folder, the home directory."""
+    found = []
+    for label, value in (("the checkout path", meta.get("repo")), ("the output path", str(Path(out).resolve())),
+                         ("the home directory", os.path.expanduser("~"))):
+        if value and len(value) > 1 and value in text:
+            found.append(label)
+    if "file://" in text:
+        found.append("a file:// link")
+    return found
+
+
+def norm(text):
+    return " ".join(str(text).split())
+
+
+def evidence_text(out, kind, ref):
+    m = re.fullmatch(r"#(\d+)", str(ref))
+    if not m:
+        return None, f"ref {ref!r} is not #N"
+    path = Path(out) / "evidence" / ("prs" if kind == "pr" else "issues") / f"{m.group(1)}.json"
+    if not path.exists():
+        return None, f"{path.relative_to(out)} was not harvested (evidence.py harvest --pr/--issue)"
+    data = load(path)
+    parts = [data.get("title", ""), data.get("body", "")]
+    for key in ("comments", "reviews"):
+        parts += [c.get("body", "") for c in data.get(key) or []]
+    return "\n".join(p or "" for p in parts), None
+
+
+def resolve(source, repo, out):
+    """Return the problem with one source, or None."""
+    kind, ref, quote = source.get("kind"), source.get("ref"), source.get("quote")
+    if kind not in KINDS:
+        return f"kind {kind!r} is not one of {sorted(KINDS)}"
+    if not ref:
+        return "has no ref"
+    if not isinstance(quote, str) or not quote.strip():
+        return "has no quote"
+    q = norm(quote)
+    if kind in LOCATED:
+        m = LOC.match(str(ref))
+        if not m:
+            return f"ref {ref!r} is not path:line or path:start-end"
+        text = repo.file(m["path"])
+        if text is None:
+            return f"{m['path']} does not exist at {repo.revision[:12]}"
+        lines = text.splitlines()
+        a = int(m["a"])
+        b = int(m["b"] or a)
+        if not 1 <= a <= b <= len(lines):
+            return f"lines {a}-{b} are outside {m['path']} ({len(lines)} lines)"
+        if q not in norm("\n".join(lines[a - 1:b])):
+            return f"quote not found in {ref}"
+        return None
+    if kind == "commit":
+        found = repo.commit(str(ref))
+        if found is None:
+            return f"commit {ref} is not reachable from {repo.revision[:12]}"
+        return None if q in norm(found[1]) else f"quote not found in the message of {ref}"
+    if kind in ("pr", "issue"):
+        text, why = evidence_text(out, kind, ref)
+        if text is None:
+            return why
+        return None if q in norm(text) else f"quote not found in {kind} {ref}"
+    if not source.get("note"):
+        return f"a {kind} source needs a note saying who said it and where"
+    return None
+
+
+def blocks(text):
+    """Yield (line number, block text) for each paragraph, list item and table body row."""
+    lines = text.splitlines()
+    current, start, fence, exempt = [], 0, False, False
+
+    def flush():
+        nonlocal current, exempt
+        if current and not exempt:
+            yield start, "\n".join(current)
+        current, exempt = [], False
+
+    for n, line in enumerate(lines, 1):
+        s = line.strip()
+        if s.startswith("```") or s.startswith("~~~"):
+            yield from flush()
+            fence = not fence
+            continue
+        if fence:
+            continue
+        if not s or s.startswith("#"):
+            yield from flush()
+            continue
+        if s == CONTEXT:
+            yield from flush()
+            exempt = True
+            continue
+        if s.startswith("<!--"):
+            continue
+        if s.startswith("|"):
+            if SEPARATOR.match(s):
+                continue
+            header = n < len(lines) and SEPARATOR.match(lines[n].strip())
+            yield from flush()
+            if not header:
+                yield n, s
+            continue
+        if ITEM.match(s) and current:
+            yield from flush()
+        if not current:
+            start = n
+        current.append(s)
+    yield from flush()
+
+
+def code_words(text):
+    """Identifiers in prose outside code spans and fences: the altitude check."""
+    fence = False
+    for n, line in enumerate(text.splitlines(), 1):
+        if line.strip().startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if fence:
+            continue
+        prose = PROSE_ONLY.sub(" ", line)
+        for pattern in CODE_LIKE:
+            m = pattern.search(prose)
+            if m:
+                yield n, m.group(0)
+                break
+
+
+def tags_in(text):
+    for m in TAG.finditer(text):
+        yield f"{m[1]}-{m[2]}", bool(m[3])
+
+
+def check(out, repo_root=None):
+    out = Path(out)
+    problems = []
+    miss = problems.append
+    ledger_path = out / "ledger.json"
+    if not ledger_path.exists():
+        return [f"{ledger_path} does not exist"], {}
+    data = load(ledger_path)
+    meta = data.get("meta", {})
+    for key in ("repo", "revision", "lang", "mode", "scope", "documents"):
+        if not meta.get(key):
+            miss(f"meta.{key} is missing")
+    if problems:
+        return problems, {}
+    if meta["lang"] not in TEXT:
+        miss(f"meta.lang {meta['lang']!r} is not ja or en")
+    if meta["mode"] not in MODES:
+        miss(f"meta.mode {meta['mode']!r} is not one of {MODES}")
+    if not re.fullmatch(r"[0-9a-f]{40}", meta["revision"]):
+        miss("meta.revision is not a full commit SHA")
+    try:
+        repo = Repo(repo_root or meta["repo"], meta["revision"])
+    except GitError as exc:
+        return problems + [str(exc)], {}
+
+    documents = list(meta["documents"])
+    na = meta.get("not_applicable") or {}
+    for name in documents:
+        if name not in DOCS:
+            miss(f"meta.documents names {name!r}, which is not one of {DOCS}")
+    for name in DOCS:
+        if (name in documents) == (name in na):
+            miss(f"document {name!r} must be in exactly one of meta.documents and meta.not_applicable")
+        elif name in na and not str(na[name]).strip():
+            miss(f"meta.not_applicable.{name} has no reason")
+
+    ids = {}
+    for key in ARRAYS:
+        ids[key] = {}
+        for entry in data.get(key, []):
+            eid = entry.get("id")
+            if not re.fullmatch(rf"{PREFIX[key]}-\d{{3,}}", str(eid)):
+                miss(f"{key}: id {eid!r} is not {PREFIX[key]}-NNN")
+            elif eid in ids[key]:
+                miss(f"{key}: {eid} appears twice")
+            ids[key][eid] = entry
+    sources, claims = ids["sources"], ids["claims"]
+
+    for sid, source in sources.items():
+        why = resolve(source, repo, out)
+        if why:
+            miss(f"{sid} ({source.get('kind')} {source.get('ref')}): {why}")
+
+    used = set()
+    covered = set()
+    for cid, claim in claims.items():
+        if claim.get("doc") not in documents:
+            miss(f"{cid}: doc {claim.get('doc')!r} is not in meta.documents")
+        if not str(claim.get("statement", "")).strip():
+            miss(f"{cid}: no statement")
+        grade = claim.get("grade")
+        refs = claim.get("sources") or []
+        unknown = [s for s in refs if s not in sources]
+        if unknown:
+            miss(f"{cid}: unknown sources {unknown}")
+        used.update(refs)
+        kinds = {sources[s].get("kind") for s in refs if s in sources}
+        if grade not in GRADES:
+            miss(f"{cid}: grade {grade!r} is not one of {GRADES}")
+        elif grade == "stated" and not kinds & INTENT_KINDS:
+            miss(f"{cid}: stated needs a source of kind {sorted(INTENT_KINDS)}")
+        elif grade == "pinned" and "test" not in kinds:
+            miss(f"{cid}: pinned needs a test source")
+        elif grade == "implemented" and not kinds & IMPL_KINDS:
+            miss(f"{cid}: implemented needs a source of kind {sorted(IMPL_KINDS)}")
+        elif grade == "inferred" and (len(refs) < 2 or not str(claim.get("reasoning") or "").strip()):
+            miss(f"{cid}: inferred needs at least two sources and its reasoning")
+        for iid in claim.get("covers") or []:
+            if iid not in ids["inventory"]:
+                miss(f"{cid}: covers unknown inventory item {iid}")
+            covered.add(iid)
+
+    for did, conflict in ids["conflicts"].items():
+        intent, actual = conflict.get("intent") or [], conflict.get("actual") or []
+        for side, refs, allowed in (("intent", intent, INTENT_KINDS | {"test"}), ("actual", actual, IMPL_KINDS)):
+            if not refs:
+                miss(f"{did}: no {side} sources")
+            for s in refs:
+                if s not in sources:
+                    miss(f"{did}: unknown {side} source {s}")
+                elif sources[s].get("kind") not in allowed:
+                    miss(f"{did}: {side} source {s} is a {sources[s].get('kind')}, not one of {sorted(allowed)}")
+            used.update(refs)
+        if conflict.get("reading") not in READINGS:
+            miss(f"{did}: reading must be one of {READINGS}")
+        if not str(conflict.get("summary", "")).strip():
+            miss(f"{did}: no summary")
+
+    for gid, gap in ids["gaps"].items():
+        for key in ("question", "why"):
+            if not str(gap.get(key, "")).strip():
+                miss(f"{gid}: no {key}")
+
+    found, model_used, model_covered = model.check(data, ids, repo, documents, out)
+    problems += found
+    used |= model_used
+    covered |= model_covered
+    for iid in model_covered - set(ids["inventory"]):
+        miss(f"a model element covers unknown inventory item {iid}")
+
+    for iid, item in ids["inventory"].items():
+        if item.get("out_of_scope"):
+            continue
+        if iid not in covered:
+            miss(f"{iid} ({item.get('kind')} {item.get('name')} at {item.get('where')}): "
+                 "no claim or model element covers it and it is not marked out_of_scope")
+
+    for sid in sources:
+        if sid not in used:
+            miss(f"{sid}: no claim, conflict or screen cites it")
+
+    spec = out / "spec"
+    tagged = {}
+    diagram_names = generated.diagram_set(data)
+    for name in documents:
+        path = spec / f"{name}.md"
+        if not path.exists():
+            miss(f"spec/{name}.md does not exist")
+            continue
+        text = path.read_text(encoding="utf-8")
+        if name in HAND_WRITTEN:
+            for line, block in blocks(text):
+                if not TAG.search(block) and not DIAGRAM_ONLY.fullmatch(block):
+                    miss(f"spec/{name}.md:{line}: no tag; trace it, or mark navigation with {CONTEXT}")
+            for line, word in code_words(text):
+                miss(f"spec/{name}.md:{line}: {word!r} reads as code; write the domain term, "
+                     "or put a contract identifier (an endpoint, a field, an error code) in backticks")
+            if DRAWN_BY_HAND.search(text):
+                miss(f"spec/{name}.md: a diagram drawn by hand; add it to the model and link diagrams/<name>.svg")
+            for svg in DIAGRAM_LINK.findall(text):
+                if svg not in diagram_names:
+                    miss(f"spec/{name}.md: diagrams/{svg} is not drawn from the model")
+        for tag, unsure in tags_in(text):
+            tagged.setdefault(tag, set()).add(name)
+            kind = {"C": "claims", "D": "conflicts", "G": "gaps"}[tag[0]]
+            if tag not in ids[kind]:
+                miss(f"spec/{name}.md: [{tag}] is not in the ledger")
+            elif kind == "claims":
+                grade = claims[tag].get("grade")
+                if unsure != (grade in UNRECORDED):
+                    want = f"[{tag}?]" if grade in UNRECORDED else f"[{tag}]"
+                    miss(f"spec/{name}.md: {tag} is {grade}; tag it {want}")
+            elif unsure:
+                miss(f"spec/{name}.md: [{tag}?] - only claims take '?'")
+    if spec.exists():
+        for path in sorted(spec.glob("*.md")):
+            if path.stem not in documents and path.stem != GENERATED:
+                miss(f"spec/{path.name} is not declared in meta.documents")
+    for cid, claim in claims.items():
+        if claim.get("doc") not in tagged.get(cid, set()):
+            miss(f"{cid}: not tagged in spec/{claim.get('doc')}.md")
+    for key in ("conflicts", "gaps"):
+        for eid in ids[key]:
+            if eid not in tagged:
+                miss(f"{eid}: not tagged in any document")
+
+    want = digest(ledger_path)
+    expected = ["index.md", "evidence.md", f"spec/{GENERATED}.md"]
+    expected += [f"spec/{d}.md" for d in FROM_MODEL if d in documents]
+    expected += [f"diagrams/{n}" for n in diagram_names]
+    for rel in expected:
+        path = out / rel
+        if not path.exists():
+            miss(f"{rel} is missing; run ledger.py render")
+            continue
+        m = DIGEST.search(path.read_text(encoding="utf-8"))
+        if not m or m.group(1) != want:
+            miss(f"{rel} is stale; run ledger.py render")
+    folder = out / "diagrams"
+    drawn = {p.name for p in folder.glob("*.svg")} if folder.exists() else set()
+    for name in sorted(drawn - set(diagram_names)):
+        miss(f"diagrams/{name} is not in the model any more; run ledger.py render")
+    for page_name in ("report.html", "print.html"):
+        page_path = out / page_name
+        text = page_path.read_text(encoding="utf-8") if page_path.exists() else ""
+        m = DIGEST.search(text)
+        if not m or m.group(1) != page_digest(out, documents):
+            miss(f"{page_name} is missing or stale; run ledger.py render")
+        for leak in leaks(text, meta, out):
+            miss(f"{page_name} contains {leak}; it is meant to be shared")
+    pdf = out / PDF
+    if pdf.exists():
+        sidecar = out / f"{PDF}.json"
+        record = load(sidecar) if sidecar.exists() else {}
+        printed = out / "print.html"
+        if (not printed.exists() or record.get("source_sha256") != file_sha(printed)
+                or record.get("pdf_sha256") != file_sha(pdf)):
+            miss(f"{PDF} is stale; run pdf.py")
+
+    counts = {g: sum(1 for c in claims.values() if c.get("grade") == g) for g in GRADES}
+    counts.update(conflicts=len(ids["conflicts"]), gaps=len(ids["gaps"]), inventory=len(ids["inventory"]))
+    counts.update({key: len(ids[key]) for key in model.MODEL if ids[key]})
+    return problems, counts
+
+
+def render(out):
+    out = Path(out)
+    ledger_path = out / "ledger.json"
+    data = load(ledger_path)
+    meta = data["meta"]
+    t, titles = TEXT[meta["lang"]], TITLES[meta["lang"]]
+    stamp = f"<!-- reverse-document digest: {digest(ledger_path)} -->"
+    sources = {s["id"]: s for s in data["sources"]}
+    documents = [d for d in DOCS if d in meta["documents"]]
+
+    def cite(sid):
+        s = sources.get(sid, {})
+        return f"`{sid}` {s.get('kind')} `{s.get('ref')}`: “{norm(s.get('quote', ''))}”"
+
+    def tag(claim):
+        return f"[{claim['id']}{'?' if claim.get('grade') in UNRECORDED else ''}]"
+
+    claims = {c["id"]: c for c in data["claims"]}
+    drawn = generated.write_diagrams(out, data, claims, t, stamp)
+    (out / "spec").mkdir(parents=True, exist_ok=True)
+    writers = {
+        "features": lambda: generated.features_md(data, claims, sources, t, titles, stamp),
+        "flows": lambda: generated.flows_md(data, claims, t, titles, stamp),
+        "screens": lambda: generated.screens_md(data, claims, sources, t, titles, stamp),
+        "database": lambda: generated.database_md(data, claims, t, titles, stamp),
+        "api": lambda: generated.api_md(data, claims, t, titles, stamp),
+        "events": lambda: generated.events_md(data, claims, t, titles, stamp),
+        "jobs": lambda: generated.jobs_md(data, claims, t, titles, stamp),
+    }
+    for name in FROM_MODEL:
+        if name in documents:
+            (out / "spec" / f"{name}.md").write_text(writers[name](), encoding="utf-8")
+
+    index = [f"# {t['title']}", "", stamp, f"<!-- {t['generated']} -->", "",
+             f"- {t['scope']}: {meta['scope']}", f"- {t['mode']}: {meta['mode']}",
+             f"- {t['revision']}: `{meta['revision']}`", f"- [{t['report']}](report.html)", ""]
+    if "context.svg" in drawn:
+        index += [f"![{t['context']}](diagrams/context.svg)", ""]
+    delta = generated.delta_md(data, claims, t)
+    if delta:
+        index += delta + [""]
+    index += [f"## {t['documents']}", ""]
+    for name in documents + [GENERATED]:
+        mine = [c for c in data["claims"] if c.get("doc") == name]
+        tally = ", ".join(f"{t['grade'][g]} {n}" for g in GRADES
+                          if (n := sum(1 for c in mine if c.get("grade") == g)))
+        index.append(f"- [{titles[name]}](spec/{name}.md)" + (f" — {tally}" if tally else ""))
+    index.append(f"- [{t['evidence']}](evidence.md)")
+    if drawn:
+        index += ["", f"## {t['diagrams']}", ""] + [f"- [{n}](diagrams/{n})" for n in drawn]
+    na = meta.get("not_applicable") or {}
+    if na:
+        index += ["", f"## {t['not_applicable']}", ""]
+        index += [f"- {titles[n]}: {na[n]}" for n in DOCS if n in na]
+    inv = data["inventory"]
+    if inv:
+        ruled_out = sum(1 for i in inv if i.get("out_of_scope"))
+        index += ["", f"## {t['inventory']}", "",
+                  f"- {len(inv) - ruled_out} / {len(inv)} ({t['out_of_scope']}: {ruled_out})"]
+    index += ["", f"## {t['legend']}", ""] + [f"- {line}" for line in t["legend_lines"]]
+    (out / "index.md").write_text("\n".join(index) + "\n", encoding="utf-8")
+
+    ev = [f"# {t['evidence']}", "", stamp, f"<!-- {t['generated']} -->", "",
+          f"{t['revision']}: `{meta['revision']}`"]
+    for name in documents:
+        mine = [c for c in data["claims"] if c.get("doc") == name]
+        if not mine:
+            continue
+        ev += ["", f"## {titles[name]}"]
+        for c in mine:
+            ev += ["", f"### {tag(c)} {t['grade'].get(c.get('grade'), c.get('grade'))}", "", norm(c.get("statement", "")), ""]
+            ev += [f"- {cite(s)}" for s in c.get("sources", [])]
+            if c.get("reasoning"):
+                ev.append(f"- {t['reasoning']}: {norm(c['reasoning'])}")
+            if c.get("covers"):
+                ev.append(f"- {t['covers']}: " + ", ".join(c["covers"]))
+    (out / "evidence.md").write_text("\n".join(ev) + "\n", encoding="utf-8")
+
+    oq = [f"# {titles[GENERATED]}", "", stamp, f"<!-- {t['generated']} -->", "", f"## {t['conflicts']}", ""]
+    if not data["conflicts"]:
+        oq += [f"<!-- context -->", t["none"]]
+    for d in data["conflicts"]:
+        oq += [f"### [{d['id']}] {norm(d['summary'])}", "",
+               f"- {t['reading']}: {t['readings'].get(d.get('reading'), d.get('reading'))}"]
+        oq += [f"- {t['intent']}: {cite(s)}" for s in d.get("intent", [])]
+        oq += [f"- {t['actual']}: {cite(s)}" for s in d.get("actual", [])]
+        oq.append("")
+    oq += ["", f"## {t['gaps']}", ""]
+    if not data["gaps"]:
+        oq += [f"<!-- context -->", t["none"]]
+    for g in data["gaps"]:
+        oq += [f"### [{g['id']}] {norm(g['question'])}", "", f"- {t['why']}: {norm(g['why'])}"]
+        if g.get("ask"):
+            oq.append(f"- {t['ask']}: {norm(g['ask'])}")
+        oq.append("")
+    (out / "spec" / f"{GENERATED}.md").write_text("\n".join(oq).rstrip() + "\n", encoding="utf-8")
+
+    svgs = {n: re.sub(r"<!-- reverse-document digest: [0-9a-f]{64} -->\n?", "",
+                      (out / "diagrams" / n).read_text(encoding="utf-8")) for n in drawn}
+    docs = [(n, (out / "spec" / f"{n}.md").read_text(encoding="utf-8")) for n in documents
+            if (out / "spec" / f"{n}.md").exists()]
+    page_stamp = f"<!-- reverse-document digest: {page_digest(out, documents)} -->"
+    images = {}
+    for v in data.get("screens", []):
+        path = out / str(v.get("image") or "")
+        if v.get("image") and path.is_file():
+            mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+            images[v["image"]] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+    extra = {"images": images, "delta": delta}
+    (out / "report.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, **extra),
+                                     encoding="utf-8")
+    (out / "print.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, edition="print",
+                                                issued=datetime.date.today().isoformat(), **extra), encoding="utf-8")
+    print(f"rendered {out / 'report.html'}, {out / 'index.md'}, {out / 'evidence.md'}, "
+          f"{len(drawn)} diagram(s) in {out / 'diagrams'}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    m = sub.add_parser("merge")
+    m.add_argument("ledger")
+    m.add_argument("fragments", nargs="+")
+    r = sub.add_parser("render")
+    r.add_argument("out")
+    c = sub.add_parser("check")
+    c.add_argument("out")
+    c.add_argument("--repo", help="checkout to resolve sources in (default: meta.repo)")
+    args = parser.parse_args(argv)
+    if args.cmd == "merge":
+        merge(args.ledger, args.fragments)
+        return 0
+    if args.cmd == "render":
+        render(args.out)
+        return 0
+    problems, counts = check(args.out, args.repo)
+    for p in problems:
+        print(f"MISS {p}", file=sys.stderr)
+    if problems:
+        print(f"check FAILED - {len(problems)} problem(s)", file=sys.stderr)
+        return 1
+    print("check ok - " + ", ".join(f"{n} {k}" for k, n in counts.items()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

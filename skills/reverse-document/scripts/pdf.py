@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Print the client edition (print.html) to <out>/specification.pdf.
+
+    pdf.py <out> [--timeout SECONDS]
+
+Refuses unless `ledger.py check <out>` passes and print.html carries no local
+path, since the PDF travels alone. Drives headless Chrome or Chromium ($CHROME
+names the binary) over --remote-debugging-pipe and prints A4 with the page's own
+page sizes (wide diagrams on landscape pages), page numbers, and a bookmark per
+heading. Writes specification.pdf.json beside it with the digests the gate uses
+to tell a stale PDF. Standard library only; needs a POSIX host.
+"""
+import argparse
+import base64
+import html
+import json
+import os
+import re
+import select
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ledger  # noqa: E402
+
+CHROME_CANDIDATES = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    "google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge",
+]
+
+
+class PrintError(Exception):
+    pass
+
+
+def find_chrome():
+    named = os.environ.get("CHROME")
+    for candidate in [named] if named else CHROME_CANDIDATES:
+        exe = candidate if os.path.isabs(candidate) and os.path.exists(candidate) else shutil.which(candidate)
+        if exe:
+            return exe
+    raise PrintError("no Chrome or Chromium found; set CHROME to its binary")
+
+
+class Browser:
+    """Headless Chrome driven over --remote-debugging-pipe (NUL-separated JSON)."""
+
+    def __init__(self, timeout):
+        if os.name != "posix":
+            raise PrintError("pdf.py drives Chrome over a pipe and needs a POSIX host")
+        self.timeout = timeout
+        self.profile = tempfile.mkdtemp(prefix="reverse-document-chrome-")
+        to_child_r, self.to_child = os.pipe()
+        self.from_child, from_child_w = os.pipe()
+
+        def wire():
+            # Chrome reads commands on fd 3 and answers on fd 4. Park the
+            # pipe ends above both first so neither dup2 clobbers the other.
+            a, b = os.dup(to_child_r), os.dup(from_child_w)
+            while a in (3, 4) or b in (3, 4):
+                a, b = os.dup(a), os.dup(b)
+            os.dup2(a, 3)
+            os.dup2(b, 4)
+
+        root = ["--no-sandbox"] if os.geteuid() == 0 else []
+        try:
+            self.proc = subprocess.Popen(
+                [find_chrome(), "--headless=new", "--remote-debugging-pipe", "--disable-gpu", "--no-first-run",
+                 "--no-default-browser-check", f"--user-data-dir={self.profile}", *root, "about:blank"],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                preexec_fn=wire, pass_fds=(3, 4), close_fds=True)
+        finally:
+            os.close(to_child_r)
+            os.close(from_child_w)
+        self.buffer, self.next_id, self.events = b"", 0, []
+        self.version = self.call("Browser.getVersion").get("product", "")
+        target = self.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+        self.session = self.call("Target.attachToTarget", {"targetId": target, "flatten": True})["sessionId"]
+        self.call("Page.enable", session=True)
+
+    def _read(self, deadline):
+        while b"\0" not in self.buffer:
+            left = deadline - time.monotonic()
+            if left <= 0 or self.proc.poll() is not None:
+                raise PrintError("the browser stopped answering" if left > 0 else "the browser timed out")
+            if select.select([self.from_child], [], [], min(left, 0.5))[0]:
+                chunk = os.read(self.from_child, 1 << 20)
+                if not chunk:
+                    raise PrintError("the browser closed its pipe (it may need to run outside a sandbox)")
+                self.buffer += chunk
+        raw, self.buffer = self.buffer.split(b"\0", 1)
+        return json.loads(raw)
+
+    def call(self, method, params=None, session=False):
+        self.next_id += 1
+        message = {"id": self.next_id, "method": method, "params": params or {}}
+        if session:
+            message["sessionId"] = self.session
+        os.write(self.to_child, json.dumps(message).encode() + b"\0")
+        deadline = time.monotonic() + self.timeout
+        while True:
+            reply = self._read(deadline)
+            if reply.get("id") == self.next_id:
+                if "error" in reply:
+                    raise PrintError(f"{method}: {reply['error'].get('message')}")
+                return reply.get("result", {})
+            self.events.append(reply)
+
+    def wait_event(self, name):
+        deadline = time.monotonic() + self.timeout
+        while True:
+            for i, event in enumerate(self.events):
+                if event.get("method") == name:
+                    del self.events[:i + 1]
+                    return
+            self.events.append(self._read(deadline))
+
+    def print_pdf(self, url):
+        self.events.clear()
+        result = self.call("Page.navigate", {"url": url}, session=True)
+        if result.get("errorText"):
+            raise PrintError(f"cannot load {url}: {result['errorText']}")
+        self.wait_event("Page.loadEventFired")
+        self.call("Runtime.evaluate", {"expression": "document.fonts.ready.then(() => true)", "awaitPromise": True},
+                  session=True)
+        result = self.call("Page.printToPDF", {
+            "printBackground": True, "preferCSSPageSize": True, "displayHeaderFooter": False,
+            "generateDocumentOutline": True, "generateTaggedPDF": True,
+            "marginTop": 0, "marginBottom": 0, "marginLeft": 0, "marginRight": 0,
+        }, session=True)
+        return base64.b64decode(result["data"])
+
+    def close(self):
+        try:
+            self.call("Browser.close")
+        except (PrintError, OSError):
+            pass
+        try:
+            self.proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+        for fd in (self.to_child, self.from_child):
+            os.close(fd)
+        shutil.rmtree(self.profile, ignore_errors=True)
+
+
+def page_count(data):
+    return len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", data))
+
+
+OBJ = re.compile(rb"(\d+) 0 obj\s*(.*?)endobj", re.S)
+REF = rb"(\d+) 0 R"
+
+
+def pdf_text(raw):
+    if raw.startswith(b"<"):
+        data = bytes.fromhex(raw[1:-1].decode("ascii"))
+    else:
+        data = re.sub(rb"\\([()\\])", rb"\1", raw[1:-1])
+    if data.startswith(b"\xfe\xff"):
+        return data[2:].decode("utf-16-be", "replace")
+    return data.decode("latin-1")
+
+
+def outline(data):
+    """[(title, page number)] for every bookmark, in document order; [] when the PDF cannot be read this way."""
+    objs = {int(m.group(1)): m.group(2) for m in OBJ.finditer(data)}
+    catalog = next((b for b in objs.values() if re.search(rb"/Type\s*/Catalog", b)), None)
+    if catalog is None or not re.search(rb"/Outlines\s+" + REF, catalog):
+        return []
+    order, stack = [], [int(re.search(rb"/Pages\s+" + REF, catalog).group(1))]
+    while stack:
+        n = stack.pop()
+        body = objs.get(n, b"")
+        kids = re.search(rb"/Kids\s*\[([^\]]*)\]", body)
+        if kids and re.search(rb"/Type\s*/Pages", body):
+            stack += [int(k) for k in reversed(re.findall(REF, kids.group(1)))]
+        else:
+            order.append(n)
+    number = {n: i for i, n in enumerate(order, 1)}
+    root = objs.get(int(re.search(rb"/Outlines\s+" + REF, catalog).group(1)), b"")
+    found, pending = [], []
+    first = re.search(rb"/First\s+" + REF, root)
+    node = int(first.group(1)) if first else None
+    while node is not None or pending:
+        if node is None:
+            node = pending.pop()
+            continue
+        body = objs.get(node, b"")
+        title = re.search(rb"/Title\s*(<[0-9A-Fa-f]*>|\((?:\\.|[^\\)])*\))", body)
+        dest = re.search(rb"/Dest\s*\[\s*" + REF, body)
+        if title and dest:
+            found.append((pdf_text(title.group(1)), number.get(int(dest.group(1)))))
+        nxt = re.search(rb"/Next\s+" + REF, body)
+        child = re.search(rb"/First\s+" + REF, body)
+        if nxt:
+            pending.append(int(nxt.group(1)))
+        node = int(child.group(1)) if child else None
+    return found
+
+
+def number_contents(page_html, marks):
+    """Add each section's page to its line in the contents."""
+    pages = {}
+    for title, page in marks:
+        pages.setdefault(title, page)
+    def add(m):
+        page = pages.get(html.unescape(m.group(2)))
+        if page is None:
+            return m.group(0)
+        return f'{m.group(1)}{m.group(2)}</a><span class="leader"></span><span class="pg">{page}</span></li>'
+    toc = re.search(r'<section class="toc"><h2>[^<]*</h2><ol>.*?</ol></section>', page_html, re.S)
+    if not toc:
+        return page_html
+    numbered = re.sub(r'(<li><a href="#[\w-]+">)([^<]*)</a></li>', add, toc.group(0))
+    return page_html[:toc.start()] + numbered + page_html[toc.end():]
+
+
+def make_pdf(out, timeout=120.0, browser=Browser):
+    out = Path(out).resolve()
+    problems = [p for p in ledger.check(out)[0] if not p.startswith(f"{ledger.PDF} is stale")]
+    if problems:
+        raise PrintError("the gate does not pass; fix these first:\n" + "\n".join(f"MISS {p}" for p in problems))
+    source = out / "print.html"
+    meta = ledger.load(out / "ledger.json")["meta"]
+    found = ledger.leaks(source.read_text(encoding="utf-8"), meta, out)
+    if found:
+        raise PrintError(f"print.html contains {', '.join(found)}")
+    chrome = browser(timeout)
+    work = tempfile.mkdtemp(prefix="reverse-document-print-")
+    try:
+        data = chrome.print_pdf(source.as_uri())
+        marks = outline(data)
+        if marks:
+            numbered = Path(work) / "print.html"
+            numbered.write_text(number_contents(source.read_text(encoding="utf-8"), marks), encoding="utf-8")
+            data = chrome.print_pdf(numbered.as_uri())
+        version = chrome.version
+    finally:
+        chrome.close()
+        shutil.rmtree(work, ignore_errors=True)
+    if not data.startswith(b"%PDF"):
+        raise PrintError("the browser did not return a PDF")
+    pdf = out / ledger.PDF
+    pdf.write_bytes(data)
+    record = {"source": "print.html", "source_sha256": ledger.file_sha(source), "pdf_sha256": ledger.file_sha(pdf),
+              "pages": page_count(data), "contents_numbered": bool(marks), "browser": version}
+    (out / f"{ledger.PDF}.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    return pdf, record
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("out")
+    parser.add_argument("--timeout", type=float, default=120.0)
+    args = parser.parse_args(argv)
+    try:
+        pdf, record = make_pdf(args.out, args.timeout)
+    except PrintError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"wrote {pdf} ({record['pages']} pages, {record['browser']})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

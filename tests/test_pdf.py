@@ -1,0 +1,105 @@
+import contextlib
+import io
+import json
+import os
+import unittest
+
+import fixture
+import ledger
+import pdf
+
+FAKE_PDF = b"%PDF-1.7\n1 0 obj << /Type /Pages >>\n2 0 obj << /Type /Page >>\n3 0 obj << /Type /Page >>\n%%EOF\n"
+
+
+class FakeBrowser:
+    printed = []
+
+    def __init__(self, timeout):
+        self.version = "FakeChrome/1"
+
+    def print_pdf(self, url):
+        FakeBrowser.printed.append(url)
+        return FAKE_PDF
+
+    def close(self):
+        pass
+
+
+def quiet(fn, *args, **kwargs):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return fn(*args, **kwargs)
+
+
+class Print(unittest.TestCase):
+    def setUp(self):
+        self.tmp = fixture.tmpdir()
+        self.root, self.sha = fixture.make_repo(self.tmp.name)
+        self.out = fixture.make_out(self.tmp.name, self.root, self.sha)
+        data = fixture.with_model(json.loads((self.out / "ledger.json").read_text(encoding="utf-8")))
+        data["meta"].update(prepared_for="Example Client", issued="2026-12-01")
+        fixture.write(self.out / "ledger.json", data)
+        quiet(ledger.render, self.out)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_client_edition(self):
+        page = (self.out / "print.html").read_text(encoding="utf-8")
+        self.assertIn('data-theme="light"', page)
+        self.assertIn('<body class="print">', page)
+        self.assertIn('<section class="cover">', page)
+        self.assertIn("<dt>Prepared for</dt><dd>Example Client</dd>", page)
+        self.assertIn("<dt>Issued</dt><dd>2026-12-01</dd>", page)
+        self.assertIn("@page{size:A4", page)
+        self.assertNotIn("<nav", page)
+        self.assertNotIn("<script", page)
+        self.assertIn('<a href="#doc-database">', page)
+
+    def test_wide_diagram_goes_to_a_landscape_page(self):
+        import report
+        ctx = report.Context({}, {}, {}, {"a.svg": '<svg width="1600">', "b.svg": '<svg width="700">'}, set(), {})
+        self.assertIn('<figure class="wide">', report.figure("A", "../diagrams/a.svg", ctx))
+        self.assertIn("<figure>", report.figure("B", "../diagrams/b.svg", ctx))
+
+    def test_local_path_in_a_document_is_refused(self):
+        path = self.out / "spec" / "rules.md"
+        path.write_text(path.read_text(encoding="utf-8") + f"\nSee {self.root}/src [C-001].\n", encoding="utf-8")
+        quiet(ledger.render, self.out)
+        problems = ledger.check(self.out)[0]
+        self.assertIn("print.html contains the checkout path; it is meant to be shared", problems)
+        with self.assertRaises(pdf.PrintError):
+            pdf.make_pdf(self.out, browser=FakeBrowser)
+
+    def test_pdf_is_written_recorded_and_gated(self):
+        target, record = pdf.make_pdf(self.out, browser=FakeBrowser)
+        self.assertEqual(target.read_bytes(), FAKE_PDF)
+        self.assertEqual(record["pages"], 2)
+        self.assertEqual(record["browser"], "FakeChrome/1")
+        self.assertTrue(FakeBrowser.printed[-1].startswith("file://") and FakeBrowser.printed[-1].endswith("print.html"))
+        self.assertEqual(ledger.check(self.out)[0], [])
+
+        path = self.out / "spec" / "rules.md"
+        path.write_text(path.read_text(encoding="utf-8") + "\nAlso [C-001].\n", encoding="utf-8")
+        quiet(ledger.render, self.out)
+        self.assertIn("specification.pdf is stale; run pdf.py", ledger.check(self.out)[0])
+        pdf.make_pdf(self.out, browser=FakeBrowser)
+        self.assertEqual(ledger.check(self.out)[0], [])
+
+    def test_pdf_refused_while_the_gate_fails(self):
+        (self.out / "evidence" / "prs" / "12.json").unlink()
+        with self.assertRaises(pdf.PrintError) as caught:
+            pdf.make_pdf(self.out, browser=FakeBrowser)
+        self.assertIn("was not harvested", str(caught.exception))
+        self.assertFalse((self.out / "specification.pdf").exists())
+
+    @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1", "set REVERSE_DOCUMENT_LIVE_CHROME=1")
+    def test_live_chrome(self):
+        target, record = pdf.make_pdf(self.out)
+        self.assertTrue(target.read_bytes().startswith(b"%PDF"))
+        self.assertGreaterEqual(record["pages"], 3)
+        self.assertIn(b"/Outlines", target.read_bytes())
+        self.assertEqual(ledger.check(self.out)[0], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

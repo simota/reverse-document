@@ -1,0 +1,376 @@
+"""Diagrams drawn from the ledger's model, as self-contained SVG.
+
+context  the system in the middle, people on the left, external systems on the right
+er       entities with their columns, references drawn with crow's-foot ends
+screens  screen transitions, left to right in the order a user reaches them
+machine  one state machine
+
+Every box and arrow is drawn in the style of its evidence: solid for stated or
+pinned, dashed amber for implemented only or inferred, red for a conflict with
+intent, dotted grey for something no source records. Text is always escaped and
+the drawings run no script.
+"""
+import html
+import unicodedata
+
+FONT = '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP","Segoe UI",sans-serif'
+INK, MUTED, AMBER, RED, GREY = "#1a202c", "#5b6676", "#b7791f", "#c53030", "#a0a7b1"
+STYLE = f""".rd{{font:13px {FONT}}}.rd .bg{{fill:#fff}}
+.rd .box{{fill:#fff;stroke:{MUTED};stroke-width:1.5}}.rd .head{{fill:#eef2f7}}
+.rd .unrecorded>.box{{stroke:{AMBER};stroke-dasharray:6 4}}.rd .conflict>.box{{stroke:{RED};stroke-width:2.5}}
+.rd .gap>.box{{stroke:{GREY};stroke-dasharray:2 3;fill:#f4f5f7}}
+.rd .title{{font-weight:600;fill:{INK}}}.rd .sub{{fill:{MUTED};font-size:11px}}.rd .row{{fill:{INK};font-size:12px}}
+.rd .key{{fill:{MUTED};font-size:10px;font-weight:700}}.rd .sep{{stroke:#d5dae1}}
+.rd .edge path{{fill:none;stroke:{MUTED};stroke-width:1.5}}.rd .edge.unrecorded path{{stroke:{AMBER};stroke-dasharray:6 4}}
+.rd .edge.conflict path{{stroke:{RED};stroke-width:2.2}}.rd .edge.gap path{{stroke:{GREY};stroke-dasharray:2 3}}
+.rd .label{{font-size:12px;fill:{INK};paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}}
+.rd .dot{{fill:{INK}}}.rd .legend{{font-size:11px;fill:{MUTED}}}"""
+PAD, GAP, VGAP, LEGEND_H = 24, 150, 36, 34
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def width(text, size=13):
+    cells = sum(0 if unicodedata.combining(c) else 2 if unicodedata.east_asian_width(c) in "WF" else 1
+                for c in str(text))
+    return cells * size * 0.56
+
+
+def _open(w, h, title, prefix, stamp):
+    return [f'<svg xmlns="http://www.w3.org/2000/svg" class="rd" width="{w:.0f}" height="{h:.0f}" '
+            f'viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="{esc(title)}">',
+            f"<title>{esc(title)}</title>", stamp, f"<style>{STYLE}</style>",
+            "<defs>"
+            f'<marker id="{prefix}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" '
+            f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{MUTED}"/></marker>'
+            f'<marker id="{prefix}-many" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" '
+            f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,7 L14,0 M0,7 L14,7 M0,7 L14,14" '
+            f'fill="none" stroke="{MUTED}" stroke-width="1.5"/></marker>'
+            f'<marker id="{prefix}-one" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" '
+            f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M8,0 L8,14 M0,7 L14,7" '
+            f'fill="none" stroke="{MUTED}" stroke-width="1.5"/></marker>'
+            "</defs>", f'<rect class="bg" width="{w:.0f}" height="{h:.0f}"/>']
+
+
+def _legend(y, t):
+    parts, x = [f'<g class="legend" transform="translate({PAD},{y:.0f})">'], 0
+    for cls, key in (("stated", "legend_stated"), ("unrecorded", "legend_unrecorded"),
+                     ("conflict", "legend_conflict"), ("gap", "legend_gap")):
+        parts.append(f'<g class="edge {cls}"><path d="M{x},6 h28"/></g>'
+                     f'<text class="legend" x="{x + 34}" y="10">{esc(t[key])}</text>')
+        x += 50 + width(t[key], 11)
+    parts.append("</g>")
+    return "".join(parts), x + PAD * 2
+
+
+def _bezier_mid(p0, p1, p2, p3):
+    return ((p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8)
+
+
+def _label(x, y, text):
+    return f'<text class="label" x="{x:.0f}" y="{y:.0f}" text-anchor="middle">{esc(text)}</text>' if text else ""
+
+
+def layered(nodes, edges):
+    """Place nodes in columns by longest path from the roots; returns {id: (x, y)}, width, height, columns."""
+    order = [n["id"] for n in nodes]
+    size = {n["id"]: (n["w"], n["h"]) for n in nodes}
+    succ = {i: [] for i in order}
+    indeg = dict.fromkeys(order, 0)
+    for s, d in edges:
+        if s != d and d not in succ[s]:
+            succ[s].append(d)
+            indeg[d] += 1
+    color, post, back = {}, [], set()
+    for root in [i for i in order if indeg[i] == 0] + order:
+        if root in color:
+            continue
+        color[root] = 1
+        stack = [(root, iter(succ[root]))]
+        while stack:
+            u, it = stack[-1]
+            for v in it:
+                if color.get(v) == 1:
+                    back.add((u, v))
+                elif v not in color:
+                    color[v] = 1
+                    stack.append((v, iter(succ[v])))
+                    break
+            else:
+                color[u] = 2
+                post.append(u)
+                stack.pop()
+    rank = dict.fromkeys(order, 0)
+    for u in reversed(post):
+        for v in succ[u]:
+            if (u, v) not in back:
+                rank[v] = max(rank[v], rank[u] + 1)
+    columns = [[] for _ in range(max(rank.values(), default=0) + 1)]
+    for i in order:
+        columns[rank[i]].append(i)
+    for c in range(1, len(columns)):
+        prev = {n: k for k, n in enumerate(columns[c - 1])}
+        def centre(n, prev=prev):
+            parents = [prev[s] for s, d in edges if d == n and s in prev]
+            return sum(parents) / len(parents) if parents else len(prev)
+        columns[c].sort(key=centre)
+    heights = [sum(size[n][1] for n in col) + VGAP * (len(col) - 1) for col in columns]
+    tallest = max(heights, default=0)
+    pos, x = {}, PAD
+    for col, h in zip(columns, heights):
+        y = PAD + (tallest - h) / 2
+        for n in col:
+            pos[n] = (x, y)
+            y += size[n][1] + VGAP
+        x += max((size[n][0] for n in col), default=0) + GAP
+    return pos, x - GAP + PAD, tallest + PAD * 2, {n: rank[n] for n in order}
+
+
+def _route(a, b, span, k, depth, ceiling):
+    """Path, label point and extent for an edge from box a to box b.
+
+    span is how many columns the edge moves right: 1 runs straight across, more
+    arcs over the top so it does not cross the boxes between, 0 or less (same column
+    or backwards) loops underneath. k separates parallel edges.
+    """
+    (ax, ay, aw, ah), (bx, by, bw, bh) = a, b
+    if a == b:
+        x0, x1, top = ax + aw * 0.65, ax + aw * 0.35, ay - 34 - 14 * k
+        return f"M{x0:.0f},{ay:.0f} C{x0:.0f},{top:.0f} {x1:.0f},{top:.0f} {x1:.0f},{ay:.0f}", (ax + aw / 2, top + 8), top
+    if span > 1:
+        p0, p3 = (ax + aw / 2, ay), (bx + bw / 2, by)
+        high = ceiling - 30 - 18 * k
+        mx, my = _bezier_mid(p0, (p0[0], high), (p3[0], high), p3)
+        return (f"M{p0[0]:.0f},{p0[1]:.0f} C{p0[0]:.0f},{high:.0f} {p3[0]:.0f},{high:.0f} {p3[0]:.0f},{p3[1]:.0f}",
+                (mx, my - 6), high)
+    if span == 1:
+        p0, p3 = (ax + aw, ay + ah / 2 + 8 * k), (bx, by + bh / 2 + 8 * k)
+        dx = max(40, (p3[0] - p0[0]) / 2)
+        p1, p2 = (p0[0] + dx, p0[1]), (p3[0] - dx, p3[1])
+        mx, my = _bezier_mid(p0, p1, p2, p3)
+        return (f"M{p0[0]:.0f},{p0[1]:.0f} C{p1[0]:.0f},{p1[1]:.0f} {p2[0]:.0f},{p2[1]:.0f} {p3[0]:.0f},{p3[1]:.0f}",
+                (mx, my - 6 - 14 * k), None)
+    p0, p3 = (ax + aw / 2, ay + ah), (bx + bw / 2, by + bh)
+    low = depth + 30 + 18 * k
+    mx, my = _bezier_mid(p0, (p0[0], low), (p3[0], low), p3)
+    return f"M{p0[0]:.0f},{p0[1]:.0f} C{p0[0]:.0f},{low:.0f} {p3[0]:.0f},{low:.0f} {p3[0]:.0f},{p3[1]:.0f}", (mx, my + 4), low
+
+
+def _graph(title, nodes, edges, t, prefix, stamp, draw_node):
+    """Nodes: {id, w, h, cls, ...}; edges: {from, to, label, cls}."""
+    pos, w, h, rank = layered(nodes, [(e["from"], e["to"]) for e in edges])
+    box = {n["id"]: (*pos[n["id"]], n["w"], n["h"]) for n in nodes}
+    body, labels, seen, bottom, top = [], [], {}, h - PAD, 0
+    for e in edges:
+        pair = (e["from"], e["to"])
+        k = seen.get(pair, 0)
+        seen[pair] = k + 1
+        span = rank[e["to"]] - rank[e["from"]]
+        path, (lx, ly), extent = _route(box[e["from"]], box[e["to"]], span, k, h - PAD, PAD)
+        if extent is not None:
+            if e["from"] == e["to"] or span > 1:
+                top = min(top, extent - 20)
+            else:
+                bottom = max(bottom, extent)
+        body.append(f'<g class="edge {e["cls"]}"><path d="{path}" marker-end="url(#{prefix}-arrow)"/></g>')
+        labels.append(_label(lx, ly, e.get("label")))
+    shift = -top
+    nodes_svg = [draw_node(n, box[n["id"]]) for n in nodes]
+    legend, legend_w = _legend(bottom + shift + 22, t)
+    total_w, total_h = max(w, legend_w), bottom + shift + 22 + LEGEND_H
+    out = _open(total_w, total_h, title, prefix, stamp)
+    out.append(f'<g transform="translate(0,{shift:.0f})">')
+    out += body + nodes_svg + labels
+    out += ["</g>", legend, "</svg>"]
+    return "\n".join(out) + "\n"
+
+
+def _two_line_box(n, b, rx=4):
+    x, y, w, h = b
+    lines = [f'<text class="title" x="{x + w / 2:.0f}" y="{y + (22 if n.get("sub") else h / 2 + 5):.0f}" '
+             f'text-anchor="middle">{esc(n["title"])}</text>']
+    if n.get("sub"):
+        lines.append(f'<text class="sub" x="{x + w / 2:.0f}" y="{y + 40:.0f}" text-anchor="middle">{esc(n["sub"])}</text>')
+    return (f'<g class="{n["cls"]}"><rect class="box" x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{rx}"/>'
+            + "".join(lines) + "</g>")
+
+
+def _dot(b):
+    x, y, w, h = b
+    return f'<circle class="dot" cx="{x + w / 2:.0f}" cy="{y + h / 2:.0f}" r="7"/>'
+
+
+def _box_node(nid, title, sub, cls):
+    w = max(width(title) + 32, width(sub or "", 11) + 32, 120)
+    return {"id": nid, "title": title, "sub": sub, "cls": cls, "w": w, "h": 54 if sub else 40}
+
+
+def screens(screens_, transitions, status, t, stamp):
+    nodes, edges = [], []
+    if any(tr.get("from") is None for tr in transitions):
+        nodes.append({"id": "entry", "w": 16, "h": 16, "dot": True})
+    for v in screens_:
+        nodes.append(_box_node(v["id"], v["name"], v.get("route") or v["id"], status(v.get("tags"))))
+    for tr in transitions:
+        edges.append({"from": tr.get("from") or "entry", "to": tr["to"], "label": tr.get("trigger"),
+                      "cls": status(tr.get("tags"))})
+    return _graph(t["screen_flow"], nodes, edges, t, "scr", stamp,
+                  lambda n, b: _dot(b) if n.get("dot") else _two_line_box(n, b))
+
+
+def machine(m, status, t, stamp):
+    nodes, edges, start, end = [], [], "__start", "__end"
+    trans = m.get("transitions", [])
+    if any(tr["from"] == "[*]" for tr in trans):
+        nodes.append({"id": start, "w": 16, "h": 16, "dot": True})
+    for s in m.get("states", []):
+        label = s.get("label") or s["name"]
+        nodes.append(_box_node(s["name"], label, s["name"] if label != s["name"] else None, status(s.get("tags"))))
+    if any(tr["to"] == "[*]" for tr in trans):
+        nodes.append({"id": end, "w": 16, "h": 16, "dot": True})
+    for tr in trans:
+        edges.append({"from": start if tr["from"] == "[*]" else tr["from"],
+                      "to": end if tr["to"] == "[*]" else tr["to"],
+                      "label": tr.get("event"), "cls": status(tr.get("tags"))})
+    return _graph(f'{t["states"]}: {m["name"]}', nodes, edges, t, f"st{m['id'][2:]}", stamp,
+                  lambda n, b: _dot(b) if n.get("dot") else _two_line_box(n, b, rx=16))
+
+
+ROW_H, HEAD_H = 20, 44
+
+
+def er(entities, relations, status, t, stamp):
+    nodes = []
+    for e in entities:
+        cols = e.get("columns", [])
+        w = max([width(e["label"]) + 32, width(e["name"], 11) + 32, 160]
+                + [36 + width(c["name"], 12) + 18 + width(c["type"], 12) + 16 for c in cols])
+        nodes.append({"id": e["id"], "w": w, "h": HEAD_H + ROW_H * len(cols) + 6, "e": e})
+    pos, w, h, rank = layered(nodes, [(r["to"], r["from"]) for r in relations])
+    box = {n["id"]: (*pos[n["id"]], n["w"], n["h"]) for n in nodes}
+    body = []
+    for n in nodes:
+        e, (x, y, bw, bh) = n["e"], box[n["id"]]
+        body.append(f'<g class="{status(e.get("tags"))}"><rect class="box" x="{x:.0f}" y="{y:.0f}" '
+                    f'width="{bw:.0f}" height="{bh:.0f}" rx="4"/>'
+                    f'<rect class="head" x="{x + 1:.0f}" y="{y + 1:.0f}" width="{bw - 2:.0f}" height="{HEAD_H - 2}"/>'
+                    f'<text class="title" x="{x + 12:.0f}" y="{y + 19:.0f}">{esc(e["label"])}</text>'
+                    f'<text class="sub" x="{x + 12:.0f}" y="{y + 35:.0f}">{esc(e["name"])}</text></g>')
+        for i, c in enumerate(e.get("columns", [])):
+            ry = y + HEAD_H + ROW_H * i + 15
+            body.append(f'<text class="key" x="{x + 10:.0f}" y="{ry:.0f}">{esc(c.get("key") or "")}</text>'
+                        f'<text class="row" x="{x + 40:.0f}" y="{ry:.0f}">{esc(c["name"])}</text>'
+                        f'<text class="sub" x="{x + bw - 10:.0f}" y="{ry:.0f}" text-anchor="end">{esc(c["type"])}</text>')
+    by_id = {e["id"]: e for e in entities}
+    edges = []
+    for r in relations:
+        child, parent = box[r["from"]], box[r["to"]]
+        cols = [c["name"] for c in by_id[r["from"]].get("columns", [])]
+        cy = child[1] + (HEAD_H + ROW_H * cols.index(r["via"]) + 10 if r.get("via") in cols else HEAD_H / 2)
+        py = parent[1] + HEAD_H / 2
+        if rank[r["to"]] < rank[r["from"]]:
+            p0, p3, d = (child[0], cy), (parent[0] + parent[2], py), -1
+        elif rank[r["to"]] > rank[r["from"]]:
+            p0, p3, d = (child[0] + child[2], cy), (parent[0], py), 1
+        else:
+            p0, p3, d = (child[0] + child[2], cy), (parent[0] + parent[2], py), 0
+        bend = 60 if d == 0 else abs(p3[0] - p0[0]) / 2
+        p1 = (p0[0] + (bend if d >= 0 else -bend), p0[1])
+        p2 = (p3[0] + (bend if d <= 0 else -bend), p3[1])
+        near, far = r["kind"].split("-to-")
+        mx, my = _bezier_mid(p0, p1, p2, p3)
+        edges.append(f'<g class="edge {status(r.get("tags"))}"><path d="M{p0[0]:.0f},{p0[1]:.0f} C{p1[0]:.0f},{p1[1]:.0f} '
+                     f'{p2[0]:.0f},{p2[1]:.0f} {p3[0]:.0f},{p3[1]:.0f}" marker-start="url(#er-{near})" '
+                     f'marker-end="url(#er-{far})"/></g>' + _label(mx, my - 6, r.get("label")))
+    legend, legend_w = _legend(h + 4, t)
+    out = _open(max(w + 60, legend_w), h + 4 + LEGEND_H, t["er"], "er", stamp)
+    out += edges + body + [legend, "</svg>"]
+    return "\n".join(out) + "\n"
+
+
+def context(system, actors, status, t, stamp):
+    left = [a for a in actors if a["kind"] == "person"]
+    right = [a for a in actors if a["kind"] == "external"]
+    def size(a):
+        return max(width(a["name"]) + 32, 130), 40
+    col_h = [sum(size(a)[1] for a in side) + VGAP * max(len(side) - 1, 0) for side in (left, right)]
+    sys_h = max(col_h + [80])
+    lw = max([size(a)[0] for a in left], default=0)
+    rw = max([size(a)[0] for a in right], default=0)
+    sw = max(width(system) + 48, 180)
+    label_room = max([width(a.get("interaction", ""), 12) for a in actors] + [120]) + 40
+    sx = PAD + (lw + label_room if left else 0)
+    rx = sx + sw + label_room
+    top = PAD + 14
+    out_w = rx + (rw + PAD if right else PAD - label_room + PAD)
+    parts = [f'<g class="stated"><rect class="box" x="{sx:.0f}" y="{top:.0f}" width="{sw:.0f}" height="{sys_h:.0f}" rx="6"/>'
+             f'<text class="title" x="{sx + sw / 2:.0f}" y="{top + sys_h / 2:.0f}" text-anchor="middle">{esc(system)}</text>'
+             f'<text class="sub" x="{sx + sw / 2:.0f}" y="{top + sys_h / 2 + 18:.0f}" text-anchor="middle">{esc(t["system"])}</text></g>']
+    for side, h_side, is_left in ((left, col_h[0], True), (right, col_h[1], False)):
+        y = top + (sys_h - h_side) / 2
+        for a in side:
+            aw, ah = size(a)
+            ax = PAD + lw - aw if is_left else rx
+            cls = status(a.get("tags"))
+            parts.append(f'<g class="{cls}"><rect class="box" x="{ax:.0f}" y="{y:.0f}" width="{aw:.0f}" height="{ah}" rx="{20 if is_left else 4}"/>'
+                         f'<text class="title" x="{ax + aw / 2:.0f}" y="{y + 25:.0f}" text-anchor="middle">{esc(a["name"])}</text></g>')
+            cy = y + ah / 2
+            x0, x1 = (ax + aw, sx) if is_left else (sx + sw, ax)
+            direction = a.get("direction") or ("in" if is_left else "out")
+            arrow_at_end = (direction == "in") == is_left
+            start = "" if direction != "both" and arrow_at_end else f' marker-start="url(#ctx-arrow)"'
+            end = "" if direction != "both" and not arrow_at_end else f' marker-end="url(#ctx-arrow)"'
+            parts.append(f'<g class="edge {cls}"><path d="M{x0:.0f},{cy:.0f} L{x1:.0f},{cy:.0f}"{start}{end}/></g>'
+                         + _label((x0 + x1) / 2, cy - 8, a.get("interaction")))
+            y += ah + VGAP
+    bottom = top + sys_h + 16
+    legend, legend_w = _legend(bottom, t)
+    out = _open(max(out_w, legend_w), bottom + LEGEND_H, t["context"], "ctx", stamp)
+    out += parts + [legend, "</svg>"]
+    return "\n".join(out) + "\n"
+
+
+def sequence(q, status, t, stamp):
+    """Participants as columns with lifelines; each step an arrow in order, numbered."""
+    names = q.get("participants", [])
+    widths = [max(width(n) + 32, 120) for n in names]
+    labels = [width(f"{i}. {s.get('message', '')}", 12) + 24 for i, s in enumerate(q.get("steps", []), 1)]
+    gap = max([170] + [w for w, s in zip(labels, q.get("steps", [])) if s.get("from") != s.get("to")])
+    centres, x = {}, PAD
+    for n, w in zip(names, widths):
+        centres[n] = x + w / 2
+        x += w + max(gap - w, 40)
+    total_w = centres[names[-1]] + widths[-1] / 2 + PAD + 120 if names else 2 * PAD
+    head_h, row, top = 40, 40, PAD
+    steps = q.get("steps", [])
+    bottom = top + head_h + 30 + row * len(steps)
+    parts = []
+    for n, w in zip(names, widths):
+        cx = centres[n]
+        parts.append(f'<line x1="{cx:.0f}" y1="{top + head_h:.0f}" x2="{cx:.0f}" y2="{bottom:.0f}" '
+                     f'stroke="{GREY}" stroke-dasharray="4 4"/>')
+        parts.append(f'<g class="stated"><rect class="box" x="{cx - w / 2:.0f}" y="{top:.0f}" width="{w:.0f}" '
+                     f'height="{head_h}" rx="4"/><text class="title" x="{cx:.0f}" y="{top + 25:.0f}" '
+                     f'text-anchor="middle">{esc(n)}</text></g>')
+    for i, s in enumerate(steps, 1):
+        y = top + head_h + 30 + row * (i - 1)
+        a, b = centres.get(s.get("from")), centres.get(s.get("to"))
+        if a is None or b is None:
+            continue
+        cls = status(s.get("tags"))
+        dash = ' stroke-dasharray="6 4"' if s.get("kind") == "return" else ""
+        label = f"{i}. {s.get('message', '')}"
+        if a == b:
+            path = f"M{a:.0f},{y - 6:.0f} h46 v18 h-42"
+            parts.append(f'<g class="edge {cls}"><path d="{path}"{dash} marker-end="url(#seq{q["id"][2:]}-arrow)"/></g>'
+                         f'<text class="label" x="{a + 54:.0f}" y="{y + 2:.0f}">{esc(label)}</text>')
+            continue
+        end = b - 3 if b > a else b + 3
+        parts.append(f'<g class="edge {cls}"><path d="M{a:.0f},{y:.0f} L{end:.0f},{y:.0f}"{dash} '
+                     f'marker-end="url(#seq{q["id"][2:]}-arrow)"/></g>' + _label((a + b) / 2, y - 7, label))
+    legend, legend_w = _legend(bottom + 16, t)
+    out = _open(max(total_w, legend_w), bottom + 16 + LEGEND_H, f'{t["sequence"]}: {q["name"]}', f"seq{q['id'][2:]}", stamp)
+    out += parts + [legend, "</svg>"]
+    return "\n".join(out) + "\n"

@@ -1,0 +1,271 @@
+import contextlib
+import io
+import json
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import apispec
+import compare
+import fixture
+import ledger
+import pdf
+import schema
+from gitio import Repo
+
+PNG = b"\x89PNG\r\n\x1a\n" + b"\0" * 32
+
+
+def quiet(fn, *args, **kwargs):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return fn(*args, **kwargs)
+
+
+def commit(base, files):
+    root = Path(base) / "r"
+    root.mkdir()
+    fixture.git(root, "init", "-q")
+    for rel, text in files.items():
+        fixture.write(root / rel, text)
+    fixture.git(root, "add", ".")
+    fixture.git(root, "commit", "-q", "-m", "x")
+    return Repo(root)
+
+
+class More(unittest.TestCase):
+    def setUp(self):
+        self.tmp = fixture.tmpdir()
+        self.root, self.sha = fixture.make_repo(self.tmp.name)
+        self.out = fixture.make_out(self.tmp.name, self.root, self.sha)
+        self.save(fixture.with_more(self.data()))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def data(self):
+        return json.loads((self.out / "ledger.json").read_text(encoding="utf-8"))
+
+    def save(self, data):
+        fixture.write(self.out / "ledger.json", data)
+
+    def problems(self):
+        quiet(ledger.render, self.out)
+        return ledger.check(self.out)[0]
+
+    def assertMiss(self, fragment):
+        found = self.problems()
+        self.assertTrue(any(fragment in p for p in found), f"{fragment!r} not in {found}")
+
+    def test_everything_renders_and_passes(self):
+        self.assertEqual(self.problems(), [])
+        features = (self.out / "spec" / "features.md").read_text(encoding="utf-8")
+        self.assertIn("| F-001 Place an order | CR |", features)
+        self.assertIn("| F-001 Place an order | yes [C-001] |", features)
+        self.assertIn("`tests/app.test.js:1`", features)
+        api = (self.out / "spec" / "api.md").read_text(encoding="utf-8")
+        self.assertIn("| `total` | body | `integer` | required |", api)
+        self.assertIn("| `422` | over_limit |", api)
+        self.assertIn("`order.placed`", (self.out / "spec" / "events.md").read_text(encoding="utf-8"))
+        self.assertIn("`0 3 * * *`", (self.out / "spec" / "jobs.md").read_text(encoding="utf-8"))
+        flows = (self.out / "spec" / "flows.md").read_text(encoding="utf-8")
+        self.assertIn("../diagrams/sequence-Q-001.svg", flows)
+        svg = (self.out / "diagrams" / "sequence-Q-001.svg").read_text(encoding="utf-8")
+        ET.fromstring(svg)
+        self.assertIn("1. POST /orders", svg)
+        self.assertIn('stroke-dasharray="6 4"', svg)
+        page = (self.out / "print.html").read_text(encoding="utf-8")
+        self.assertIn("<h2>Revision history</h2>", page)
+        self.assertIn("<td>Approver</td>", page)
+        self.assertIn('"Confidential"', page)
+
+    def test_model_references_are_checked(self):
+        data = self.data()
+        data["features"][0]["crud"] = {"E-009": "CX"}
+        data["permissions"][0]["role"] = "A-009"
+        data["sequences"][0]["steps"][0]["to"] = "Nobody"
+        data["jobs"][0]["schedule"] = None
+        data["events"][0]["direction"] = "sideways"
+        self.save(data)
+        found = self.problems()
+        for fragment in ("crud names 'E-009'", "must be letters from CRUD", "role 'A-009' is not a person actor",
+                         "to 'Nobody' is not a participant", "needs a schedule or a trigger", "direction must be one of"):
+            self.assertTrue(any(fragment in p for p in found), f"{fragment!r} not in {found}")
+
+    def test_endpoint_location_must_name_the_path(self):
+        data = self.data()
+        data["endpoints"][0]["ref"] = "src/app.js:1"
+        self.save(data)
+        self.assertMiss("N-001: src/app.js:1 does not mention '/orders'")
+
+    def test_screen_image(self):
+        data = self.data()
+        data["screens"][0]["image"] = "screens/order.png"
+        self.save(data)
+        self.assertMiss("image screens/order.png does not exist")
+        (self.out / "screens").mkdir()
+        (self.out / "screens" / "order.png").write_bytes(b"not a png")
+        self.assertMiss("is not a PNG or JPEG")
+        (self.out / "screens" / "order.png").write_bytes(PNG)
+        self.assertEqual(self.problems(), [])
+        self.assertIn("../screens/order.png", (self.out / "spec" / "screens.md").read_text(encoding="utf-8"))
+        self.assertIn('src="data:image/png;base64,', (self.out / "report.html").read_text(encoding="utf-8"))
+        data["screens"][0]["image"] = "../secret.png"
+        self.save(data)
+        self.assertMiss("must be a path under screens/")
+
+    def test_change_list(self):
+        data = self.data()
+        data["claims"][0].update(change="changed")
+        self.save(data)
+        self.assertMiss("a changed claim needs `before`")
+        data["claims"][0]["before"] = "Orders over the limit went to review."
+        self.save(data)
+        self.assertEqual(self.problems(), [])
+        index = (self.out / "index.md").read_text(encoding="utf-8")
+        self.assertIn("## Changes in this version", index)
+        self.assertIn("| changed | An order above the credit limit is refused. | Orders over the limit went to review. |", index)
+        self.assertIn('id="delta"', (self.out / "report.html").read_text(encoding="utf-8"))
+
+    def test_code_in_prose_is_flagged(self):
+        path = self.out / "spec" / "rules.md"
+        text = path.read_text(encoding="utf-8")
+        for sentence, word in (("Call placeOrder first [C-001].", "placeOrder"),
+                               ("The customer_id links them [C-001].", "customer_id"),
+                               ("It runs repo.save( on success [C-001].", "repo.save(")):
+            path.write_text(text + "\n" + sentence + "\n", encoding="utf-8")
+            self.assertMiss(f"{word!r} reads as code")
+        path.write_text(text + "\nThe `customer_id` field and macOS and iPhone are fine [C-001].\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+
+    def test_compare(self):
+        quiet(ledger.render, self.out)
+        newer = Path(self.tmp.name) / "newer"
+        newer.mkdir()
+        data = self.data()
+        data["claims"][0]["statement"] = "Orders above the limit go to review."
+        data["claims"][2]["grade"] = "inferred"
+        data["gaps"] = []
+        data["entities"][0]["columns"].append({"name": "note", "type": "TEXT", "ref": "db/schema.sql:1"})
+        fixture.write(newer / "ledger.json", data)
+        old, new = compare.load(self.out), compare.load(newer)
+        text = compare.markdown(old, new, compare.diff(old, new))
+        self.assertIn("## Statements: Added\n\n- Orders above the limit go to review.", text)
+        self.assertIn("## Statements: Removed\n\n- An order above the credit limit is refused.", text)
+        self.assertIn("implemented → inferred", text)
+        self.assertIn("## Open points answered\n\n- Which currency is the limit in?", text)
+        self.assertIn("- ~ entities `orders` columns: +note", text)
+
+
+class Extraction(unittest.TestCase):
+    def test_openapi_yaml_graphql_and_protobuf(self):
+        files = {
+            "api/openapi.yaml": (
+                "openapi: 3.0.0\nsecurity:\n  - bearer: []\npaths:\n  /orders/{id}:\n    parameters:\n"
+                "      - $ref: '#/components/parameters/Id'\n    get:\n      summary: Read an order  # comment\n"
+                "      description: |\n        Long text\n        over lines\n      responses:\n        '200':\n"
+                "          description: The order\n        '404':\n          description: No such order\n"
+                "    delete:\n      operationId: deleteOrder\n      security: []\n      responses:\n"
+                "        '204': {description: Deleted}\n"
+                "components:\n  parameters:\n    Id:\n      name: id\n      in: path\n      required: true\n"
+                "      schema:\n        type: string\n"),
+            "api/other.json": json.dumps({"swagger": "2.0", "paths": {"/ping": {"get": {
+                "summary": "Ping", "parameters": [{"name": "q", "in": "query", "type": "string"}],
+                "responses": {"200": {"description": "pong"}}}}}}, indent=2),
+            "schema.graphql": "type Query {\n  order(id: ID!): Order\n  orders(first: Int = 10): [Order!]!\n}\n",
+            "svc.proto": "service Orders {\n  rpc Place (PlaceRequest) returns (Order);\n  rpc Watch (WatchRequest) returns (stream Order);\n}\n",
+            "package.json": '{"name": "x"}',
+        }
+        with fixture.tmpdir() as tmp:
+            found = apispec.extract(commit(tmp, files))
+        ops = {(e["method"], e["path"]): e for e in found}
+        get = ops[("GET", "/orders/{id}")]
+        self.assertEqual(get["summary"], "Read an order")
+        self.assertEqual(get["auth"], "bearer")
+        self.assertEqual(get["request"], [{"name": "id", "in": "path", "type": "string", "required": True, "description": None}])
+        self.assertEqual([r["status"] for r in get["responses"]], ["200", "404"])
+        self.assertEqual(get["ref"], "api/openapi.yaml:5")
+        delete = ops[("DELETE", "/orders/{id}")]
+        self.assertEqual(delete["summary"], "deleteOrder")
+        self.assertIsNone(delete["auth"])
+        self.assertEqual(delete["responses"], [{"status": "204", "meaning": "Deleted"}])
+        ping = ops[("GET", "/ping")]
+        self.assertEqual(ping["request"][0]["in"], "query")
+        self.assertTrue(ping["ref"].startswith("api/other.json:"))
+        self.assertTrue(ops[("QUERY", "order")]["request"][0]["required"])
+        self.assertEqual(ops[("QUERY", "orders")]["request"][0]["type"], "Int")
+        self.assertEqual(ops[("RPC", "Watch")]["responses"][0]["meaning"], "stream")
+        self.assertEqual(ops[("RPC", "Place")]["ref"], "svc.proto:2")
+        self.assertEqual(len(found), 7)
+
+    def test_orm_models(self):
+        files = {
+            "db/schema.rb": (
+                'ActiveRecord::Schema.define do\n  create_table "customers", force: :cascade do |t|\n'
+                '    t.string "email", null: false\n    t.timestamps\n  end\n'
+                '  create_table "orders" do |t|\n    t.references :customer, null: false\n'
+                '    t.integer "total", default: 0\n  end\n  add_foreign_key "orders", "customers"\nend\n'),
+            "shop/models.py": (
+                "from django.db import models\n\nclass Product(models.Model):\n"
+                "    name = models.CharField(max_length=40, unique=True)\n"
+                "    maker = models.ForeignKey('Maker', on_delete=models.CASCADE, null=True)\n\n"
+                "class Maker(models.Model):\n    title = models.TextField()\n"),
+            "app/tables.py": (
+                "class Line(Base):\n    __tablename__ = 'lines'\n    id = Column(Integer, primary_key=True)\n"
+                "    order_id = Column(ForeignKey('orders.id'), nullable=False)\n"
+                "    note: Mapped[Optional[str]] = mapped_column(String(80))\n"),
+            "src/entity.ts": (
+                '@Entity("payments")\nexport class Payment {\n  @PrimaryGeneratedColumn()\n  id: number;\n\n'
+                '  @Column({ type: "decimal", nullable: true })\n  amount?: number;\n\n'
+                '  @ManyToOne(() => Product)\n  @JoinColumn({ name: "product_id" })\n  product: Product;\n}\n'),
+        }
+        with fixture.tmpdir() as tmp:
+            repo = commit(tmp, files)
+            entities, relations = schema.extract(repo)
+        by = {e["name"]: {c["name"]: c for c in e["columns"]} for e in entities}
+        self.assertTrue(by["customers"]["id"]["implicit"])
+        self.assertFalse(by["customers"]["email"]["nullable"])
+        self.assertIn("created_at", by["customers"])
+        self.assertEqual(by["orders"]["customer_id"]["field"], "customer")
+        self.assertEqual(by["orders"]["total"]["default"], "0")
+        self.assertEqual(by["Product"]["name"]["key"], "UK")
+        self.assertEqual(by["Product"]["maker_id"]["key"], "FK")
+        self.assertTrue(by["Product"]["id"]["implicit"])
+        self.assertEqual(by["lines"]["id"]["key"], "PK")
+        self.assertFalse(by["lines"]["order_id"]["nullable"])
+        self.assertTrue(by["lines"]["note"]["nullable"])
+        self.assertEqual(by["payments"]["amount"]["type"], "decimal")
+        self.assertEqual(by["payments"]["product_id"]["field"], "product")
+        ids = {e["id"]: e["name"] for e in entities}
+        pairs = {(ids[r["from"]], r["via"], ids[r["to"]]) for r in relations}
+        self.assertEqual(pairs, {("orders", "customer_id", "customers"), ("Product", "maker_id", "Maker"),
+                                 ("lines", "order_id", "orders"), ("payments", "product_id", "Product")})
+
+
+def tiny_pdf(titles):
+    objs = {1: b"<</Type /Catalog /Pages 2 0 R /Outlines 3 0 R>>",
+            2: b"<</Type /Pages /Kids [10 0 R 11 0 R 12 0 R] /Count 3>>",
+            10: b"<</Type /Page /Parent 2 0 R>>", 11: b"<</Type /Page /Parent 2 0 R>>",
+            12: b"<</Type /Page /Parent 2 0 R>>", 3: b"<</Type /Outlines /First 20 0 R>>"}
+    for i, (title, page) in enumerate(titles):
+        n = 20 + i
+        raw = b"<FEFF" + title.encode("utf-16-be").hex().upper().encode() + b">"
+        nxt = f" /Next {n + 1} 0 R".encode() if i + 1 < len(titles) else b""
+        objs[n] = b"<</Title " + raw + f" /Dest [{page} 0 R /XYZ 0 0 0]".encode() + nxt + b">>"
+    return b"%PDF-1.7\n" + b"".join(f"{n} 0 obj\n".encode() + body + b"\nendobj\n" for n, body in objs.items())
+
+
+class Contents(unittest.TestCase):
+    def test_outline_and_numbering(self):
+        data = tiny_pdf([("概要", 11), ("Rules & more", 12)])
+        self.assertEqual(pdf.outline(data), [("概要", 2), ("Rules & more", 3)])
+        page = ('<section class="toc"><h2>Contents</h2><ol><li><a href="#doc-overview">概要</a></li>'
+                '<li><a href="#doc-rules">Rules &amp; more</a></li><li><a href="#x">Other</a></li></ol></section>')
+        numbered = pdf.number_contents(page, pdf.outline(data))
+        self.assertIn('概要</a><span class="leader"></span><span class="pg">2</span>', numbered)
+        self.assertIn('Rules &amp; more</a><span class="leader"></span><span class="pg">3</span>', numbered)
+        self.assertIn('<a href="#x">Other</a></li>', numbered)
+        self.assertEqual(pdf.outline(b"%PDF-1.7\n1 0 obj\n<</Type /Catalog /Pages 2 0 R>>\nendobj\n"), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

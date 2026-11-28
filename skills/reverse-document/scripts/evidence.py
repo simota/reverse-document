@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Harvest the written record of intent into <out>/evidence/.
+
+    evidence.py harvest <out> --repo <checkout> [--rev REV] [--range A..B]
+                        [--path P]... [--max N] [--prs] [--pr N]... [--issue N]...
+
+Writes:
+  evidence/meta.json      repository, revision, range, paths, whether gh was used,
+                          and each #N that could not be fetched, with the error
+  evidence/commits.jsonl  one commit per line: sha, date, parents, subject, body,
+                          files, refs (#N mentioned), revert
+  evidence/prs/N.json     a pull request (title, body, comments, reviews, files,
+                          linked issues), and prs/N.diff for each --pr
+  evidence/issues/N.json  an issue
+
+Pull requests and issues come from the GitHub CLI (`gh`, or $REVERSE_DOCUMENT_GH),
+run inside the checkout. Without it the commits are still written and meta.json
+says the pull requests were not fetched. Nothing in the checkout is changed.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gitio import GitError, Repo  # noqa: E402
+
+REF = re.compile(r"(?<![\w/&])#(\d+)\b")
+MERGE = re.compile(r"^Merge pull request #(\d+)")
+SQUASH = re.compile(r"\(#(\d+)\)\s*$")
+PR_FIELDS = ("number,title,body,url,state,mergedAt,baseRefName,headRefName,"
+             "comments,reviews,closingIssuesReferences,files")
+ISSUE_FIELDS = "number,title,body,url,state,closedAt,labels,comments"
+
+
+def log(repo, rng, paths, limit):
+    fmt = "%x1e%H%x1f%aI%x1f%P%x1f%s%x1f%b%x1f"
+    args = ["log", f"--max-count={limit}", f"--format={fmt}", "--name-only", rng or repo.revision]
+    if paths:
+        args += ["--", *paths]
+    out = repo.git(*args).stdout
+    for record in out.split("\x1e")[1:]:
+        sha, date, parents, subject, body, files = record.split("\x1f")
+        text = f"{subject}\n{body}"
+        refs = sorted({int(n) for n in REF.findall(text)})
+        primary = MERGE.match(subject) or SQUASH.search(subject)
+        yield {
+            "sha": sha,
+            "date": date,
+            "parents": parents.split(),
+            "subject": subject,
+            "body": body.strip(),
+            "files": [f for f in files.strip().splitlines() if f],
+            "refs": refs,
+            "pr": int(primary.group(1)) if primary else None,
+            "revert": subject.startswith('Revert "'),
+        }
+
+
+def gh(args, cwd):
+    exe = os.environ.get("REVERSE_DOCUMENT_GH", "gh")
+    try:
+        result = subprocess.run([exe, *args], cwd=cwd, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace")
+    except FileNotFoundError:
+        return None, "not installed"
+    if result.returncode != 0:
+        return None, result.stderr.strip() or f"exit {result.returncode}"
+    return result.stdout, None
+
+
+def fetch(number, cwd, out, want_diff=False, kind=None):
+    """Fetch #number as a pull request, else as an issue: ('pr' | 'issue' | None, error)."""
+    error = None
+    if kind in (None, "pr"):
+        text, error = gh(["pr", "view", str(number), "--json", PR_FIELDS], cwd)
+        if text is not None:
+            write_json(out / "prs" / f"{number}.json", json.loads(text))
+            if want_diff:
+                diff, _ = gh(["pr", "diff", str(number)], cwd)
+                if diff is not None:
+                    (out / "prs" / f"{number}.diff").write_text(diff, encoding="utf-8")
+            return "pr", None
+    if kind in (None, "issue"):
+        text, error = gh(["issue", "view", str(number), "--json", ISSUE_FIELDS], cwd)
+        if text is not None:
+            write_json(out / "issues" / f"{number}.json", json.loads(text))
+            return "issue", None
+    return None, error
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def harvest(args):
+    try:
+        repo = Repo(args.repo, args.rev)
+    except GitError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    out = Path(args.out).resolve() / "evidence"
+    if out.resolve().is_relative_to(repo.root):
+        print(f"error: {out} is inside the checkout; use an output directory outside it",
+              file=sys.stderr)
+        return 2
+    out.mkdir(parents=True, exist_ok=True)
+    commits = list(log(repo, args.range, args.path, args.max))
+    with (out / "commits.jsonl").open("w", encoding="utf-8") as fh:
+        for c in commits:
+            fh.write(json.dumps(c, ensure_ascii=False) + "\n")
+
+    meta = {"repo": str(repo.root), "revision": repo.revision, "range": args.range,
+            "paths": args.path, "commits": len(commits), "gh": "not requested",
+            "fetched": {"prs": [], "issues": []}, "not_found": []}
+    wanted = {n: "pr" for n in args.pr}
+    wanted.update({n: "issue" for n in args.issue})
+    if args.prs:
+        for c in commits:
+            for n in c["refs"]:
+                wanted.setdefault(n, None)
+    if wanted:
+        probe, why = gh(["--version"], repo.root)
+        if probe is None:
+            meta["gh"] = f"unavailable ({why}); pull requests and issues not fetched"
+            print(f"warning: gh {why}; wrote commits only", file=sys.stderr)
+        else:
+            meta["gh"] = "used"
+            linked = set()
+            for n, kind in sorted(wanted.items()):
+                got, error = fetch(n, repo.root, out, want_diff=n in args.pr, kind=kind)
+                if got is None:
+                    meta["not_found"].append({"number": n, "error": error})
+                    continue
+                meta["fetched"][f"{got}s"].append(n)
+                if got == "pr":
+                    pr = json.loads((out / "prs" / f"{n}.json").read_text(encoding="utf-8"))
+                    linked.update(i["number"] for i in pr.get("closingIssuesReferences") or [])
+            for n in sorted(linked - set(meta["fetched"]["issues"])):
+                got, error = fetch(n, repo.root, out, kind="issue")
+                if got:
+                    meta["fetched"]["issues"].append(n)
+                else:
+                    meta["not_found"].append({"number": n, "error": error})
+    write_json(out / "meta.json", meta)
+    for miss in meta["not_found"]:
+        print(f"warning: #{miss['number']} not fetched: {miss['error']}", file=sys.stderr)
+    print(f"{len(commits)} commits, {len(meta['fetched']['prs'])} pull requests, "
+          f"{len(meta['fetched']['issues'])} issues at {repo.revision[:12]} -> {out}")
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    h = sub.add_parser("harvest")
+    h.add_argument("out")
+    h.add_argument("--repo", required=True)
+    h.add_argument("--rev", default="HEAD")
+    h.add_argument("--range", help="commit range A..B (default: all history up to --rev)")
+    h.add_argument("--path", action="append", default=[])
+    h.add_argument("--max", type=int, default=5000)
+    h.add_argument("--prs", action="store_true", help="fetch every #N the commits mention")
+    h.add_argument("--pr", type=int, action="append", default=[], help="fetch this pull request and its diff")
+    h.add_argument("--issue", type=int, action="append", default=[])
+    args = parser.parse_args(argv)
+    return harvest(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

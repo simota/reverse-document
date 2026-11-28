@@ -28,7 +28,7 @@ from inventory import SKIP_DIR, TEST_PATH  # noqa: E402
 
 IDENT = r'[`"\[]?(\w+(?:\.\w+)?)[`"\]]?'
 CREATE = re.compile(r"CREATE\s+(?:TEMP(?:ORARY)?\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?" + IDENT + r"\s*\(", re.I)
-ALTER = re.compile(r"ALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?" + IDENT + r"\s+([^;]+);", re.I)
+ALTER = re.compile(r"ALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?" + IDENT + r"\s+([^;]+)(?:;|\Z)", re.I)
 DROP = re.compile(r"DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?" + IDENT, re.I)
 TABLE_CONSTRAINT = re.compile(r'^(?:CONSTRAINT\s+(?:"(?:[^"]|"")*"|`[^`]*`|\[[^]]*\]|\w+)\s+)?(PRIMARY\s+KEY|FOREIGN\s+KEY|UNIQUE|CHECK|INDEX|KEY|EXCLUDE)\b', re.I)
 REFERENCES = re.compile(r"REFERENCES\s+" + IDENT + r"\s*(?:\(\s*[`\"]?(\w+)[`\"]?\s*\))?", re.I)

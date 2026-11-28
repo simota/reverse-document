@@ -261,6 +261,31 @@ class SchemaExtraction(unittest.TestCase):
         self.assertEqual(columns["profiles"]["memo"]["default"], "'a,b)'")
         self.assertEqual(columns["profiles"]["memo"]["ref"], "schema.sql:5")
 
+    def test_final_drop_column_can_end_at_eof(self):
+        for ending in ("", "\n", ";", " -- final comment", " /* trailing ; comment */\n"):
+            with self.subTest(ending=ending):
+                ddl = ("CREATE TABLE users (id INT, obsolete TEXT);\n"
+                       "ALTER TABLE users DROP COLUMN obsolete" + ending)
+                with sqlite3.connect(":memory:") as database:
+                    database.executescript(ddl)
+                    expected = {row[1] for row in database.execute("PRAGMA table_info(users)")}
+                columns, _ = self.extract({"schema.sql": ddl})
+                self.assertEqual(expected, {"id"})
+                self.assertEqual(set(columns["users"]), expected)
+
+    def test_final_add_column_preserves_a_semicolon_in_its_literal(self):
+        for ending in ("", "\n", ";", " /* final ; comment */\n"):
+            with self.subTest(ending=ending):
+                ddl = ("CREATE TABLE users (id INT);\n"
+                       "ALTER TABLE users ADD COLUMN note TEXT DEFAULT 'a;b'" + ending)
+                with sqlite3.connect(":memory:") as database:
+                    database.executescript(ddl)
+                    expected = {row[1]: row[4] for row in database.execute("PRAGMA table_info(users)")}
+                columns, _ = self.extract({"schema.sql": ddl})
+                self.assertEqual(set(columns["users"]), set(expected))
+                self.assertEqual(columns["users"]["note"]["default"], expected["note"])
+                self.assertEqual(columns["users"]["note"]["ref"], "schema.sql:2")
+
     def test_composite_constraints_do_not_make_each_column_unique(self):
         columns, links = self.extract({"schema.sql": (
             "CREATE TABLE users (id INT PRIMARY KEY);\n"

@@ -71,7 +71,9 @@ class More(unittest.TestCase):
         self.assertIn("../diagrams/sequence-Q-001.svg", flows)
         svg = (self.out / "diagrams" / "sequence-Q-001.svg").read_text(encoding="utf-8")
         ET.fromstring(svg)
-        self.assertIn("1. POST /orders", svg)
+        self.assertIn('text-anchor="middle">POST /orders</text>', svg)
+        self.assertRegex(svg, r'class="numtext"[^>]*>1</text>')
+        self.assertRegex(svg, r'class="numtext"[^>]*>2</text>')
         self.assertIn('stroke-dasharray="6 4"', svg)
         page = (self.out / "print.html").read_text(encoding="utf-8")
         self.assertIn("<h2>Revision history</h2>", page)
@@ -259,11 +261,13 @@ class Contents(unittest.TestCase):
         data = tiny_pdf([("概要", 11), ("Rules & more", 12)])
         self.assertEqual(pdf.outline(data), [("概要", 2), ("Rules & more", 3)])
         page = ('<section class="toc"><h2>Contents</h2><ol><li><a href="#doc-overview">概要</a></li>'
-                '<li><a href="#doc-rules">Rules &amp; more</a></li><li><a href="#x">Other</a></li></ol></section>')
+                '<li><a href="#doc-rules">Rules &amp; more</a></li><li><a href="#x">Other</a></li></ol>'
+                '<div class="reading"><ul><li><a href="#doc-rules">Rules &amp; more</a></li></ul></div></section>')
         numbered = pdf.number_contents(page, pdf.outline(data))
         self.assertIn('概要</a><span class="leader"></span><span class="pg">2</span>', numbered)
         self.assertIn('Rules &amp; more</a><span class="leader"></span><span class="pg">3</span>', numbered)
         self.assertIn('<a href="#x">Other</a></li>', numbered)
+        self.assertEqual(numbered.count('class="pg"'), 2)
         self.assertEqual(pdf.outline(b"%PDF-1.7\n1 0 obj\n<</Type /Catalog /Pages 2 0 R>>\nendobj\n"), [])
 
 

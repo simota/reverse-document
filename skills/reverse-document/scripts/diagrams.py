@@ -13,26 +13,29 @@ the drawings run no script.
 import html
 import unicodedata
 
-FONT = '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP","Segoe UI",sans-serif'
-INK, MUTED, AMBER, RED, GREY = "#1a202c", "#5b6676", "#b7791f", "#c53030", "#a0a7b1"
-STYLE = f""".rd{{font:13px {FONT}}}.rd .bg{{fill:#fff}}
-.rd .box{{fill:#fff;stroke:{MUTED};stroke-width:1.5}}.rd .head{{fill:#eef2f7}}
-.rd .unrecorded>.box{{stroke:{AMBER};stroke-dasharray:6 4}}.rd .conflict>.box{{stroke:{RED};stroke-width:2.5}}
-.rd .gap>.box{{stroke:{GREY};stroke-dasharray:2 3;fill:#f4f5f7}}
-.rd .title{{font-weight:600;fill:{INK}}}.rd .sub{{fill:{MUTED};font-size:11px}}.rd .row{{fill:{INK};font-size:12px}}
-.rd .key{{fill:{MUTED};font-size:10px;font-weight:700}}.rd .sep{{stroke:#d5dae1}}
-.rd .edge path{{fill:none;stroke:{MUTED};stroke-width:1.5}}.rd .edge.unrecorded path{{stroke:{AMBER};stroke-dasharray:6 4}}
+FONT = '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Segoe UI",sans-serif'
+INK, MUTED, AMBER, RED, GREY = "#16191f", "#5f6775", "#a15c00", "#b42318", "#8b929c"
+ACCENT, ACCENT_SOFT, LINE = "#2f5bd3", "#eef2fd", "#cfd4dc"
+STYLE = f""".rd{{font:14px {FONT}}}.rd .bg{{fill:#fff}}
+.rd .box{{fill:#fff;stroke:#4b5563;stroke-width:1.4}}.rd .head{{fill:{ACCENT_SOFT}}}.rd .system>.box{{fill:{ACCENT_SOFT};stroke:{ACCENT};stroke-width:1.8}}
+.rd .unrecorded>.box{{stroke:{AMBER};stroke-dasharray:6 4;fill:#fffbf3}}.rd .conflict>.box{{stroke:{RED};stroke-width:2.4;fill:#fff7f6}}
+.rd .gap>.box{{stroke:{GREY};stroke-dasharray:2 3;fill:#f6f7f8}}.rd .gap .title{{fill:#4b5563}}
+.rd .title{{font-weight:700;fill:{INK}}}.rd .sub{{fill:{MUTED};font-size:12px}}.rd .row{{fill:{INK};font-size:13px}}
+.rd .key{{fill:{ACCENT};font-size:12px;font-weight:800;letter-spacing:.04em}}.rd .key.fk{{fill:{AMBER}}}.rd .sep{{stroke:#e3e6eb}}
+.rd .edge path{{fill:none;stroke:#4b5563;stroke-width:1.5}}.rd .edge.unrecorded path{{stroke:{AMBER};stroke-dasharray:6 4}}
 .rd .edge.conflict path{{stroke:{RED};stroke-width:2.2}}.rd .edge.gap path{{stroke:{GREY};stroke-dasharray:2 3}}
-.rd .label{{font-size:12px;fill:{INK};paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}}
-.rd .dot{{fill:{INK}}}.rd .legend{{font-size:11px;fill:{MUTED}}}"""
-PAD, GAP, VGAP, LEGEND_H = 24, 150, 36, 34
+.rd .label{{font-size:12.5px;fill:{INK};paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}}
+.rd .num{{fill:{ACCENT}}}.rd .numtext{{fill:#fff;font-size:12px;font-weight:700}}
+.rd .lifeline{{stroke:{LINE};stroke-dasharray:5 5}}
+.rd .dot{{fill:{INK}}}.rd .legend{{font-size:12px;fill:{MUTED}}}"""
+PAD, GAP, VGAP, LEGEND_H = 24, 120, 36, 36
 
 
 def esc(value):
     return html.escape(str(value), quote=True)
 
 
-def width(text, size=13):
+def width(text, size=14):
     cells = sum(0 if unicodedata.combining(c) else 2 if unicodedata.east_asian_width(c) in "WF" else 1
                 for c in str(text))
     return cells * size * 0.56
@@ -60,7 +63,7 @@ def _legend(y, t):
                      ("conflict", "legend_conflict"), ("gap", "legend_gap")):
         parts.append(f'<g class="edge {cls}"><path d="M{x},6 h28"/></g>'
                      f'<text class="legend" x="{x + 34}" y="10">{esc(t[key])}</text>')
-        x += 50 + width(t[key], 11)
+        x += 54 + width(t[key], 12)
     parts.append("</g>")
     return "".join(parts), x + PAD * 2
 
@@ -187,12 +190,12 @@ def _graph(title, nodes, edges, t, prefix, stamp, draw_node):
     return "\n".join(out) + "\n"
 
 
-def _two_line_box(n, b, rx=4):
+def _two_line_box(n, b, rx=8):
     x, y, w, h = b
-    lines = [f'<text class="title" x="{x + w / 2:.0f}" y="{y + (22 if n.get("sub") else h / 2 + 5):.0f}" '
+    lines = [f'<text class="title" x="{x + w / 2:.0f}" y="{y + (26 if n.get("sub") else h / 2 + 5):.0f}" '
              f'text-anchor="middle">{esc(n["title"])}</text>']
     if n.get("sub"):
-        lines.append(f'<text class="sub" x="{x + w / 2:.0f}" y="{y + 40:.0f}" text-anchor="middle">{esc(n["sub"])}</text>')
+        lines.append(f'<text class="sub" x="{x + w / 2:.0f}" y="{y + 46:.0f}" text-anchor="middle">{esc(n["sub"])}</text>')
     return (f'<g class="{n["cls"]}"><rect class="box" x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{rx}"/>'
             + "".join(lines) + "</g>")
 
@@ -203,8 +206,8 @@ def _dot(b):
 
 
 def _box_node(nid, title, sub, cls):
-    w = max(width(title) + 32, width(sub or "", 11) + 32, 120)
-    return {"id": nid, "title": title, "sub": sub, "cls": cls, "w": w, "h": 54 if sub else 40}
+    w = max(width(title) + 40, width(sub or "", 12) + 40, 132)
+    return {"id": nid, "title": title, "sub": sub, "cls": cls, "w": w, "h": 60 if sub else 44}
 
 
 def screens(screens_, transitions, status, t, stamp):
@@ -235,40 +238,45 @@ def machine(m, status, t, stamp):
                       "to": end if tr["to"] == "[*]" else tr["to"],
                       "label": tr.get("event"), "cls": status(tr.get("tags"))})
     return _graph(f'{t["states"]}: {m["name"]}', nodes, edges, t, f"st{m['id'][2:]}", stamp,
-                  lambda n, b: _dot(b) if n.get("dot") else _two_line_box(n, b, rx=16))
+                  lambda n, b: _dot(b) if n.get("dot") else _two_line_box(n, b, rx=22))
 
 
-ROW_H, HEAD_H = 20, 44
+ROW_H, HEAD_H = 24, 50
 
 
 def er(entities, relations, status, t, stamp):
     nodes = []
     for e in entities:
         cols = e.get("columns", [])
-        w = max([width(e["label"]) + 32, width(e["name"], 11) + 32, 160]
-                + [36 + width(c["name"], 12) + 18 + width(c["type"], 12) + 16 for c in cols])
-        nodes.append({"id": e["id"], "w": w, "h": HEAD_H + ROW_H * len(cols) + 6, "e": e})
+        w = max([width(e["label"]) + 36, width(e["name"], 12) + 36, 180]
+                + [48 + width(c["name"], 13) + 24 + width(c["type"], 12) + 18 for c in cols])
+        nodes.append({"id": e["id"], "w": w, "h": HEAD_H + ROW_H * len(cols) + 10, "e": e})
     pos, w, h, rank = layered(nodes, [(r["to"], r["from"]) for r in relations])
     box = {n["id"]: (*pos[n["id"]], n["w"], n["h"]) for n in nodes}
     body = []
     for n in nodes:
         e, (x, y, bw, bh) = n["e"], box[n["id"]]
         body.append(f'<g class="{status(e.get("tags"))}"><rect class="box" x="{x:.0f}" y="{y:.0f}" '
-                    f'width="{bw:.0f}" height="{bh:.0f}" rx="4"/>'
-                    f'<rect class="head" x="{x + 1:.0f}" y="{y + 1:.0f}" width="{bw - 2:.0f}" height="{HEAD_H - 2}"/>'
-                    f'<text class="title" x="{x + 12:.0f}" y="{y + 19:.0f}">{esc(e["label"])}</text>'
-                    f'<text class="sub" x="{x + 12:.0f}" y="{y + 35:.0f}">{esc(e["name"])}</text></g>')
+                    f'width="{bw:.0f}" height="{bh:.0f}" rx="8"/>'
+                    f'<rect class="head" x="{x + .7:.1f}" y="{y + .7:.1f}" width="{bw - 1.4:.1f}" height="{HEAD_H - .7:.1f}" rx="7.3"/>'
+                    f'<rect class="head" x="{x + .7:.1f}" y="{y + HEAD_H / 2:.0f}" width="{bw - 1.4:.1f}" height="{HEAD_H / 2:.0f}"/>'
+                    f'<line class="sep" x1="{x:.0f}" y1="{y + HEAD_H:.0f}" x2="{x + bw:.0f}" y2="{y + HEAD_H:.0f}"/>'
+                    f'<text class="title" x="{x + 14:.0f}" y="{y + 22:.0f}">{esc(e["label"])}</text>'
+                    f'<text class="sub" x="{x + 14:.0f}" y="{y + 40:.0f}">{esc(e["name"])}</text></g>')
         for i, c in enumerate(e.get("columns", [])):
-            ry = y + HEAD_H + ROW_H * i + 15
-            body.append(f'<text class="key" x="{x + 10:.0f}" y="{ry:.0f}">{esc(c.get("key") or "")}</text>'
-                        f'<text class="row" x="{x + 40:.0f}" y="{ry:.0f}">{esc(c["name"])}</text>'
-                        f'<text class="sub" x="{x + bw - 10:.0f}" y="{ry:.0f}" text-anchor="end">{esc(c["type"])}</text>')
+            ry = y + HEAD_H + ROW_H * i + 18
+            key = c.get("key") or ""
+            if i:
+                body.append(f'<line class="sep" x1="{x + 10:.0f}" y1="{ry - 17:.0f}" x2="{x + bw - 10:.0f}" y2="{ry - 17:.0f}"/>')
+            body.append(f'<text class="key{" fk" if key == "FK" else ""}" x="{x + 12:.0f}" y="{ry:.0f}">{esc(key)}</text>'
+                        f'<text class="row" x="{x + 48:.0f}" y="{ry:.0f}">{esc(c["name"])}</text>'
+                        f'<text class="sub" x="{x + bw - 12:.0f}" y="{ry:.0f}" text-anchor="end">{esc(c["type"])}</text>')
     by_id = {e["id"]: e for e in entities}
     edges = []
     for r in relations:
         child, parent = box[r["from"]], box[r["to"]]
         cols = [c["name"] for c in by_id[r["from"]].get("columns", [])]
-        cy = child[1] + (HEAD_H + ROW_H * cols.index(r["via"]) + 10 if r.get("via") in cols else HEAD_H / 2)
+        cy = child[1] + (HEAD_H + ROW_H * cols.index(r["via"]) + 13 if r.get("via") in cols else HEAD_H / 2)
         py = parent[1] + HEAD_H / 2
         if rank[r["to"]] < rank[r["from"]]:
             p0, p3, d = (child[0], cy), (parent[0] + parent[2], py), -1
@@ -299,13 +307,14 @@ def context(system, actors, status, t, stamp):
     sys_h = max(col_h + [80])
     lw = max([size(a)[0] for a in left], default=0)
     rw = max([size(a)[0] for a in right], default=0)
-    sw = max(width(system) + 48, 180)
-    label_room = max([width(a.get("interaction", ""), 12) for a in actors] + [120]) + 40
-    sx = PAD + (lw + label_room if left else 0)
-    rx = sx + sw + label_room
+    sw = max(width(system) + 40, 160)
+    def room(side):
+        return max([width(a.get("interaction", ""), 12.5) for a in side] + [80]) + 28
+    sx = PAD + (lw + room(left) if left else 0)
+    rx = sx + sw + room(right)
     top = PAD + 14
-    out_w = rx + (rw + PAD if right else PAD - label_room + PAD)
-    parts = [f'<g class="stated"><rect class="box" x="{sx:.0f}" y="{top:.0f}" width="{sw:.0f}" height="{sys_h:.0f}" rx="6"/>'
+    out_w = rx + rw + PAD if right else sx + sw + PAD
+    parts = [f'<g class="system"><rect class="box" x="{sx:.0f}" y="{top:.0f}" width="{sw:.0f}" height="{sys_h:.0f}" rx="8"/>'
              f'<text class="title" x="{sx + sw / 2:.0f}" y="{top + sys_h / 2:.0f}" text-anchor="middle">{esc(system)}</text>'
              f'<text class="sub" x="{sx + sw / 2:.0f}" y="{top + sys_h / 2 + 18:.0f}" text-anchor="middle">{esc(t["system"])}</text></g>']
     for side, h_side, is_left in ((left, col_h[0], True), (right, col_h[1], False)):
@@ -335,24 +344,30 @@ def context(system, actors, status, t, stamp):
 def sequence(q, status, t, stamp):
     """Participants as columns with lifelines; each step an arrow in order, numbered."""
     names = q.get("participants", [])
-    widths = [max(width(n) + 32, 120) for n in names]
-    labels = [width(f"{i}. {s.get('message', '')}", 12) + 24 for i, s in enumerate(q.get("steps", []), 1)]
-    gap = max([170] + [w for w, s in zip(labels, q.get("steps", [])) if s.get("from") != s.get("to")])
+    widths = [max(width(n) + 40, 128) for n in names]
+    labels = [width(s.get("message", ""), 12.5) + 44 for s in q.get("steps", [])]
+    order = {n: i for i, n in enumerate(names)}
+    need = [130] * max(len(names) - 1, 0)
+    for w, st in zip(labels, q.get("steps", [])):
+        a, b = sorted((order.get(st.get("from"), 0), order.get(st.get("to"), 0)))
+        if b - a == 1:
+            need[a] = max(need[a], w)
     centres, x = {}, PAD
-    for n, w in zip(names, widths):
+    for i, (n, w) in enumerate(zip(names, widths)):
+        if i:
+            x = max(x, centres[names[i - 1]] + need[i - 1] - w / 2)
         centres[n] = x + w / 2
-        x += w + max(gap - w, 40)
-    total_w = centres[names[-1]] + widths[-1] / 2 + PAD + 120 if names else 2 * PAD
-    head_h, row, top = 40, 40, PAD
+        x += w + 24
+    total_w = centres[names[-1]] + widths[-1] / 2 + PAD + max([width(s.get("message", ""), 12.5) + 64 for s in q.get("steps", []) if s.get("from") == s.get("to") == names[-1]] + [0]) if names else 2 * PAD
+    head_h, row, top = 44, 46, PAD
     steps = q.get("steps", [])
     bottom = top + head_h + 30 + row * len(steps)
     parts = []
     for n, w in zip(names, widths):
         cx = centres[n]
-        parts.append(f'<line x1="{cx:.0f}" y1="{top + head_h:.0f}" x2="{cx:.0f}" y2="{bottom:.0f}" '
-                     f'stroke="{GREY}" stroke-dasharray="4 4"/>')
-        parts.append(f'<g class="stated"><rect class="box" x="{cx - w / 2:.0f}" y="{top:.0f}" width="{w:.0f}" '
-                     f'height="{head_h}" rx="4"/><text class="title" x="{cx:.0f}" y="{top + 25:.0f}" '
+        parts.append(f'<line class="lifeline" x1="{cx:.0f}" y1="{top + head_h:.0f}" x2="{cx:.0f}" y2="{bottom:.0f}"/>')
+        parts.append(f'<g class="system"><rect class="box" x="{cx - w / 2:.0f}" y="{top:.0f}" width="{w:.0f}" '
+                     f'height="{head_h}" rx="8"/><text class="title" x="{cx:.0f}" y="{top + 27:.0f}" '
                      f'text-anchor="middle">{esc(n)}</text></g>')
     for i, s in enumerate(steps, 1):
         y = top + head_h + 30 + row * (i - 1)
@@ -361,16 +376,22 @@ def sequence(q, status, t, stamp):
             continue
         cls = status(s.get("tags"))
         dash = ' stroke-dasharray="6 4"' if s.get("kind") == "return" else ""
-        label = f"{i}. {s.get('message', '')}"
+        label = s.get("message", "")
         if a == b:
             path = f"M{a:.0f},{y - 6:.0f} h46 v18 h-42"
             parts.append(f'<g class="edge {cls}"><path d="{path}"{dash} marker-end="url(#seq{q["id"][2:]}-arrow)"/></g>'
-                         f'<text class="label" x="{a + 54:.0f}" y="{y + 2:.0f}">{esc(label)}</text>')
+                         f'<text class="label" x="{a + 56:.0f}" y="{y + 7:.0f}">{esc(label)}</text>' + _number(a - 14, y - 6, i))
             continue
         end = b - 3 if b > a else b + 3
-        parts.append(f'<g class="edge {cls}"><path d="M{a:.0f},{y:.0f} L{end:.0f},{y:.0f}"{dash} '
-                     f'marker-end="url(#seq{q["id"][2:]}-arrow)"/></g>' + _label((a + b) / 2, y - 7, label))
+        start = a + 18 if b > a else a - 18
+        parts.append(f'<g class="edge {cls}"><path d="M{start:.0f},{y:.0f} L{end:.0f},{y:.0f}"{dash} '
+                     f'marker-end="url(#seq{q["id"][2:]}-arrow)"/></g>' + _label((a + b) / 2, y - 8, label) + _number(a, y, i))
     legend, legend_w = _legend(bottom + 16, t)
     out = _open(max(total_w, legend_w), bottom + 16 + LEGEND_H, f'{t["sequence"]}: {q["name"]}', f"seq{q['id'][2:]}", stamp)
     out += parts + [legend, "</svg>"]
     return "\n".join(out) + "\n"
+
+
+def _number(x, y, n):
+    return (f'<circle class="num" cx="{x:.0f}" cy="{y:.0f}" r="10"/>'
+            f'<text class="numtext" x="{x:.0f}" y="{y + 4:.0f}" text-anchor="middle">{n}</text>')

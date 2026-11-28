@@ -215,11 +215,17 @@ def number_contents(page_html, marks):
         if page is None:
             return m.group(0)
         return f'{m.group(1)}{m.group(2)}</a><span class="leader"></span><span class="pg">{page}</span></li>'
-    toc = re.search(r'<section class="toc"><h2>[^<]*</h2><ol>.*?</ol></section>', page_html, re.S)
+    toc = re.search(r'<section class="toc"><h2>[^<]*</h2><ol>.*?</ol>', page_html, re.S)
     if not toc:
         return page_html
     numbered = re.sub(r'(<li><a href="#[\w-]+">)([^<]*)</a></li>', add, toc.group(0))
     return page_html[:toc.start()] + numbered + page_html[toc.end():]
+
+
+def small_text(page_html):
+    """Captions of diagrams too wide to print their smallest text at 8pt or more."""
+    return [html.unescape(m.group(1)) for m in
+            re.finditer(r'<figure class="wide">.*?<figcaption>(.*?)</figcaption>', page_html, re.S)]
 
 
 def make_pdf(out, timeout=120.0, browser=Browser):
@@ -250,7 +256,8 @@ def make_pdf(out, timeout=120.0, browser=Browser):
     pdf = out / ledger.PDF
     pdf.write_bytes(data)
     record = {"source": "print.html", "source_sha256": ledger.file_sha(source), "pdf_sha256": ledger.file_sha(pdf),
-              "pages": page_count(data), "contents_numbered": bool(marks), "browser": version}
+              "pages": page_count(data), "contents_numbered": bool(marks), "browser": version,
+              "small_text_diagrams": small_text(source.read_text(encoding="utf-8"))}
     (out / f"{ledger.PDF}.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return pdf, record
 
@@ -266,6 +273,9 @@ def main(argv=None):
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(f"wrote {pdf} ({record['pages']} pages, {record['browser']})")
+    for caption in record["small_text_diagrams"]:
+        print(f"warning: {caption} is too wide to print its text at 8pt; split it (a feature-mode restoration) "
+              "or check it in report.html", file=sys.stderr)
     return 0
 
 

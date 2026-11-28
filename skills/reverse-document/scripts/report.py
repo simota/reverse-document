@@ -19,68 +19,129 @@ IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 DOC_LINK = re.compile(r"^(?:\.\./)?(?:spec/)?([\w-]+)\.md(?:#[\w-]*)?$")
 
-CSS = """:root{--bg:#f6f7f9;--panel:#fff;--ink:#1a202c;--muted:#5b6676;--line:#dde2e8;--accent:#2b5c8a;
---stated:#2b5c8a;--unrecorded:#9a6212;--conflict:#c53030;--gap:#6b7380;--code:#eef1f5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--panel:#1c2027;--ink:#e6e9ee;
---muted:#a2abb8;--line:#333a45;--accent:#8fb8e3;--stated:#8fb8e3;--unrecorded:#e0a85a;--conflict:#f08a8a;--gap:#a2abb8;--code:#262b33}}
-:root[data-theme="dark"]{--bg:#14171c;--panel:#1c2027;--ink:#e6e9ee;--muted:#a2abb8;--line:#333a45;--accent:#8fb8e3;
---stated:#8fb8e3;--unrecorded:#e0a85a;--conflict:#f08a8a;--gap:#a2abb8;--code:#262b33}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP","Segoe UI",sans-serif}
-header{padding:28px 32px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
-header h1{margin:0 0 4px;font-size:24px}header p{margin:0;color:var(--muted);font-size:13px}
-.counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.counts span{border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:13px}
-.layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1400px;margin:0 auto}
-nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:20px 16px;font-size:14px}
-nav a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:4px}nav a:hover{background:var(--code)}
-nav .sub{padding-left:20px;color:var(--muted);font-size:13px}
-main{padding:12px 32px 64px;min-width:0}
-section.doc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 28px 20px;margin:20px 0}
-h2{font-size:21px;margin:22px 0 8px}h3{font-size:17px;margin:22px 0 6px}h4{font-size:15px;margin:18px 0 4px}
-code{background:var(--code);border-radius:3px;padding:1px 5px;font-size:13px}
-pre{background:var(--code);padding:12px;border-radius:6px;overflow:auto}pre code{padding:0}
-.table{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;font-size:14px;min-width:100%}
-th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--code);white-space:nowrap}
-figure{margin:14px 0;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px}
-figure svg{display:block;max-width:100%;height:auto}
-figure.shot img{display:block;max-width:100%;height:auto;border:1px solid #dde2e8}figcaption{color:#5b6676;font-size:12px}
-a{color:var(--accent)}a.tag{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;text-decoration:none;
-border:1px solid currentColor;border-radius:4px;padding:0 5px;margin:0 1px;vertical-align:1px}
-a.tag.stated{color:var(--stated)}a.tag.unrecorded{color:var(--unrecorded);border-style:dashed}
-a.tag.conflict{color:var(--conflict);border-width:2px}a.tag.gap{color:var(--gap);border-style:dotted}
-.entry{border-top:1px solid var(--line);padding:10px 0}.entry:target{background:var(--code)}
-.entry .head{font-weight:600}.entry ul{margin:4px 0;padding-left:20px;font-size:14px}.quote{color:var(--muted)}
-blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--muted)}
-@media screen and (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}figure svg{max-width:none}nav{position:static;max-height:none;border-bottom:1px solid var(--line)}
-main{padding:8px 16px 48px}header{padding:20px 16px}section.doc{padding:4px 16px 16px}}
-@media print{nav{display:none}.layout{display:block}section.doc{break-inside:auto;border:none}}"""
+CSS = """:root{--bg:#f4f5f7;--panel:#fff;--ink:#16191f;--ink-2:#3d4451;--muted:#5f6775;--line:#e3e6eb;--line-2:#cfd4dc;
+--accent:#2f5bd3;--accent-soft:#eef2fd;--code:#f1f3f6;--zebra:#fafbfc;
+--stated:#2f5bd3;--stated-bg:#eef2fd;--unrecorded:#8a4b00;--unrecorded-bg:#fff4e0;
+--conflict:#b42318;--conflict-bg:#fdecea;--gap:#4b5563;--gap-bg:#f1f2f4;
+--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Segoe UI",sans-serif;
+--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--panel:#191c21;--ink:#eceef2;--ink-2:#c9ced6;
+--muted:#9aa2ae;--line:#2b3038;--line-2:#3a414c;--accent:#8fb0ff;--accent-soft:#1d2740;--code:#22262d;--zebra:#1c1f25;
+--stated:#8fb0ff;--stated-bg:#1d2740;--unrecorded:#f0b462;--unrecorded-bg:#33270f;--conflict:#ff8a80;--conflict-bg:#3a1c1a;
+--gap:#b4bac4;--gap-bg:#262a31}}
+:root[data-theme="dark"]{--bg:#111317;--panel:#191c21;--ink:#eceef2;--ink-2:#c9ced6;--muted:#9aa2ae;--line:#2b3038;
+--line-2:#3a414c;--accent:#8fb0ff;--accent-soft:#1d2740;--code:#22262d;--zebra:#1c1f25;--stated:#8fb0ff;--stated-bg:#1d2740;
+--unrecorded:#f0b462;--unrecorded-bg:#33270f;--conflict:#ff8a80;--conflict-bg:#3a1c1a;--gap:#b4bac4;--gap-bg:#262a31}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 var(--sans);font-feature-settings:"palt" 1;
+letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+header .inner{max-width:1320px;margin:0 auto;padding:36px 40px 28px}
+header .kicker{margin:0 0 6px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em}
+header h1{margin:0;font-size:30px;line-height:1.35;letter-spacing:.01em}
+header .meta{margin:10px 0 0;color:var(--muted);font-size:13px}header .meta code{font-size:12px}
+.counts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stat{display:flex;align-items:baseline;gap:8px;padding:10px 16px 10px 14px;border:1px solid var(--line);border-radius:10px;
+background:var(--panel);border-left:4px solid var(--c,var(--line-2));font-size:13px;color:var(--ink-2);min-width:120px}
+.stat b{font-size:22px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat.stated{--c:var(--stated)}.stat.unrecorded{--c:var(--unrecorded)}.stat.conflict{--c:var(--conflict)}.stat.gap{--c:var(--gap)}
+.layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:8px;max-width:1320px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 8px 28px 16px;font-size:13.5px}
+nav p{margin:0 0 8px 10px;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.08em}
+nav a{display:block;color:var(--ink-2);text-decoration:none;padding:5px 10px;border-radius:6px;line-height:1.5}
+nav a:hover{background:var(--panel);color:var(--accent)}
+main{padding:20px 16px 80px;min-width:0}
+section.doc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 44px 32px;margin:0 0 24px;
+box-shadow:0 1px 2px rgba(16,24,40,.04)}
+section.doc>h2{font-size:23px;line-height:1.4;margin:24px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;line-height:1.5;margin:34px 0 10px;padding-left:12px;border-left:3px solid var(--accent)}
+h4{font-size:15.5px;margin:24px 0 8px;color:var(--ink-2)}
+p,li{max-width:46em}p{margin:10px 0}ul,ol{padding-left:22px}li{margin:3px 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--code);border-radius:4px;padding:.1em .4em}
+pre{font-family:var(--mono);background:var(--code);padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px}pre code{padding:0;background:none}
+.table{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:13.5px;line-height:1.65;min-width:100%}
+th,td{padding:9px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--code);color:var(--ink-2);font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--zebra)}tbody tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;color:var(--ink)}
+figure{margin:18px 0 22px;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px}
+figure svg{display:block;max-width:100%;height:auto;margin:0 auto}
+figure.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 1px 4px rgba(16,24,40,.12)}
+figcaption{color:#5f6775;font-size:12px;margin-top:8px;text-align:center}
+a{color:var(--accent);text-underline-offset:2px}
+.tag{display:inline-block;font:700 10.5px/1.6 var(--mono);letter-spacing:0;text-decoration:none;white-space:nowrap;
+border:1px solid transparent;border-radius:999px;padding:0 7px;margin:0 2px;vertical-align:1px}
+.tag.stated{color:var(--stated);background:var(--stated-bg)}
+.tag.unrecorded{color:var(--unrecorded);background:var(--unrecorded-bg);border-color:currentColor;border-style:dashed}
+.tag.conflict{color:var(--conflict);background:var(--conflict-bg);border-color:currentColor}
+.tag.gap{color:var(--gap);background:var(--gap-bg);border-color:currentColor;border-style:dotted}
+.legend{list-style:none;padding:0;display:grid;gap:8px;max-width:none}.legend li{max-width:none}
+.entry{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.entry:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.entry .head{font-weight:700}.entry p{margin:6px 0}.entry ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.quote{color:var(--muted)}
+blockquote{margin:12px 0;padding:8px 16px;border-left:3px solid var(--line-2);color:var(--ink-2);background:var(--zebra);border-radius:0 8px 8px 0}
+@media screen and (max-width:860px){.layout{grid-template-columns:minmax(0,1fr);padding:0}figure svg{max-width:none}
+nav{position:static;max-height:none;border-bottom:1px solid var(--line);padding:16px}
+main{padding:16px 16px 48px}header .inner{padding:24px 16px 20px}header h1{font-size:24px}
+section.doc{padding:4px 18px 20px;border-radius:12px}.stat{min-width:0;flex:1 1 40%}}
+@media print{nav{display:none}.layout{display:block}section.doc{break-inside:auto;border:none;box-shadow:none}}"""
 
-PRINT_CSS = """@page{size:A4;margin:18mm 16mm 20mm;
-@bottom-center{content:counter(page) " / " counter(pages);font:8.5pt sans-serif;color:#5b6676}
-@top-right{content:%(running)s;font:8.5pt sans-serif;color:#5b6676}
-@top-left{content:%(marking)s;font:bold 8.5pt sans-serif;color:#c53030}}
-@page:first{@bottom-center{content:none}@top-right{content:none}}
-@page wide{size:A4 landscape;margin:14mm 14mm 16mm}
-body.print{background:#fff;color:#1a202c;font-size:10pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+PRINT_CSS = """@page{size:A4 landscape;margin:16mm 16mm 16mm;
+@bottom-right{content:counter(page) " / " counter(pages);font:8pt var(--sans);color:#5f6775}
+@bottom-left{content:%(running)s;font:8pt var(--sans);color:#5f6775}
+@top-right{content:%(marking)s;font:700 8pt var(--sans);color:#b42318;letter-spacing:.08em}}
+@page:first{@bottom-right{content:none}@bottom-left{content:none}}
+body.print{background:#fff;color:#16191f;font-size:9.8pt;line-height:1.8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .print main{padding:0;max-width:none}
-.print section.doc{border:none;border-radius:0;padding:0;margin:0;break-before:page;background:none}
-.print .cover{min-height:250mm;display:flex;flex-direction:column;justify-content:center;gap:4mm}
-.print .cover h1{font-size:26pt;margin:0;line-height:1.3}.print .cover .subtitle{font-size:14pt;color:#5b6676;margin:0 0 10mm}
-.print .cover dl{display:grid;grid-template-columns:max-content 1fr;gap:1.5mm 8mm;margin:0 0 8mm;font-size:10.5pt}
-.print .cover dt{color:#5b6676}.print .cover dd{margin:0}.print .cover .about{max-width:150mm;color:#333a45}
-.print .toc{break-before:page}.print .toc ol{font-size:11pt;line-height:2.1;padding-left:6mm}
-.print .toc a{color:inherit;text-decoration:none}
-.print .toc li{display:flex;align-items:baseline}.print .toc .leader{flex:1;border-bottom:1px dotted #a0a7b1;margin:0 2mm}
-.print h2{font-size:17pt;break-after:avoid}.print h3,.print h4{break-after:avoid}
-.print figure{break-inside:avoid;border:none;padding:0;margin:4mm 0;overflow:visible}
-.print figure.wide{page:wide}
-.print .table{overflow:visible}.print table{font-size:8.5pt;min-width:0;width:100%}
-.print th{white-space:normal}.print tr,.print .entry{break-inside:avoid}
-.print a{color:inherit;text-decoration:none}.print a.tag{vertical-align:0.5pt}
-.print code{font-size:8.5pt;overflow-wrap:anywhere}
-.print .approvals td{height:14mm}.print figure.shot img{max-height:200mm;width:auto}
-.print td code{white-space:nowrap}.print td:last-child code{white-space:normal}"""
-WIDE = 1250
+.print section.doc{border:none;border-radius:0;padding:0;margin:0;break-before:page;background:none;box-shadow:none}
+.print section.doc>h2{font-size:19pt;margin:0 0 7mm;padding:0 0 4mm;border-bottom:1.5pt solid #16191f}
+.print h3{font-size:12.5pt;margin:8mm 0 3mm;break-after:avoid}.print h4{font-size:10.5pt;break-after:avoid}
+.print p,.print li{max-width:190mm}
+.print .cover{min-height:170mm;display:grid;grid-template-columns:1.1fr 1fr;column-gap:14mm;align-content:end;
+border-top:5mm solid #2f5bd3;padding-top:14mm}.print .cover>*{grid-column:1}
+.print .cover>dl,.print .cover>.counts{grid-column:2}.print .cover>dl{grid-row:1 / span 3;align-self:end}
+.print .cover>.counts{grid-row:4}.print .cover>.about{grid-column:1 / span 2;margin-top:8mm}
+.print .reading{display:grid;grid-template-columns:1.4fr 1fr;gap:12mm;margin-top:10mm;padding-top:6mm;border-top:.75pt solid #cfd4dc}
+.print .reading h3{border:none;padding:0;margin:0 0 3mm;font-size:10.5pt}.print .reading ul{font-size:9pt;margin:0}
+.print .cover .kicker{color:#2f5bd3;font-size:10pt;font-weight:700;letter-spacing:.12em;margin:0 0 3mm}
+.print .cover h1{font-size:30pt;margin:0;line-height:1.3}.print .cover .subtitle{font-size:14pt;color:#3d4451;margin:3mm 0 14mm}
+.print .cover dl{display:grid;grid-template-columns:max-content 1fr;gap:2.2mm 10mm;margin:0 0 10mm;font-size:10pt;
+padding:6mm 0;border-top:.75pt solid #cfd4dc;border-bottom:.75pt solid #cfd4dc}
+.print .cover dt{color:#5f6775}.print .cover dd{margin:0;font-weight:600}
+.print .cover .about{max-width:150mm;color:#3d4451;font-size:9.5pt}
+.print .cover .counts{margin:0 0 8mm}.print .stat{min-width:0;padding:2.5mm 4mm;border-radius:2mm}.print .stat b{font-size:15pt}
+.print .cover h3{border:none;padding:0;font-size:10.5pt;margin:6mm 0 2mm}
+.print .cover .legend{font-size:9pt;gap:1.5mm}
+.print .toc{break-before:page}.print .toc h2{font-size:19pt;margin:0 0 8mm;padding-bottom:4mm;border-bottom:1.5pt solid #16191f}
+.print .toc ol{font-size:10.5pt;line-height:2.2;padding-left:7mm;columns:2;column-gap:16mm}
+.print .toc li{break-inside:avoid}.print .toc a{color:inherit;text-decoration:none}
+.print .toc li{display:flex;align-items:baseline;max-width:none}
+.print .toc .leader{flex:1;border-bottom:.75pt dotted #9aa2ae;margin:0 3mm}.print .toc .pg{font-variant-numeric:tabular-nums}
+.print figure{break-inside:avoid;border:.75pt solid #e3e6eb;border-radius:2mm;padding:3mm;margin:4mm 0 6mm;overflow:visible}
+.print .table{overflow:visible;border:none;border-radius:0}.print thead th{border-bottom:1pt solid #cfd4dc}
+.print tbody tr:last-child td{border-bottom:.75pt solid #e3e6eb}.print table{font-size:8.3pt;min-width:0;width:100%;line-height:1.55}
+.print th{white-space:nowrap;font-size:7.8pt}.print th,.print td{padding:1.6mm 2.6mm}
+.print tr,.print .entry{break-inside:avoid}.print thead{display:table-header-group}
+.print a{color:inherit;text-decoration:none}.print .tag{font-size:7pt;vertical-align:.5pt}
+.print code{font-size:8.3pt;overflow-wrap:anywhere}
+.print .approvals td{height:15mm}.print figure.shot img{max-height:200mm;width:auto}
+.print td code{white-space:nowrap}.print td:last-child code{white-space:normal}
+.print .entry{padding:2.5mm 4mm;border-radius:2mm;margin:2.5mm 0}"""
+WIDE = 1140  # wider than this, a diagram's 12px text prints below 8pt on the A4 landscape page (1017px wide)
+
+
+LEGEND = re.compile(r"`\[([CDG])-001(\?)?\]`\s*(.*)")
+
+
+def legend(t):
+    rows = []
+    for line in t["legend_lines"]:
+        m = LEGEND.match(line)
+        kind = {"C": "unrecorded" if m[2] else "stated", "D": "conflict", "G": "gap"}[m[1]]
+        rows.append(f'<li><span class="tag {kind}">{m[1]}-001{m[2] or ""}</span> {esc(m[3])}</li>')
+    return '<ul class="legend">' + "".join(rows) + "</ul>"
 
 
 def css_string(text):
@@ -244,16 +305,18 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
         return (f"<li><code>{esc(sid)}</code> {esc(s.get('kind'))} <code>{esc(s.get('ref'))}</code> "
                 f"<span class=\"quote\">“{esc(' '.join(str(s.get('quote', '')).split()))}”</span></li>")
 
-    counts = [f"<span>{esc(t['grade'][g])} {sum(1 for c in claims.values() if c.get('grade') == g)}</span>"
-              for g in grade_order]
-    counts += [f"<span>{esc(t['conflicts'])} {len(conflicts)}</span>", f"<span>{esc(t['gaps'])} {len(gaps)}</span>"]
+    def stat(cls, label, n):
+        return f'<span class="stat {cls}"><b>{n}</b>{esc(label)}</span>'
+
+    counts = [stat("unrecorded" if g in UNRECORDED else "stated", t["grade"][g],
+                   sum(1 for c in claims.values() if c.get("grade") == g)) for g in grade_order]
+    counts += [stat("conflict", t["conflicts"], len(conflicts)), stat("gap", t["gaps"], len(gaps))]
     nav = [f'<a href="#summary">{esc(t["title"])}</a>']
     sections = []
     summary = [f'<section class="doc" id="summary"><h2>{esc(t["title"])}</h2>']
     if "context.svg" in svgs and not any("diagrams/context.svg" in markdown for _, markdown in docs):
         summary.append(f'<figure>{svgs["context.svg"]}<figcaption>{esc(t["context"])}</figcaption></figure>')
-    summary.append(f"<h3>{esc(t['legend'])}</h3><ul>" + "".join(f"<li>{inline(x, ctx)}</li>" for x in t["legend_lines"])
-                   + "</ul>")
+    summary.append(f"<h3>{esc(t['legend'])}</h3>{legend(t)}")
     na = meta.get("not_applicable") or {}
     if na:
         summary.append(f"<h3>{esc(t['not_applicable'])}</h3><ul>"
@@ -306,9 +369,10 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<title>{esc(meta['scope'])} {esc(t['title'])}</title>\n{stamp}\n<style>{CSS}</style>\n</head>\n<body>\n"
-            f"<header><h1>{esc(meta['scope'])}</h1><p>{esc(t['title'])} · {esc(t['revision'])} "
-            f"<code>{esc(meta['revision'])}</code></p><div class=\"counts\">{''.join(counts)}</div></header>\n"
-            f'<div class="layout"><nav aria-label="{esc(t["contents"])}">{"".join(nav)}</nav>\n<main>\n'
+            f"<header><div class=\"inner\"><p class=\"kicker\">{esc(t['title'])}</p><h1>{esc(meta['scope'])}</h1>"
+            f"<p class=\"meta\">{esc(t['revision'])} <code>{esc(meta['revision'])}</code></p>"
+            f"<div class=\"counts\">{''.join(counts)}</div></div></header>\n"
+            f'<div class="layout"><nav aria-label="{esc(t["contents"])}"><p>{esc(t["contents"])}</p>{"".join(nav)}</nav>\n<main>\n'
             + "\n".join(sections) + "\n</main></div>\n</body>\n</html>\n")
 
 
@@ -320,12 +384,13 @@ def print_page(meta, sections, nav, counts, t, titles, stamp, issued):
             (t["revision"], meta["revision"])]
     dl = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v)
     na = meta.get("not_applicable") or {}
-    cover = (f'<section class="cover"><h1>{esc(meta["scope"])}</h1><p class="subtitle">{esc(t["title"])}</p>'
-             f'<dl>{dl}</dl><div class="counts">{"".join(counts)}</div><p class="about">{esc(t["about"])}</p>'
-             f"<h3>{esc(t['legend'])}</h3><ul>" + "".join(f"<li>{esc(x).replace('`', '')}</li>" for x in t["legend_lines"])
-             + "</ul>" + (f"<h3>{esc(t['not_applicable'])}</h3><ul>"
-                          + "".join(f"<li>{esc(titles.get(n, n))}: {esc(r)}</li>" for n, r in na.items()) + "</ul>"
-                          if na else "") + "</section>")
+    cover = (f'<section class="cover"><p class="kicker">{esc(t["title"])}</p><h1>{esc(meta["scope"])}</h1>'
+             f'<p class="subtitle">{esc(doc.get("version") and t["version"] + " " + doc["version"] or "")}</p>'
+             f'<dl>{dl}</dl><div class="counts">{"".join(counts)}</div><p class="about">{esc(t["about"])}</p></section>')
+    reading = (f'<div class="reading"><div><h3>{esc(t["legend"])}</h3>{legend(t)}</div>'
+               + (f"<div><h3>{esc(t['not_applicable'])}</h3><ul>"
+                  + "".join(f"<li>{esc(titles.get(n, n))}: {esc(r)}</li>" for n, r in na.items()) + "</ul></div>"
+                  if na else "") + "</div>")
     control = ""
     if doc.get("history") or doc.get("approvals"):
         control = '<section class="toc control">'
@@ -342,7 +407,8 @@ def print_page(meta, sections, nav, counts, t, titles, stamp, issued):
                         + "".join(f"<tr><td>{esc(a.get('role', ''))}</td><td>{esc(a.get('name', ''))}</td></tr>"
                                   for a in doc["approvals"]) + "</tbody></table></div>")
         control += "</section>"
-    toc = f'<section class="toc"><h2>{esc(t["contents"])}</h2><ol>' + "".join(f"<li>{a}</li>" for a in nav) + "</ol></section>"
+    toc = (f'<section class="toc"><h2>{esc(t["contents"])}</h2><ol>' + "".join(f"<li>{a}</li>" for a in nav)
+           + f"</ol>{reading}</section>")
     label = f"{meta['scope']} — {t['title']}"
     if doc.get("version"):
         label += f" {t['version']} {doc['version']}"

@@ -88,7 +88,9 @@ than stated carries "to confirm", "differs from intent" or "not recorded", and a
 "differs from intent" label names the numbers of the points it concerns. The
 purpose slide comes from the claims of `overview`.
 Write the hand-written documents knowing a client may read them: no internal
-jokes, names of colleagues or guesses about who caused a defect.
+jokes, names of colleagues or guesses about who caused a defect, and no talk of
+the documents being restored or reverse-engineered; they are the specification,
+and the evidence says where each statement comes from.
 
 In `change` mode, write the sections the change adds or alters, as they
 should read after it, and add a `history` entry for the change. Untouched

@@ -50,7 +50,7 @@ class Ledger(unittest.TestCase):
         data["meta"]["lang"] = "ja"
         self.save(data)
         self.assertEqual(self.problems(), [])
-        self.assertIn("復元した仕様書", (self.out / "index.md").read_text(encoding="utf-8"))
+        self.assertIn("# 仕様書", (self.out / "index.md").read_text(encoding="utf-8"))
 
     def test_quote_must_be_in_the_lines(self):
         data = self.data()

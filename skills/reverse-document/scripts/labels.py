@@ -3,7 +3,7 @@ GENERATED = "open-questions"
 
 TEXT = {
     "en": {
-        "title": "Restored specification", "evidence": "Evidence", "questions": "Open questions",
+        "title": "Specification", "evidence": "Evidence", "questions": "Open questions",
         "scope": "Scope", "revision": "Revision", "mode": "Mode", "documents": "Documents",
         "not_applicable": "Not applicable", "legend": "How to read the tags",
         "conflicts": "Intent and implementation disagree", "gaps": "Not recorded anywhere",
@@ -23,7 +23,7 @@ TEXT = {
         ],
     },
     "ja": {
-        "title": "復元した仕様書", "evidence": "根拠一覧", "questions": "未解決の問い",
+        "title": "仕様書", "evidence": "根拠一覧", "questions": "未解決の問い",
         "scope": "対象", "revision": "リビジョン", "mode": "モード", "documents": "文書",
         "not_applicable": "対象外の文書", "legend": "タグの読み方",
         "conflicts": "意図と実装の食い違い", "gaps": "どこにも記録がないこと",
@@ -104,7 +104,7 @@ for _lang, _extra in MODEL_TEXT.items():
 PRINT_TEXT = {
     "en": {
         "prepared_for": "Prepared for", "prepared_by": "Prepared by", "issued": "Issued",
-        "about": "This specification was restored from the system's code, tests, change history, pull requests "
+        "about": "This specification rests on the system's code, tests, change history, pull requests "
                  "and issues. Each statement is marked with the strength of its evidence; points that no source "
                  "records, and places where the code departs from the recorded intent, are listed as open questions.",
         "page": "Page", "intro": "Introduction", "doc_purpose": "Purpose of this document",
@@ -114,7 +114,7 @@ PRINT_TEXT = {
     },
     "ja": {
         "prepared_for": "提出先", "prepared_by": "作成", "issued": "発行日",
-        "about": "本書は、システムのコード、テスト、変更履歴、プルリクエスト、issue から復元した仕様書です。"
+        "about": "本書は、システムのコード、テスト、変更履歴、プルリクエスト、issue を根拠にまとめた仕様書です。"
                  "各記述には根拠の強さを示すタグを付けています。どの根拠にも記録がない点と、"
                  "記録された意図とコードが食い違う点は、未解決の問いとしてまとめています。",
         "page": "ページ", "intro": "はじめに", "doc_purpose": "本書の目的",

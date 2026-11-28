@@ -21,7 +21,8 @@ from model import status
 from report import CSS as BASE_CSS, brand_css, brand_name, logo_html
 
 PURPOSE_HEIGHT = 480
-PURPOSE_WITH_PICTURE = 220
+FIGURE_WIDTH = 1136
+FIGURE_SCALE = 0.8
 PER_FEATURE_ROW = 3
 FEATURES_HEIGHT = 480
 ITEMS_HEIGHT = 430
@@ -35,6 +36,7 @@ body.deck{background:#e9ebef;margin:0;padding:24px 0}
 color:#16191f;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(16,24,40,.12);border-radius:10px}
 .slide .in{--u:calc(100cqw / 1280);position:absolute;inset:0;padding:calc(var(--u)*64) calc(var(--u)*72) calc(var(--u)*72);
 display:flex;flex-direction:column;font-size:calc(var(--u)*20);line-height:1.6}
+.slide h1,.slide h2,.slide h3{word-break:auto-phrase}
 .slide h2{font-size:calc(var(--u)*34);line-height:1.3;margin:0 0 calc(var(--u)*6);letter-spacing:.01em}
 .slide .kick{color:var(--accent);font-weight:700;font-size:calc(var(--u)*15);letter-spacing:.1em;margin:0 0 calc(var(--u)*10)}
 .slide .lead{color:#3d4451;margin:0 0 calc(var(--u)*24);font-size:calc(var(--u)*19)}
@@ -114,8 +116,17 @@ def fill(entries, height, budget):
     return pages
 
 
-def item_height(item):
-    return 16 + 22.5 * max(lines(item.get("name"), 11), lines(f'{item.get("spec") or ""}　要確認要', 24))
+def item_height(item, label=""):
+    """A row of a screen's item table; label is the text of the chip after its rule, if it has one."""
+    room = "　" * (round(len(label) * 0.8) + 2) if label else ""
+    return 18 + 22.5 * max(lines(item.get("name"), 11), lines(f'{item.get("spec") or ""}{room}', 26))
+
+
+def figure_height(svg):
+    """The height a diagram takes at FIGURE_SCALE of the size it fits the slide's width at."""
+    found = re.search(r'width="(\d+(?:\.\d+)?)" height="(\d+(?:\.\d+)?)"', svg)
+    w, h = map(float, found.groups()) if found else (FIGURE_WIDTH, PURPOSE_HEIGHT)
+    return h * min(1, FIGURE_WIDTH / w) * FIGURE_SCALE
 
 
 def purpose_height(claim):
@@ -138,9 +149,9 @@ def chip(cls, t, refs=()):
     return ""
 
 
-def screen_height(v, nxt):
+def screen_height(v, nxt, row=item_height):
     left = 26 + 6 + 25.6 * lines(v.get("purpose"), 26) + (16 + 24 * lines(nxt, 30) if nxt else 0)
-    table = 35 + sum(map(item_height, v.get("items", []))) if v.get("items") else 0
+    table = 35 + sum(map(row, v.get("items", []))) if v.get("items") else 0
     return 40 + max(left, table) + 16
 
 
@@ -173,14 +184,14 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
 
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
             (t["version"], doc.get("version")), (t["issued"], meta.get("issued") or issued)]
-    slides.append(("cover", logo_html(logo, brand_name(meta), "brandmark") + f'<p class="kick">{esc(t["title"])}</p><h1>{esc(title)}</h1>'
+    slides.append(("cover", logo_html(logo, brand_name(meta), "brandmark") + f'<h1>{esc(title)}</h1>'
                             f'<p class="sub">{esc(t["deck"])}</p><dl>'
                             + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v) + "</dl>"))
 
     purpose = [c for c in data["claims"] if c.get("doc") == "overview"]
     if purpose:
         picture = f'<div class="fig">{svgs["context.svg"]}</div>' if "context.svg" in svgs else ""
-        together = sum(map(purpose_height, purpose)) <= PURPOSE_WITH_PICTURE
+        together = bool(picture) and sum(map(purpose_height, purpose)) + figure_height(svgs["context.svg"]) <= PURPOSE_HEIGHT
         for n, group in enumerate(fill(purpose, purpose_height, PURPOSE_HEIGHT)):
             slide('<ul class="points">' + "".join(f"<li>{prose(c['statement'])}{claim_chip(c)}</li>" for c in group)
                   + "</ul>" + (picture if together else ""),
@@ -222,6 +233,9 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
                  + "　/　".join(f"{prose(tr['trigger'])} → {esc(screens[tr['to']]['name'])}{mark(tr.get('tags'))}"
                                for tr in outgoing) + "</p>") if outgoing else "")
 
+    def row(item):
+        return item_height(item, re.sub(r"<[^>]+>", "", mark(item.get("tags"))))
+
     def facts(v):
         return (f'<dl class="facts"><dt>{esc(t["col_route"])}</dt><dd><code class="route">{esc(v.get("route") or "—")}</code></dd>'
                 f'<dt>{esc(t["col_purpose"])}</dt><dd>{prose(v.get("purpose"))}{mark(v.get("tags"))}</dd></dl>')
@@ -236,12 +250,12 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
                 + "</tbody></table>")
 
     def small(v):
-        return not images.get(v.get("image") or "") and screen_height(v, goes_to(v)[0]) <= SCREENS_HEIGHT
+        return not images.get(v.get("image") or "") and screen_height(v, goes_to(v)[0], row) <= SCREENS_HEIGHT
 
     def screen_slides(v):
         nxt = goes_to(v)[1]
         shot = images.get(v.get("image") or "")
-        for n, items in enumerate(fill(v.get("items", []), item_height, ITEMS_HEIGHT)):
+        for n, items in enumerate(fill(v.get("items", []), row, ITEMS_HEIGHT)):
             left = facts(v) + (f'<img class="shot" src="{esc(shot)}" alt="{esc(v["name"])}">' if shot else "") + (nxt if not n else "")
             slide(f'<div class="split"><div>{left}</div><div>{table(items)}</div></div>',
                   v["name"] + (f" ({t['continued']})" if n else ""), t["screen_slide"])
@@ -249,7 +263,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
     run = []
 
     def flush():
-        for group in fill(run, lambda v: screen_height(v, goes_to(v)[0]), SCREENS_HEIGHT):
+        for group in fill(run, lambda v: screen_height(v, goes_to(v)[0], row), SCREENS_HEIGHT):
             if len(group) == 1:
                 screen_slides(group[0])
             elif group:

@@ -116,6 +116,26 @@ class SlideRegression(unittest.TestCase):
         self.assertEqual(rendered.count("Context marker"), 1)
         self.assertTrue(all("Context marker" not in part for part in purpose))
 
+    def test_a_tall_context_diagram_keeps_its_own_slide_after_the_purpose(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["claims"] += [{"id": "C-100", "doc": "overview", "grade": "stated", "statement": "Shop marker."}]
+        tall = '<svg width="1000" height="600"><text>Context marker</text></svg>'
+        rendered = slides.deck(data, {"context.svg": tall}, {}, labels.TEXT["en"], "", "2026-11-28")
+        purpose = [part for part in rendered.split('<section class="slide ') if '<h2>What the system is for' in part]
+        self.assertNotIn("Context marker", purpose[0])
+        self.assertIn("<h2>Context", rendered)
+
+    def test_the_cover_names_the_system_without_calling_it_restored(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        cover = self.deck(data).split('<section class="slide ')[1]
+        self.assertNotIn(labels.TEXT["en"]["title"], cover)
+        self.assertNotIn("Restored", self.deck(data))
+
+    def test_a_row_without_a_label_is_not_given_room_for_one(self):
+        item = {"name": "Button", "kind": "action", "spec": "あ" * 25}
+        self.assertEqual(slides.item_height(item), 18 + 22.5)
+        self.assertEqual(slides.item_height(item, "要確認"), 18 + 22.5 * 2)
+
     def test_a_short_purpose_shares_its_slide_with_the_context_diagram(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         data["claims"] += [{"id": "C-100", "doc": "overview", "grade": "stated", "statement": "Shop marker."}]

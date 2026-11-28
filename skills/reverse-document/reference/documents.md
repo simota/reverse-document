@@ -61,11 +61,16 @@ will not open folders: the context diagram and the legend, every document in
 order with its diagrams inline, the open questions and the evidence. Every tag
 links to its entry. It runs no script and loads nothing from the network.
 
-`print.html` is the same content as an A4 landscape client edition: a cover
-(title, recipient, author, version, issue date, classification, revision and
-the counts), the revision history and approval rows, contents with page
-numbers and how to read the tags, each document from a new page, page numbers,
-a running title and the classification on every page. Diagrams print at up to
+`print.html` is the same content as an A4 landscape client edition laid out
+as a formal specification: a cover (title, version, the approval stamp boxes
+and a table of recipient, author, version, issue date, classification, scope
+and revision), the revision history, contents to the section level with page
+numbers, then numbered chapters: 1 the introduction (the purpose of the
+document, its scope with the documents not included, how to read the tags and
+the counts), each document from a new page, the open questions, and the
+evidence as an appendix. Sections (`2.1`, `2.1.1`) and figures (`図 2-1`) are
+numbered; tables are ruled; a running title and the classification head every
+page and the page number foots it. Diagrams print at up to
 their own size; `scripts/pdf.py` warns about one wider than 1140 px, whose
 smallest text would print below 8pt.
 `scripts/pdf.py` prints it to `specification.pdf` with a bookmark per heading.

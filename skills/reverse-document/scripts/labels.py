@@ -107,14 +107,20 @@ PRINT_TEXT = {
         "about": "This specification was restored from the system's code, tests, change history, pull requests "
                  "and issues. Each statement is marked with the strength of its evidence; points that no source "
                  "records, and places where the code departs from the recorded intent, are listed as open questions.",
-        "page": "Page",
+        "page": "Page", "intro": "Introduction", "doc_purpose": "Purpose of this document",
+        "applicability": "Scope of this document", "notation": "Evidence and notation",
+        "record_status": "Status of the record", "col_category": "Category", "col_count": "Count",
+        "appendix": "Appendix", "figure": "Figure",
     },
     "ja": {
         "prepared_for": "提出先", "prepared_by": "作成", "issued": "発行日",
         "about": "本書は、システムのコード、テスト、変更履歴、プルリクエスト、issue から復元した仕様書です。"
                  "各記述には根拠の強さを示すタグを付けています。どの根拠にも記録がない点と、"
                  "記録された意図とコードが食い違う点は、未解決の問いとしてまとめています。",
-        "page": "ページ",
+        "page": "ページ", "intro": "はじめに", "doc_purpose": "本書の目的",
+        "applicability": "適用範囲", "notation": "記述の根拠と表記",
+        "record_status": "記述の状況", "col_category": "区分", "col_count": "件数",
+        "appendix": "付録", "figure": "図",
     },
 }
 for _lang, _extra in PRINT_TEXT.items():

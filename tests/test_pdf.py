@@ -54,6 +54,30 @@ class Print(unittest.TestCase):
         self.assertNotIn("<nav", page)
         self.assertNotIn("<script", page)
         self.assertIn('<a href="#doc-database">', page)
+        self.assertIn("<h2>1. Introduction</h2>", page)
+        self.assertIn('<h3 id="intro-1">1.1 Purpose of this document</h3>', page)
+        self.assertIn('<li class="l3"><a href="#intro-1">1.1 Purpose of this document</a></li>', page)
+        self.assertIn("<h2>Appendix A Evidence</h2>", page)
+        numbered = pdf.number_contents(page, [("1.1 Purpose of this document", 4)])
+        self.assertIn('1.1 Purpose of this document</a><span class="leader"></span><span class="pg">4</span>', numbered)
+
+    def test_contents_line_matches_a_heading_with_markup_characters(self):
+        import report
+        ctx = report.Context({}, {}, {}, {}, set(), {})
+        body = report.to_html("## Input & output's <limits>", ctx)
+        section = f'<section class="doc" id="doc-x"><h2>Rules</h2>{body}</section>'
+        _, lines = report.number_sections([section], {"appendix": "Appendix", "figure": "Figure"})
+        self.assertEqual(lines[1], ("l3", "doc-x-1", "1.1 Input & output's <limits>"))
+        toc = ('<section class="toc"><h2>Contents</h2><ol>'
+               + "".join(f'<li class="{lvl}"><a href="#{hid}">{report.esc(text)}</a></li>' for lvl, hid, text in lines)
+               + "</ol></section>")
+        numbered = pdf.number_contents(toc, [("1.1 Input & output's <limits>", 6)])
+        self.assertIn('<span class="pg">6</span>', numbered)
+
+    def test_stamp_boxes_keep_their_own_bottom_rule(self):
+        import report
+        self.assertNotIn(".print tbody tr:last-child td", report.PRINT_CSS)
+        self.assertIn(".print .table tbody tr:last-child td", report.PRINT_CSS)
 
     def test_wide_diagram_goes_to_a_landscape_page(self):
         import report

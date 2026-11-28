@@ -89,48 +89,57 @@ main{padding:16px 16px 48px}header .inner{padding:24px 16px 20px}header h1{font-
 section.doc{padding:4px 18px 20px;border-radius:12px}.stat{min-width:0;flex:1 1 40%}}
 @media print{nav{display:none}.layout{display:block}section.doc{break-inside:auto;border:none;box-shadow:none}}"""
 
-PRINT_CSS = """@page{size:A4 landscape;margin:16mm 16mm 16mm;
-@bottom-right{content:counter(page) " / " counter(pages);font:8pt var(--sans);color:#5f6775}
-@bottom-left{content:%(running)s;font:8pt var(--sans);color:#5f6775}
-@top-right{content:%(marking)s;font:700 8pt var(--sans);color:#b42318;letter-spacing:.08em}}
-@page:first{@bottom-right{content:none}@bottom-left{content:none}}
+PRINT_CSS = """@page{size:A4 landscape;margin:20mm 16mm 15mm;
+@top-left{content:%(running)s;font:8pt var(--sans);color:#3d4451;vertical-align:bottom;padding-bottom:1.5mm;border-bottom:.6pt solid #5f6775}
+@top-center{content:"";border-bottom:.6pt solid #5f6775}
+@top-right{content:%(marking)s;font:700 8pt var(--sans);color:#b42318;letter-spacing:.08em;vertical-align:bottom;padding-bottom:1.5mm;border-bottom:.6pt solid #5f6775}
+@bottom-center{content:"- " counter(page) " -";font:8.5pt var(--sans);color:#3d4451}}
+@page:first{@top-left{content:none;border:none}@top-center{content:none;border:none}@top-right{border:none}@bottom-center{content:none}}
 body.print{background:#fff;color:#16191f;font-size:9.8pt;line-height:1.8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .print main{padding:0;max-width:none}
 .print section.doc{border:none;border-radius:0;padding:0;margin:0;break-before:page;background:none;box-shadow:none}
-.print section.doc>h2{font-size:19pt;margin:0 0 7mm;padding:0 0 4mm;border-bottom:1.5pt solid #16191f}
-.print h3{font-size:12.5pt;margin:8mm 0 3mm;break-after:avoid}.print h4{font-size:10.5pt;break-after:avoid}
-.print p,.print li{max-width:190mm}
-.print .cover{min-height:170mm;display:grid;grid-template-columns:1.1fr 1fr;column-gap:14mm;align-content:end;
-border-top:5mm solid var(--brand);padding-top:14mm}.print .cover>*{grid-column:1}
-.print .cover>dl,.print .cover>.counts{grid-column:2}.print .cover>dl{grid-row:1 / span 3;align-self:end}
-.print .cover>.counts{grid-row:4}.print .cover>.about{grid-column:1 / span 2;margin-top:8mm}
-.print .reading{display:grid;grid-template-columns:1.4fr 1fr;gap:12mm;margin-top:10mm;padding-top:6mm;border-top:.75pt solid #cfd4dc}
-.print .reading h3{border:none;padding:0;margin:0 0 3mm;font-size:10.5pt}.print .reading ul{font-size:9pt;margin:0}
-.print .cover .logo{display:block;max-height:16mm;max-width:70mm;margin:0 0 8mm}.print .cover .wordmark{font-size:16pt;font-weight:800;color:var(--brand)}
-.print .cover .kicker{color:var(--accent);font-size:10pt;font-weight:700;letter-spacing:.12em;margin:0 0 3mm}
-.print .cover h1{font-size:30pt;margin:0;line-height:1.3}.print .cover .subtitle{font-size:14pt;color:#3d4451;margin:3mm 0 14mm}
-.print .cover dl{display:grid;grid-template-columns:max-content 1fr;gap:2.2mm 10mm;margin:0 0 10mm;font-size:10pt;
-padding:6mm 0;border-top:.75pt solid #cfd4dc;border-bottom:.75pt solid #cfd4dc}
-.print .cover dt{color:#5f6775}.print .cover dd{margin:0;font-weight:600}
-.print .cover .about{max-width:150mm;color:#3d4451;font-size:9.5pt}
-.print .cover .counts{margin:0 0 8mm}.print .stat{min-width:0;padding:2.5mm 4mm;border-radius:2mm}.print .stat b{font-size:15pt}
-.print .cover h3{border:none;padding:0;font-size:10.5pt;margin:6mm 0 2mm}
-.print .cover .legend{font-size:9pt;gap:1.5mm}
-.print .toc{break-before:page}.print .toc h2{font-size:19pt;margin:0 0 8mm;padding-bottom:4mm;border-bottom:1.5pt solid #16191f}
-.print .toc ol{font-size:10.5pt;line-height:2.2;padding-left:7mm;columns:2;column-gap:16mm}
-.print .toc li{break-inside:avoid}.print .toc a{color:inherit;text-decoration:none}
-.print .toc li{display:flex;align-items:baseline;max-width:none}
-.print .toc .leader{flex:1;border-bottom:.75pt dotted #9aa2ae;margin:0 3mm}.print .toc .pg{font-variant-numeric:tabular-nums}
-.print figure{break-inside:avoid;border:.75pt solid #e3e6eb;border-radius:2mm;padding:3mm;margin:4mm 0 6mm;overflow:visible}
-.print .table{overflow:visible;border:none;border-radius:0}.print thead th{border-bottom:1pt solid #cfd4dc}
-.print tbody tr:last-child td{border-bottom:.75pt solid #e3e6eb}.print table{font-size:8.3pt;min-width:0;width:100%;line-height:1.55}
-.print th{white-space:nowrap;font-size:7.8pt}.print th,.print td{padding:1.6mm 2.6mm}
+.print h2,.print section.doc>h2{font-size:17pt;margin:0 0 6mm;padding:0 0 2.5mm;border-bottom:1.5pt solid #16191f;break-after:avoid}
+.print h3{font-size:12pt;margin:7mm 0 3mm;padding:0 0 1mm;border-left:none;border-bottom:.6pt solid #9aa2ae;break-after:avoid}
+.print h4{font-size:10.5pt;margin:5mm 0 2mm;color:#16191f;break-after:avoid}
+.print p,.print li{max-width:200mm}
+.print .cover{height:172mm;display:flex;flex-direction:column;border-top:1.5mm solid var(--brand);padding-top:6mm}
+.print .cover-top{display:flex;justify-content:space-between;align-items:flex-start;min-height:30mm}
+.print .cover .logo{display:block;max-height:14mm;max-width:70mm}.print .cover .wordmark{font-size:15pt;font-weight:800;color:var(--brand)}
+.print .stamps{border-collapse:collapse;width:auto;min-width:0;font-size:8.5pt;margin-left:auto}
+.print .stamps td{border:.75pt solid #16191f;width:24mm;padding:1mm;text-align:center;font-weight:400;background:#fff}
+.print .stamps tr:first-child td{background:#eef0f3}.print .stamps td.seal{height:22mm;vertical-align:bottom;font-size:8pt}
+.print .cover-title{margin:auto 0;text-align:center;padding:9mm 0;border-top:1pt solid #16191f;border-bottom:1pt solid #16191f}
+.print .cover h1{font-size:26pt;margin:0;line-height:1.35}
+.print .cover .doctype{font-size:19pt;font-weight:700;letter-spacing:.25em;margin:3mm 0 0}
+.print .cover-title p{max-width:none}.print .cover .subtitle{font-size:12pt;color:#3d4451;margin:3mm 0 0}.print .cover .subtitle:empty{display:none}
+.print .cover dl{display:grid;grid-template-columns:38mm 1fr;width:150mm;margin:0 auto;font-size:9.5pt;
+border-top:.6pt solid #5f6775;border-left:.6pt solid #5f6775}
+.print .cover dt,.print .cover dd{margin:0;padding:1.4mm 3mm;border-right:.6pt solid #5f6775;border-bottom:.6pt solid #5f6775}
+.print .cover dt{background:#eef0f3;color:#16191f}.print .cover dd{overflow-wrap:anywhere}
+.print .control,.print .toc{break-before:page}
+.print .toc ol{list-style:none;font-size:9.5pt;line-height:1.9;padding:0;margin:0;columns:2;column-gap:14mm}
+.print .toc li{display:flex;align-items:baseline;max-width:none;margin:0;break-inside:avoid}
+.print .toc li.l2{font-weight:700;margin-top:2mm;break-after:avoid}.print .toc li.l3{padding-left:7mm;color:#3d4451}
+.print .toc a{color:inherit;text-decoration:none}
+.print .toc .leader{flex:1;border-bottom:.6pt dotted #9aa2ae;margin:0 2mm;min-width:6mm}.print .toc .pg{font-variant-numeric:tabular-nums}
+.print figure{break-inside:avoid;border:.6pt solid #9aa2ae;border-radius:0;padding:3mm;margin:4mm 0 6mm;overflow:visible}
+.print figcaption{color:#16191f;font-size:8.5pt;font-weight:600;margin-top:2mm}
+.print .table{overflow:visible;border:none;border-radius:0;margin:3mm 0 5mm}
+.print table{font-size:8.3pt;min-width:0;width:100%;line-height:1.55;border-collapse:collapse}
+.print th,.print td{padding:1.4mm 2.4mm;border:.6pt solid #9aa2ae}
+.print th{white-space:nowrap;font-size:7.8pt;background:#eef0f3;color:#16191f;letter-spacing:0}
+.print tbody tr:nth-child(even){background:none}.print .table tbody tr:last-child td{border-bottom:.6pt solid #9aa2ae}.print td:first-child{font-weight:400}
+.print table.attrs{width:auto;min-width:120mm}.print table.attrs th{width:34mm}.print table.attrs ul{margin:0;padding-left:4mm}
+.print table.tally{width:auto;min-width:90mm;break-inside:avoid}.print table.tally td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.print .swatch{display:inline-block;width:2.4mm;height:2.4mm;margin-right:2mm;background:var(--c);vertical-align:0}
+.print .swatch.stated{--c:var(--stated)}.print .swatch.unrecorded{--c:var(--unrecorded)}.print .swatch.conflict{--c:var(--conflict)}.print .swatch.gap{--c:var(--gap)}
 .print tr,.print .entry{break-inside:avoid}.print thead{display:table-header-group}
-.print a{color:inherit;text-decoration:none}.print .tag{font-size:7pt;vertical-align:.5pt}
+.print a{color:inherit;text-decoration:none}.print .tag{font-size:7pt;vertical-align:.5pt;border-radius:.6mm;padding:0 1.2mm}
 .print code{font-size:8.3pt;overflow-wrap:anywhere}
-.print .approvals td{height:15mm}.print figure.shot img{max-height:200mm;width:auto}
+.print figure.shot img{max-height:190mm;width:auto}
 .print td code{white-space:nowrap}.print td:last-child code{white-space:normal}
-.print .entry{padding:2.5mm 4mm;border-radius:2mm;margin:2.5mm 0}"""
+.print .legend{font-size:9pt;gap:1.5mm}
+.print .entry{padding:2.5mm 4mm;border-radius:0;border-color:#9aa2ae;margin:2.5mm 0}"""
 WIDE = 1140  # wider than this, a diagram's 12px text prints below 8pt on the A4 landscape page (1017px wide)
 
 
@@ -336,9 +345,10 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
     def stat(cls, label, n):
         return f'<span class="stat {cls}"><b>{n}</b>{esc(label)}</span>'
 
-    counts = [stat("unrecorded" if g in UNRECORDED else "stated", t["grade"][g],
-                   sum(1 for c in claims.values() if c.get("grade") == g)) for g in grade_order]
-    counts += [stat("conflict", t["conflicts"], len(conflicts)), stat("gap", t["gaps"], len(gaps))]
+    tally = [("unrecorded" if g in UNRECORDED else "stated", t["grade"][g],
+              sum(1 for c in claims.values() if c.get("grade") == g)) for g in grade_order]
+    tally += [("conflict", t["conflicts"], len(conflicts)), ("gap", t["gaps"], len(gaps))]
+    counts = [stat(*row) for row in tally]
     nav = [f'<a href="#summary">{esc(t["title"])}</a>']
     sections = []
     summary = [f'<section class="doc" id="summary"><h2>{esc(t["title"])}</h2>']
@@ -353,7 +363,7 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
     sections.append("".join(summary))
     if delta:
         nav.append(f'<a href="#delta">{esc(t["delta"])}</a>')
-        sections.append(f'<section class="doc" id="delta">{to_html(chr(10).join(delta), ctx)}</section>')
+        sections.append(f'<section class="doc" id="delta">{to_html(chr(10).join(delta), ctx, shift=0)}</section>')
     for name, markdown in docs:
         nav.append(f'<a href="#doc-{name}">{esc(titles.get(name, name))}</a>')
         body = re.sub(r"^#\s+.*\n", "", markdown, count=1)
@@ -393,7 +403,7 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
     sections.append("".join(ev))
 
     if edition == "print":
-        return print_page(meta, sections[1:], nav[1:], counts, t, titles, stamp, issued, pal, logo)
+        return print_page(meta, sections[1:], tally, t, titles, stamp, issued, pal, logo)
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<title>{esc(meta['scope'])} {esc(t['title'])}</title>\n{stamp}\n<style>{CSS}{brand_css(pal)}</style>\n</head>\n<body>\n"
@@ -408,46 +418,98 @@ def brand_name(meta):
     return ((meta.get("brand") or {}).get("name") or {}).get("value")
 
 
-def print_page(meta, sections, nav, counts, t, titles, stamp, issued, pal=None, logo=None):
+TAG_LINK = re.compile(r'<a class="tag[^"]*"[^>]*>[^<]*</a>')
+NUMBERED = re.compile(r"<(h3|h4)>(.*?)</\1>|<figcaption>(.*?)</figcaption>", re.S)
+
+
+def plain(fragment):
+    return html.unescape(re.sub(r"<[^>]+>", "", TAG_LINK.sub("", fragment))).strip()
+
+
+def number_sections(sections, t):
+    """Chapter, section and figure numbers for the client edition, and the contents lines that point at them."""
+    out, toc, chapter, appendix = [], [], 0, 0
+    for sec in sections:
+        sid = re.search(r'<section class="doc" id="([\w-]+)"', sec)[1]
+        if sid == "evidence":
+            label = chr(ord("A") + appendix)
+            appendix += 1
+            head = f"{t['appendix']} {label}"
+        else:
+            chapter += 1
+            label = str(chapter)
+            head = f"{label}."
+        h2 = re.search(r"<h2>(.*?)</h2>", sec)
+        toc.append(("l2", sid, f"{head} {plain(h2[1])}"))
+        sec = sec[:h2.start()] + f"<h2>{esc(head)} {h2[1]}</h2>" + sec[h2.end():]
+        h3 = h4 = fig = 0
+
+        def number(m):
+            nonlocal h3, h4, fig
+            if m[3] is not None:
+                fig += 1
+                return f"<figcaption>{esc(t['figure'])} {label}-{fig} {m[3]}</figcaption>"
+            if m[1] == "h3":
+                h3, h4 = h3 + 1, 0
+                num, hid = f"{label}.{h3}", f"{sid}-{h3}"
+                toc.append(("l3", hid, f"{num} {plain(m[2])}"))
+                return f'<h3 id="{hid}">{num} {m[2]}</h3>'
+            h4 += 1
+            return f"<h4>{label}.{h3}.{h4} {m[2]}</h4>"
+        out.append(NUMBERED.sub(number, sec))
+    return out, toc
+
+
+def print_page(meta, sections, tally, t, titles, stamp, issued, pal=None, logo=None):
     doc = meta.get("document") or {}
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
             (t["version"], doc.get("version")), (t["issued"], meta.get("issued") or issued),
             (t["classification"], doc.get("classification")), (t["scope"], meta["scope"]),
             (t["revision"], meta["revision"])]
     dl = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v)
-    na = meta.get("not_applicable") or {}
-    cover = (f'<section class="cover">{logo_html(logo, brand_name(meta))}<p class="kicker">{esc(t["title"])}</p><h1>{esc(meta["scope"])}</h1>'
-             f'<p class="subtitle">{esc(doc.get("version") and t["version"] + " " + doc["version"] or "")}</p>'
-             f'<dl>{dl}</dl><div class="counts">{"".join(counts)}</div><p class="about">{esc(t["about"])}</p></section>')
-    reading = (f'<div class="reading"><div><h3>{esc(t["legend"])}</h3>{legend(t)}</div>'
-               + (f"<div><h3>{esc(t['not_applicable'])}</h3><ul>"
-                  + "".join(f"<li>{esc(titles.get(n, n))}: {esc(r)}</li>" for n, r in na.items()) + "</ul></div>"
-                  if na else "") + "</div>")
+    stamps = ""
+    if doc.get("approvals"):
+        stamps = ('<table class="stamps" aria-label="' + esc(t["approvals"]) + '"><tbody><tr>'
+                  + "".join(f"<td>{esc(a.get('role', ''))}</td>" for a in doc["approvals"]) + "</tr><tr>"
+                  + "".join(f'<td class="seal">{esc(a.get("name", ""))}</td>' for a in doc["approvals"])
+                  + "</tr></tbody></table>")
+    cover = (f'<section class="cover"><div class="cover-top">{logo_html(logo, brand_name(meta))}{stamps}</div>'
+             f'<div class="cover-title"><h1>{esc(meta["scope"])}</h1><p class="doctype">{esc(t["title"])}</p>'
+             f'<p class="subtitle">{esc(doc.get("version") and t["version"] + " " + doc["version"] or "")}</p></div>'
+             f"<dl>{dl}</dl></section>")
     control = ""
-    if doc.get("history") or doc.get("approvals"):
-        control = '<section class="toc control">'
-        if doc.get("history"):
-            control += (f"<h2>{esc(t['revision_history'])}</h2><div class=\"table\"><table><thead><tr>"
-                        + "".join(f"<th>{esc(h)}</th>" for h in (t["col_version"], t["col_date"], t["col_author"], t["col_desc"]))
-                        + "</tr></thead><tbody>"
-                        + "".join(f"<tr><td>{esc(h.get('version', ''))}</td><td>{esc(h.get('date', ''))}</td>"
-                                  f"<td>{esc(h.get('author', ''))}</td><td>{esc(h.get('summary', ''))}</td></tr>"
-                                  for h in doc["history"]) + "</tbody></table></div>")
-        if doc.get("approvals"):
-            control += (f"<h2>{esc(t['approvals'])}</h2><div class=\"table\"><table class=\"approvals\"><thead><tr>"
-                        f"<th>{esc(t['col_role_name'])}</th><th>{esc(t['col_sign'])}</th></tr></thead><tbody>"
-                        + "".join(f"<tr><td>{esc(a.get('role', ''))}</td><td>{esc(a.get('name', ''))}</td></tr>"
-                                  for a in doc["approvals"]) + "</tbody></table></div>")
-        control += "</section>"
-    toc = (f'<section class="toc"><h2>{esc(t["contents"])}</h2><ol>' + "".join(f"<li>{a}</li>" for a in nav)
-           + f"</ol>{reading}</section>")
-    label = f"{meta['scope']} — {t['title']}"
+    if doc.get("history"):
+        control = (f'<section class="control"><h2>{esc(t["revision_history"])}</h2><div class="table"><table><thead><tr>'
+                   + "".join(f"<th>{esc(h)}</th>" for h in (t["col_version"], t["col_date"], t["col_author"], t["col_desc"]))
+                   + "</tr></thead><tbody>"
+                   + "".join(f"<tr><td>{esc(h.get('version', ''))}</td><td>{esc(h.get('date', ''))}</td>"
+                             f"<td>{esc(h.get('author', ''))}</td><td>{esc(h.get('summary', ''))}</td></tr>"
+                             for h in doc["history"]) + "</tbody></table></div></section>")
+    na = meta.get("not_applicable") or {}
+    scope_rows = [(t["scope"], esc(meta["scope"])), (t["revision"], f"<code>{esc(meta['revision'])}</code>")]
+    if na:
+        scope_rows.append((t["not_applicable"], "<ul>" + "".join(
+            f"<li>{esc(titles.get(n, n))}: {esc(r)}</li>" for n, r in na.items()) + "</ul>"))
+    intro = (f'<section class="doc" id="intro"><h2>{esc(t["intro"])}</h2>'
+             f'<h3>{esc(t["doc_purpose"])}</h3><p>{esc(t["about"])}</p>'
+             f'<h3>{esc(t["applicability"])}</h3><div class="table"><table class="attrs"><tbody>'
+             + "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in scope_rows) + "</tbody></table></div>"
+             f'<h3>{esc(t["notation"])}</h3>{legend(t)}'
+             f'<h4>{esc(t["record_status"])}</h4><div class="table"><table class="tally"><thead><tr>'
+             f'<th>{esc(t["col_category"])}</th><th>{esc(t["col_count"])}</th></tr></thead><tbody>'
+             + "".join(f'<tr><td><span class="swatch {cls}"></span>{esc(name)}</td><td>{n}</td></tr>'
+                       for cls, name, n in tally) + "</tbody></table></div></section>")
+    body, lines = number_sections([intro] + sections, t)
+    toc = (f'<section class="toc"><h2>{esc(t["contents"])}</h2><ol>'
+           + "".join(f'<li class="{lvl}"><a href="#{hid}">{esc(text)}</a></li>' for lvl, hid, text in lines)
+           + "</ol></section>")
+    label = f"{meta['scope']} {t['title']}"
     if doc.get("version"):
-        label += f" {t['version']} {doc['version']}"
+        label += f"  {t['version']} {doc['version']}"
     running = css_string(label)
     marking = css_string(doc.get("classification") or "")
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}" data-theme="light">\n<head>\n<meta charset="utf-8">\n'
             f"<title>{esc(meta['scope'])} {esc(t['title'])}</title>\n{stamp}\n"
             f"<style>{CSS}\n{PRINT_CSS.replace('%(running)s', running).replace('%(marking)s', marking)}{brand_css(pal)}</style>\n"
             f"</head>\n<body class=\"print\">\n"
-            f"<main>\n{cover}\n{control}\n{toc}\n" + "\n".join(sections) + "\n</main>\n</body>\n</html>\n")
+            f"<main>\n{cover}\n{control}\n{toc}\n" + "\n".join(body) + "\n</main>\n</body>\n</html>\n")

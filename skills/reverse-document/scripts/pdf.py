@@ -219,7 +219,7 @@ def number_contents(page_html, marks):
     toc = re.search(r'<section class="toc"><h2>[^<]*</h2><ol>.*?</ol>', page_html, re.S)
     if not toc:
         return page_html
-    numbered = re.sub(r'(<li><a href="#[\w-]+">)([^<]*)</a></li>', add, toc.group(0))
+    numbered = re.sub(r'(<li[^>]*><a href="#[\w-]+">)([^<]*)</a></li>', add, toc.group(0))
     return page_html[:toc.start()] + numbered + page_html[toc.end():]
 
 

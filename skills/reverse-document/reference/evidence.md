@@ -63,7 +63,7 @@ constraint in the migration. Locations:
   the quote is from its message
 - `pr`, `issue`: `#N`, harvested into `<out>/evidence/prs/N.json` or
   `issues/N.json` by `scripts/evidence.py`; the quote is from the title, the
-  body, a comment or a review
+  body, a comment, a review or an inline review reply (`reviewComments`)
 - `requester`, `external`: the quote as given, and a `note` saying who and where
 
 A quote is evidence, so never shorten it into something the source does not
@@ -90,6 +90,17 @@ the result:
 
 Without `gh`, or when the history was squashed or imported, harvest still
 writes the commits. Say what was unavailable in `meta.limitations`.
+
+Issue comments, review summaries and inline review comments are fetched across
+all REST pages. Inline entries retain their ids, URLs, code locations and reply
+ids. Each fetched conversation records `harvestedAt`; this is its collection
+time, not a claim that its current text existed at the code revision. A failed
+conversation section or diff appears in `evidence/meta.json` under `incomplete`
+and prints a warning. Copy those limits into `meta.limitations` before writing.
+
+`--range` accepts `A..B`, resolves both ends to commits and requires B to be
+reachable from `--rev`. It does not accept Git options or revisions beyond the
+documented snapshot.
 
 ## Mapping the surface
 

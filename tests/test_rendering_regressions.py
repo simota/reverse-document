@@ -1,0 +1,179 @@
+"""Boundary inputs that must not hang, rewrite markup or silently clip a deliverable."""
+import base64
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+from unittest import mock
+import xml.etree.ElementTree as ET
+
+import fixture
+import diagrams
+import labels
+import pdf
+import report
+import slides
+
+
+class Elements(HTMLParser):
+    def __init__(self, markup):
+        super().__init__()
+        self.tags = []
+        self.feed(markup)
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+
+class MarkdownRegression(unittest.TestCase):
+    def context(self, **kwargs):
+        return report.Context(kwargs.get("claims", {}), {}, {}, kwargs.get("svgs", {}), {"rules"}, {},
+                              kwargs.get("images", {}))
+
+    def test_non_heading_hash_lines_terminate_and_keep_their_text(self):
+        # Keep the timeout outside the parser, so a regression fails this test
+        # rather than consuming the runner's memory until the whole CI times out.
+        code = """import json, sys
+sys.path.insert(0, sys.argv[1])
+import report
+ctx = report.Context({}, {}, {}, {}, set(), {})
+print(json.dumps([report.to_html(s, ctx) for s in
+                 ('#123', '####### ordinary text', '#', '#123\\n## Heading\\nbody')]))
+"""
+        result = subprocess.run([sys.executable, "-c", code, str(fixture.SCRIPTS)],
+                                capture_output=True, text=True, check=True, timeout=3)
+        self.assertEqual(json.loads(result.stdout), ["<p>#123</p>", "<p>####### ordinary text</p>", "<p>#</p>",
+                                                    "<p>#123</p>\n<h3>Heading</h3>\n<p>body</p>"])
+
+    def test_markdown_in_a_badge_tooltip_stays_literal(self):
+        statement = 'See [terms](https://example.invalid/) and **quoted** [C-002], "exactly".'
+        ctx = self.context(claims={"C-001": {"grade": "stated", "statement": statement}})
+        rendered = report.inline("Confirmed [C-001].", ctx)
+        anchors = [attrs for tag, attrs in Elements(rendered).tags if tag == "a"]
+        self.assertEqual(anchors, [{"class": "tag stated", "href": "#C-001", "title": statement}])
+        self.assertNotIn("<strong>", rendered)
+
+    def test_inline_svg_text_is_not_parsed_as_markdown(self):
+        svg = '<svg><text>**literal** [C-001] [label](https://example.invalid/)</text></svg>'
+        ctx = self.context(svgs={"er.svg": svg})
+        rendered = report.inline("![ER](../diagrams/er.svg)", ctx)
+        self.assertEqual(rendered, f"<figure>{svg}<figcaption>ER</figcaption></figure>")
+
+    def test_bold_content_still_formats_tags_but_code_stays_literal(self):
+        ctx = self.context(claims={"C-001": {"grade": "stated", "statement": "ok"}})
+        rendered = report.inline("**Rule [C-001]** and `[C-001] <raw>`", ctx)
+        self.assertIn('<strong>Rule <a class="tag stated"', rendered)
+        self.assertIn("</a></strong>", rendered)
+        self.assertIn("<code>[C-001] &lt;raw&gt;</code>", rendered)
+
+    def test_link_labels_keep_bold_and_code_formatting(self):
+        ctx = self.context()
+        rendered = report.inline('[**Important rule**](rules.md) and [`a < b` with **care**](https://example.invalid/)', ctx)
+        self.assertEqual(rendered, '<a href="#doc-rules"><strong>Important rule</strong></a> and '
+                         '<a href="https://example.invalid/"><code>a &lt; b</code> with <strong>care</strong></a>')
+
+    def test_link_label_formatting_never_creates_nested_anchors_or_figures(self):
+        ctx = self.context(claims={"C-001": {"grade": "stated", "statement": "ok"}},
+                           svgs={"er.svg": "<svg></svg>"})
+        label = report.inline('**[C-001]** [other](rules.md) ![diagram](../diagrams/er.svg) `<raw>`', ctx, label=True)
+        self.assertEqual([tag for tag, attrs in Elements(label).tags], ["strong", "code"])
+        rendered = report.link(label, "rules.md", ctx)
+        self.assertEqual([attrs for tag, attrs in Elements(rendered).tags if tag == "a"], [{"href": "#doc-rules"}])
+
+    def test_image_attributes_are_escaped_and_figures_are_block_elements(self):
+        src = 'data:image/png;base64,abc" onerror="unexpected'
+        ctx = self.context(images={"screens/a.png": src})
+        rendered = report.to_html('![A "quoted" screen](../screens/a.png)', ctx)
+        self.assertTrue(rendered.startswith('<figure class="shot">'))
+        self.assertNotIn("<p>", rendered)
+        images = [attrs for tag, attrs in Elements(rendered).tags if tag == "img"]
+        self.assertEqual(images, [{"src": src, "alt": 'A "quoted" screen'}])
+
+    def test_css_strings_escape_newlines_and_html_delimiters(self):
+        rendered = report.css_string('a\nb\r</style>"')
+        self.assertNotIn("\n", rendered)
+        self.assertNotIn("\r", rendered)
+        self.assertNotIn("<", rendered)
+        self.assertIn("\\a ", rendered)
+
+
+class SlideRegression(unittest.TestCase):
+    def test_overview_claims_are_paginated_without_omitting_any(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        statements = [f"Purpose statement {n}." for n in range(8)]
+        data["claims"] += [{"id": f"C-{100 + n}", "doc": "overview", "grade": "stated", "statement": value}
+                           for n, value in enumerate(statements)]
+        svg = '<svg><text>Context marker</text></svg>'
+        rendered = slides.deck(data, {"context.svg": svg}, {}, labels.TEXT["en"], labels.TITLES["en"], "", "2026-11-28")
+        purpose = [part for part in rendered.split('<section class="slide ') if '<h2>What the system is for' in part]
+        self.assertEqual([part.count("<li>") for part in purpose], [3, 3, 2])
+        for statement in statements:
+            self.assertEqual(rendered.count(statement), 1)
+        self.assertEqual(rendered.count("Context marker"), 1)
+        self.assertTrue(all("Context marker" not in part for part in purpose))
+
+
+class DiagramRegression(unittest.TestCase):
+    def test_model_ids_cannot_create_svg_elements_or_attributes(self):
+        unsafe_id = 'M-001\"><script>unexpected</script><marker id="'
+        model = {"id": unsafe_id, "name": "States", "states": [{"name": "ready"}],
+                 "transitions": [{"from": "ready", "to": "ready", "event": "again"}]}
+        rendered = diagrams.machine(model, lambda tags: "stated", labels.TEXT["en"], "")
+        ET.fromstring(rendered)
+        self.assertNotIn("<script>", rendered)
+        self.assertIn("&lt;script&gt;", rendered)
+
+
+class PDFRegression(unittest.TestCase):
+    def browser(self, overflow):
+        browser = pdf.Browser.__new__(pdf.Browser)
+        browser.events = []
+        browser.wait_event = mock.Mock()
+
+        def call(method, params=None, session=False):
+            if method == "Runtime.evaluate" and params.get("returnByValue"):
+                return {"result": {"value": overflow}}
+            if method == "Page.printToPDF":
+                return {"data": base64.b64encode(b"%PDF-test").decode()}
+            return {}
+        browser.call = mock.Mock(side_effect=call)
+        return browser
+
+    def test_overflowing_slide_is_refused_before_pdf_printing(self):
+        browser = self.browser([2, 4])
+        with self.assertRaisesRegex(pdf.PrintError, r"overflows slide\(s\) 2, 4"):
+            browser.print_pdf("file:///slides.html")
+        self.assertFalse(any(call.args[0] == "Page.printToPDF" for call in browser.call.call_args_list))
+
+    def test_printing_uses_print_media_and_allows_a_fitting_page(self):
+        browser = self.browser([])
+        self.assertEqual(browser.print_pdf("file:///print.html"), b"%PDF-test")
+        self.assertEqual(browser.call.call_args_list[0],
+                         mock.call("Emulation.setEmulatedMedia", {"media": "print"}, session=True))
+
+    def test_browser_start_failure_closes_pipes_and_removes_its_profile(self):
+        with fixture.tmpdir() as tmp:
+            profile = Path(tmp) / "profile"
+            profile.mkdir()
+            opened = []
+            real_pipe = os.pipe
+
+            def pipe():
+                pair = real_pipe()
+                opened.extend(pair)
+                return pair
+
+            with mock.patch.object(pdf, "find_chrome", return_value="/missing/chrome"), \
+                    mock.patch.object(pdf.tempfile, "mkdtemp", return_value=str(profile)), \
+                    mock.patch.object(pdf.os, "pipe", side_effect=pipe), \
+                    mock.patch.object(pdf.subprocess, "Popen", side_effect=OSError("cannot execute")):
+                with self.assertRaisesRegex(pdf.PrintError, "cannot start the browser"):
+                    pdf.Browser(1)
+            self.assertFalse(profile.exists())
+            for fd in opened:
+                with self.assertRaises(OSError):
+                    os.fstat(fd)
+

@@ -18,6 +18,9 @@ SEPARATOR = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 DOC_LINK = re.compile(r"^(?:\.\./)?(?:spec/)?([\w-]+)\.md(?:#[\w-]*)?$")
+INLINE = re.compile(r"(?P<code>`[^`]+`)|(?P<image>" + IMAGE.pattern + r")|(?P<link>" + LINK.pattern
+                    + r")|(?P<tag>" + TAG.pattern + r")|(?P<strong>\*\*.+?\*\*)")
+LABEL_INLINE = re.compile(r"(?P<code>`[^`]+`)|(?P<strong>\*\*.+?\*\*)")
 
 CSS = """:root{--bg:#f4f5f7;--panel:#fff;--ink:#16191f;--ink-2:#3d4451;--muted:#5f6775;--line:#e3e6eb;--line-2:#cfd4dc;
 --accent:#2f5bd3;--accent-soft:#eef2fd;--brand:#2f5bd3;--code:#f1f3f6;--zebra:#fafbfc;
@@ -229,14 +232,15 @@ def brand_css(pal):
 
 def logo_html(logo, name, cls="logo"):
     if logo:
-        return f'<img class="{cls}" src="{logo}" alt="{esc(name or "")}">'
+        return f'<img class="{esc(cls)}" src="{esc(logo)}" alt="{esc(name or "")}">'
     if name:
-        return f'<span class="{cls} wordmark">{esc(name)}</span>'
+        return f'<span class="{esc(cls)} wordmark">{esc(name)}</span>'
     return ""
 
 
 def css_string(text):
-    return '"' + str(text).replace("\\", "\\\\").replace('"', '\\"').replace("<", "\\3c ") + '"'
+    escaped = str(text).replace("\\", "\\\\").replace('"', '\\"').replace("<", "\\3c ")
+    return '"' + re.sub(r"[\x00-\x1f\x7f]", lambda m: f"\\{ord(m[0]):x} ", escaped) + '"'
 
 
 def esc(value):
@@ -261,21 +265,31 @@ class Context:
             cls, title = "conflict", self.conflicts.get(tid, {}).get("summary", "")
         else:
             cls, title = "gap", self.gaps.get(tid, {}).get("question", "")
-        return f'<a class="tag {cls}" href="#{tid}" title="{esc(title)}">{tid}{"?" if unsure else ""}</a>'
+        return f'<a class="tag {cls}" href="#{esc(tid)}" title="{esc(title)}">{esc(tid)}{"?" if unsure else ""}</a>'
 
 
-def inline(text, ctx):
-    out = []
-    for i, part in enumerate(re.split(r"(`[^`]+`)", text)):
-        if i % 2:
-            out.append(f"<code>{esc(part[1:-1])}</code>")
-            continue
-        s = esc(part)
-        s = IMAGE.sub(lambda m: figure(m[1], m[2], ctx), s)
-        s = TAG.sub(ctx.tag, s)
-        s = LINK.sub(lambda m: link(m[1], m[2], ctx), s)
-        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-        out.append(s)
+def inline(text, ctx, *, label=False):
+    # Parse only source text. Replacing patterns in already generated HTML also
+    # rewrites badge tooltips and SVG labels, and can break their attributes.
+    # Link labels allow text formatting only, never nested links or figures.
+    out, end = [], 0
+    for m in (LABEL_INLINE if label else INLINE).finditer(text):
+        out.append(esc(text[end:m.start()]))
+        token, kind = m[0], m.lastgroup
+        if kind == "code":
+            out.append(f"<code>{esc(token[1:-1])}</code>")
+        elif kind == "image":
+            image = IMAGE.fullmatch(token)
+            out.append(figure(esc(image[1]), esc(image[2]), ctx))
+        elif kind == "link":
+            anchor = LINK.fullmatch(token)
+            out.append(link(inline(anchor[1], ctx, label=True), esc(anchor[2]), ctx))
+        elif kind == "tag":
+            out.append(ctx.tag(TAG.fullmatch(token)))
+        else:
+            out.append(f"<strong>{inline(token[2:-2], ctx, label=label)}</strong>")
+        end = m.end()
+    out.append(esc(text[end:]))
     return "".join(out)
 
 
@@ -284,7 +298,7 @@ def figure(alt, target, ctx):
     name = raw.rsplit("/", 1)[-1]
     shot = re.sub(r"^(\.\./)?", "", raw)
     if shot in ctx.images:
-        return f'<figure class="shot"><img src="{ctx.images[shot]}" alt="{alt}"><figcaption>{alt}</figcaption></figure>'
+        return f'<figure class="shot"><img src="{esc(ctx.images[shot])}" alt="{alt}"><figcaption>{alt}</figcaption></figure>'
     svg = ctx.svgs.get(name)
     if svg is None:
         return alt
@@ -354,15 +368,18 @@ def to_html(markdown, ctx, shift=1):
                 i += 1
             out.append(f"<blockquote>{inline(' '.join(quote), ctx)}</blockquote>")
             continue
-        para = []
+        # This branch always consumes a line, including ordinary text such as
+        # "#123" or seven hashes which is not an ATX heading.
+        para = [s]
+        i += 1
         while i < len(lines):
             t = lines[i].strip()
-            if not t or t.startswith(("#", "|", ">", "```", "~~~", "<!--")) or ITEM.match(lines[i]):
+            if not t or HEADING.match(t) or t.startswith(("|", ">", "```", "~~~", "<!--")) or ITEM.match(lines[i]):
                 break
             para.append(t)
             i += 1
         body = inline(" ".join(para), ctx)
-        out.append(body if body.startswith("<figure>") and body.endswith("</figure>") else f"<p>{body}</p>")
+        out.append(body if body.startswith(("<figure>", "<figure ")) and body.endswith("</figure>") else f"<p>{body}</p>")
     return "\n".join(out)
 
 
@@ -405,7 +422,7 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
                 where.append(name)
 
     def where_links(tid):
-        return ", ".join(f'<a href="#doc-{n}">{esc(titles.get(n, n))}</a>' for n in cited.get(tid, []))
+        return ", ".join(f'<a href="#doc-{esc(n)}">{esc(titles.get(n, n))}</a>' for n in cited.get(tid, []))
 
     def segments(mine):
         return "".join(f'<i class="g-{g}" style="flex:{n}" title="{esc(t["grade"][g])} {n}"></i>'
@@ -438,9 +455,9 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
         badge = (f'<span class="open" title="{esc(t["conflicts"])}">{n_conflict}</span>' if n_conflict else
                  f'<span class="open g" title="{esc(t["gaps"])}">{n_gap}</span>' if n_gap else "")
         bar = f'<span class="mini" aria-hidden="true">{segments(mine)}</span>' if mine else ""
-        nav.append(f'<a class="docl" href="#doc-{name}"><span>{esc(titles.get(name, name))}</span>{badge}{bar}</a>')
+        nav.append(f'<a class="docl" href="#doc-{esc(name)}"><span>{esc(titles.get(name, name))}</span>{badge}{bar}</a>')
         body = re.sub(r"^#\s+.*\n", "", markdown, count=1)
-        sections.append(f'<section class="doc" id="doc-{name}"><h2>{esc(titles.get(name, name))}</h2>'
+        sections.append(f'<section class="doc" id="doc-{esc(name)}"><h2>{esc(titles.get(name, name))}</h2>'
                         f"{to_html(body, ctx)}</section>")
 
     def cited_li(tid):

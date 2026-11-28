@@ -15,6 +15,7 @@ from model import status
 from report import CSS as BASE_CSS, brand_css, brand_name, logo_html, share
 
 PER_SCREEN = 10
+PER_PURPOSE_SLIDE = 3
 PER_FEATURE_SLIDE = 9
 PER_POINT_SLIDE = 5
 
@@ -123,9 +124,14 @@ def deck(data, svgs, images, t, titles, stamp, issued, pal=None, logo=None, orde
                   f'<span class="stat conflict"><b>{len(data["conflicts"])}</b>{esc(t["legend_conflict"])}</span>'
                   f'<span class="stat gap"><b>{len(data["gaps"])}</b>{esc(t["legend_gap"])}</span></div>')
         picture = f'<div class="fig">{svgs["context.svg"]}</div>' if "context.svg" in svgs else '<div class="fig"></div>'
-        slide('<ul class="points">' + "".join(f"<li>{esc(c['statement'])}{claim_chip(c)}</li>" for c in purpose)
-              + "</ul>" + picture + f'<p class="kick">{esc(t["status_line"])}</p>' + counts,
-              t["purpose"], meta["scope"])
+        groups = chunks(purpose, PER_PURPOSE_SLIDE)
+        for n, group in enumerate(groups):
+            slide('<ul class="points">' + "".join(f"<li>{esc(c['statement'])}{claim_chip(c)}</li>" for c in group)
+                  + "</ul>" + (picture if len(groups) == 1 else "")
+                  + f'<p class="kick">{esc(t["status_line"])}</p>' + counts,
+                  t["purpose"] + (f" ({t['continued']})" if n else ""), meta["scope"])
+        if len(groups) > 1 and "context.svg" in svgs:
+            slide(picture, t["context"], meta["scope"])
     elif "context.svg" in svgs:
         slide(f'<div class="fig">{svgs["context.svg"]}</div>', t["context"], meta["scope"])
 
@@ -157,7 +163,7 @@ def deck(data, svgs, images, t, titles, stamp, issued, pal=None, logo=None, orde
             facts = (f'<dl class="facts"><dt>{esc(t["col_route"])}</dt><dd><code>{esc(v.get("route") or "—")}</code></dd>'
                      f'<dt>{esc(t["col_purpose"])}</dt><dd>{esc(v.get("purpose"))}{mark(v.get("tags"))}</dd></dl>')
             shot = images.get(v.get("image") or "")
-            left = facts + (f'<img class="shot" src="{shot}" alt="{esc(v["name"])}">' if shot else "") + (nxt if not n else "")
+            left = facts + (f'<img class="shot" src="{esc(shot)}" alt="{esc(v["name"])}">' if shot else "") + (nxt if not n else "")
             table = ""
             if items:
                 table = (f'<table class="items"><thead><tr><th>{esc(t["col_item"])}</th><th>{esc(t["col_item_kind"])}</th>'

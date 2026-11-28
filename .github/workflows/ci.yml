@@ -29,4 +29,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Test and check consistency
+        env:
+          REVERSE_DOCUMENT_LIVE_CHROME: ${{ matrix.python == '3.14' && '1' || '0' }}
+          CHROME: google-chrome
         run: make check

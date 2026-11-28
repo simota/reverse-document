@@ -18,6 +18,7 @@ run inside the checkout. Without it the commits are still written and meta.json
 says the pull requests were not fetched. Nothing in the checkout is changed.
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -37,10 +38,16 @@ ISSUE_FIELDS = "number,title,body,url,state,closedAt,labels,comments"
 
 
 def log(repo, rng, paths, limit):
+    if rng:
+        if "..." in rng or rng.count("..") != 1:
+            raise GitError("--range must be a commit range A..B")
+        start, end = rng.split("..", 1)
+        start, end = repo.resolve(start), repo.resolve(end)
+        if repo.git("merge-base", "--is-ancestor", end, repo.revision, check=False).returncode:
+            raise GitError("the end of --range is not reachable from --rev")
+        rng = f"{start}..{end}"
     fmt = "%x1e%H%x1f%aI%x1f%P%x1f%s%x1f%b%x1f"
-    args = ["log", f"--max-count={limit}", f"--format={fmt}", "--name-only", rng or repo.revision]
-    if paths:
-        args += ["--", *paths]
+    args = ["log", f"--max-count={limit}", f"--format={fmt}", "--name-only", rng or repo.revision, "--", *paths]
     out = repo.git(*args).stdout
     for record in out.split("\x1e")[1:]:
         sha, date, parents, subject, body, files = record.split("\x1f")
@@ -64,30 +71,85 @@ def gh(args, cwd):
     exe = os.environ.get("REVERSE_DOCUMENT_GH", "gh")
     try:
         result = subprocess.run([exe, *args], cwd=cwd, capture_output=True, text=True,
-                                encoding="utf-8", errors="replace")
+                                encoding="utf-8", errors="replace", timeout=60)
     except FileNotFoundError:
         return None, "not installed"
+    except subprocess.TimeoutExpired:
+        return None, "request timed out after 60 seconds"
+    except OSError as exc:
+        return None, str(exc)
     if result.returncode != 0:
         return None, result.stderr.strip() or f"exit {result.returncode}"
     return result.stdout, None
 
 
-def fetch(number, cwd, out, want_diff=False, kind=None):
+def collection(endpoint, cwd):
+    """Read all REST pages, including gh versions without --slurp."""
+    text, error = gh(["api", "--paginate", endpoint], cwd)
+    if text is None:
+        return None, error
+    decoder, entries, offset = json.JSONDecoder(), [], 0
+    try:
+        while offset < len(text):
+            if text[offset].isspace():
+                offset += 1
+                continue
+            page, offset = decoder.raw_decode(text, offset)
+            if not isinstance(page, list) or any(not isinstance(item, dict) for item in page):
+                return None, "expected an array of objects from the GitHub API"
+            entries.extend(page)
+    except ValueError as exc:
+        return None, f"invalid JSON from the GitHub API: {exc}"
+    if not text.strip():
+        return None, "empty response from the GitHub API"
+    return entries, None
+
+
+def fetch(number, cwd, out, want_diff=False, kind=None, incomplete=None):
     """Fetch #number as a pull request, else as an issue: ('pr' | 'issue' | None, error)."""
     error = None
+    incomplete = incomplete if incomplete is not None else []
+
+    def enrich(data, key, endpoint):
+        entries, why = collection(f"repos/{{owner}}/{{repo}}/{endpoint}?per_page=100", cwd)
+        if entries is None:
+            incomplete.append({"number": number, "part": key, "error": why})
+        else:
+            data[key] = entries
+
+    def view(args):
+        text, why = gh(args, cwd)
+        if text is None:
+            return None, why
+        try:
+            data = json.loads(text)
+        except ValueError as exc:
+            return None, f"invalid JSON from gh: {exc}"
+        if not isinstance(data, dict) or data.get("number") != number:
+            return None, "gh returned an unexpected issue or pull request"
+        return data, None
+
     if kind in (None, "pr"):
-        text, error = gh(["pr", "view", str(number), "--json", PR_FIELDS], cwd)
-        if text is not None:
-            write_json(out / "prs" / f"{number}.json", json.loads(text))
+        data, error = view(["pr", "view", str(number), "--json", PR_FIELDS])
+        if data is not None:
+            enrich(data, "comments", f"issues/{number}/comments")
+            enrich(data, "reviews", f"pulls/{number}/reviews")
+            enrich(data, "reviewComments", f"pulls/{number}/comments")
+            data["harvestedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            write_json(out / "prs" / f"{number}.json", data)
             if want_diff:
-                diff, _ = gh(["pr", "diff", str(number)], cwd)
+                diff, why = gh(["pr", "diff", str(number)], cwd)
                 if diff is not None:
                     (out / "prs" / f"{number}.diff").write_text(diff, encoding="utf-8")
+                else:
+                    incomplete.append({"number": number, "part": "diff", "error": why})
             return "pr", None
     if kind in (None, "issue"):
-        text, error = gh(["issue", "view", str(number), "--json", ISSUE_FIELDS], cwd)
-        if text is not None:
-            write_json(out / "issues" / f"{number}.json", json.loads(text))
+        data, error = view(["issue", "view", str(number), "--json", ISSUE_FIELDS])
+        if data is not None:
+            enrich(data, "comments", f"issues/{number}/comments")
+            data["harvestedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            write_json(out / "issues" / f"{number}.json", data)
             return "issue", None
     return None, error
 
@@ -109,14 +171,22 @@ def harvest(args):
               file=sys.stderr)
         return 2
     out.mkdir(parents=True, exist_ok=True)
-    commits = list(log(repo, args.range, args.path, args.max))
+    if args.max <= 0 or any(n <= 0 for n in args.pr + args.issue):
+        print("error: --max, --pr and --issue must be positive", file=sys.stderr)
+        return 2
+    try:
+        commits = list(log(repo, args.range, args.path, args.max))
+    except (GitError, ValueError) as exc:
+        print(f"error: could not read history: {exc}", file=sys.stderr)
+        return 2
     with (out / "commits.jsonl").open("w", encoding="utf-8") as fh:
         for c in commits:
             fh.write(json.dumps(c, ensure_ascii=False) + "\n")
 
     meta = {"repo": str(repo.root), "revision": repo.revision, "range": args.range,
             "paths": args.path, "commits": len(commits), "gh": "not requested",
-            "fetched": {"prs": [], "issues": []}, "not_found": []}
+            "harvested_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "fetched": {"prs": [], "issues": []}, "not_found": [], "incomplete": []}
     wanted = {n: "pr" for n in args.pr}
     wanted.update({n: "issue" for n in args.issue})
     if args.prs:
@@ -132,7 +202,8 @@ def harvest(args):
             meta["gh"] = "used"
             linked = set()
             for n, kind in sorted(wanted.items()):
-                got, error = fetch(n, repo.root, out, want_diff=n in args.pr, kind=kind)
+                got, error = fetch(n, repo.root, out, want_diff=n in args.pr, kind=kind,
+                                   incomplete=meta["incomplete"])
                 if got is None:
                     meta["not_found"].append({"number": n, "error": error})
                     continue
@@ -141,7 +212,7 @@ def harvest(args):
                     pr = json.loads((out / "prs" / f"{n}.json").read_text(encoding="utf-8"))
                     linked.update(i["number"] for i in pr.get("closingIssuesReferences") or [])
             for n in sorted(linked - set(meta["fetched"]["issues"])):
-                got, error = fetch(n, repo.root, out, kind="issue")
+                got, error = fetch(n, repo.root, out, kind="issue", incomplete=meta["incomplete"])
                 if got:
                     meta["fetched"]["issues"].append(n)
                 else:
@@ -149,6 +220,8 @@ def harvest(args):
     write_json(out / "meta.json", meta)
     for miss in meta["not_found"]:
         print(f"warning: #{miss['number']} not fetched: {miss['error']}", file=sys.stderr)
+    for miss in meta["incomplete"]:
+        print(f"warning: #{miss['number']} {miss['part']} incomplete: {miss['error']}", file=sys.stderr)
     print(f"{len(commits)} commits, {len(meta['fetched']['prs'])} pull requests, "
           f"{len(meta['fetched']['issues'])} issues at {repo.revision[:12]} -> {out}")
     return 0

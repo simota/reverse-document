@@ -41,7 +41,17 @@ class PrintError(Exception):
     pass
 
 
+SLIDE_WIDTH_PT = 960
+SLIDE_TEXT_PT = 7
+
+
 DECK_JARGON = ledger.CODE_LIKE + [
+    re.compile(r"(?<![A-Za-z0-9])(?:backend|frontend|API|DB|SQL|JSON|React|Vue|ECS|EC2|S3|CDN|CloudFront|ALB|ELB|"
+               r"SMTP|SES|AWS|GCP|Azure|Lambda|Redis|Docker|Kubernetes|HTTP|SDK|CSRF|JWT|OAuth|[Ww]ebhook|[Cc]ookie)"
+               r"(?![A-Za-z0-9])"),
+    re.compile(r"バックエンド|フロントエンド|エンドポイント|マニフェスト|エスケープ|キュー|セッション|マイグレーション|デプロイ|リポジトリ"),
+    re.compile(r"(?<![\d,.])(?:200|201|204|301|302|304|400|401|403|404|409|422|429|500|502|503|504)"
+               r"(?![\d,.]|\s*(?:円|件|文字|名|人|個|日|分|秒|時間|px|%|万))"),
     re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"),
     re.compile(r"[\w./-]+\.(?:c|cs|css|go|html|java|js|json|jsx|kt|md|php|py|rb|rs|scss|sql|swift|toml|ts|tsx|vue|yaml|yml)\b"),
 ]
@@ -153,16 +163,26 @@ class Browser:
         self.call("Runtime.evaluate", {"expression": "document.fonts.ready.then(() => true)", "awaitPromise": True},
                   session=True)
         layout = self.call("Runtime.evaluate", {"expression": """(() => {
-            if (!document.body.classList.contains('deck')) return [];
-            return [...document.querySelectorAll('.slide')].flatMap((slide, index) => {
+            if (!document.body.classList.contains('deck')) return {overflow: [], small: []};
+            const slides = [...document.querySelectorAll('.slide')];
+            const overflow = slides.flatMap((slide, index) => {
                 const boxes = [...slide.querySelectorAll('.in, .body')];
                 return boxes.some(box => box.scrollHeight > box.clientHeight + 2 ||
                                          box.scrollWidth > box.clientWidth + 2) ? [index + 1] : [];
             });
-        })()""", "returnByValue": True}, session=True)
-        overflow = layout.get("result", {}).get("value")
-        if "exceptionDetails" in layout or not isinstance(overflow, list):
+            const small = slides.flatMap((slide, index) => [...slide.querySelectorAll('svg')].flatMap(svg => {
+                const box = svg.viewBox.baseVal, wide = box && box.width || svg.width.baseVal.value;
+                const sizes = [...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize));
+                if (!wide || !sizes.length) return [];
+                const pt = Math.min(...sizes) * svg.getBoundingClientRect().width / wide * %s / slide.clientWidth;
+                return pt < %s ? [[index + 1, Math.round(pt * 10) / 10]] : [];
+            }));
+            return {overflow, small};
+        })()""" % (SLIDE_WIDTH_PT, SLIDE_TEXT_PT), "returnByValue": True}, session=True)
+        found = layout.get("result", {}).get("value")
+        if "exceptionDetails" in layout or not isinstance(found, dict):
             raise PrintError("cannot verify the slide layout before printing")
+        overflow, self.small_slides = found["overflow"], found["small"]
         if overflow:
             raise PrintError("content overflows slide(s) " + ", ".join(map(str, overflow))
                              + "; split long statements, feature descriptions or screen items before printing")
@@ -308,6 +328,7 @@ def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):
             numbered.write_text(number_contents(source.read_text(encoding="utf-8"), marks), encoding="utf-8")
             data = chrome.print_pdf(numbered.as_uri())
         version = chrome.version
+        small = chrome.small_slides
     finally:
         chrome.close()
         shutil.rmtree(work, ignore_errors=True)
@@ -319,6 +340,7 @@ def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):
               "small_text_diagrams": small_text(source.read_text(encoding="utf-8"))}
     if target == "slides.pdf":
         record["jargon"] = jargon(source.read_text(encoding="utf-8"))
+        record["small_text_slides"] = small
     sidecar.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return pdf, record
 
@@ -338,6 +360,9 @@ def main(argv=None):
     for caption in record["small_text_diagrams"]:
         print(f"warning: {caption} is too wide to print its text at 8pt; split it (a feature-mode restoration) "
               "or check it in report.html", file=sys.stderr)
+    for n, pt in record.get("small_text_slides", []):
+        print(f"warning: the diagram on slide {n} prints its smallest text at {pt}pt (under {SLIDE_TEXT_PT}pt); "
+              "shorten its labels and box names in the model or split the elements apart", file=sys.stderr)
     if record.get("jargon"):
         print("warning: the slides show words a business reader cannot act on: " + ", ".join(record["jargon"])
               + "; say it in the client's terms in the conflict summary, gap question or model text "

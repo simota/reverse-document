@@ -241,6 +241,11 @@ class SlideRegression(unittest.TestCase):
         for n in range(6):
             self.assertEqual(rendered.count(f"<td>Field {n}</td>"), 1)
 
+    def test_jargon_names_system_words_and_response_codes_but_not_amounts_or_urls(self):
+        page = ("<p>The backend API rejects it with 400 and the 201 応答 waits on a キュー; the マニフェスト lacks it. "
+                "A URL, 400 円, 254 文字 and 2000 件 are plain.</p>")
+        self.assertEqual(pdf.jargon(page), ["201", "400", "API", "backend", "キュー", "マニフェスト"])
+
     def test_jargon_names_code_settings_and_files_but_not_routes_or_diagrams(self):
         page = ("<p>The check in OrderForm.tsx misses <code>limit</code>; CREDIT_LIMIT is unset and createdAt is late.</p>"
                 '<code class="route">/orders/new_item</code><svg><text>snake_case</text></svg>')
@@ -359,7 +364,7 @@ class PDFRegression(unittest.TestCase):
 
         def call(method, params=None, session=False):
             if method == "Runtime.evaluate" and params.get("returnByValue"):
-                return {"result": {"value": overflow}}
+                return {"result": {"value": {"overflow": overflow, "small": []}}}
             if method == "Page.printToPDF":
                 return {"data": base64.b64encode(b"%PDF-test").decode()}
             return {}

@@ -16,6 +16,7 @@ class FakeBrowser:
 
     def __init__(self, timeout):
         self.version = "FakeChrome/1"
+        self.small_slides = []
 
     def print_pdf(self, url):
         FakeBrowser.printed.append(url)
@@ -236,6 +237,7 @@ class Slides(unittest.TestCase):
         original = target.read_bytes()
         self.assertTrue(original.startswith(b"%PDF"))
         self.assertEqual(record["pages"], 7)
+        self.assertEqual(record["small_text_slides"], [])
         self.assertEqual(ledger.check(self.out)[0], [])
 
         # A long, valid model value must be refused rather than silently
@@ -248,6 +250,31 @@ class Slides(unittest.TestCase):
             pdf.make_pdf(self.out, target="slides.pdf")
         self.assertEqual(target.read_bytes(), original)
         self.assertEqual(json.loads((self.out / "slides.pdf.json").read_text(encoding="utf-8")), record)
+
+    def printed(self, change):
+        data = json.loads((self.out / "ledger.json").read_text(encoding="utf-8"))
+        change(data)
+        fixture.write(self.out / "ledger.json", data)
+        quiet(ledger.render, self.out)
+        return pdf.make_pdf(self.out, target="slides.pdf")[1]
+
+    @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1", "set REVERSE_DOCUMENT_LIVE_CHROME=1")
+    def test_a_long_unbroken_code_span_wraps_instead_of_running_off_the_slide(self):
+        def change(data):
+            data["screens"][0]["items"][0]["spec"] = "Opens `" + "utm_source=shop&utm_campaign=orders" * 4 + "`."
+        self.assertEqual(self.printed(change)["pages"], 7)
+
+    @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1", "set REVERSE_DOCUMENT_LIVE_CHROME=1")
+    def test_a_diagram_whose_text_prints_too_small_is_named_by_its_slide(self):
+        def change(data):
+            screens = [{**data["screens"][0], "id": f"V-1{n:02d}", "route": f"/step/{n}", "items": [],
+                        "name": f"Step {n} of a very long ordering journey through the shop"} for n in range(12)]
+            data["screens"] += screens
+            data["transitions"] += [{"id": f"T-1{n:02d}", "from": a["id"], "to": b["id"], "trigger": "Next",
+                                     "tags": ["C-005"]} for n, (a, b) in enumerate(zip(screens, screens[1:]))]
+        small = self.printed(change)["small_text_slides"]
+        self.assertEqual(len(small), 1)
+        self.assertLess(small[0][1], pdf.SLIDE_TEXT_PT)
 
 
 class Many(unittest.TestCase):

@@ -180,7 +180,8 @@ tests/                     offline regression tests
   by their estimated height. If a slide still overflows, `pdf.py --slides`
   refuses to print and names the slides to split; it does not silently cut
   their content. It also warns about words on the slides that read as code, a
-  setting or a file name
+  setting, a file name or a system part (backend, API, queue, response codes),
+  and about a slide whose diagram would print its smallest text below 7pt
 - Screen images are not captured by the skill; they come from the running
   application when one can be started
 - `schema.py` and `apispec.py` use regular expressions and a small YAML reader

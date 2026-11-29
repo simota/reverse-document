@@ -95,10 +95,14 @@ def _open(w, h, title, prefix, stamp):
             "</defs>", f'<rect class="bg" width="{w:.0f}" height="{h:.0f}"/>']
 
 
-def _legend(y, t):
+def _legend(y, t, drawn):
+    """The key to the line kinds the drawing uses, from the classes in the drawn parts."""
+    used = set(re.findall(r'class="(?:edge )?(stated|unrecorded|conflict|gap)"', "".join(drawn)))
     parts, x = [f'<g class="legend" transform="translate({PAD},{y:.0f})">'], 0
     for cls, key in (("stated", "legend_stated"), ("unrecorded", "legend_unrecorded"),
                      ("conflict", "legend_conflict"), ("gap", "legend_gap")):
+        if cls not in used:
+            continue
         parts.append(f'<g class="edge {cls}"><path d="M{x},6 h28"/></g>'
                      f'<text class="legend" x="{x + 34}" y="10">{esc(t[key])}</text>')
         x += 54 + width(t[key], 12)
@@ -359,19 +363,47 @@ def _band(nodes, edges, prefix, draw_node):
     return svg, w, bottom + shift
 
 
-def _graph(title, nodes, edges, t, prefix, stamp, draw_node):
-    """Nodes: {id, w, h, cls, ...}; edges: {from, to, label, cls}. Each group of connected nodes gets its own band."""
-    bands, y, w = [], 0, 0
+def _bands(nodes, edges, prefix, draw_node):
+    """(svg, width, height) for each group of connected nodes."""
+    out = []
     for group in _groups(nodes, edges):
         ids = {n["id"] for n in group}
-        svg, bw, bh = _band(group, [e for e in edges if e["from"] in ids], prefix, draw_node)
-        bands.append(f'<g transform="translate(0,{y:.0f})">{svg}</g>')
+        out.append(_band(group, [e for e in edges if e["from"] in ids], prefix, draw_node))
+    return out
+
+
+def _stack(title, bands, t, prefix, stamp):
+    parts, y, w = [], 0, 0
+    for svg, bw, bh in bands:
+        parts.append(f'<g transform="translate(0,{y:.0f})">{svg}</g>')
         y, w = y + bh + PAD, max(w, bw)
-    legend, legend_w = _legend(y - PAD + 22, t)
-    total_w, total_h = max(w, legend_w), y - PAD + 22 + LEGEND_H
-    out = _open(total_w, total_h, title, prefix, stamp)
-    out += bands + [legend, "</svg>"]
+    legend, legend_w = _legend(y - PAD + 22, t, parts)
+    out = _open(max(w, legend_w), y - PAD + 22 + LEGEND_H, title, prefix, stamp)
+    out += parts + [legend, "</svg>"]
     return "\n".join(out) + "\n"
+
+
+def _graph(title, nodes, edges, t, prefix, stamp, draw_node):
+    """Nodes: {id, w, h, cls, ...}; edges: {from, to, label, cls}. Each group of connected nodes gets its own band."""
+    return _stack(title, _bands(nodes, edges, prefix, draw_node), t, prefix, stamp)
+
+
+def _fit(w, h, box):
+    return min(1, box[0] / w, box[1] / h)
+
+
+def _pages(bands, box):
+    """Bands shared out over as few drawings as keep each one at the scale the whole would have in box,
+    or larger: a tall stack of groups splits into drawings that each fill box better."""
+    def size(group):
+        return (max(bw for _, (_, bw, _) in group),
+                sum(bh for _, (_, _, bh) in group) + PAD * (len(group) - 1) + 22 + LEGEND_H)
+    pages = [[]]
+    for band in bands:
+        if pages[-1] and _fit(*size(pages[-1] + [band]), box) < _fit(*size([band]), box) * 0.95:
+            pages.append([])
+        pages[-1].append(band)
+    return pages
 
 
 def _two_line_box(n, b, rx=8):
@@ -402,15 +434,22 @@ def _box_node(nid, title, sub, cls, tags=None):
     return {"id": nid, "title": title, "sub": sub, "cls": cls, "w": w, "h": 60 if sub else 44, "tags": tags or []}
 
 
-def screens(screens_, transitions, status, t, stamp):
+def screens(screens_, transitions, status, t, stamp, box=None):
+    """The screen transition diagram; with box (width, height), a list of drawings that each fit it better."""
     entries = [tr["to"] for tr in transitions if tr.get("from") is None]
     nodes = [{"id": f"entry:{to}", "w": 16, "h": 16, "dot": True} for to in dict.fromkeys(entries)]
     for v in screens_:
         nodes.append(_box_node(v["id"], v["name"], v.get("route") or v["id"], status(v.get("tags")), v.get("tags")))
     edges = [{"from": tr.get("from") or f"entry:{tr['to']}", "to": tr["to"], "label": tr.get("trigger"),
               "cls": status(tr.get("tags"))} for tr in transitions]
-    return _graph(t["screen_flow"], nodes, edges, t, "scr", stamp,
-                  lambda n, b: _dot(b) if n.get("dot") else _linked(_two_line_box(n, b), n["tags"], n["cls"], t))
+    def draw(n, b):
+        return _dot(b) if n.get("dot") else _linked(_two_line_box(n, b), n["tags"], n["cls"], t)
+    if box:
+        pages = _pages(list(enumerate(_bands(nodes, edges, "scr", draw))), box)
+        return [_stack(t["screen_flow"], [band for n, band in enumerate(_bands(nodes, edges, f"scr{i}", draw))
+                                          if n in {k for k, _ in page}], t, f"scr{i}", stamp)
+                for i, page in enumerate(pages)]
+    return _graph(t["screen_flow"], nodes, edges, t, "scr", stamp, draw)
 
 
 def machine(m, status, t, stamp):
@@ -485,7 +524,7 @@ def er(entities, relations, status, t, stamp):
         edges.append(f'<g class="edge {cls}"><path d="M{p0[0]:.0f},{p0[1]:.0f} C{p1[0]:.0f},{p1[1]:.0f} '
                      f'{p2[0]:.0f},{p2[1]:.0f} {p3[0]:.0f},{p3[1]:.0f}" marker-start="url(#er-{near}-{cls})" '
                      f'marker-end="url(#er-{far}-{cls})"/></g>' + _label(mx, my - 6, r.get("label")))
-    legend, legend_w = _legend(h + 4, t)
+    legend, legend_w = _legend(h + 4, t, edges + body)
     out = _open(max(w + 60, legend_w), h + 4 + LEGEND_H, t["er"], "er", stamp)
     out += edges + body + [legend, "</svg>"]
     return "\n".join(out) + "\n"
@@ -544,7 +583,7 @@ def context(system, actors, status, t, stamp):
                                    for k, line in enumerate(lines)))
             y += ah
     bottom = top + sys_h + 16
-    legend, legend_w = _legend(bottom, t)
+    legend, legend_w = _legend(bottom, t, parts)
     out = _open(max(out_w, legend_w), bottom + LEGEND_H, t["context"], "ctx", stamp)
     out += parts + [legend, "</svg>"]
     return "\n".join(out) + "\n"
@@ -596,7 +635,7 @@ def sequence(q, status, t, stamp):
         start = a + 18 if b > a else a - 18
         parts.append(f'<g class="edge {cls}"><path d="M{start:.0f},{y:.0f} L{end:.0f},{y:.0f}" '
                      f'marker-end="{head}"/></g>' + _label((a + b) / 2, y - 8, label) + _number(a, y, i))
-    legend, legend_w = _legend(bottom + 16, t)
+    legend, legend_w = _legend(bottom + 16, t, parts)
     out = _open(max(total_w, legend_w), bottom + 16 + LEGEND_H, f'{t["sequence"]}: {q["name"]}', f"seq{q['id'][2:]}", stamp)
     out += parts + [legend, "</svg>"]
     return "\n".join(out) + "\n"

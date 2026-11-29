@@ -9,8 +9,8 @@ comes from a claim or a model element, and an element whose record is weaker tha
 stated carries a short label (to confirm, differs from intent, not recorded)
 instead of a tag id, and a "differs from intent" label names the numbers of the
 points it concerns. Screen items and points fill a slide by their estimated
-height, so long text continues on the next slide instead of running off it, and
-screens small enough share a slide.
+height, shared out evenly, so long text continues on the next slide instead of
+running off it, and screens small enough share a slide.
 Text is escaped; the page runs no script and loads nothing from the network.
 """
 import html
@@ -23,8 +23,8 @@ from report import CSS as BASE_CSS, brand_css, brand_name, logo_html
 PURPOSE_HEIGHT = 480
 FIGURE_WIDTH = 1136
 FIGURE_SCALE = 0.8
-PER_FEATURE_ROW = 3
-FEATURES_HEIGHT = 480
+FLOW_BOX = (FIGURE_WIDTH, 480)
+FEATURES_HEIGHT = 440
 ITEMS_HEIGHT = 430
 SCREENS_HEIGHT = 470
 POINTS_HEIGHT = 500
@@ -53,11 +53,8 @@ font-size:calc(var(--u)*12);color:#5f6775;border-top:1px solid #e3e6eb;padding-t
 .slide.cover dt{color:#5f6775}.slide.cover dd{margin:0;font-weight:600}
 .points{list-style:none;padding:0;margin:0 0 calc(var(--u)*12);display:grid;gap:calc(var(--u)*14)}
 .points li{max-width:none;padding:calc(var(--u)*14) calc(var(--u)*20);background:#f6f7f9;border-radius:calc(var(--u)*10);border-left:calc(var(--u)*5) solid var(--brand)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*16)}
-.card{border:1px solid #e3e6eb;border-radius:calc(var(--u)*12);padding:calc(var(--u)*16) calc(var(--u)*20);background:#fff}
-.card h3{border:none;padding:0;margin:0 0 calc(var(--u)*6);font-size:calc(var(--u)*20)}
-.card .lbl{color:var(--accent);font-size:calc(var(--u)*13);font-weight:700;letter-spacing:.06em}
-.card p{margin:0;font-size:calc(var(--u)*15);color:#3d4451}
+.features .c-feature{width:26%}.features .c-screens{width:28%}.features td:last-child{color:#3d4451}
+.features .lbl{display:block;color:var(--accent);font-size:calc(var(--u)*12);font-weight:700;letter-spacing:.06em}
 .chip{display:inline-block;font-size:calc(var(--u)*12);font-weight:700;border-radius:999px;padding:0 calc(var(--u)*10);
 margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;white-space:nowrap}
 .chip.unrecorded{color:#8a4b00;background:#fff4e0}.chip.conflict{color:#b42318;background:#fdecea}.chip.gap{color:#4b5563;background:#f1f2f4}
@@ -102,18 +99,25 @@ def lines(text, per_line):
     return max(1, math.ceil(width / per_line))
 
 
-def fill(entries, height, budget):
-    """Slides of entries, each holding as many as their estimated heights allow; one entry always fits."""
-    pages = [[]]
-    used = 0
-    for entry in entries:
-        h = height(entry)
+def _pack(heights, budget):
+    pages, used = [[]], 0
+    for i, h in enumerate(heights):
         if pages[-1] and used + h > budget:
             pages.append([])
             used = 0
-        pages[-1].append(entry)
+        pages[-1].append(i)
         used += h
     return pages
+
+
+def fill(entries, height, budget):
+    """Slides of entries in as few slides as their estimated heights allow, shared out evenly so that
+    no slide is left with a stray entry; one entry always fits."""
+    heights = [height(entry) for entry in entries]
+    count = len(_pack(heights, budget))
+    sums = sorted({sum(heights[i:j]) for i in range(len(heights)) for j in range(i + 1, len(heights) + 1)})
+    even = next((s for s in sums if s <= budget and len(_pack(heights, s)) == count), budget)
+    return [[entries[i] for i in page] for page in _pack(heights, even)]
 
 
 def item_height(item, label=""):
@@ -137,9 +141,11 @@ def point_height(point):
     return 62 + 27.2 * lines(point[2], 58)
 
 
-def feature_row_height(row):
-    return 16 + max(57 + 32 * lines(f["name"], 15) + 24 * lines(f.get("_screens"), 20) * bool(f.get("_screens"))
-                    + 24 * lines(f.get("description"), 20) * bool(f.get("description")) for f in row)
+def feature_height(f, label=""):
+    """A row of the feature table; label is the text of the chip after the feature's name, if it has one."""
+    room = "　" * (round(len(label) * 0.8) + 2) if label else ""
+    return 18 + max(18 + 22.5 * lines(f'{f["name"]}{room}', 16),
+                    22.5 * lines(f.get("description"), 31), 22.5 * lines(f.get("_screens"), 18))
 
 
 def chip(cls, t, refs=()):
@@ -155,9 +161,13 @@ def screen_height(v, nxt, row=item_height):
     return 40 + max(left, table) + 16
 
 
-def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
+def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
+    """flow: the screen transition diagram split to fit FLOW_BOX, shown instead of screens.svg when given."""
     # the deck shows no ids and has no evidence section: a box in a diagram drops its link and its tag tooltip
-    svgs = {name: re.sub(r'<a href="#[\w-]+"><title>[^<]*</title>|</a>', "", svg) for name, svg in svgs.items()}
+    def unlink(svg):
+        return re.sub(r'<a href="#[\w-]+"><title>[^<]*</title>|</a>', "", svg)
+    svgs = {name: unlink(svg) for name, svg in svgs.items()}
+    flow = [unlink(svg) for svg in flow] or [svgs[name] for name in ("screens.svg",) if name in svgs]
     meta = data["meta"]
     title = meta.get("title") or meta["scope"]
     doc = meta.get("document") or {}
@@ -203,26 +213,23 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None):
 
     screens = {v["id"]: v for v in data.get("screens", [])}
     features = data.get("features", [])
-    def screens_line(f):
-        names = ", ".join(screens[s]["name"] for s in f.get("screens") or [] if s in screens)
-        return names and f'{t["screens_of"]}: {names}'
-
-    sized = [{**f, "_screens": screens_line(f)} for f in features]
-    rows_of = [sized[i:i + PER_FEATURE_ROW] for i in range(0, len(sized), PER_FEATURE_ROW)]
-    for n, rows in enumerate(fill(rows_of, feature_row_height, FEATURES_HEIGHT)):
-        if not rows:
+    sized = [{**f, "_screens": "、".join(screens[s]["name"] for s in f.get("screens") or [] if s in screens)}
+             for f in features]
+    for n, group in enumerate(fill(sized, lambda f: feature_height(f, re.sub(r"<[^>]+>", "", mark(f.get("tags")))),
+                                   FEATURES_HEIGHT)):
+        if not group:
             break
-        cards = []
-        for f in (f for row in rows for f in row):
-            cards.append(f'<div class="card"><span class="lbl">{esc(f.get("label") or f["id"])}</span>'
-                         f'<h3>{esc(f["name"])}{mark(f.get("tags"))}</h3>'
-                         + (f"<p>{esc(f['_screens'])}</p>" if f["_screens"] else "")
-                         + (f"<p>{prose(f['description'])}</p>" if f.get("description") else "") + "</div>")
-        slide('<div class="grid">' + "".join(cards) + "</div>",
+        slide(f'<table class="items features"><colgroup><col class="c-feature"><col><col class="c-screens"></colgroup>'
+              f'<thead><tr><th>{esc(t["col_feature"])}</th><th>{esc(t["col_does"])}</th><th>{esc(t["screens_of"])}</th>'
+              f'</tr></thead><tbody>'
+              + "".join(f'<tr><td><span class="lbl">{esc(f.get("label") or f["id"])}</span>{esc(f["name"])}'
+                        f'{mark(f.get("tags"))}</td><td>{prose(f.get("description"))}</td><td>{esc(f["_screens"])}</td></tr>'
+                        for f in group) + "</tbody></table>",
               t["features_slide"] + (f" ({t['continued']})" if n else ""), t["col_feature"])
 
-    if "screens.svg" in svgs:
-        slide(f'<div class="fig">{svgs["screens.svg"]}</div>', t["flow_slide"], t["col_screen"])
+    for n, svg in enumerate(flow):
+        w, h = re.search(r'width="([\d.]+)" height="([\d.]+)"', svg).groups()
+        slide(f'<div class="fig" style="max-width:calc(var(--u)*{w});max-height:calc(var(--u)*{h});margin:0 auto">{svg}</div>', t["flow_slide"] + (f" ({t['continued']})" if n else ""), t["col_screen"])
 
     transitions = [tr for tr in data.get("transitions", []) if tr.get("to") in screens]
 

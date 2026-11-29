@@ -76,8 +76,9 @@ smallest text would print below 8pt.
 `scripts/pdf.py` prints it to `specification.pdf` with a bookmark per heading.
 `slides.html` is the summary deck for the client's business side (16:9, one
 slide per page when printed): a cover titled with `meta.title` (else
-`meta.scope`), the purpose with the context diagram, the features as cards, the
-screen transition diagram, one slide per screen (route, purpose, image if any,
+`meta.scope`), the purpose with the context diagram, the features as a table, the
+screen transition diagram (each group of connected screens on its own slide
+when the stack would print too small), one slide per screen (route, purpose, image if any,
 items, where it leads; items that would run off the slide continue on the
 next, and screens small enough share a slide), the points to confirm
 (conflicts not read as a bug, then gaps), the likely defects (conflicts read as

@@ -55,6 +55,14 @@ def diagram_set(data):
     return names
 
 
+def screen_pages(data, claims, t, box):
+    """The screen transition diagram as drawings that each fit box (width, height), for the deck."""
+    if not data.get("screens"):
+        return []
+    data = resolvable(data)
+    return diagrams.screens(data["screens"], data.get("transitions", []), lambda tags: status(tags, claims), t, "", box)
+
+
 def write_diagrams(out, data, claims, t, stamp):
     folder = output.directory(out, data.get("meta", {}).get("repo")) / "diagrams"
     data = resolvable(data)

@@ -189,7 +189,7 @@ class Slides(unittest.TestCase):
         self.assertEqual(deck.count('<section class="slide'), 7)
         for text in ("<h1>the shop</h1>", "<dd>Example Client</dd>", "<h2>What the system is for</h2>",
                      "<li>The shop takes orders within a credit limit.</li>", 'aria-label="Context diagram"',
-                     "<h3>Place an order</h3>", "<h2>How the screens connect</h2>", "<h2>Order form</h2>",
+                     "</span>Place an order", "<h2>How the screens connect</h2>", "<h2>Order form</h2>",
                      "<td>Place order</td>", "Points to confirm", "Which currency is the limit in?"):
             self.assertIn(text, deck)
         self.assertIn('<span class="chip unrecorded">to confirm</span>', deck)

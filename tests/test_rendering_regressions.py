@@ -109,8 +109,9 @@ class SlideRegression(unittest.TestCase):
         svg = '<svg><text>Context marker</text></svg>'
         rendered = slides.deck(data, {"context.svg": svg}, {}, labels.TEXT["en"], "", "2026-11-28")
         purpose = [part for part in rendered.split('<section class="slide ') if '<h2>What the system is for' in part]
-        # oracle: a one-line statement is 42 + 32 high against a 480 budget, so six fit a slide
-        self.assertEqual([part.count("<li>") for part in purpose], [6, 2])
+        # oracle: a one-line statement is 42 + 32 high against a 480 budget, so six fit a slide and eight take two,
+        # shared out evenly
+        self.assertEqual([part.count("<li>") for part in purpose], [4, 4])
         for statement in statements:
             self.assertEqual(rendered.count(statement), 1)
         self.assertEqual(rendered.count("Context marker"), 1)
@@ -152,7 +153,7 @@ class SlideRegression(unittest.TestCase):
         data["features"][0]["tags"].append("D-001")
         rendered = self.deck(data)
         # oracle: the one gap is point 1, the defect after it is point 2
-        self.assertIn('<h3>Place an order<span class="chip conflict">differs from intent 2</span></h3>', rendered)
+        self.assertIn('Place an order<span class="chip conflict">differs from intent 2</span></td>', rendered)
         self.assertIn('<b><span class="no">2</span>Limit marker differs.</b>', rendered)
 
     def test_small_screens_share_a_slide_and_a_large_one_keeps_its_own(self):
@@ -169,6 +170,30 @@ class SlideRegression(unittest.TestCase):
             self.assertEqual(rendered.count(f'<section class="panel"><h3>{name}</h3>'), 1)
         self.assertIn("<h2>Long list</h2>", rendered)
         self.assertNotIn('<h3>Long list</h3>', rendered)
+
+    def test_a_split_shares_entries_out_instead_of_leaving_one_alone(self):
+        # oracle: 106 * 3 + 138 = 456 fits 480 and a fifth does not, so two slides; 3 + 2 is the even split
+        self.assertEqual([len(page) for page in slides.fill([106, 106, 106, 138, 106], lambda h: h, 480)], [3, 2])
+        self.assertEqual(slides.fill([], lambda h: h, 480), [[]])
+        self.assertEqual(slides.fill([600, 10], lambda h: h, 480), [[600], [10]])
+
+    def test_features_are_rows_of_one_table_with_their_screens(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["features"] += [{**data["features"][0], "id": f"F-1{n}", "name": f"Feature {n}"} for n in range(5)]
+        rendered = self.deck(data)
+        self.assertEqual(rendered.count('<table class="items features">'), 1)
+        self.assertEqual(rendered.count("<tr><td><span class=\"lbl\">"), len(data["features"]))
+        self.assertNotIn('class="card"', rendered)
+
+    def test_the_flow_drawings_replace_the_whole_diagram_and_never_grow_past_their_size(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        flow = ['<svg width="800" height="400"><text>Flow one</text></svg>',
+                '<svg width="500" height="200"><text>Flow two</text></svg>']
+        rendered = slides.deck(data, {"screens.svg": "<svg><text>Whole flow</text></svg>"}, {}, labels.TEXT["en"], "",
+                               "2026-11-28", flow=flow)
+        self.assertNotIn("Whole flow", rendered)
+        self.assertIn("<h2>How the screens connect (continued)</h2>", rendered)
+        self.assertIn('max-width:calc(var(--u)*500);max-height:calc(var(--u)*200)', rendered)
 
     def test_code_spans_show_as_code_and_the_route_stays_apart(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
@@ -276,6 +301,31 @@ class DiagramRegression(unittest.TestCase):
             source = boxes[f"Source {n}"]
             self.assertLess(words[f"Banner {n}"] - float(source.get("x")) - float(source.get("width")),
                             landing - words[f"Banner {n}"])
+
+    def test_a_tall_stack_of_flows_splits_into_drawings_with_their_own_markers(self):
+        screens = [{"id": f"{g}{n}", "name": f"Screen {g}{n}", "route": f"/{g}{n}"} for g in "AB" for n in range(6)]
+        moves = [{"from": f"{g}{n}", "to": f"{g}0", "trigger": "Open"} for g in "AB" for n in range(1, 6)]
+        whole = diagrams.screens(screens, moves, lambda tags: "stated", labels.TEXT["en"], "")
+        pages = diagrams.screens(screens, moves, lambda tags: "stated", labels.TEXT["en"], "", box=(1136, 480))
+        self.assertEqual(len(pages), 2)
+        for n, page in enumerate(pages):
+            ET.fromstring(page)
+            self.assertIn(f'id="scr{n}-arrow-stated"', page)
+            self.assertNotIn('url(#scr-', page)
+        self.assertEqual(sum(page.count('class="box"') for page in pages), whole.count('class="box"'))
+        one = diagrams.screens(screens[:6], moves[:5], lambda tags: "stated", labels.TEXT["en"], "", box=(1136, 480))
+        self.assertEqual(len(one), 1)
+
+    def test_the_legend_names_only_the_line_kinds_drawn(self):
+        t = labels.TEXT["en"]
+        svg = diagrams.screens([{"id": "A", "name": "Form", "route": "/a"}, {"id": "B", "name": "Done", "route": "/b"}],
+                               [{"from": "A", "to": "B", "trigger": "Send", "tags": []}],
+                               lambda tags: "conflict" if tags is None else "stated", t, "")
+        legend = svg[svg.index('<g class="legend"'):]
+        self.assertIn(t["legend_stated"], legend)
+        self.assertIn(t["legend_conflict"], legend)
+        self.assertNotIn(t["legend_unrecorded"], legend)
+        self.assertNotIn(t["legend_gap"], legend)
 
     def test_separate_flows_get_separate_bands(self):
         boxes, _ = self.screen_geometry()

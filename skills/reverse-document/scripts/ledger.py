@@ -835,7 +835,8 @@ def render(out):
     issued = datetime.date.today().isoformat()
     (out / "print.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, edition="print",
                                                 issued=issued, **extra), encoding="utf-8")
-    (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo),
+    flow = generated.screen_pages(data, claims, t, slides.FLOW_BOX)
+    (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo, flow),
                                      encoding="utf-8")
     write_manifest(out, data)
     print(f"rendered {out / 'report.html'}, {out / 'index.md'}, {out / 'evidence.md'}, "

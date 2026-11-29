@@ -236,6 +236,15 @@ class SlideRegression(unittest.TestCase):
         self.assertNotIn("backend", rendered)
         self.assertIn("1 points for the development team to settle are listed in the specification.", rendered)
 
+    def test_an_element_differing_only_in_a_team_point_carries_no_unnumbered_label(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["conflicts"] = [{"id": "D-001", "summary": "Dev stub trims late.", "intent": [], "actual": [],
+                              "reading": "bug", "audience": "team"}]
+        data["features"][0]["tags"].append("D-001")
+        rendered = self.deck(data)
+        self.assertNotIn('chip conflict', rendered)
+        self.assertIn("<td><span class=\"lbl\">", rendered)
+
     def test_the_title_replaces_the_scope_on_every_slide(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         data["meta"]["scope"] = "orders (abc1234 vs develop def5678) diff"
@@ -261,10 +270,12 @@ class SlideRegression(unittest.TestCase):
                 "A URL, 400 円, 254 文字 and 2000 件 are plain.</p>")
         self.assertEqual(pdf.jargon(page), ["201", "400", "API", "backend", "キュー", "マニフェスト"])
 
-    def test_jargon_names_code_settings_and_files_but_not_routes_or_diagrams(self):
+    def test_jargon_names_code_settings_and_files_but_not_routes_or_box_subtitles(self):
         page = ("<p>The check in OrderForm.tsx misses <code>limit</code>; CREDIT_LIMIT is unset and createdAt is late.</p>"
-                '<code class="route">/orders/new_item</code><svg><text>snake_case</text></svg>')
-        self.assertEqual(pdf.jargon(page), ["CREDIT_LIMIT", "OrderForm.tsx", "createdAt", "limit"])
+                '<code class="route">/orders/new_item</code><svg><style>.sub{fill:red}</style>'
+                '<text class="sub">/orders/snake_case</text><text class="legend">Stated</text>'
+                '<text class="label">Relays the IP in X-Forwarded-For</text><text class="title">ALB</text></svg>')
+        self.assertEqual(pdf.jargon(page), ["ALB", "CREDIT_LIMIT", "OrderForm.tsx", "X-Forwarded-For", "createdAt", "limit"])
 
 
 class DiagramRegression(unittest.TestCase):

@@ -179,7 +179,7 @@ tests/                     offline regression tests
 - Overview claims, features, screen items and points are split across slides
   by their estimated height. If a slide still overflows, `pdf.py --slides`
   refuses to print and names the slides to split; it does not silently cut
-  their content. It also warns about words on the slides that read as code, a
+  their content. It also warns about words on the slides, diagrams included, that read as code, a
   setting, a file name or a system part (backend, API, queue, response codes),
   and about a slide whose diagram would print its smallest text below 7pt
 - Screen images are not captured by the skill; they come from the running

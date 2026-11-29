@@ -180,7 +180,10 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     defects = [d for d in client if d["id"].startswith("D-") and d.get("reading") == "bug"]
     number = {p["id"]: n for n, p in enumerate(decide + defects, 1)}
 
+    team = {d["id"] for d in data["conflicts"] + data["gaps"]} - {d["id"] for d in client}
+
     def mark(tags):
+        tags = [g for g in tags or [] if g not in team]
         cls = status(tags, claims)
         kind = "D-" if cls == "conflict" else "G-" if cls == "gap" else None
         return chip(cls, t, sorted(number[g] for g in tags or [] if kind and g.startswith(kind) and g in number))
@@ -310,9 +313,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
                  t["bugs_lead"])
 
     unsure = sum(1 for c in data["claims"] if c.get("grade") in ("implemented", "inferred"))
-    team = len(data["conflicts"]) + len(data["gaps"]) - len(client)
     more = "".join(f'<p class="more-note">{esc(t[key].format(n=n))}</p>'
-                   for key, n in (("deck_more", unsure), ("deck_team", team)) if n)
+                   for key, n in (("deck_more", unsure), ("deck_team", len(team))) if n)
     slide(f'<p class="lead">{esc(t["closing_text"])}</p>{more}<p class="legend-note">{esc(t["chip_legend"])}</p>',
           t["closing"], title)
 

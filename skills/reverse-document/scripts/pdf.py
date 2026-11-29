@@ -49,7 +49,9 @@ DECK_JARGON = ledger.CODE_LIKE + [
     re.compile(r"(?<![A-Za-z0-9])(?:backend|frontend|API|DB|SQL|JSON|React|Vue|ECS|EC2|S3|CDN|CloudFront|ALB|ELB|"
                r"SMTP|SES|AWS|GCP|Azure|Lambda|Redis|Docker|Kubernetes|HTTP|SDK|CSRF|JWT|OAuth|[Ww]ebhook|[Cc]ookie)"
                r"(?![A-Za-z0-9])"),
-    re.compile(r"バックエンド|フロントエンド|エンドポイント|マニフェスト|エスケープ|キュー|セッション|マイグレーション|デプロイ|リポジトリ"),
+    re.compile(r"(?<![A-Za-z0-9-])X(?:-[A-Z][A-Za-z]+)+(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])(?:Content|Set|User|Cache|Access)"
+               r"(?:-[A-Z][A-Za-z]+)+(?![A-Za-z0-9-])"),
+    re.compile(r"バックエンド|フロントエンド|エンドポイント|マニフェスト|エスケープ|キュー|セッション|マイグレーション|デプロイ|リポジトリ|ペイロード"),
     re.compile(r"(?<![\d,.])(?:200|201|204|301|302|304|400|401|403|404|409|422|429|500|502|503|504)"
                r"(?![\d,.]|\s*(?:円|件|文字|名|人|個|日|分|秒|時間|px|%|万))"),
     re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"),
@@ -294,8 +296,10 @@ def small_text(page_html):
 
 
 def jargon(page_html):
-    """Words on the slides that read as code, a setting or a file name; a screen's route and diagrams are left out."""
-    text = re.sub(r"<(style|svg)\b.*?</\1>|<code class=\"route\">.*?</code>", " ", page_html, flags=re.S)
+    """Words on the slides, diagrams included, that read as code, a setting, a file name or a system part; a screen's
+    route, a box's second line and a diagram's legend are left out."""
+    text = re.sub(r"<style\b.*?</style>|<text class=\"(?:sub|legend)\"[^>]*>.*?</text>|<code class=\"route\">.*?</code>",
+                  " ", page_html, flags=re.S)
     spans = {html.unescape(m) for m in re.findall(r"<code>(.*?)</code>", text, flags=re.S)}
     text = html.unescape(re.sub(r"<code>.*?</code>|<[^>]+>", " ", text, flags=re.S))
     return sorted(spans | {m.group(0) for pattern in DECK_JARGON for m in pattern.finditer(text)})

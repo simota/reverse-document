@@ -62,6 +62,7 @@ INTENT_KINDS = {"pr", "issue", "commit", "doc", "requester", "external"}
 IMPL_KINDS = {"code", "config", "migration", "ui"}
 MODES = ("system", "feature", "change")
 READINGS = ("bug", "spec-change", "unknown")
+AUDIENCES = ("client", "team")
 TAG = re.compile(r"\[([CDG])-(\d{3,})(\?)?\]")
 LOC = re.compile(r"^(?P<path>[^:]+):(?P<a>\d+)(?:-(?P<b>\d+))?$")
 DIGEST = re.compile(r"<!-- reverse-document digest: ([0-9a-f]{64}) -->")
@@ -100,7 +101,7 @@ def structure_problems(data):
             if field in entry and entry[field] is not None:
                 strings(entry[field], f"{where}.{field}")
         for field in ("id", "name", "kind", "ref", "quote", "note", "doc", "grade", "statement", "reasoning",
-                      "reading", "question", "why", "ask", "from", "to", "via", "entity", "role", "target",
+                      "reading", "question", "why", "ask", "audience", "plain", "from", "to", "via", "entity", "role", "target",
                       "access", "method", "path", "in", "change", "before", "image"):
             if field in entry and entry[field] is not None and not isinstance(entry[field], str):
                 problems.append(f"{where}.{field} must be a string")
@@ -592,6 +593,10 @@ def _check(out, repo_root=None):
         for key in ("question", "why"):
             if not str(gap.get(key, "")).strip():
                 miss(f"{gid}: no {key}")
+
+    for pid, point in {**ids["conflicts"], **ids["gaps"]}.items():
+        if point.get("audience") not in (None, *AUDIENCES):
+            miss(f"{pid}: audience must be one of {AUDIENCES}")
 
     problems += check_brand(meta.get("brand"), repo, out)
     found, model_used, model_covered = model.check(data, ids, repo, documents, out)

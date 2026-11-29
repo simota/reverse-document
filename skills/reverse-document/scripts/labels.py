@@ -205,14 +205,16 @@ REVIEW_TEXT = {
            "cited_in": "Cited in", "first_point": "Settle first", "all_points": "all {n} points",
            "more_points": "{n} more points", "share_line": "Statements backed by recorded intent: {pct}% ({backed} of {total}).",
            "settle_table": "Points to settle", "col_point": "Point", "col_answer": "Who answers · source", "settle_note": "Who answers comes from the ledger; where it names nobody, the column says so. For a statement to confirm, say whether the behaviour was intended (read from the code only) or whether the inference holds.", "col_reply": "Answer (to be filled in)", "ask_none": "not recorded in the ledger",
-           "deck_more": "{n} statements read only from the code, with no record of the intent, are listed in the specification."},
+           "deck_more": "{n} statements read only from the code, with no record of the intent, are listed in the specification.",
+           "deck_team": "{n} points for the development team to settle are listed in the specification."},
     "ja": {"backed": "意図の記録による裏付け", "statements": "件の記述",
            "review_first": "先に確認すること",
            "review_lead": "食い違いと記録なしは誰かの回答が要ります。コードだけから読んだ記述は、頼る前に確認が要ります。",
            "cited_in": "参照箇所", "first_point": "最初に確認すること", "all_points": "全 {n} 件を見る",
            "more_points": "残り {n} 件", "share_line": "記録された意図に裏付けられた記述: {pct}%（{total} 件中 {backed} 件）。",
            "settle_table": "確認事項一覧", "col_point": "確認する内容", "col_answer": "確認先・根拠", "settle_note": "確認先は台帳に記録がある場合だけ示し、ない場合は「台帳に記録なし」と書いています。要確認の行は、コードの動作が意図したものか（実装のみ）、推定が妥当か（推定）をご回答ください。", "col_reply": "回答（ご記入ください）", "ask_none": "台帳に記録なし",
-           "deck_more": "意図の記録がなくコードから読み取っただけの記述 {n} 件は、仕様書本編に記載しています。"},
+           "deck_more": "意図の記録がなくコードから読み取っただけの記述 {n} 件は、仕様書本編に記載しています。",
+           "deck_team": "開発側で確認する事項 {n} 件は、仕様書本編に記載しています。"},
 }
 for _lang, _extra in REVIEW_TEXT.items():
     TEXT[_lang].update(_extra)

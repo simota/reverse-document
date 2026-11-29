@@ -70,6 +70,7 @@ an output directory outside it.
 | `claims` | `doc`, `statement`, `grade`, `sources`, `covers`, `reasoning`, `change`, `before` | `doc` is the declared document whose text tags it. `statement` is the claim in plain words, as `evidence.md` will show it. `reasoning` is required for `inferred`. In `change` mode, `change` is `added`, `changed` or `removed`, and `before` (required for the last two) is the behaviour as it was |
 | `conflicts` | `summary`, `intent`, `actual`, `reading` | `intent` sources are of a written-intent kind or `test`; `actual` sources are `code`, `config`, `migration` or `ui`. `reading` is `bug`, `spec-change` or `unknown` |
 | `gaps` | `doc`, `question`, `why`, `ask` | `question` and `why` are required |
+| `conflicts`, `gaps` | `audience`, `plain` | Optional, for the summary deck. `audience` is `client` (the default) or `team`: a point only the development, infrastructure or operations team can settle is `team`, stays in the specification and is only counted on the deck. `plain` is the point as the client reads it on the deck: the decision asked for or what a customer or operator notices, in the client's words, without code, settings, system parts or requirement numbers; `summary` or `question` is shown when it is absent |
 
 IDs are `I-`, `S-`, `C-`, `D-` and `G-` followed by three or more digits,
 unique per kind. Number in any order; merge sorts them.

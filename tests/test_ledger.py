@@ -162,6 +162,15 @@ class Ledger(unittest.TestCase):
         self.assertTrue(any("reading must be one of" in p for p in found))
         self.assertTrue(any("D-001: not tagged" in p for p in found))
 
+    def test_a_point_is_for_the_client_or_the_team(self):
+        data = self.data()
+        data["gaps"][0]["audience"] = "engineers"
+        self.save(data)
+        self.assertMiss("G-001: audience must be one of ('client', 'team')")
+        data["gaps"][0]["audience"] = "team"
+        self.save(data)
+        self.assertEqual(self.problems(), [])
+
     def test_stale_render_fails(self):
         quiet(ledger.render, self.out)
         data = self.data()

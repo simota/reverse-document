@@ -82,8 +82,9 @@ when the stack would print too small), one slide per screen (route, purpose, ima
 items, where it leads; items that would run off the slide continue on the
 next, and screens small enough share a slide), the points to confirm
 (conflicts not read as a bug, then gaps), the likely defects (conflicts read as
-a bug), numbered in that order, and a closing slide that counts the
-statements read only from the code. It carries no database design, API, job,
+a bug), numbered in that order, each in its `plain` wording when it has one,
+and a closing slide that counts the statements read only from the code and the
+points marked `audience: team`, which the deck leaves out. It carries no database design, API, job,
 evidence id, screen id or count by grade; an element whose record is weaker
 than stated carries "to confirm", "differs from intent" or "not recorded", and a
 "differs from intent" label names the numbers of the points it concerns. The

@@ -221,6 +221,21 @@ class SlideRegression(unittest.TestCase):
         self.assertIn("Refusal marker differs.", rendered[defects:])
         self.assertEqual(rendered.count("Refusal marker differs."), 1)
 
+    def test_the_deck_asks_the_client_in_plain_words_and_only_counts_the_team_points(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["gaps"][0]["plain"] = "Which currency do customers pay in?"
+        data["gaps"].append({"id": "G-002", "doc": "data-model", "question": "Does the CDN keep the client IP?",
+                             "why": "limits", "audience": "team"})
+        data["conflicts"] = [{"id": "D-001", "summary": "The backend returns 400 on long emails.", "intent": [],
+                              "actual": [], "reading": "bug", "plain": "A long email address is refused after the review."}]
+        rendered = self.deck(data)
+        self.assertIn('<span class="no">1</span>Which currency do customers pay in?', rendered)
+        self.assertIn('<span class="no">2</span>A long email address is refused after the review.', rendered)
+        self.assertNotIn(data["gaps"][0]["question"], rendered)
+        self.assertNotIn("CDN", rendered)
+        self.assertNotIn("backend", rendered)
+        self.assertIn("1 points for the development team to settle are listed in the specification.", rendered)
+
     def test_the_title_replaces_the_scope_on_every_slide(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         data["meta"]["scope"] = "orders (abc1234 vs develop def5678) diff"

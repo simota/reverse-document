@@ -174,8 +174,10 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     doc = meta.get("document") or {}
     claims = {c["id"]: c for c in data["claims"]}
 
-    decide = [d for d in data["conflicts"] if d.get("reading") != "bug"] + data["gaps"]
-    defects = [d for d in data["conflicts"] if d.get("reading") == "bug"]
+    client = [d for d in data["conflicts"] + data["gaps"] if d.get("audience") != "team"]
+    decide = [d for d in client if d["id"].startswith("G-") or d.get("reading") != "bug"]
+    decide.sort(key=lambda d: d["id"].startswith("G-"))
+    defects = [d for d in client if d["id"].startswith("D-") and d.get("reading") == "bug"]
     number = {p["id"]: n for n, p in enumerate(decide + defects, 1)}
 
     def mark(tags):
@@ -300,13 +302,17 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
                 for pid, cls, text, note in group) + "</div>", head + (f" ({t['continued']})" if n else ""),
                 lead=None if n else lead)
 
-    point_slides([(d["id"], "conflict", d["summary"], t["readings"].get(d.get("reading"), "")) if d["id"].startswith("D-")
-                  else (d["id"], "gap", d["question"], d.get("ask") and f'{t["ask"]}: {d["ask"]}') for d in decide],
-                 t["open_slide"])
-    point_slides([(d["id"], "conflict", d["summary"], "") for d in defects], t["bugs_slide"], t["bugs_lead"])
+    point_slides([(d["id"], "conflict", d.get("plain") or d["summary"], t["readings"].get(d.get("reading"), ""))
+                  if d["id"].startswith("D-")
+                  else (d["id"], "gap", d.get("plain") or d["question"], d.get("ask") and f'{t["ask"]}: {d["ask"]}')
+                  for d in decide], t["open_slide"])
+    point_slides([(d["id"], "conflict", d.get("plain") or d["summary"], "") for d in defects], t["bugs_slide"],
+                 t["bugs_lead"])
 
     unsure = sum(1 for c in data["claims"] if c.get("grade") in ("implemented", "inferred"))
-    more = f'<p class="more-note">{esc(t["deck_more"].format(n=unsure))}</p>' if unsure else ""
+    team = len(data["conflicts"]) + len(data["gaps"]) - len(client)
+    more = "".join(f'<p class="more-note">{esc(t[key].format(n=n))}</p>'
+                   for key, n in (("deck_more", unsure), ("deck_team", team)) if n)
     slide(f'<p class="lead">{esc(t["closing_text"])}</p>{more}<p class="legend-note">{esc(t["chip_legend"])}</p>',
           t["closing"], title)
 

@@ -177,7 +177,7 @@ class Browser:
                 const sizes = [...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize));
                 if (!wide || !sizes.length) return [];
                 const pt = Math.min(...sizes) * svg.getBoundingClientRect().width / wide * %s / slide.clientWidth;
-                return pt < %s ? [[index + 1, Math.round(pt * 10) / 10]] : [];
+                return pt < %s ? [[index + 1, Math.floor(pt * 10) / 10]] : [];
             }));
             return {overflow, small};
         })()""" % (SLIDE_WIDTH_PT, SLIDE_TEXT_PT), "returnByValue": True}, session=True)

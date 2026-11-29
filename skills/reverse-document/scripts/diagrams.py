@@ -114,14 +114,21 @@ def _bezier_mid(p0, p1, p2, p3):
     return ((p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8)
 
 
+AFTER = set(" 、・，」）をのではへ")
+BEFORE = set("「（")
+
+
 def wrap(text, limit, size=12.5):
-    """Lines of text no wider than limit, broken after the last space or Japanese punctuation that fits."""
+    """Lines of text no wider than limit, broken at the last space, punctuation, bracket or particle that fits,
+    so a word is not split and an opening bracket starts its line."""
     lines, line = [], ""
     for ch in str(text or ""):
         if line and width(line + ch, size) > limit:
-            cut = max(line.rfind(" "), line.rfind("、"), line.rfind("・"), line.rfind("，"))
-            head, line = (line[:cut + 1], line[cut + 1:]) if cut > len(line) // 2 else (line, "")
-            lines.append(head.rstrip())
+            cuts = [i + 1 for i, c in enumerate(line) if c in AFTER] + [i for i, c in enumerate(line) if c in BEFORE]
+            cut = max([i for i in cuts if len(line) // 2 < i < len(line) or (i == len(line) and ch not in "」）、。")]
+                      or [len(line)])
+            lines.append(line[:cut].rstrip())
+            line = line[cut:].lstrip()
         line += ch
     return lines + [line] if line else lines
 
@@ -251,8 +258,19 @@ def _overlaps(a, b):
     return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
 
 
+FLOW_LABEL = 180
+
+
 def _label_width(text):
-    return width(text, 12.5) + 8
+    return max([width(line, 12.5) for line in wrap(text, FLOW_LABEL)] or [0]) + 8
+
+
+def _label_lines(x, y, lines):
+    if len(lines) == 1:
+        return _label(x, y, lines[0])
+    return (f'<text class="label" x="{x:.0f}" y="{y:.0f}" text-anchor="middle">'
+            + "".join(f'<tspan x="{x:.0f}" dy="{0 if n == 0 else LINE_H}">{esc(line)}</tspan>' for n, line in enumerate(lines))
+            + "</text>")
 
 
 def _place_labels(labels, boxes, right):
@@ -262,16 +280,17 @@ def _place_labels(labels, boxes, right):
     for x, y, text in labels:
         if not text:
             continue
-        w = _label_width(text)
+        lines = wrap(text, FLOW_LABEL)
+        w, h = _label_width(text), 17 + LINE_H * (len(lines) - 1)
         x = min(max(x, w / 2), right - w / 2)
         for dy in (0, -14, 14, -28, 28, -42, 42, -56, 56):
-            rect = (x - w / 2, y + dy - 13, w, 17)
+            rect = (x - w / 2, y + dy - 13, w, h)
             if not any(_overlaps(rect, o) for o in boxes + placed):
                 break
         else:
-            dy, rect = 0, (x - w / 2, y - 13, w, 17)
+            dy, rect = 0, (x - w / 2, y - 13, w, h)
         placed.append(rect)
-        out.append((_label(x, y + dy, text), rect))
+        out.append((_label_lines(x, y + dy, lines), rect))
     return out
 
 
@@ -530,7 +549,7 @@ def er(entities, relations, status, t, stamp):
     return "\n".join(out) + "\n"
 
 
-CONTEXT_LABEL = 300
+CONTEXT_LABEL = 220
 LINE_H = 15
 
 

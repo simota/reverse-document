@@ -310,8 +310,10 @@ class DiagramRegression(unittest.TestCase):
                 boxes[title] = (float(rect.get("x")) + dx, float(rect.get("y")) + dy,
                                 float(rect.get("width")), float(rect.get("height")))
             if node.tag.endswith("text") and node.get("class") == "label":
-                w = diagrams.width(node.text, 12.5) + 8
-                words.append((float(node.get("x")) + dx - w / 2, float(node.get("y")) + dy - 13, w, 17))
+                lines = [t.text for t in node if t.tag.endswith("tspan")] or [node.text]
+                w = max(diagrams.width(line, 12.5) for line in lines) + 8
+                words.append((float(node.get("x")) + dx - w / 2, float(node.get("y")) + dy - 13, w,
+                              17 + diagrams.LINE_H * (len(lines) - 1)))
             for child in node:
                 walk(child, dx, dy)
         walk(ET.fromstring(svg), 0, 0)
@@ -370,6 +372,15 @@ class DiagramRegression(unittest.TestCase):
         boxes, words = self.screen_geometry(" from the header of the page that lists every inquiry")
         self.assert_labels_clear(boxes, words)
         self.assertGreaterEqual(min(word[0] for word in words), 0)
+
+    def test_a_long_label_wraps_so_the_drawing_stays_narrow(self):
+        boxes, words = self.screen_geometry(" from the header of the page that lists every inquiry")
+        self.assertLessEqual(max(word[2] for word in words), diagrams.FLOW_LABEL + 8)
+        self.assertGreater(max(word[3] for word in words), 17)
+
+    def test_wrapping_keeps_words_and_opens_a_line_with_its_bracket(self):
+        self.assertEqual(diagrams.wrap("管理画面サイドメニュー「海洋葬の申込」をクリック", 180),
+                         ["管理画面サイドメニュー", "「海洋葬の申込」を", "クリック"])
 
     def assert_labels_clear(self, boxes, words):
         def overlaps(a, b):

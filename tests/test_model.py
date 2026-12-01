@@ -116,13 +116,29 @@ class Model(unittest.TestCase):
     def test_report_contents_carry_grade_mix_and_open_count_and_entries_link_back(self):
         page = self.page()
         self.assertIn('<a class="docl" href="#doc-rules"><span>Business rules</span><span class="open g"', page)
-        self.assertIn('<li class="cited">Cited in: <a href="#doc-rules">Business rules</a>', page)
+        self.assertIn('<li class="cited">Cited in: <a href="#cite-rules-C-001-1">Business rules</a>', page)
 
     def test_report_goes_stale_when_a_document_changes(self):
         self.assertEqual(self.problems(), [])
         path = self.out / "spec" / "rules.md"
         path.write_text(path.read_text(encoding="utf-8") + "\nAlso this [C-001].\n", encoding="utf-8")
         self.assertMiss("report.html is missing or stale", render=False)
+
+    def test_empty_review_and_evidence_are_reachable_in_both_languages(self):
+        from labels import TEXT, TITLES
+
+        data = self.data()
+        data.update(claims=[], gaps=[], conflicts=[])
+        for lang in ("ja", "en"):
+            data["meta"]["lang"] = lang
+            t = TEXT[lang]
+            page = report.page(data, [], {}, t, TITLES[lang], "", ledger.GRADES)
+            for key in ("no_points", "no_claims"):
+                self.assertIn(t[key], page)
+            for target in ("report-index", "review", "evidence"):
+                self.assertIn(f'href="#{target}"', page)
+                self.assertIn(f'id="{target}"', page)
+            self.assertNotIn("<b>0%</b>", page)
 
     def test_untagged_element_fails(self):
         data = self.data()

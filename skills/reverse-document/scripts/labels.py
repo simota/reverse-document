@@ -178,7 +178,8 @@ for _lang, _extra in MORE_TEXT.items():
 
 SLIDE_TEXT = {
     "en": {
-        "deck": "Summary", "purpose": "What the system is for", "features_slide": "What it does",
+        "deck": "Summary", "deck_prev": "Previous", "deck_next": "Next",
+        "purpose": "What the system is for", "features_slide": "What it does",
         "flow_slide": "How the screens connect", "screen_slide": "Screen", "open_slide": "Points to confirm",
         "conflict_head": "Where the code departs from the recorded intent", "gap_head": "Not recorded anywhere",
         "continued": "continued", "closing": "Details", "closing_text": "Every statement here is traced to its source in the full specification.",
@@ -188,7 +189,8 @@ SLIDE_TEXT = {
         "chip_legend": "Labels: “to confirm” is read from the code with no record of the intent; “differs from intent” is a place where the code departs from what was decided; “not recorded” is something nobody wrote down.",
     },
     "ja": {
-        "deck": "要点サマリー", "purpose": "このシステムの目的", "features_slide": "できること",
+        "deck": "要点サマリー", "deck_prev": "前へ", "deck_next": "次へ",
+        "purpose": "このシステムの目的", "features_slide": "できること",
         "flow_slide": "画面のつながり", "screen_slide": "画面", "open_slide": "確認させていただきたいこと",
         "conflict_head": "記録された意図とコードが食い違う点", "gap_head": "どこにも記録がない点",
         "continued": "続き", "closing": "詳細について", "closing_text": "本資料の内容はすべて、仕様書本編で根拠まで確認できます。",
@@ -200,6 +202,9 @@ SLIDE_TEXT = {
 }
 REVIEW_TEXT = {
     "en": {"backed": "Backed by recorded intent", "statements": "statements",
+           "overview_label": "Review overview", "skip_to_review": "Skip to review", "verification": "Review materials",
+           "no_points": "There are no outstanding points to settle in this ledger.",
+           "no_claims": "This ledger contains no statements.",
            "review_first": "Settle first",
            "review_lead": "Conflicts and gaps need an answer from someone; statements read only from the code need a yes before anyone relies on them.",
            "cited_in": "Cited in", "first_point": "Settle first", "all_points": "all {n} points",
@@ -208,6 +213,9 @@ REVIEW_TEXT = {
            "deck_more": "{n} statements read only from the code, with no record of the intent, are listed in the specification.",
            "deck_team": "{n} points for the development team to settle are listed in the specification."},
     "ja": {"backed": "意図の記録による裏付け", "statements": "件の記述",
+           "overview_label": "確認の概要", "skip_to_review": "確認事項へ移動", "verification": "確認資料",
+           "no_points": "この台帳に確認が必要な項目はありません。",
+           "no_claims": "この台帳に記述は登録されていません。",
            "review_first": "先に確認すること",
            "review_lead": "食い違いと記録なしは誰かの回答が要ります。コードだけから読んだ記述は、頼る前に確認が要ります。",
            "cited_in": "参照箇所", "first_point": "最初に確認すること", "all_points": "全 {n} 件を見る",

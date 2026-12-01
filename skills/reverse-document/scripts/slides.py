@@ -91,8 +91,36 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .single-point .qa .no{display:block;font:700 calc(var(--u)*18)/1.4 var(--mono);margin:0 0 calc(var(--u)*16)}
 .single-point .qa b+span{display:block;font-size:calc(var(--u)*18);margin-top:calc(var(--u)*16)}
 .more-note{font-size:calc(var(--u)*14);color:#5f6775;margin:calc(var(--u)*10) 0 0}
-@media screen and (max-width:860px){
+@media screen{
+body.deck{padding-top:0}.deck main{padding:0}
+.deck-page,.deck-index{width:min(1280px,calc(100% - 32px));margin:auto}
+.deck-page .slide{width:100%;margin-bottom:0}
+.deck-tools,.deck-index{position:static;max-height:none;overflow:visible;white-space:normal;border:0}
+.deck-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:8px 0;background:var(--bg);font-size:14px}
+.deck-tools a,.deck-index a{display:flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:8px;
+border:1px solid transparent;background:transparent;color:var(--accent);font-weight:600;text-decoration:none}
+.deck-tools a:hover,.deck-index a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:underline}
+.deck-tools a:first-child{background:var(--panel);border-color:var(--line-2)}
+.deck-tools .pg{margin-inline:auto 0;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.deck-index{display:none;padding:clamp(18px,3vw,40px);margin:16px auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.deck-index:target{display:block}
+.deck-index h2{margin:0 0 16px;font-size:24px}.deck-index ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 24px;list-style:none;margin:0;padding:0}
+.deck-index li{max-width:none;margin:0;border-top:1px solid var(--line)}
+.deck-index a{gap:14px}.deck-index .pg{min-width:2ch;font:600 13px var(--mono);color:var(--muted)}
+.deck-page:focus-visible,.deck-index:focus-visible{outline-offset:-2px}
+.deck-page .chip{white-space:normal}
+.chip a{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;color:inherit}
+.qa [id]:target{outline:2px solid var(--accent);outline-offset:2px}
+}
+@media screen and (min-width:1221px){
+.deck-page .slide{aspect-ratio:auto}.deck-page .slide .in{position:relative;min-height:calc(var(--u)*720);
+padding-bottom:calc(var(--u)*26);overflow-wrap:anywhere}
+.deck-page .slide.cover .in{padding-bottom:calc(var(--u)*72)}
+.deck-page .slide footer{position:static;margin-top:calc(var(--u)*28);flex-wrap:wrap}
+.deck-page .fig svg{max-height:calc(var(--u)*480)}}
+@media screen and (max-width:1220px){
 body.deck{padding:12px}.slide{width:100%;aspect-ratio:auto;margin:0 0 12px}
+.deck-page,.deck-index{width:100%}
 .slide .in{--u:1px;position:static;display:block;padding:22px 16px;overflow-wrap:anywhere;font-size:16px}
 .slide h2{font-size:24px;margin-bottom:16px}.slide .kick{font-size:12px}.slide .lead{font-size:16px}
 .slide.cover .in{padding:0 16px 22px}.slide.cover .cover-art{position:relative;inset:auto;height:120px;margin:0 -16px 22px}
@@ -104,7 +132,13 @@ body.deck{padding:12px}.slide{width:100%;aspect-ratio:auto;margin:0 0 12px}
 .single-point .qa>div{padding:18px}.single-point .qa b{font-size:24px}.single-point .qa b+span{font-size:15px}
 .slide footer{position:static;flex-wrap:wrap;margin-top:24px;gap:4px 12px}.slide footer .pg{white-space:nowrap}
 }
-@media print{body.deck{background:#fff;padding:0}.slide{width:100vw;margin:0;box-shadow:none;border-radius:0;break-after:page}}"""
+@media screen and (min-width:650px) and (max-width:1220px){
+.deck .slide .in{padding:32px}.deck .slide.cover .in{padding-right:42%;min-height:300px}
+.slide.cover .cover-art{position:absolute;inset:0 0 0 64%;margin:0;height:auto}
+.slide .split{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px}}
+@media print{body.deck{background:#fff;padding:0}.deck main{padding:0}.deck-page{display:contents}
+.chip a{color:inherit;text-decoration:none}
+.deck-tools,.deck-index{display:none}.slide{width:100vw;margin:0;box-shadow:none;border-radius:0;break-after:page}}"""
 
 
 def esc(value):
@@ -174,7 +208,9 @@ def feature_height(f, label=""):
 def chip(cls, t, refs=()):
     """The label of an element weaker than stated; refs are the numbers of the points it concerns."""
     if cls in ("unrecorded", "conflict", "gap"):
-        return f'<span class="chip {cls}">{esc(" ".join([t["chip_" + cls], "・".join(map(str, refs))]).strip())}</span>'
+        label = esc(t["chip_" + cls])
+        links = "・".join(f'<a href="#point-{n}" aria-label="{label} {n}">{n}</a>' for n in refs)
+        return f'<span class="chip {cls}">{label}{" " + links if links else ""}</span>'
     return ""
 
 
@@ -218,11 +254,11 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     def slide(body, title=None, kicker=None, lead=None, cls=""):
         head = (f'<p class="kick">{esc(kicker)}</p>' if kicker else "") + (f"<h2>{esc(title)}</h2>" if title else "")
         head += f'<p class="lead">{esc(lead)}</p>' if lead else ""
-        slides.append((cls, head + f'<div class="body">{body}</div>'))
+        slides.append((cls, title, head + f'<div class="body">{body}</div>'))
 
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
             (t["version"], doc.get("version")), (t["issued"], meta.get("issued") or issued)]
-    slides.append(("cover", COVER_ART + logo_html(logo, brand_name(meta), "brandmark") + f'<h1>{esc(title)}</h1>'
+    slides.append(("cover", title, COVER_ART + logo_html(logo, brand_name(meta), "brandmark") + f'<h1>{esc(title)}</h1>'
                             f'<p class="sub">{esc(t["deck"])}</p><dl>'
                             + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v) + "</dl>"))
 
@@ -323,7 +359,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
                 break
             short_question = len(group) == 1 and lines(group[0][2], 28) <= 4 and lines(group[0][3], 48) <= 3
             slide('<div class="qa">' + "".join(
-                f'<div class="{cls}"><b><span class="no">{number[pid]}</span>{prose(text)}</b>'
+                f'<div class="{cls}" id="point-{number[pid]}" tabindex="-1"><b><span class="no">{number[pid]}</span>{prose(text)}</b>'
                 f'<span>{esc(t["chip_" + cls])}{" · " + prose(note) if note else ""}</span></div>'
                 for pid, cls, text, note in group) + "</div>", head + (f" ({t['continued']})" if n else ""),
                 lead=None if n else lead, cls="single-point" if short_question else "")
@@ -344,10 +380,20 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     total = len(slides)
     marking = esc(doc.get("classification") or "")
     footer = f'<span>{esc(title)} — {esc(t["deck"])}</span>' + (f'<span class="mark">{marking}</span>' if marking else "")
-    body = "".join(f'<section class="slide {cls}"><div class="in">{inner}'
-                   f'{"" if cls == "cover" else f"<footer>{footer}<span class=pg>{i} / {total}</span></footer>"}</div></section>\n'
-                   for i, (cls, inner) in enumerate(slides, 1))
+    pages, contents = [], []
+    for i, (cls, heading, inner) in enumerate(slides, 1):
+        contents.append(f'<li><a href="#slide-{i}"><span class="pg">{i:02}</span>{esc(heading)}</a></li>')
+        prev = f'<a href="#slide-{i - 1}">{esc(t["deck_prev"])}</a>' if i > 1 else ""
+        nxt = f'<a href="#slide-{i + 1}">{esc(t["deck_next"])}</a>' if i < total else ""
+        tools = (f'<nav class="deck-tools" aria-label="{esc(t["page"])} {i}">'
+                 f'<a href="#deck-contents">{esc(t["contents"])}</a>'
+                 f'<span class="pg">{i} / {total}</span>{prev}{nxt}</nav>')
+        foot = f'<footer>{footer}<span class=pg>{i} / {total}</span></footer>' if cls != "cover" else ""
+        pages.append(f'<div class="deck-page" id="slide-{i}" tabindex="-1">{tools}'
+                     f'<section class="slide {cls}"><div class="in">{inner}{foot}</div></section></div>')
+    index = (f'<nav class="deck-index" id="deck-contents" tabindex="-1" aria-labelledby="deck-index-heading">'
+             f'<h2 id="deck-index-heading">{esc(t["contents"])}</h2><ol>{"".join(contents)}</ol></nav>')
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}" data-theme="light">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<title>{esc(title)} {esc(t['deck'])}</title>\n{stamp}\n<style>{BASE_CSS}\n{SLIDE_CSS}{brand_css(pal)}</style>\n</head>\n"
-            f'<body class="deck">\n{body}</body>\n</html>\n')
+            f'<body class="deck">\n{index}<main>{"".join(pages)}</main></body>\n</html>\n')

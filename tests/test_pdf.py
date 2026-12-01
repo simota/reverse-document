@@ -202,7 +202,7 @@ class Slides(unittest.TestCase):
     def test_points_slide_asks_for_decisions_and_leaves_statements_to_the_specification(self):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         points = deck[deck.index("<h2>Points to confirm</h2>"):]
-        self.assertIn('<div class="gap"><b><span class="no">1</span>Which currency is the limit in?</b>', points)
+        self.assertIn('<div class="gap" id="point-1" tabindex="-1"><b><span class="no">1</span>Which currency is the limit in?</b>', points)
         self.assertNotIn("verdict-strip", deck)
         self.assertNotIn('<div class="unrecorded">', deck)
         self.assertNotIn("The limit defaults to 500 and is set by CREDIT_LIMIT.", deck)

@@ -75,7 +75,9 @@ def write_diagrams(out, data, claims, t, stamp):
     for path in [*(folder / name for name in wanted), *stale]:
         output.file(path)
     folder.mkdir(parents=True, exist_ok=True)
-    for name, (kind, element) in wanted.items():
+    inline = {}
+    for name in sorted(wanted):
+        kind, element = wanted[name]
         if kind == "context":
             svg = diagrams.context(data["meta"].get("title") or data["meta"]["scope"], data["actors"], traced, t, stamp)
         elif kind == "er":
@@ -86,10 +88,11 @@ def write_diagrams(out, data, claims, t, stamp):
             svg = diagrams.sequence(element, traced, t, stamp)
         else:
             svg = diagrams.machine(element, traced, t, stamp)
-        (folder / name).write_text(svg, encoding="utf-8")
+        (folder / name).write_text(svg.replace('<a href="#', '<a href="../report.html#'), encoding="utf-8")
+        inline[name] = svg.replace(stamp + "\n", "", 1)
     for path in stale:
         path.unlink()
-    return sorted(wanted)
+    return inline
 
 
 def machine_section(m, claims, t, level="###"):

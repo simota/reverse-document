@@ -59,7 +59,12 @@ shows a diagram by linking it: `![請求書の状態](../diagrams/state-M-001.sv
 `report.html` puts everything on one self-contained page for a reader who
 will not open folders: the context diagram and the legend, every document in
 order with its diagrams inline, the open questions and the evidence. Every tag
-links to its entry. It runs no script and loads nothing from the network.
+links to its entry. Follow a citation from that entry to return to the exact
+passage. Repeated citations in a document are numbered in reading order.
+On smaller screens, the Contents, review and Evidence links stay in reach
+while reading. A linked box in a standalone SVG opens its evidence in the
+adjacent report, so keep the diagrams directory with the report when sharing
+those files. The report runs no script and loads nothing from the network.
 
 `print.html` is the same content as an A4 landscape client edition laid out
 as a formal specification: a cover (title, version, the approval stamp boxes
@@ -86,7 +91,9 @@ a bug), numbered in that order, each in its `plain` wording when it has one,
 and a closing slide that counts the statements read only from the code and the
 points marked `audience: team`, which the deck leaves out. On narrow screens the
 slides read vertically, with each screen's facts above its items. Wide diagrams
-scroll within the slide. The printed deck uses the 16:9 layout.
+scroll within the slide. In the HTML deck, use Contents to jump to a slide,
+Previous and Next to step through the deck, and a numbered conflict label to
+open its review point. The printed deck uses the 16:9 layout.
 It carries no database design, API, job,
 evidence id, screen id or count by grade; an element whose record is weaker
 than stated carries "to confirm", "differs from intent" or "not recorded", and a

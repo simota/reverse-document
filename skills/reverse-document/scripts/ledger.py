@@ -753,7 +753,7 @@ def render(out):
         diagrams.theme(pal["accent_text"], pal["accent_soft"])
     else:
         diagrams.theme()
-    drawn = generated.write_diagrams(out, data, claims, t, stamp)
+    svgs = generated.write_diagrams(out, data, claims, t, stamp)
     (out / "spec").mkdir(parents=True, exist_ok=True)
     writers = {
         "features": lambda: generated.features_md(data, claims, sources, t, titles, stamp),
@@ -775,7 +775,7 @@ def render(out):
     index = [f"# {t['title']}", "", stamp, f"<!-- {t['generated']} -->", "",
              f"- {t['scope']}: {meta['scope']}", f"- {t['mode']}: {meta['mode']}",
              f"- {t['revision']}: `{meta['revision']}`", f"- [{t['report']}](report.html)", ""]
-    if "context.svg" in drawn:
+    if "context.svg" in svgs:
         index += [f"![{t['context']}](diagrams/context.svg)", ""]
     delta = generated.delta_md(data, claims, t)
     if delta:
@@ -787,8 +787,8 @@ def render(out):
                           if (n := sum(1 for c in mine if c.get("grade") == g)))
         index.append(f"- [{titles[name]}](spec/{name}.md)" + (f" — {tally}" if tally else ""))
     index.append(f"- [{t['evidence']}](evidence.md)")
-    if drawn:
-        index += ["", f"## {t['diagrams']}", ""] + [f"- [{n}](diagrams/{n})" for n in drawn]
+    if svgs:
+        index += ["", f"## {t['diagrams']}", ""] + [f"- [{n}](diagrams/{n})" for n in svgs]
     na = meta.get("not_applicable") or {}
     if na:
         index += ["", f"## {t['not_applicable']}", ""]
@@ -836,8 +836,6 @@ def render(out):
         oq.append("")
     (out / "spec" / f"{GENERATED}.md").write_text("\n".join(oq).rstrip() + "\n", encoding="utf-8")
 
-    svgs = {n: re.sub(r"<!-- reverse-document digest: [0-9a-f]{64} -->\n?", "",
-                      (out / "diagrams" / n).read_text(encoding="utf-8")) for n in drawn}
     docs = [(n, (out / "spec" / f"{n}.md").read_text(encoding="utf-8")) for n in documents
             if (out / "spec" / f"{n}.md").exists()]
     page_stamp = f"<!-- reverse-document digest: {page_digest(out, documents)} -->"
@@ -860,7 +858,7 @@ def render(out):
                                      encoding="utf-8")
     write_manifest(out, data, detected_brand)
     print(f"rendered {out / 'report.html'}, {out / 'index.md'}, {out / 'evidence.md'}, "
-          f"{len(drawn)} diagram(s) in {out / 'diagrams'}")
+          f"{len(svgs)} diagram(s) in {out / 'diagrams'}")
 
 
 def _main(argv=None):

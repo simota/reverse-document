@@ -2,8 +2,8 @@
 import contextlib
 import io
 import json
-import os
 from pathlib import Path
+import subprocess
 import unittest
 from unittest import mock
 
@@ -132,10 +132,9 @@ class GitReadingRegression(unittest.TestCase):
     def test_non_utf8_filename_is_reported_before_an_existing_output_is_opened(self):
         with fixture.tmpdir() as tmp:
             root, _ = fixture.make_repo(tmp)
-            bad_path = os.fsencode(root) + b"/invalid-\xff.js"
-            with open(bad_path, "wb") as fh:
-                fh.write(b"app.get('/raw', () => {})\n")
-            fixture.git(root, "add", ".")
+            blob = fixture.git(root, "rev-parse", "HEAD:src/app.js").encode("ascii")
+            subprocess.run(["git", "-C", root, "update-index", "-z", "--index-info"],
+                           input=b"100644 " + blob + b"\tinvalid-\xff.js\0", env=fixture.GIT_ENV, check=True)
             fixture.git(root, "commit", "-qm", "Add a non-UTF-8 filename")
             output = Path(tmp) / "inventory.json"
             output.write_bytes(b'{"previous": "valid"}\n')

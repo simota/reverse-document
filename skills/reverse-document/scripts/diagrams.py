@@ -441,12 +441,12 @@ def _two_line_box(n, b, rx=8):
             + "".join(lines) + "</g>")
 
 
-def _linked(svg, tags, cls, t):
+def _linked(svg, name, tags, cls, t):
     """A box that leads to its evidence: a link to its first tag, and the tags and their strength on hover."""
     if not tags:
         return svg
     tip = f'{" ".join(tags)} — {t["legend_" + cls]}' if cls in ("stated", "unrecorded", "conflict", "gap") else " ".join(tags)
-    return f'<a href="#{esc(tags[0])}"><title>{esc(tip)}</title>{svg}</a>'
+    return f'<a href="#{esc(tags[0])}"><title>{esc(name)} — {esc(tip)}</title>{svg}</a>'
 
 
 def _dot(b):
@@ -468,7 +468,7 @@ def screens(screens_, transitions, status, t, stamp, box=None):
     edges = [{"from": tr.get("from") or f"entry:{tr['to']}", "to": tr["to"], "label": tr.get("trigger"),
               "cls": status(tr.get("tags"))} for tr in transitions]
     def draw(n, b):
-        return _dot(b) if n.get("dot") else _linked(_two_line_box(n, b), n["tags"], n["cls"], t)
+        return _dot(b) if n.get("dot") else _linked(_two_line_box(n, b), n["title"], n["tags"], n["cls"], t)
     if box:
         pages = _pages(list(enumerate(_bands(nodes, edges, "scr", draw))), box)
         return [_stack(t["screen_flow"], [band for n, band in enumerate(_bands(nodes, edges, f"scr{i}", draw))
@@ -493,7 +493,7 @@ def machine(m, status, t, stamp):
                       "to": end if tr["to"] == "[*]" else tr["to"],
                       "label": tr.get("event"), "cls": status(tr.get("tags"))})
     return _graph(f'{t["states"]}: {m["name"]}', nodes, edges, t, f"st{m['id'][2:]}", stamp,
-                  lambda n, b: _dot(b) if n.get("dot") else _linked(_two_line_box(n, b, rx=22), n["tags"], n["cls"], t))
+                  lambda n, b: _dot(b) if n.get("dot") else _linked(_two_line_box(n, b, rx=22), n["title"], n["tags"], n["cls"], t))
 
 
 ROW_H, HEAD_H = 24, 50
@@ -518,7 +518,8 @@ def er(entities, relations, status, t, stamp):
                     f'<rect class="head" x="{x + .7:.1f}" y="{y + HEAD_H / 2:.0f}" width="{bw - 1.4:.1f}" height="{HEAD_H / 2:.0f}"/>'
                     f'<line class="sep" x1="{x:.0f}" y1="{y + HEAD_H:.0f}" x2="{x + bw:.0f}" y2="{y + HEAD_H:.0f}"/>'
                     f'<text class="title" x="{x + 14:.0f}" y="{y + 22:.0f}">{esc(e["label"])}</text>'
-                    f'<text class="sub" x="{x + 14:.0f}" y="{y + 40:.0f}">{esc(e["name"])}</text></g>', e.get("tags"), cls, t))
+                    f'<text class="sub" x="{x + 14:.0f}" y="{y + 40:.0f}">{esc(e["name"])}</text></g>',
+                    e["label"], e.get("tags"), cls, t))
         for i, c in enumerate(e.get("columns", [])):
             ry = y + HEAD_H + ROW_H * i + 18
             key = c.get("key") or ""
@@ -595,7 +596,7 @@ def context(system, actors, status, t, stamp):
             cls = status(a.get("tags"))
             parts.append(_linked(f'<g class="{cls}"><rect class="box" x="{ax:.0f}" y="{y:.0f}" width="{aw:.0f}" height="{ah}" rx="{20 if is_left else 4}"/>'
                          f'<text class="title" x="{ax + aw / 2:.0f}" y="{y + 25:.0f}" text-anchor="middle">{esc(a["name"])}</text></g>',
-                         a.get("tags"), cls, t))
+                         a["name"], a.get("tags"), cls, t))
             cy = y + ah / 2
             x0, x1 = (ax + aw, sx) if is_left else (sx + sw, ax)
             direction = a.get("direction") or ("in" if is_left else "out")
@@ -618,23 +619,23 @@ def sequence(q, status, t, stamp):
     """Participants as columns with lifelines; each step an arrow in order, numbered."""
     names = q.get("participants", [])
     widths = [max(width(n) + 40, 128) for n in names]
-    labels = [width(s.get("message", ""), 12.5) + 44 for s in q.get("steps", [])]
+    steps = q.get("steps", [])
+    labels = [wrap(s.get("message", ""), CONTEXT_LABEL) for s in steps]
     order = {n: i for i, n in enumerate(names)}
     need = [130] * max(len(names) - 1, 0)
-    for w, st in zip(labels, q.get("steps", [])):
+    for lines, st in zip(labels, steps):
         a, b = sorted((order.get(st.get("from"), 0), order.get(st.get("to"), 0)))
         if b - a == 1:
-            need[a] = max(need[a], w)
+            need[a] = max([need[a]] + [width(line, 12.5) + 44 for line in lines])
     centres, x = {}, PAD
     for i, (n, w) in enumerate(zip(names, widths)):
         if i:
             x = max(x, centres[names[i - 1]] + need[i - 1] - w / 2)
         centres[n] = x + w / 2
         x += w + 24
-    total_w = centres[names[-1]] + widths[-1] / 2 + PAD + max([width(s.get("message", ""), 12.5) + 64 for s in q.get("steps", []) if s.get("from") == s.get("to") == names[-1]] + [0]) if names else 2 * PAD
+    total_w = x - 24 + PAD if names else 2 * PAD
     head_h, row, top = 44, 46, PAD
-    steps = q.get("steps", [])
-    bottom = top + head_h + 30 + row * len(steps)
+    bottom = top + head_h + 30 + sum(row + LINE_H * max(0, len(lines) - 1) for lines in labels)
     parts = []
     for n, w in zip(names, widths):
         cx = centres[n]
@@ -642,24 +643,30 @@ def sequence(q, status, t, stamp):
         parts.append(f'<g class="system"><rect class="box" x="{cx - w / 2:.0f}" y="{top:.0f}" width="{w:.0f}" '
                      f'height="{head_h}" rx="8"/><text class="title" x="{cx:.0f}" y="{top + 27:.0f}" '
                      f'text-anchor="middle">{esc(n)}</text></g>')
-    for i, s in enumerate(steps, 1):
-        y = top + head_h + 30 + row * (i - 1)
+    next_y = top + head_h + 30
+    for i, (s, lines) in enumerate(zip(steps, labels), 1):
+        extra = LINE_H * max(0, len(lines) - 1)
+        y = next_y
+        next_y += row + extra
         a, b = centres.get(s.get("from")), centres.get(s.get("to"))
         if a is None or b is None:
             continue
         cls = status(s.get("tags"))
         # a return is told apart by its open arrowhead; a dashed line would read as "implemented only"
         head = f'url(#seq{esc(q["id"][2:])}-{"open" if s.get("kind") == "return" else "arrow"}-{cls})'
-        label = s.get("message", "")
         if a == b:
             path = f"M{a:.0f},{y - 6:.0f} h46 v18 h-42"
+            total_w = max(total_w, a + 56 + max((width(line, 12.5) for line in lines), default=0) + PAD)
             parts.append(f'<g class="edge {cls}"><path d="{path}" marker-end="{head}"/></g>'
-                         f'<text class="label" x="{a + 56:.0f}" y="{y + 7:.0f}">{esc(label)}</text>' + _number(a - 14, y - 6, i))
+                         + "".join(f'<text class="label" x="{a + 56:.0f}" y="{y + 7 + k * LINE_H:.0f}">{esc(line)}</text>'
+                                   for k, line in enumerate(lines)) + _number(a - 14, y - 6, i))
             continue
+        y += extra
         end = b - 3 if b > a else b + 3
         start = a + 18 if b > a else a - 18
         parts.append(f'<g class="edge {cls}"><path d="M{start:.0f},{y:.0f} L{end:.0f},{y:.0f}" '
-                     f'marker-end="{head}"/></g>' + _label((a + b) / 2, y - 8, label) + _number(a, y, i))
+                     f'marker-end="{head}"/></g>' + (_label_lines((a + b) / 2, y - 8 - extra, lines) if lines else "")
+                     + _number(a, y, i))
     legend, legend_w = _legend(bottom + 16, t, parts)
     out = _open(max(total_w, legend_w), bottom + 16 + LEGEND_H, f'{t["sequence"]}: {q["name"]}', f"seq{q['id'][2:]}", stamp)
     out += parts + [legend, "</svg>"]

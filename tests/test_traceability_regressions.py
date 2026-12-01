@@ -62,6 +62,22 @@ class TraceabilityRegression(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(self.check_rules(text), [])
 
+    def test_each_visible_citation_has_a_distinct_return_link_in_the_screen_report(self):
+        self.assertEqual(self.check_rules("Literal `[C-001]` and a rule [C-001].\n\n"
+                                          "| Rule | Evidence |\n|---|---|\n| Repeat | **[C-001]** |"), [])
+        page = (self.out / "report.html").read_text()
+        evidence = page.split('id="C-001"', 1)[1].split("</ul>", 1)[0]
+        self.assertTrue(evidence.startswith(' tabindex="-1"'))
+        self.assertNotIn('href="#C-001"', evidence)
+        for number in (1, 2):
+            anchor = f"cite-rules-C-001-{number}"
+            self.assertEqual(page.count(f'id="{anchor}"'), 1)
+            self.assertIn(f'<a href="#{anchor}">Business rules ({number})</a>', evidence)
+        self.assertNotIn("cite-rules-C-001-3", page)
+        printed = (self.out / "print.html").read_text()
+        self.assertNotIn("cite-rules-C-001-", printed)
+        self.assertIn('Cited in: <a href="#doc-rules">Business rules</a>', printed)
+
 
 if __name__ == "__main__":
     unittest.main()

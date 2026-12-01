@@ -66,10 +66,16 @@ class More(unittest.TestCase):
         self.assertEqual(sorted(t for t, _, _ in links), ["C-001", "C-001", "C-004", "C-005", "G-001"])
         for tid, tip, cls in links:
             self.assertIn(f'id="{tid}"', page)
-        self.assertIn(("C-005", "C-005 — implemented only or inferred", "unrecorded"), links)
-        self.assertIn(("G-001", "G-001 — not recorded", "gap"), links)
+        self.assertIn(("C-005", "Order form — C-005 — implemented only or inferred", "unrecorded"), links)
+        self.assertIn(("G-001", "void — G-001 — not recorded", "gap"), links)
+        standalone = []
+        for path in (self.out / "diagrams").glob("*.svg"):
+            for a in ET.fromstring(path.read_text(encoding="utf-8")).iterfind(".//{*}a"):
+                standalone.append(a.get("href"))
+        self.assertCountEqual(standalone, [f"../report.html#{tid}" for tid, _, _ in links])
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
-        self.assertNotIn('<a href="#', deck)
+        for drawing in re.findall(r"<svg\b.*?</svg>", deck, re.S):
+            self.assertNotIn("<a ", drawing)
 
     def test_every_arrowhead_and_crow_foot_takes_the_evidence_of_its_line(self):
         data = self.data()
@@ -116,6 +122,22 @@ class More(unittest.TestCase):
         self.assertIn("<h2>Revision history</h2>", page)
         self.assertIn("<td>Approver</td>", page)
         self.assertIn('"Confidential"', page)
+
+    def test_long_sequence_steps_wrap_above_their_arrow_and_clear_the_next_step(self):
+        data = self.data()
+        flow = data["sequences"][0]
+        flow["participants"].append("Ledger")
+        message = "Check each line of the order before confirming payment. " * 4
+        flow["steps"][0].update(to="Ledger", message=message.strip())
+        self.save(data)
+        quiet(ledger.render, self.out)
+        root = ET.parse(self.out / "diagrams" / "sequence-Q-001.svg").getroot()
+        label, reply = root.findall('.//{*}text[@class="label"]')
+        lines = label.findall("{*}tspan")
+        self.assertGreater(len(lines), 1)
+        self.assertEqual(" ".join(line.text for line in lines), message.strip())
+        last_y = float(label.get("y")) + sum(float(line.get("dy")) for line in lines)
+        self.assertLess(last_y + 14, float(reply.get("y")))
 
     def test_model_references_are_checked(self):
         data = self.data()

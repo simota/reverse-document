@@ -101,6 +101,19 @@ print(json.dumps([report.to_html(s, ctx) for s in
 
 
 class SlideRegression(unittest.TestCase):
+    def test_contents_and_adjacent_links_follow_the_actual_paginated_deck(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["screens"][0]["items"] *= 32
+        page = self.deck(data)
+        parts = page.split('<div class="deck-page"')
+        index = [attrs["href"] for tag, attrs in Elements(parts[0]).tags if tag == "a"]
+        count = len(parts) - 1
+        self.assertEqual(index, [f"#slide-{i}" for i in range(1, count + 1)])
+        for i, part in enumerate(parts[1:], 1):
+            self.assertTrue(part.startswith(f' id="slide-{i}" tabindex="-1">'))
+            links = [attrs["href"] for tag, attrs in Elements(part).tags if tag == "a"]
+            self.assertEqual(links, ["#deck-contents"] + [f"#slide-{j}" for j in (i - 1, i + 1) if 1 <= j <= count])
+
     def test_overview_claims_are_paginated_without_omitting_any(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         statements = [f"Purpose statement {n}." for n in range(8)]
@@ -153,7 +166,9 @@ class SlideRegression(unittest.TestCase):
         data["features"][0]["tags"].append("D-001")
         rendered = self.deck(data)
         # oracle: the one gap is point 1, the defect after it is point 2
-        self.assertIn('Place an order<span class="chip conflict">differs from intent 2</span></td>', rendered)
+        self.assertIn('Place an order<span class="chip conflict">differs from intent ', rendered)
+        self.assertIn('<a href="#point-2" aria-label="differs from intent 2">2</a>', rendered)
+        self.assertIn('id="point-2" tabindex="-1"><b><span class="no">2</span>Limit marker differs.', rendered)
         self.assertIn('<b><span class="no">2</span>Limit marker differs.</b>', rendered)
 
     def test_small_screens_share_a_slide_and_a_large_one_keeps_its_own(self):

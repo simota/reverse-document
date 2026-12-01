@@ -37,7 +37,7 @@ def theme(accent=ACCENT, soft=ACCENT_SOFT):
 
 
 def style(ACCENT, ACCENT_SOFT):
-    return f""".rd{{font:14px {FONT}}}.rd .bg{{fill:#fff}}
+    return f""".rd{{font:14px {FONT};background:#fff}}.rd .legend-band{{fill:#f5f6fa;stroke:#e1e3ec}}
 .rd .box{{fill:#fff;stroke:#4b5563;stroke-width:1.4}}.rd .head{{fill:{ACCENT_SOFT}}}.rd .system>.box{{fill:{ACCENT_SOFT};stroke:{ACCENT};stroke-width:1.8}}
 .rd .unrecorded>.box{{stroke:{AMBER};stroke-dasharray:6 4;fill:#fffbf3}}.rd .conflict>.box{{stroke:{RED};stroke-width:2.4;fill:#fff7f6}}
 .rd .gap>.box{{stroke:{GREY};stroke-dasharray:2 3;fill:#f6f7f8}}.rd .gap .title{{fill:#4b5563}}
@@ -47,6 +47,7 @@ def style(ACCENT, ACCENT_SOFT):
 .rd .edge.conflict path{{stroke:{RED};stroke-width:2.2}}.rd .edge.gap path{{stroke:{GREY};stroke-dasharray:2 3}}
 .rd .label{{font-size:12.5px;fill:{INK};paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}}
 .rd .num{{fill:{ACCENT}}}.rd .numtext{{fill:#fff;font-size:12px;font-weight:700}}
+.rd .system .title{{fill:{ACCENT}}}.rd a:focus-visible .box{{stroke-width:3}}
 .rd .lifeline{{stroke:{LINE};stroke-dasharray:5 5}}
 .rd .dot{{fill:{INK}}}.rd .legend{{font-size:12px;fill:{MUTED}}}"""
 
@@ -92,13 +93,18 @@ def _open(w, h, title, prefix, stamp):
             f'viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="{esc(title)}">',
             f"<title>{esc(title)}</title>", stamp, f"<style>{STYLE}</style>",
             "<defs>" + _markers(prefix) +
-            "</defs>", f'<rect class="bg" width="{w:.0f}" height="{h:.0f}"/>']
+            f'<pattern id="{esc(prefix)}-grid" width="16" height="16" patternUnits="userSpaceOnUse">'
+            '<circle cx="1" cy="1" r=".8" fill="#d6d9e4"/></pattern></defs>',
+            f'<rect width="{w:.0f}" height="{h:.0f}" fill="#fff"/>'
+            f'<rect width="{w:.0f}" height="{h:.0f}" fill="url(#{esc(prefix)}-grid)"/>']
 
 
 def _legend(y, t, drawn):
     """The key to the line kinds the drawing uses, from the classes in the drawn parts."""
     used = set(re.findall(r'class="(?:edge )?(stated|unrecorded|conflict|gap)"', "".join(drawn)))
     parts, x = [f'<g class="legend" transform="translate({PAD},{y:.0f})">'], 0
+    if used:
+        parts.append(f'<rect class="legend-band" x="{-PAD}" y="-7" width="100%" height="{LEGEND_H + 7}"/>')
     for cls, key in (("stated", "legend_stated"), ("unrecorded", "legend_unrecorded"),
                      ("conflict", "legend_conflict"), ("gap", "legend_gap")):
         if cls not in used:

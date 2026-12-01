@@ -84,7 +84,10 @@ next, and screens small enough share a slide), the points to confirm
 (conflicts not read as a bug, then gaps), the likely defects (conflicts read as
 a bug), numbered in that order, each in its `plain` wording when it has one,
 and a closing slide that counts the statements read only from the code and the
-points marked `audience: team`, which the deck leaves out. It carries no database design, API, job,
+points marked `audience: team`, which the deck leaves out. On narrow screens the
+slides read vertically, with each screen's facts above its items. Wide diagrams
+scroll within the slide. The printed deck uses the 16:9 layout.
+It carries no database design, API, job,
 evidence id, screen id or count by grade; an element whose record is weaker
 than stated carries "to confirm", "differs from intent" or "not recorded", and a
 "differs from intent" label names the numbers of the points it concerns. The

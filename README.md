@@ -126,8 +126,12 @@ python3 $S/ledger.py check /tmp/rd
 python3 $S/pdf.py /tmp/rd        # needs Chrome or Chromium; CHROME names the binary
 python3 $S/pdf.py /tmp/rd --slides   # the summary deck
 python3 $S/compare.py /tmp/rd-v1 /tmp/rd   # what changed since an earlier restoration
-python3 $S/brand.py ~/src/shop --out /tmp/rd --fragment /tmp/rd-brand.json   # the product's colours, typeface, logo
 ```
+
+`render` discovers the product's colours, typeface, name and logo from the
+recorded Git revision. Inspect `detected_brand` in `generated-manifest.json`
+to see which files supplied them. For a checkout containing several products,
+select one with the [brand workflow](skills/reverse-document/reference/brand.md).
 
 ## Layout
 

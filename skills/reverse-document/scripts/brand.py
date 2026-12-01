@@ -45,10 +45,8 @@ FONT_RULES = [
     re.compile(r"(?:^|[{;\s])(?:html|body|:root)\s*\{[^}]*?font-family\s*:\s*(?P<value>[^;}\n]+)", re.I),
     re.compile(r"\bsans\s*:\s*\[\s*(?P<value>['\"][^\]]+)\]", re.I),
 ]
-NAME_RULES = [
-    re.compile(r"\"(?:short_name|name)\"\s*:\s*\"(?P<value>[^\"]{2,60})\"", re.I),
-    re.compile(r"<title>(?P<value>[^<]{2,60})</title>", re.I),
-]
+JSON_MEMBER = re.compile(r'\s*[{,]\s*("(?:[^"\\]|\\.)*")\s*:\s*')
+HTML_TITLE = re.compile(r"<title>(?P<value>[^<]+)</title>", re.I)
 LOGO = re.compile(r"(?:^|/)(?:public|static|assets|images|img|src/assets|app)/(?:[\w-]+/)*[\w.-]*(?:logo|brand|wordmark)[\w.-]*\.(svg|png)$", re.I)
 STYLE_EXT = {".css", ".scss", ".sass", ".less", ".pcss"}
 CONFIG = re.compile(r"(?:^|/)(tailwind\.config\.(js|cjs|mjs|ts)|(?:design-)?tokens?[\w.-]*\.json|manifest\.json|site\.webmanifest|manifest\.webmanifest|package\.json|index\.html|theme\.(js|ts))$")
@@ -57,6 +55,33 @@ ROLE_RANK = {"brand": 0, "primary": 1, "theme_color": 2, "theme-color": 2, "main
 
 def line_of(text, offset):
     return text.count("\n", 0, offset) + 1
+
+
+def product_names(path, text):
+    if Path(path).name == "index.html":
+        entries = [(m["value"], m["value"], m.start("value")) for m in HTML_TITLE.finditer(text)]
+    elif Path(path).name in ("manifest.json", "site.webmanifest", "manifest.webmanifest", "package.json"):
+        names = {}
+        decoder = json.JSONDecoder()
+        pos = 0
+        try:
+            while member := JSON_MEMBER.match(text, pos):
+                value, pos = decoder.raw_decode(text, member.end())
+                key = json.loads(member[1])
+                if key in ("name", "short_name") and isinstance(value, str):
+                    names[key] = (value, text[member.end() + 1:pos - 1], member.end())
+        except ValueError:
+            return
+        if not text.lstrip().startswith("{") or text[pos:].strip() != "}":
+            return
+        keys = ("name",) if Path(path).name == "package.json" else ("name", "short_name")
+        entries = [names[key] for key in keys if key in names]
+    else:
+        return
+    for value, quote, offset in entries:
+        if value.strip():
+            yield {"value": value.strip(), "ref": f"{path}:{line_of(text, offset)}",
+                   "quote": quote.strip(), "from": path}
 
 
 def scan(repo, prefixes=()):
@@ -76,14 +101,10 @@ def scan(repo, prefixes=()):
                     continue
                 fonts.append({"value": value, "ref": f"{path}:{line_of(text, m.start('value'))}",
                               "quote": value.split(",")[0].strip()})
-        if re.search(r"manifest|package\.json|index\.html", path):
-            for pattern in NAME_RULES:
-                for m in pattern.finditer(text):
-                    names.append({"value": m.group("value").strip(), "ref": f"{path}:{line_of(text, m.start('value'))}",
-                                  "quote": m.group("value").strip(), "from": path})
+        names.extend(product_names(path, text))
     logos = [{"path": p} for p in paths if LOGO.search(p)]
     logos.sort(key=lambda x: (not x["path"].endswith(".svg"), "logo" not in x["path"].lower(), len(x["path"])))
-    colors.sort(key=lambda c: (ROLE_RANK.get(c["role"], 9), c["ref"]))
+    colors.sort(key=lambda c: ROLE_RANK.get(c["role"], 9))
     names.sort(key=lambda n: (0 if "manifest" in n["from"] else 1 if "package.json" in n["from"] else 2))
     return {"colors": colors, "fonts": fonts, "names": names, "logos": logos}
 
@@ -179,18 +200,25 @@ def clashes(hex_value):
 
 def palette(brand):
     """Tokens for the renderers from meta.brand, or {} without one."""
-    primary = (brand or {}).get("primary", {}).get("value")
+    brand = brand or {}
+    font = (brand.get("font") or {}).get("value")
+    secondary = (brand.get("accent") or {}).get("value")
+    primary = (brand.get("primary") or {}).get("value") or secondary
+    for colour in (primary, secondary):
+        if colour is not None and not re.fullmatch(r"#[0-9a-fA-F]{6}", colour):
+            raise ValueError("brand colours must use #rrggbb")
     if not primary:
-        return {}
+        return {"font": font} if font else {}
     return {
         "accent": primary,
+        "secondary": secondary or primary,
         "accent_text": readable(primary, "#ffffff"),
         "accent_soft": mix(primary, "#ffffff", 0.08),
         "accent_dark": readable(primary, "#191c21"),
         "accent_dark_soft": mix(primary, "#191c21", 0.22),
         "on_accent": "#ffffff" if contrast("#ffffff", primary) >= contrast("#16191f", primary) else "#16191f",
         "diagram": not clashes(primary),
-        "font": (brand.get("font") or {}).get("value"),
+        "font": font,
     }
 
 

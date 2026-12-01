@@ -10,8 +10,11 @@ revision, like every other fact, and checked the same way.
 
 ## Finding it
 
-`python3 scripts/brand.py <checkout> --rev <sha> --out <out> --fragment <scratch>/brand.json`
-scans the tracked files for:
+`ledger.py render` scans the tracked files at `meta.revision` when the ledger
+has no `meta.brand` selection. It records the selected values and their source
+references in `generated-manifest.json` under `detected_brand`, and embeds the
+logo from its Git blob. A checkout with no matching assets uses the default
+document design. Each of the following can be discovered independently.
 
 | Kind | Where |
 |---|---|
@@ -20,14 +23,18 @@ scans the tracked files for:
 | Name | A web manifest's `name` or `short_name`, `package.json`'s `name`, the `<title>` of `index.html` |
 | Logo | SVG or PNG files named `logo`, `brand` or `wordmark` under `public/`, `static/`, `assets/` and the like |
 
-It writes `meta.brand` with the best candidate of each kind (brand over primary
+For an explicit selection, run
+`python3 scripts/brand.py <checkout> --rev <sha> --out <out> --fragment <scratch>/brand.json`.
+For a monorepo, add `--path <product-dir>/`. The command writes a fragment
+with `meta.brand` holding the best candidate of each kind (brand over primary
 over theme colour over accent; SVG over PNG) and `meta.brand_candidates` with
 every one found, each with the `path:line` it came from, and copies the logo
 into `<out>/brand/`. Merge the fragment, then look at the choice: a marketing
 site's colour or a third-party library's variable can outrank the product's
-own. Correct it with a fragment naming another candidate. Never type a colour
-the repository does not contain; with no brand found, leave `meta.brand` out
-and the documents keep their neutral design.
+own. Correct it with a fragment naming another candidate. A supplied
+`meta.brand` is the complete selection. An empty object selects the default design.
+The primary colour sets the cover and heading accents. A separate accent
+colour sets the bookmark and bottom sheet on the cover illustration.
 
 ## What it changes, and what it never changes
 
@@ -50,6 +57,9 @@ printed; the stack falls back to the system sans. Nothing is loaded from the
 network.
 
 ## What the gate checks
+
+- For automatic discovery, the selected values and locations in the manifest
+  match a fresh scan at the recorded revision.
 
 - `meta.brand.primary`, `accent`, `font` and `name`: each `ref` is a `path:line`
   at the revision whose line contains its `quote`; colours are `#rrggbb`

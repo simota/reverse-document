@@ -260,17 +260,19 @@ def generated_paths(data):
                   + [f"diagrams/{name}" for name in generated.diagram_set(data)])
 
 
-def write_manifest(out, data):
+def write_manifest(out, data, detected_brand):
     out = output.directory(out, data["meta"].get("repo"))
     target = output.file(out / MANIFEST)
     record = {"version": 1, "ledger_sha256": digest(out / "ledger.json"),
               "page_sha256": page_digest(out, data["meta"]["documents"]),
               "generator_sha256": generator_digest(),
               "files": {name: file_sha(out / name) for name in generated_paths(data)}}
+    if detected_brand is not None:
+        record["detected_brand"] = detected_brand
     target.write_text(json.dumps(record, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
 
-def check_manifest(out, data):
+def check_manifest(out, data, repo):
     try:
         record = load(out / MANIFEST)
     except (OSError, ValueError):
@@ -280,6 +282,9 @@ def check_manifest(out, data):
             or not isinstance(record.get("files"), dict) or set(record["files"]) != set(expected)):
         return [f"{MANIFEST} does not describe the generated files; run ledger.py render"]
     problems = []
+    expected_brand = brand.choose(brand.scan(repo)) if data["meta"].get("brand") is None else None
+    if record.get("detected_brand") != expected_brand:
+        problems.append(f"{MANIFEST} does not match the brand at the documented revision; run ledger.py render")
     if (record.get("ledger_sha256") != digest(out / "ledger.json")
             or record.get("page_sha256") != page_digest(out, data["meta"]["documents"])
             or record.get("generator_sha256") != generator_digest()):
@@ -303,14 +308,9 @@ def leaks(text, meta, out):
     return found
 
 
-def data_uri(out, rel):
-    if not rel:
-        return None
-    path = model.asset_path(out, rel, "brand")
-    if not path.is_file():
-        return None
-    mime = {".svg": "image/svg+xml", ".png": "image/png"}.get(path.suffix.lower())
-    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii") if mime else None
+def logo_uri(name, content):
+    mime = {".svg": "image/svg+xml", ".png": "image/png"}.get(Path(name).suffix.lower())
+    return f"data:{mime};base64," + base64.b64encode(content).decode("ascii") if mime and content else None
 
 
 def check_brand(info, repo, out):
@@ -688,7 +688,7 @@ def _check(out, repo_root=None):
             miss(f"{page_name} is missing or stale; run ledger.py render")
         for leak in leaks(text, meta, out):
             miss(f"{page_name} contains {leak}; it is meant to be shared")
-    problems += check_manifest(out, data)
+    problems += check_manifest(out, data, repo)
     for name, source in PRINTED.items():
         pdf = out / name
         if not pdf.exists():
@@ -719,6 +719,22 @@ def render(out):
         output.directory(out / folder)
     for name in [*generated_paths(data), MANIFEST]:
         output.file(out / name)
+    detected_brand, logo = None, None
+    if meta.get("brand") is None:
+        if meta.get("repo") and Path(meta["repo"]).is_dir():
+            repo = Repo(meta["repo"], meta["revision"])
+            detected_brand = brand.choose(brand.scan(repo))
+            if "logo" in detected_brand:
+                ref = detected_brand["logo"]["ref"]
+                logo = logo_uri(ref, repo.blob(ref))
+        else:
+            print("brand discovery skipped: the documented checkout is unavailable", file=sys.stderr)
+            detected_brand = {}
+        meta["brand"] = detected_brand
+    elif rel := (meta["brand"].get("logo") or {}).get("path"):
+        path = model.asset_path(out, rel, "brand")
+        if path.is_file():
+            logo = logo_uri(rel, path.read_bytes())
     t, titles = TEXT[meta["lang"]], TITLES[meta["lang"]]
     stamp = f"<!-- reverse-document digest: {digest(ledger_path)} -->"
     sources = {s["id"]: s for s in data["sources"]}
@@ -833,7 +849,6 @@ def render(out):
         if path.is_file():
             mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
             images[v["image"]] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
-    logo = data_uri(out, ((meta.get("brand") or {}).get("logo") or {}).get("path"))
     extra = {"images": images, "delta": delta, "pal": pal, "logo": logo}
     (out / "report.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, **extra),
                                      encoding="utf-8")
@@ -843,7 +858,7 @@ def render(out):
     flow = generated.screen_pages(data, claims, t, slides.FLOW_BOX)
     (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo, flow),
                                      encoding="utf-8")
-    write_manifest(out, data)
+    write_manifest(out, data, detected_brand)
     print(f"rendered {out / 'report.html'}, {out / 'index.md'}, {out / 'evidence.md'}, "
           f"{len(drawn)} diagram(s) in {out / 'diagrams'}")
 

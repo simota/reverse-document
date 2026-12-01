@@ -259,6 +259,30 @@ class Slides(unittest.TestCase):
         return pdf.make_pdf(self.out, target="slides.pdf")[1]
 
     @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1", "set REVERSE_DOCUMENT_LIVE_CHROME=1")
+    def test_phone_deck_keeps_table_text_readable_and_scrolls_wide_drawings_locally(self):
+        browser = pdf.Browser(30)
+        self.addCleanup(browser.close)
+        browser.call("Emulation.setDeviceMetricsOverride",
+                     {"width": 320, "height": 700, "deviceScaleFactor": 1, "mobile": True}, session=True)
+        browser.call("Page.navigate", {"url": (self.out / "slides.html").as_uri()}, session=True)
+        browser.wait_event("Page.loadEventFired")
+        result = browser.call("Runtime.evaluate", {"expression": """document.fonts.ready.then(() => {
+            const fig = [...document.querySelectorAll('.fig')].find(el => el.scrollWidth > el.clientWidth);
+            fig.scrollLeft = fig.scrollWidth;
+            return {
+                cellSize: parseFloat(getComputedStyle(document.querySelector('.items td')).fontSize),
+                pageWidth: document.documentElement.scrollWidth,
+                diagramEnd: fig.querySelector('svg').getBoundingClientRect().right,
+                viewportEnd: fig.getBoundingClientRect().right
+            };
+        })""", "awaitPromise": True, "returnByValue": True}, session=True)
+        self.assertNotIn("exceptionDetails", result)
+        layout = result["result"]["value"]
+        self.assertGreaterEqual(layout["cellSize"], 14)
+        self.assertEqual(layout["pageWidth"], 320)
+        self.assertAlmostEqual(layout["diagramEnd"], layout["viewportEnd"], delta=1)
+
+    @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1", "set REVERSE_DOCUMENT_LIVE_CHROME=1")
     def test_a_long_unbroken_code_span_wraps_instead_of_running_off_the_slide(self):
         def change(data):
             data["screens"][0]["items"][0]["spec"] = "Opens `" + "utm_source=shop&utm_campaign=orders" * 4 + "`."

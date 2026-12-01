@@ -18,7 +18,7 @@ import math
 import re
 
 from model import status
-from report import CSS as BASE_CSS, brand_css, brand_name, logo_html
+from report import CSS as BASE_CSS, COVER_ART, brand_css, brand_name, logo_html
 
 PURPOSE_HEIGHT = 480
 FIGURE_WIDTH = 1136
@@ -31,28 +31,32 @@ POINTS_HEIGHT = 500
 LEAD_HEIGHT = 56
 
 SLIDE_CSS = """@page{size:338.67mm 190.5mm;margin:0}
-body.deck{background:#e9ebef;margin:0;padding:24px 0}
+body.deck{background:var(--bg);margin:0;padding:24px 0}
 .slide{container-type:inline-size;width:min(1280px,calc(100vw - 32px));aspect-ratio:16/9;margin:0 auto 24px;background:#fff;
 color:#16191f;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(16,24,40,.12);border-radius:10px}
 .slide .in{--u:calc(100cqw / 1280);position:absolute;inset:0;padding:calc(var(--u)*64) calc(var(--u)*72) calc(var(--u)*72);
 display:flex;flex-direction:column;font-size:calc(var(--u)*20);line-height:1.6}
 .slide h1,.slide h2,.slide h3{word-break:auto-phrase}
-.slide h2{font-size:calc(var(--u)*34);line-height:1.3;margin:0 0 calc(var(--u)*6);letter-spacing:.01em}
-.slide .kick{color:var(--accent);font-weight:700;font-size:calc(var(--u)*15);letter-spacing:.1em;margin:0 0 calc(var(--u)*10)}
+.slide h2{font-size:calc(var(--u)*36);line-height:1.25;margin:0 0 calc(var(--u)*8);letter-spacing:-.025em}
+.slide .kick{display:flex;align-items:center;gap:calc(var(--u)*12);color:var(--accent);font-weight:700;font-size:calc(var(--u)*15);letter-spacing:.08em;margin:0 0 calc(var(--u)*10)}
+.slide .kick::before{content:"";width:calc(var(--u)*30);height:calc(var(--u)*3);background:var(--brand)}
 .slide .lead{color:#3d4451;margin:0 0 calc(var(--u)*24);font-size:calc(var(--u)*19)}
 .slide .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .slide footer{position:absolute;left:calc(var(--u)*72);right:calc(var(--u)*72);bottom:calc(var(--u)*26);display:flex;gap:calc(var(--u)*16);
 font-size:calc(var(--u)*12);color:#5f6775;border-top:1px solid #e3e6eb;padding-top:calc(var(--u)*10)}
 .slide footer .mark{color:#b42318;font-weight:700}.slide footer .pg{margin-left:auto;font-variant-numeric:tabular-nums}
-.slide.cover .in{background:linear-gradient(90deg,var(--brand) 0 calc(var(--u)*14),transparent 0);justify-content:flex-end;padding-bottom:calc(var(--u)*96)}
+.slide.cover .in{justify-content:center;padding-right:42%;overflow-wrap:anywhere}
+.slide.cover .cover-art{position:absolute;inset:0 0 0 64%}
 .slide.cover .brandmark{align-self:flex-start;margin-bottom:auto;max-height:calc(var(--u)*56);max-width:calc(var(--u)*320)}
-.slide.cover .brandmark.wordmark{font-size:calc(var(--u)*26);font-weight:800;color:var(--brand)}
-.slide.cover h1{font-size:calc(var(--u)*56);line-height:1.2;margin:0 0 calc(var(--u)*12)}
-.slide.cover .sub{font-size:calc(var(--u)*24);color:#3d4451;margin:0 0 calc(var(--u)*40)}
-.slide.cover dl{display:grid;grid-template-columns:max-content 1fr;gap:calc(var(--u)*6) calc(var(--u)*28);margin:0;font-size:calc(var(--u)*17)}
+.slide.cover .brandmark.wordmark{font-size:calc(var(--u)*26);font-weight:800;color:var(--accent)}
+.slide.cover h1{font-size:calc(var(--u)*62);line-height:1.18;letter-spacing:-.045em;margin:auto 0 calc(var(--u)*14);text-wrap:balance}
+.slide.cover .sub{font-size:calc(var(--u)*24);font-weight:600;color:var(--accent);margin:0 0 auto}
+.slide.cover dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:calc(var(--u)*6) calc(var(--u)*28);margin:calc(var(--u)*32) 0 0;
+padding-top:calc(var(--u)*16);border-top:1px solid var(--line-2);font-size:calc(var(--u)*17)}
+.slide.cover dl:empty{display:none}
 .slide.cover dt{color:#5f6775}.slide.cover dd{margin:0;font-weight:600}
 .points{list-style:none;padding:0;margin:0 0 calc(var(--u)*12);display:grid;gap:calc(var(--u)*14)}
-.points li{max-width:none;padding:calc(var(--u)*14) calc(var(--u)*20);background:#f6f7f9;border-radius:calc(var(--u)*10);border-left:calc(var(--u)*5) solid var(--brand)}
+.points li{max-width:none;padding:calc(var(--u)*14) calc(var(--u)*20);background:var(--accent-soft);border-radius:calc(var(--u)*10);border-left:calc(var(--u)*4) solid var(--brand)}
 .features .c-feature{width:26%}.features .c-screens{width:28%}.features td:last-child{color:#3d4451}
 .features .lbl{display:block;color:var(--accent);font-size:calc(var(--u)*12);font-weight:700;letter-spacing:.06em}
 .chip{display:inline-block;font-size:calc(var(--u)*12);font-weight:700;border-radius:999px;padding:0 calc(var(--u)*10);
@@ -71,7 +75,7 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .facts dt{color:#5f6775}.facts dd{margin:0}.facts code{font-size:calc(var(--u)*15)}
 .items{width:100%;table-layout:fixed;border-collapse:collapse;font-size:calc(var(--u)*15);line-height:1.5}
 .items .c-name{width:28%}.items .c-kind{width:15%}
-.items th{background:#f1f3f6;color:#3d4451;font-size:calc(var(--u)*12.5);text-align:left;padding:calc(var(--u)*8) calc(var(--u)*12)}
+.items th{background:var(--accent-soft);color:var(--ink);font-size:calc(var(--u)*12.5);text-align:left;padding:calc(var(--u)*8) calc(var(--u)*12)}
 .items td{padding:calc(var(--u)*8) calc(var(--u)*12);border-bottom:1px solid #e3e6eb;vertical-align:top}
 .items td:first-child{font-weight:600}
 .kind{display:inline-block;white-space:nowrap;font-size:calc(var(--u)*12);color:#3d4451;background:#f1f3f6;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*8)}
@@ -81,7 +85,25 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .qa div{border:1px solid #e3e6eb;border-radius:calc(var(--u)*10);padding:calc(var(--u)*12) calc(var(--u)*18)}
 .qa b{display:block;font-size:calc(var(--u)*17)}.qa span{font-size:calc(var(--u)*14);color:#5f6775}
 .qa .conflict{border-left:calc(var(--u)*5) solid #b42318}.qa .gap{border-left:calc(var(--u)*5) dotted #6b7280}
+.single-point .qa{margin:auto 0}
+.single-point .qa>div{padding:calc(var(--u)*32) calc(var(--u)*40);background:var(--zebra)}
+.single-point .qa b{font-size:calc(var(--u)*36);line-height:1.45;letter-spacing:-.025em;overflow-wrap:anywhere}
+.single-point .qa .no{display:block;font:700 calc(var(--u)*18)/1.4 var(--mono);margin:0 0 calc(var(--u)*16)}
+.single-point .qa b+span{display:block;font-size:calc(var(--u)*18);margin-top:calc(var(--u)*16)}
 .more-note{font-size:calc(var(--u)*14);color:#5f6775;margin:calc(var(--u)*10) 0 0}
+@media screen and (max-width:860px){
+body.deck{padding:12px}.slide{width:100%;aspect-ratio:auto;margin:0 0 12px}
+.slide .in{--u:1px;position:static;display:block;padding:22px 16px;overflow-wrap:anywhere;font-size:16px}
+.slide h2{font-size:24px;margin-bottom:16px}.slide .kick{font-size:12px}.slide .lead{font-size:16px}
+.slide.cover .in{padding:0 16px 22px}.slide.cover .cover-art{position:relative;inset:auto;height:120px;margin:0 -16px 22px}
+.slide.cover .brandmark{max-width:100%;max-height:38px;margin-bottom:12px}.slide.cover h1{font-size:32px}
+.slide.cover .sub{font-size:18px}.slide.cover dl{font-size:14px;margin-top:20px}
+.slide .body{display:block}.split{grid-template-columns:minmax(0,1fr);gap:16px}.facts{grid-template-columns:auto minmax(0,1fr)}
+.items th,.items td{padding:8px 6px}.items th,.kind,.chip{white-space:normal}.items .c-kind{width:22%}
+.chip{margin:2px 0 2px 4px}.fig{display:block;width:100%;overflow:auto}.fig svg{display:block;width:auto;height:auto;margin:0 auto}
+.single-point .qa>div{padding:18px}.single-point .qa b{font-size:24px}.single-point .qa b+span{font-size:15px}
+.slide footer{position:static;flex-wrap:wrap;margin-top:24px;gap:4px 12px}.slide footer .pg{white-space:nowrap}
+}
 @media print{body.deck{background:#fff;padding:0}.slide{width:100vw;margin:0;box-shadow:none;border-radius:0;break-after:page}}"""
 
 
@@ -200,7 +222,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
 
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
             (t["version"], doc.get("version")), (t["issued"], meta.get("issued") or issued)]
-    slides.append(("cover", logo_html(logo, brand_name(meta), "brandmark") + f'<h1>{esc(title)}</h1>'
+    slides.append(("cover", COVER_ART + logo_html(logo, brand_name(meta), "brandmark") + f'<h1>{esc(title)}</h1>'
                             f'<p class="sub">{esc(t["deck"])}</p><dl>'
                             + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v) + "</dl>"))
 
@@ -299,11 +321,12 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
         for n, group in enumerate(fill(points, point_height, budget)):
             if not group:
                 break
+            short_question = len(group) == 1 and lines(group[0][2], 28) <= 4 and lines(group[0][3], 48) <= 3
             slide('<div class="qa">' + "".join(
                 f'<div class="{cls}"><b><span class="no">{number[pid]}</span>{prose(text)}</b>'
                 f'<span>{esc(t["chip_" + cls])}{" · " + prose(note) if note else ""}</span></div>'
                 for pid, cls, text, note in group) + "</div>", head + (f" ({t['continued']})" if n else ""),
-                lead=None if n else lead)
+                lead=None if n else lead, cls="single-point" if short_question else "")
 
     point_slides([(d["id"], "conflict", d.get("plain") or d["summary"], t["readings"].get(d.get("reading"), ""))
                   if d["id"].startswith("D-")

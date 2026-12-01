@@ -7,6 +7,7 @@ from pathlib import Path
 import fixture  # noqa: I001 - puts the scripts on the path first
 import brand
 import ledger
+import report
 from gitio import Repo
 
 LOGO = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="#0f8a6c"/></svg>\n'
@@ -63,6 +64,18 @@ class Extraction(unittest.TestCase):
         self.assertTrue(brand.palette({"primary": {"value": "#0f8a6c"}})["diagram"])
         self.assertEqual(brand.palette(None), {})
 
+    def test_font_without_colours_is_applied_independently(self):
+        css = report.brand_css(brand.palette({"font": {"value": "'Georgia'"}}))
+        self.assertIn("--sans:'Georgia',", css)
+        self.assertNotIn("--brand:", css)
+
+    def test_product_name_comes_from_the_manifest_or_package_itself(self):
+        text = '{"author":{"name":"Garden Shop"},"short_name":"Shop",\n"name":"Garden Shop"}'
+        for path in ("package.json", "app/manifest.json"):
+            first = next(brand.product_names(path, text))
+            self.assertEqual((first["value"], first["ref"]), ("Garden Shop", f"{path}:2"))
+        self.assertEqual(list(brand.product_names("package.json", '{"author":{"name":"Publisher"}}')), [])
+
 
 class Applied(unittest.TestCase):
     def setUp(self):
@@ -99,6 +112,33 @@ class Applied(unittest.TestCase):
         svg = (self.out / "diagrams" / "context.svg").read_text(encoding="utf-8")
         self.assertIn(brand.readable("#0f8a6c", "#ffffff"), svg)
 
+    def test_render_discovers_the_brand_at_the_recorded_revision(self):
+        css = self.root / "public" / "style.css"
+        fixture.write(css, ":root { --brand: #18605a; --accent: #efac39; --font-sans: Georgia; }")
+        fixture.write(self.root / "public" / "manifest.json", '{"name":"Garden Shop"}')
+        fixture.git(self.root, "add", ".")
+        fixture.git(self.root, "commit", "-qm", "Refresh the identity")
+        path = self.out / "ledger.json"
+        data = ledger.load(path)
+        del data["meta"]["brand"]
+        data["meta"]["revision"] = fixture.git(self.root, "rev-parse", "HEAD")
+        fixture.write(path, data)
+        fixture.write(css, ":root { --brand: #aa0000; }")
+        (self.out / "brand" / "logo.svg").unlink()
+        self.assertEqual(self.problems(), [])
+        self.assertEqual(ledger.load(path), data)
+        for name in ("report.html", "print.html", "slides.html"):
+            page = (self.out / name).read_text()
+            for token in ("--brand:#18605a", "--brand-accent:#efac39", "--sans:Georgia,", 'alt="Garden Shop"',
+                          'src="data:image/svg+xml;base64,', "--stated:#2f5bd3"):
+                self.assertIn(token, page, (name, token))
+        self.assertIn("#18605a", (self.out / "diagrams/context.svg").read_text())
+        manifest = ledger.load(self.out / ledger.MANIFEST)
+        self.assertEqual(manifest["detected_brand"]["accent"]["ref"], "public/style.css:1")
+        manifest["detected_brand"]["accent"]["value"] = "#000000"
+        fixture.write(self.out / ledger.MANIFEST, manifest)
+        self.assertTrue(any("brand" in p for p in ledger.check(self.out)[0]))
+
     def test_a_red_brand_stays_out_of_the_diagrams_and_the_next_render_resets(self):
         data = json.loads((self.out / "ledger.json").read_text(encoding="utf-8"))
         data["meta"]["brand"]["primary"]["value"] = "#d0021b"
@@ -107,6 +147,15 @@ class Applied(unittest.TestCase):
         svg = (self.out / "diagrams" / "context.svg").read_text(encoding="utf-8")
         self.assertIn("#2f5bd3", svg)
         self.assertNotIn(brand.readable("#d0021b", "#ffffff"), svg)
+
+    def test_explicit_empty_brand_uses_the_default_design(self):
+        path = self.out / "ledger.json"
+        data = ledger.load(path)
+        data["meta"]["brand"] = {}
+        fixture.write(path, data)
+        self.assertEqual(self.problems(), [])
+        self.assertNotIn("--brand:#0f8a6c", (self.out / "report.html").read_text())
+        self.assertNotIn("detected_brand", ledger.load(self.out / ledger.MANIFEST))
 
     def test_brand_is_checked_like_evidence(self):
         data = json.loads((self.out / "ledger.json").read_text(encoding="utf-8"))

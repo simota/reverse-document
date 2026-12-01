@@ -129,6 +129,22 @@ class GateRegression(unittest.TestCase):
 
 
 class GitReadingRegression(unittest.TestCase):
+    def test_batch_file_reads_preserve_unrestricted_evidence_at_the_pinned_revision(self):
+        with fixture.tmpdir() as tmp:
+            root, _ = fixture.make_repo(tmp)
+            name = "large\nsource.txt"
+            raw = b"\x00first\r\n" + b"a" * 1_000_000 + b"\r\nlast\xff"
+            (root / name).write_bytes(raw)
+            fixture.git(root, "add", ".")
+            fixture.git(root, "commit", "-qm", "Add large source")
+            repo = Repo(root)
+            (root / name).write_text("replacement")
+            fixture.git(root, "commit", "-qam", "Change source")
+            with repo.batch_files():
+                self.assertEqual(repo.file(name), raw.decode("utf-8", "replace"))
+                self.assertIsNone(repo.file("absent"))
+                self.assertEqual(repo.file("README.md"), fixture.FILES["README.md"])
+
     def test_non_utf8_filename_is_reported_before_an_existing_output_is_opened(self):
         with fixture.tmpdir() as tmp:
             root, _ = fixture.make_repo(tmp)

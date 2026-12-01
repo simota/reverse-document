@@ -480,7 +480,7 @@ def tags_in(text):
 def check(out, repo_root=None):
     try:
         return _check(out, repo_root)
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError, GitError) as exc:
         return [f"invalid restoration: {exc}"], {}
 
 
@@ -512,6 +512,14 @@ def _check(out, repo_root=None):
     except GitError as exc:
         return problems + [str(exc)], {}
 
+    with repo.batch_files():
+        return _check_revision(out, data, repo, problems)
+
+
+def _check_revision(out, data, repo, problems):
+    meta = data["meta"]
+    ledger_path = out / "ledger.json"
+    miss = problems.append
     documents = list(meta["documents"])
     if len(set(documents)) != len(documents):
         miss("meta.documents contains a duplicate document")

@@ -1,5 +1,6 @@
 """Read-only git access at one revision. Standard library only."""
 import subprocess
+from contextlib import contextmanager
 from pathlib import Path
 
 
@@ -12,6 +13,7 @@ class Repo:
         self.root = Path(root).resolve()
         self.revision = self.resolve(rev)
         self._files = {}
+        self._reader = None
         self._objects = None
         # Fail before any extractor opens its output if paths cannot be
         # represented in the UTF-8 ledger and documents.
@@ -57,11 +59,14 @@ class Repo:
     def file(self, path):
         """Text of path at the revision, or None when it does not exist there."""
         if path not in self._files:
-            self.paths()
             if path not in self._objects:
                 return None
-            result = self.git("show", self._objects[path], check=False)
-            self._files[path] = result.stdout if result.returncode == 0 else None
+            if self._reader is None:
+                result = self.git("show", self._objects[path], check=False)
+                self._files[path] = result.stdout if result.returncode == 0 else None
+            else:
+                data = self._batch_blob(self._reader, path, max_bytes=None)
+                self._files[path] = data.decode("utf-8", "replace") if data is not None else None
         return self._files[path]
 
     def blob(self, path):
@@ -72,49 +77,72 @@ class Repo:
         result = subprocess.run(["git", "-C", str(self.root), "show", self._objects[path]], capture_output=True)
         return result.stdout if result.returncode == 0 else None
 
-    def read_many(self, paths, max_bytes=1_000_000):
-        """Yield (path, text) for each path at the revision, through one git process."""
-        self.paths()
+    @contextmanager
+    def _batch_process(self):
         proc = subprocess.Popen(
             ["git", "-C", str(self.root), "cat-file", "--batch"],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         )
         try:
-            for path in paths:
-                if path not in self._objects:
-                    continue
-                # Object ids keep newlines and tabs in filenames out of the
-                # line-oriented batch protocol, including on older Git versions.
-                proc.stdin.write(f"{self._objects[path]}\n".encode("ascii"))
-                proc.stdin.flush()
-                header = proc.stdout.readline().decode("utf-8", "replace").split()
-                if len(header) < 3 or header[1] != "blob":
-                    raise GitError(f"could not read blob for {path!r}")
-                size = int(header[2])
-                if size > max_bytes:
-                    remaining = size
-                    while remaining:
-                        chunk = proc.stdout.read(min(65536, remaining))
-                        if not chunk:
-                            raise GitError(f"truncated blob for {path!r}")
-                        remaining -= len(chunk)
-                    proc.stdout.read(1)
-                    continue
-                data = proc.stdout.read(size)
-                if len(data) != size:
-                    raise GitError(f"truncated blob for {path!r}")
-                proc.stdout.read(1)
-                if b"\0" in data[:8000]:
-                    continue
-                yield path, data.decode("utf-8", "replace")
+            yield proc
         finally:
-            proc.stdin.close()
             proc.stdout.close()
             try:
-                proc.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-                proc.wait()
+                proc.stdin.close()
+            finally:
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
+
+    def _batch_blob(self, proc, path, max_bytes):
+        oid = self._objects[path].encode("ascii")
+        proc.stdin.write(oid + b"\n")
+        proc.stdin.flush()
+        header = proc.stdout.readline().split()
+        if header == [oid, b"missing"] and max_bytes is None:
+            return None
+        if len(header) != 3 or header[:2] != [oid, b"blob"] or not header[2].isdigit():
+            raise GitError(f"could not read blob for {path!r}")
+        size = int(header[2])
+        if max_bytes is not None and size > max_bytes:
+            remaining = size
+            while remaining:
+                chunk = proc.stdout.read(min(65536, remaining))
+                if not chunk:
+                    raise GitError(f"truncated blob for {path!r}")
+                remaining -= len(chunk)
+            data = None
+        else:
+            data = proc.stdout.read(size)
+            if len(data) != size:
+                raise GitError(f"truncated blob for {path!r}")
+        if proc.stdout.read(1) != b"\n":
+            raise GitError(f"truncated blob for {path!r}")
+        return data
+
+    @contextmanager
+    def batch_files(self):
+        """Serve file() calls against this revision through one Git process."""
+        if self._reader is not None:
+            yield
+            return
+        with self._batch_process() as reader:
+            self._reader = reader
+            try:
+                yield
+            finally:
+                self._reader = None
+
+    def read_many(self, paths, max_bytes=1_000_000):
+        """Yield (path, text) for each path at the revision, through one git process."""
+        with self._batch_process() as proc:
+            for path in paths:
+                if path in self._objects:
+                    data = self._batch_blob(proc, path, max_bytes)
+                    if data is not None and b"\0" not in data[:8000]:
+                        yield path, data.decode("utf-8", "replace")
 
     def commit(self, sha):
         """(full sha, message) for a commit reachable from the revision, or None."""

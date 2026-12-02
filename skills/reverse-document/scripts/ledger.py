@@ -70,6 +70,8 @@ DIGEST = re.compile(r"<!-- reverse-document digest: ([0-9a-f]{64}) -->")
 SEPARATOR = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$")
 ITEM = re.compile(r"^([-*+]|\d+[.)])\s")
 CONTEXT = "<!-- context -->"
+# The deck script: hand-written slides for slides.html, each "## " heading a slide whose first paragraph is its message.
+DECK = "deck.md"
 
 
 
@@ -224,12 +226,15 @@ def digest(ledger_path):
 
 
 def page_digest(out, documents):
-    """Digest of the ledger and the hand-written documents, which report.html both contains."""
+    """Digest of the ledger, the hand-written documents and the deck script, which the pages contain."""
     h = hashlib.sha256(digest(Path(out) / "ledger.json").encode("ascii"))
     for name in sorted(documents):
         path = Path(out) / "spec" / f"{name}.md"
         if name in HAND_WRITTEN and path.exists():
             h.update(name.encode("utf-8") + b"\0" + path.read_bytes())
+    script = Path(out) / DECK
+    if script.exists():
+        h.update(DECK.encode("utf-8") + b"\0" + script.read_bytes())
     for folder in ("screens", "brand"):
         shots = Path(out) / folder
         if shots.is_dir():
@@ -676,6 +681,36 @@ def _check_revision(out, data, repo, problems, base):
     spec = out / "spec"
     tagged = {}
     diagram_names = generated.diagram_set(data)
+
+    def written(label, text):
+        """A hand-written text: every block traced, no code in prose, diagrams only from the model."""
+        for line, block in blocks(text):
+            if not any(tags_in(block)) and not DIAGRAM_ONLY.fullmatch(block):
+                miss(f"{label}:{line}: no tag; trace it, or mark navigation with {CONTEXT}")
+        for line, word in code_words(text):
+            miss(f"{label}:{line}: {word!r} reads as code; write the domain term, "
+                 "or put a contract identifier (an endpoint, a field, an error code) in backticks")
+        if DRAWN_BY_HAND.search(text):
+            miss(f"{label}: a diagram drawn by hand; add it to the model and link diagrams/<name>.svg")
+        for svg in DIAGRAM_LINK.findall(text):
+            if svg not in diagram_names:
+                miss(f"{label}: diagrams/{svg} is not drawn from the model")
+
+    def traced(label, text):
+        """The tags of a text name ledger entries, a claim's '?' following its grade; yields each tag."""
+        for tag, unsure in tags_in(text):
+            kind = {"C": "claims", "D": "conflicts", "G": "gaps"}[tag[0]]
+            if tag not in ids[kind]:
+                miss(f"{label}: [{tag}] is not in the ledger")
+            elif kind == "claims":
+                grade = claims[tag].get("grade")
+                if unsure != (grade in UNRECORDED):
+                    want = f"[{tag}?]" if grade in UNRECORDED else f"[{tag}]"
+                    miss(f"{label}: {tag} is {grade}; tag it {want}")
+            elif unsure:
+                miss(f"{label}: [{tag}?] - only claims take '?'")
+            yield tag
+
     for name in documents:
         path = spec / f"{name}.md"
         if not path.exists():
@@ -683,29 +718,16 @@ def _check_revision(out, data, repo, problems, base):
             continue
         text = path.read_text(encoding="utf-8")
         if name in HAND_WRITTEN:
-            for line, block in blocks(text):
-                if not any(tags_in(block)) and not DIAGRAM_ONLY.fullmatch(block):
-                    miss(f"spec/{name}.md:{line}: no tag; trace it, or mark navigation with {CONTEXT}")
-            for line, word in code_words(text):
-                miss(f"spec/{name}.md:{line}: {word!r} reads as code; write the domain term, "
-                     "or put a contract identifier (an endpoint, a field, an error code) in backticks")
-            if DRAWN_BY_HAND.search(text):
-                miss(f"spec/{name}.md: a diagram drawn by hand; add it to the model and link diagrams/<name>.svg")
-            for svg in DIAGRAM_LINK.findall(text):
-                if svg not in diagram_names:
-                    miss(f"spec/{name}.md: diagrams/{svg} is not drawn from the model")
-        for tag, unsure in tags_in(text):
+            written(f"spec/{name}.md", text)
+        for tag in traced(f"spec/{name}.md", text):
             tagged.setdefault(tag, set()).add(name)
-            kind = {"C": "claims", "D": "conflicts", "G": "gaps"}[tag[0]]
-            if tag not in ids[kind]:
-                miss(f"spec/{name}.md: [{tag}] is not in the ledger")
-            elif kind == "claims":
-                grade = claims[tag].get("grade")
-                if unsure != (grade in UNRECORDED):
-                    want = f"[{tag}?]" if grade in UNRECORDED else f"[{tag}]"
-                    miss(f"spec/{name}.md: {tag} is {grade}; tag it {want}")
-            elif unsure:
-                miss(f"spec/{name}.md: [{tag}?] - only claims take '?'")
+    if (out / DECK).exists():
+        script = (out / DECK).read_text(encoding="utf-8")
+        written(DECK, script)
+        for _ in traced(DECK, script):
+            pass
+        if not re.search(r"^## \S", script, re.M):
+            miss(f"{DECK}: no slide; start each slide with a '## ' heading")
     if spec.exists():
         for path in sorted(spec.glob("*.md")):
             if path.stem not in documents and path.stem != GENERATED:
@@ -909,8 +931,9 @@ def render(out):
     (out / "print.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, edition="print",
                                                 **extra), encoding="utf-8")
     flow = generated.screen_pages(data, claims, t, slides.FLOW_BOX)
-    (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo, flow, docs),
-                                     encoding="utf-8")
+    script = (out / DECK).read_text(encoding="utf-8") if (out / DECK).exists() else None
+    (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo, flow, docs,
+                                                 script), encoding="utf-8")
     write_manifest(out, data, detected_brand)
     print(f"rendered {out / 'report.html'}, {out / 'index.md'}, {out / 'evidence.md'}, "
           f"{len(svgs)} diagram(s) in {out / 'diagrams'}")

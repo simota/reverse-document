@@ -57,6 +57,33 @@ class More(unittest.TestCase):
         found = self.problems()
         self.assertTrue(any(fragment in p for p in found), f"{fragment!r} not in {found}")
 
+    def test_a_deck_script_tells_the_story_and_leaves_the_screens_as_an_appendix(self):
+        (self.out / ledger.DECK).write_text(
+            "# Deck\n\n## In one sentence\n\nThe shop refuses an order above the credit limit [C-001].\n\n"
+            "- The limit is 500 [C-003?]\n- Its currency is open [G-001]\n\n"
+            "## The rule\n\n| Case | Result |\n| --- | --- |\n| Above the limit | Refused [C-001] |\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        headings = re.findall(r"<h2>([^<]+)</h2>", deck)
+        self.assertEqual(headings[:2], ["In one sentence", "The rule"])
+        self.assertIn('<p class="lead">The shop refuses an order above the credit limit.</p>', deck)
+        self.assertIn('The limit is 500<span class="chip unrecorded">observed in the code</span>', deck)
+        self.assertIn('Its currency is open<span class="chip gap">not recorded</span>', deck)
+        self.assertNotIn("<h2>What the system is for</h2>", deck)
+        self.assertNotRegex(deck, r"\[?[CDG]-\d{3}\??\]?")
+        self.assertIn('<p class="kick">Appendix</p><h2>Order form</h2>', deck)
+        # the script is part of what the deck was rendered from
+        (self.out / ledger.DECK).write_text("# Deck\n\n## Changed\n\nA new message [C-001].\n", encoding="utf-8")
+        self.assertTrue(any("stale" in p for p in ledger.check(self.out)[0]))
+
+    def test_a_deck_script_is_held_to_the_same_tracing_as_the_documents(self):
+        (self.out / ledger.DECK).write_text("# Deck\n\n## Slide\n\nAn untraced message.\n\n- A claim [C-999]\n"
+                                            "- The limit [C-003]\n- The parseOrder() call [C-001]\n", encoding="utf-8")
+        found = self.problems()
+        for fragment in (f"{ledger.DECK}:5: no tag", f"{ledger.DECK}: [C-999] is not in the ledger",
+                         f"{ledger.DECK}: C-003 is implemented; tag it [C-003?]", "reads as code"):
+            self.assertTrue(any(fragment in p for p in found), f"{fragment!r} not in {found}")
+
     def test_every_box_in_a_diagram_leads_to_its_evidence_in_the_report(self):
         self.save(self.data())
         quiet(ledger.render, self.out)

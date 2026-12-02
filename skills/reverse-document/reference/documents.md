@@ -110,6 +110,23 @@ vertically, with each screen's facts above its items. Wide diagrams scroll
 within the slide. Use Contents to jump to a slide and Previous and Next to
 step through the HTML deck.
 
+A deck generated from the ledger alone lists statements; it informs but does
+not explain. For a deck a business reader will act on, write the deck script
+`<out>/deck.md`: one `## ` heading per slide, the heading naming its topic and
+the first paragraph stating the slide's conclusion in one or two sentences,
+then what supports it: one table, one figure drawn from the model
+(`![](diagrams/<name>.svg)`) or at most five short list items. Order the
+slides as a story: what the system or feature is and why, what the user sees,
+what it decides and by which rules (rules as tables), how it treats personal
+data, what is measured, what was decided against, and what is still open.
+Define a term on the slide that first uses it. Every block carries tags, held
+to the same checks as a hand-written document; on the slides a tag shows only
+as the chip that qualifies its statement. With a script, `slides.html` shows
+the cover, the script's slides, then the screen transition diagram and the
+screens as an appendix; without one it falls back to the generated deck below.
+Keep each slide within the page: `scripts/pdf.py --slides` refuses a slide
+whose content overflows.
+
 The summary deck carries no database design, API, job,
 evidence id, screen id or count by grade. Evidence labels distinguish the
 basis of each item. The

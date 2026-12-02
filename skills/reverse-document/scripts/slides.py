@@ -16,7 +16,7 @@ import math
 import re
 
 from labels import TITLES, revision_rows
-from report import CSS as BASE_CSS, COVER_ART, brand_css, brand_name, logo_html, tags_in
+from report import CSS as BASE_CSS, COVER_ART, Context, brand_css, brand_name, inline, logo_html, tags_in, to_html
 
 PURPOSE_HEIGHT = 480
 FIGURE_WIDTH = 1136
@@ -96,6 +96,20 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .items td:first-child{font-weight:600}
 .kind{display:inline-block;white-space:nowrap;font-size:calc(var(--u)*12);color:#3d4451;background:#f1f3f6;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*8)}
 .next{margin-top:calc(var(--u)*16);font-size:calc(var(--u)*15);color:#3d4451}.next b{color:#16191f}
+.slide .lead{font-size:calc(var(--u)*27);font-weight:700;line-height:1.45;margin:calc(var(--u)*6) 0 calc(var(--u)*20);
+color:#16191f;max-width:none;text-wrap:pretty}
+.told{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*18);font-size:calc(var(--u)*22)}
+.told li,.told p,.told blockquote{font-size:calc(var(--u)*22);line-height:1.55}
+.told p{margin:0;max-width:none}.told ul,.told ol{margin:0;padding-left:1.2em;display:grid;gap:calc(var(--u)*8)}
+.told li{max-width:none;margin:0}.told strong{color:var(--accent)}
+.told .table{margin:0;border:0;border-radius:0;overflow:visible}
+.told table{width:100%;border-collapse:collapse;font-size:calc(var(--u)*18);line-height:1.45}
+.told th{background:var(--accent-soft);color:var(--ink);text-align:left;font-size:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*12)}
+.told td{padding:calc(var(--u)*8) calc(var(--u)*12);border-bottom:1px solid #e3e6eb;vertical-align:top}
+.told td:first-child{font-weight:700;white-space:nowrap}
+.told figure{margin:0;padding:0;border:0;background:none;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.told figure svg{width:100%;height:100%;max-height:calc(var(--u)*400)}.told figcaption{display:none}
+.told blockquote{margin:0;padding:calc(var(--u)*12) calc(var(--u)*18);background:var(--accent-soft);border-left:calc(var(--u)*4) solid var(--brand);border-radius:calc(var(--u)*8)}
 @media screen{
 .change-source{display:inline-flex;align-items:center;min-height:32px;color:var(--accent);font-size:14px}
 body.deck{padding-top:0}.deck main{padding:0}
@@ -262,9 +276,10 @@ def placement(docs):
     return out
 
 
-def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), docs=()):
+def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), docs=(), script=None):
     """flow: the screen transition diagram split to fit FLOW_BOX, shown instead of screens.svg when given.
-    docs: the hand-written documents as (name, Markdown), whose section headings divide the business slides."""
+    docs: the hand-written documents as (name, Markdown), whose section headings divide the business slides.
+    script: the deck script (deck.md); when given, its slides tell the story and the screens follow as an appendix."""
     # the deck shows no ids and has no evidence section: a box in a diagram drops its link and its tag tooltip
     def unlink(svg):
         return re.sub(r'<a href="#[\w-]+"><title>[^<]*</title>|</a>', "", svg)
@@ -310,124 +325,160 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                             f'<p class="sub">{esc(t["deck"])}</p><dl class="cover-meta">'
                             + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v) + "</dl>"))
 
-    is_change = meta["mode"] == "change"
-    every = list(claims.values())
-    # In change mode the purpose may itself be a change claim; one with a previous behaviour is shown as a change.
-    purpose = [c for c in every if c.get("doc") == "overview" and not c.get("before")]
-    if purpose:
-        picture = f'<div class="fig">{svgs["context.svg"]}</div>' if "context.svg" in svgs else ""
-        together = bool(picture) and sum(map(point_height, purpose)) + figure_height(svgs["context.svg"]) <= PURPOSE_HEIGHT
-        for n, group in enumerate(fill(purpose, point_height, PURPOSE_HEIGHT)):
-            slide('<ul class="points">' + "".join(f"<li>{prose(c['statement'])}{claim_chip(c)}</li>" for c in group)
-                  + "</ul>" + (picture if together else ""),
-                  t[{"change": "change_purpose", "feature": "feature_purpose"}.get(meta["mode"], "purpose")]
-                  + (f" ({t['continued']})" if n else ""), title)
-        if picture and not together:
-            slide(picture, t["context"], title)
-    elif "context.svg" in svgs:
-        slide(f'<div class="fig">{svgs["context.svg"]}</div>', t["context"], title)
-
-    def change_height(c):
-        columns = 27 if c.get("before") else 55
-        label = re.sub(r"<[^>]+>", "", claim_chip(c))
-        return (86 if c.get("change") else 54) + 27 * max(lines(c.get("before"), columns),
-                                                          lines(c["statement"] + label, columns))
-
-    def change_item(c):
-        cid = esc(c["id"])
-        statement = f'<span id="change-{cid}">{prose(c["statement"])}</span>{claim_chip(c)}'
-        kind = f'<b class="delta-kind">{esc(t["changes"][c["change"]])}</b>' if c.get("change") else ""
-        head = (f'<div class="change-head">{kind}<a class="change-source" href="report.html#{cid}" id="source-{cid}" '
-                f'aria-labelledby="source-{cid} change-{cid}">{esc(t["item_evidence"])}</a></div>')
-        if c.get("before"):
-            body = (f'<dl><div><dt>{esc(t["before"])}</dt><dd>{prose(c["before"])}</dd></div>'
-                    f'<div class="current"><dt>{esc(t["this_version"])}</dt><dd>{statement}</dd></div></dl>')
-        else:
-            body = f'<p class="said">{statement}</p>'
-        return f"<li>{head}{body}</li>"
-
-    changes = []
-    if is_change:
-        for name in DELTA_DOCS:
-            entries = [c for c in every if c.get("doc") == name and (name != "screens" or c.get("before"))]
-            if not entries:
-                continue
-            changes.extend(entries)
-            # a modification of what readers know comes first, then an addition, then what this version keeps
-            entries.sort(key=lambda c: (not c.get("before"), not c.get("change")))
-            heading = t["delta_of"].format(doc=TITLES[meta["lang"]][name])
-            for n, group in enumerate(fill(entries, change_height, PURPOSE_HEIGHT)):
-                slide('<ul class="changes">' + "".join(map(change_item, group)) + "</ul>",
-                      heading + (f" ({t['continued']})" if n else ""), title)
-        overview_changes = [c for c in every if c.get("doc") == "overview" and c.get("before")]
-        for n, group in enumerate(fill(overview_changes, change_height, PURPOSE_HEIGHT) if overview_changes else []):
-            slide('<ul class="changes">' + "".join(map(change_item, group)) + "</ul>",
-                  t["delta"] + (f" ({t['continued']})" if n else ""), title)
-        changes.extend(overview_changes)
-
-    current = [c for c in every if not c.get("change")]
-    sections = [] if is_change else ["requirements", "rules"]
-    if not (changes or purpose or any(c["doc"] in sections for c in current)
-            or data.get("features") or data.get("screens")):
-        # Narrow technical restorations can have no overview, model or business rules.
-        # Use their actual statements so the deck still describes the documented system.
-        sections = list(dict.fromkeys(c["doc"] for c in current))
-    place, written = placement(docs), passages(docs)
-    for name in sections:
-        parts = {}
-        if name in PROSE_DOCS and written.get(name):
-            # a requirement reads as its document wrote it, since its rules are cited from other documents
-            for heading, text, tags in written[name]:
-                parts.setdefault(heading, []).append((text, mark([g for g in tags if g in claims or g[0] in "DG"])))
-        else:
-            entries = [c for c in current if c.get("doc") == name]
-            where = place.get(name, {})
-            # the claims follow the document: its section headings divide the slides and its order is theirs
-            entries.sort(key=lambda c: where.get(c["id"], ("", math.inf))[1])
-            for c in entries:
-                parts.setdefault(where.get(c["id"], ("", 0))[0], []).append((c["statement"], claim_chip(c)))
-        for heading, part in parts.items():
-            name_title = TITLES[meta["lang"]][name] + (f": {heading}" if heading else "")
-            height = lambda p: purpose_height({"statement": p[0]}, re.sub(r"<[^>]+>", "", p[1]))
-            for n, group in enumerate(fill(part, height, PURPOSE_HEIGHT)):
-                slide('<ul class="points">' + "".join(f"<li>{prose(text)}{chip}</li>" for text, chip in group)
-                      + "</ul>", name_title + (f" ({t['continued']})" if n else ""), title)
-
-    # What the evidence leaves open is stated as an observation: a conflict by its summary, a gap by its statement.
-    # Its question and any note written for the team stay in the specification.
-    def shown(point):
-        return point.get("audience") != "team"
-    findings = ([(d["summary"], "conflict", t["chip_conflict"]) for d in data.get("conflicts", [])
-                 if d.get("summary") and shown(d)]
-                + [(g["statement"], "gap", t["chip_gap"]) for g in data.get("gaps", []) if g.get("statement") and shown(g)])
-    for n, group in enumerate(fill(findings, lambda f: purpose_height({"statement": f[0]}, f[2]), PURPOSE_HEIGHT)):
-        if not group:
-            break
-        slide('<ul class="points">' + "".join(f'<li>{prose(text)}<span class="chip {cls}">{esc(label)}</span></li>'
-                                              for text, cls, label in group) + "</ul>",
-              t["questions"] + (f" ({t['continued']})" if n else ""), title)
-
     screens = {v["id"]: v for v in data.get("screens", [])}
-    features = data.get("features", [])
     separator = "、" if meta["lang"] == "ja" else ", "
-    sized = [{**f, "_screens": separator.join(screens[s]["name"] for s in f.get("screens") or [] if s in screens)}
-             for f in features]
-    for n, group in enumerate(fill(sized, lambda f: feature_height(f, re.sub(r"<[^>]+>", "", mark(f.get("tags")))),
-                                   FEATURES_HEIGHT)):
-        if not group:
-            break
-        slide(f'<table class="items features"><colgroup><col class="c-feature"><col><col class="c-screens"></colgroup>'
-              f'<thead><tr><th>{esc(t["col_feature"])}</th><th>{esc(t["col_does"])}</th><th>{esc(t["screens_of"])}</th>'
-              f'</tr></thead><tbody>'
-              + "".join("<tr><td>" + (f'<span class="lbl">{esc(f["label"])}</span>' if f.get("label") else "")
-                        + f'{esc(f["name"])}{mark(f.get("tags"))}</td><td>{prose(f.get("description") or t["not_recorded"])}</td>'
-                        f'<td>{esc(f["_screens"] or t["no_screen"])}</td></tr>'
-                        for f in group) + "</tbody></table>",
-              t["features_slide"] + (f" ({t['continued']})" if n else ""), t["col_feature"])
+
+    class Told(Context):
+        """The deck script's tags turn into the chips that qualify a statement, never into links or ids."""
+        def tag(self, m):
+            tid = f"{m[1]}-{m[2]}"
+            return mark([tid]) if tid in claims or m[1] in "DG" else ""
+
+    def told(markdown):
+        """One slide per '## ' heading of the deck script: its first paragraph is the message the slide states,
+        the rest (a table, a figure from the model, a short list) supports it."""
+        ctx = Told(claims, {}, {}, svgs, (), t, images)
+        # a tag sits after its text: the space before it goes with it, and a repeated chip shows once
+        markdown = re.sub(r"[ \t]+(?=\[[CDG]-\d{3,}\??\])", "", markdown)
+
+        def once(fragment):
+            return re.sub(r'(<span class="chip [^"]+">[^<]*</span>)(?=.*?\1)', "", fragment)
+        for part in re.split(r"(?m)^## ", markdown)[1:]:
+            heading, _, rest = part.partition("\n")
+            lines = rest.strip("\n").split("\n")
+            lead, i = [], 0
+            while i < len(lines) and not lines[i].strip():
+                i += 1
+            while (i < len(lines) and lines[i].strip()
+                   and not lines[i].lstrip().startswith(("|", "- ", "* ", "!", ">", "<!--"))):
+                lead.append(lines[i].strip())
+                i += 1
+            message = f'<p class="lead">{once(inline(" ".join(lead), ctx))}</p>' if lead else ""
+            slide(message + f'<div class="told">{to_html(chr(10).join(lines[i:]), ctx)}</div>', heading.strip(), title)
+
+    def narrative():
+        """The deck built from the ledger alone: purpose, changes or requirements and rules, findings, features."""
+        is_change = meta["mode"] == "change"
+        every = list(claims.values())
+        # In change mode the purpose may itself be a change claim; one with a previous behaviour is shown as a change.
+        purpose = [c for c in every if c.get("doc") == "overview" and not c.get("before")]
+        if purpose:
+            picture = f'<div class="fig">{svgs["context.svg"]}</div>' if "context.svg" in svgs else ""
+            together = bool(picture) and sum(map(point_height, purpose)) + figure_height(svgs["context.svg"]) <= PURPOSE_HEIGHT
+            for n, group in enumerate(fill(purpose, point_height, PURPOSE_HEIGHT)):
+                slide('<ul class="points">' + "".join(f"<li>{prose(c['statement'])}{claim_chip(c)}</li>" for c in group)
+                      + "</ul>" + (picture if together else ""),
+                      t[{"change": "change_purpose", "feature": "feature_purpose"}.get(meta["mode"], "purpose")]
+                      + (f" ({t['continued']})" if n else ""), title)
+            if picture and not together:
+                slide(picture, t["context"], title)
+        elif "context.svg" in svgs:
+            slide(f'<div class="fig">{svgs["context.svg"]}</div>', t["context"], title)
+
+        def change_height(c):
+            columns = 27 if c.get("before") else 55
+            label = re.sub(r"<[^>]+>", "", claim_chip(c))
+            return (86 if c.get("change") else 54) + 27 * max(lines(c.get("before"), columns),
+                                                              lines(c["statement"] + label, columns))
+
+        def change_item(c):
+            cid = esc(c["id"])
+            statement = f'<span id="change-{cid}">{prose(c["statement"])}</span>{claim_chip(c)}'
+            kind = f'<b class="delta-kind">{esc(t["changes"][c["change"]])}</b>' if c.get("change") else ""
+            head = (f'<div class="change-head">{kind}<a class="change-source" href="report.html#{cid}" id="source-{cid}" '
+                    f'aria-labelledby="source-{cid} change-{cid}">{esc(t["item_evidence"])}</a></div>')
+            if c.get("before"):
+                body = (f'<dl><div><dt>{esc(t["before"])}</dt><dd>{prose(c["before"])}</dd></div>'
+                        f'<div class="current"><dt>{esc(t["this_version"])}</dt><dd>{statement}</dd></div></dl>')
+            else:
+                body = f'<p class="said">{statement}</p>'
+            return f"<li>{head}{body}</li>"
+
+        changes = []
+        if is_change:
+            for name in DELTA_DOCS:
+                entries = [c for c in every if c.get("doc") == name and (name != "screens" or c.get("before"))]
+                if not entries:
+                    continue
+                changes.extend(entries)
+                # a modification of what readers know comes first, then an addition, then what this version keeps
+                entries.sort(key=lambda c: (not c.get("before"), not c.get("change")))
+                heading = t["delta_of"].format(doc=TITLES[meta["lang"]][name])
+                for n, group in enumerate(fill(entries, change_height, PURPOSE_HEIGHT)):
+                    slide('<ul class="changes">' + "".join(map(change_item, group)) + "</ul>",
+                          heading + (f" ({t['continued']})" if n else ""), title)
+            overview_changes = [c for c in every if c.get("doc") == "overview" and c.get("before")]
+            for n, group in enumerate(fill(overview_changes, change_height, PURPOSE_HEIGHT) if overview_changes else []):
+                slide('<ul class="changes">' + "".join(map(change_item, group)) + "</ul>",
+                      t["delta"] + (f" ({t['continued']})" if n else ""), title)
+            changes.extend(overview_changes)
+
+        current = [c for c in every if not c.get("change")]
+        sections = [] if is_change else ["requirements", "rules"]
+        if not (changes or purpose or any(c["doc"] in sections for c in current)
+                or data.get("features") or data.get("screens")):
+            # Narrow technical restorations can have no overview, model or business rules.
+            # Use their actual statements so the deck still describes the documented system.
+            sections = list(dict.fromkeys(c["doc"] for c in current))
+        place, written = placement(docs), passages(docs)
+        for name in sections:
+            parts = {}
+            if name in PROSE_DOCS and written.get(name):
+                # a requirement reads as its document wrote it, since its rules are cited from other documents
+                for heading, text, tags in written[name]:
+                    parts.setdefault(heading, []).append((text, mark([g for g in tags if g in claims or g[0] in "DG"])))
+            else:
+                entries = [c for c in current if c.get("doc") == name]
+                where = place.get(name, {})
+                # the claims follow the document: its section headings divide the slides and its order is theirs
+                entries.sort(key=lambda c: where.get(c["id"], ("", math.inf))[1])
+                for c in entries:
+                    parts.setdefault(where.get(c["id"], ("", 0))[0], []).append((c["statement"], claim_chip(c)))
+            for heading, part in parts.items():
+                name_title = TITLES[meta["lang"]][name] + (f": {heading}" if heading else "")
+                height = lambda p: purpose_height({"statement": p[0]}, re.sub(r"<[^>]+>", "", p[1]))
+                for n, group in enumerate(fill(part, height, PURPOSE_HEIGHT)):
+                    slide('<ul class="points">' + "".join(f"<li>{prose(text)}{chip}</li>" for text, chip in group)
+                          + "</ul>", name_title + (f" ({t['continued']})" if n else ""), title)
+
+        # What the evidence leaves open is stated as an observation: a conflict by its summary, a gap by its statement.
+        # Its question and any note written for the team stay in the specification.
+        def shown(point):
+            return point.get("audience") != "team"
+        findings = ([(d["summary"], "conflict", t["chip_conflict"]) for d in data.get("conflicts", [])
+                     if d.get("summary") and shown(d)]
+                    + [(g["statement"], "gap", t["chip_gap"]) for g in data.get("gaps", []) if g.get("statement") and shown(g)])
+        for n, group in enumerate(fill(findings, lambda f: purpose_height({"statement": f[0]}, f[2]), PURPOSE_HEIGHT)):
+            if not group:
+                break
+            slide('<ul class="points">' + "".join(f'<li>{prose(text)}<span class="chip {cls}">{esc(label)}</span></li>'
+                                                  for text, cls, label in group) + "</ul>",
+                  t["questions"] + (f" ({t['continued']})" if n else ""), title)
+
+        features = data.get("features", [])
+        sized = [{**f, "_screens": separator.join(screens[s]["name"] for s in f.get("screens") or [] if s in screens)}
+                 for f in features]
+        for n, group in enumerate(fill(sized, lambda f: feature_height(f, re.sub(r"<[^>]+>", "", mark(f.get("tags")))),
+                                       FEATURES_HEIGHT)):
+            if not group:
+                break
+            slide(f'<table class="items features"><colgroup><col class="c-feature"><col><col class="c-screens"></colgroup>'
+                  f'<thead><tr><th>{esc(t["col_feature"])}</th><th>{esc(t["col_does"])}</th><th>{esc(t["screens_of"])}</th>'
+                  f'</tr></thead><tbody>'
+                  + "".join("<tr><td>" + (f'<span class="lbl">{esc(f["label"])}</span>' if f.get("label") else "")
+                            + f'{esc(f["name"])}{mark(f.get("tags"))}</td><td>{prose(f.get("description") or t["not_recorded"])}</td>'
+                            f'<td>{esc(f["_screens"] or t["no_screen"])}</td></tr>'
+                            for f in group) + "</tbody></table>",
+                  t["features_slide"] + (f" ({t['continued']})" if n else ""), t["col_feature"])
+
+    if script:
+        told(script)
+    else:
+        narrative()
 
     for n, svg in enumerate(flow):
         w, h = re.search(r'width="([\d.]+)" height="([\d.]+)"', svg).groups()
-        slide(f'<div class="fig" style="max-width:calc(var(--u)*{w});max-height:calc(var(--u)*{h});margin:0 auto">{svg}</div>', t["flow_slide"] + (f" ({t['continued']})" if n else ""), t["col_screen"])
+        slide(f'<div class="fig" style="max-width:calc(var(--u)*{w});max-height:calc(var(--u)*{h});margin:0 auto">{svg}</div>', t["flow_slide"] + (f" ({t['continued']})" if n else ""), t["deck_appendix"] if script else t["col_screen"])
 
     transitions = [tr for tr in data.get("transitions", []) if tr.get("to") in screens]
 
@@ -465,7 +516,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         for n, items in enumerate(fill(v.get("items", []), row, ITEMS_HEIGHT)):
             left = facts(v) + (f'<img class="shot" src="{esc(shot)}" alt="{esc(v["name"])}">' if shot else "") + (nxt if not n else "")
             slide(f'<div class="split"><div>{left}</div><div>{table(items)}</div></div>',
-                  v["name"] + (f" ({t['continued']})" if n else ""), t["screen_slide"])
+                  v["name"] + (f" ({t['continued']})" if n else ""), t["deck_appendix"] if script else t["screen_slide"])
 
     run = []
 
@@ -483,7 +534,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                 slide('<div class="stack">' + "".join(
                     f'<section class="panel"><h3>{esc(v["name"])}</h3><div class="split"><div>{facts(v)}{goes_to(v)[1]}</div>'
                     f'<div>{table(v.get("items", []))}</div></div></section>' for v in group) + "</div>",
-                    group_title(group), t["screen_slide"])
+                    group_title(group), t["deck_appendix"] if script else t["screen_slide"])
         run.clear()
 
     for v in data.get("screens", []):

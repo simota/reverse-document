@@ -105,6 +105,15 @@ color:#16191f;max-width:none;text-wrap:pretty}
 .told li,.told p,.told blockquote{font-size:calc(var(--u)*22);line-height:1.55}
 .told p{margin:0;max-width:none}.told ul,.told ol{margin:0;padding-left:1.2em;display:grid;gap:calc(var(--u)*8)}
 .told li{max-width:none;margin:0}.told strong{color:var(--accent)}
+.agenda{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;grid-auto-flow:column;
+grid-template-rows:repeat(6,auto);gap:calc(var(--u)*10) calc(var(--u)*40);font-size:calc(var(--u)*20)}
+.agenda li{counter-increment:step;margin:0;max-width:none;display:flex;gap:calc(var(--u)*12);align-items:baseline}
+.agenda li::before{content:counter(step,decimal-leading-zero);color:var(--accent);font-weight:800;font-size:calc(var(--u)*16)}
+.marks{margin-top:calc(var(--u)*28);padding:calc(var(--u)*14) calc(var(--u)*18);background:#f6f7f9;border-radius:calc(var(--u)*8);
+font-size:calc(var(--u)*15);color:#3d4451}
+.marks p{margin:0;max-width:none}.marks p:first-child{font-weight:700;color:#16191f;margin-bottom:calc(var(--u)*8)}
+.marks dl{display:grid;grid-template-columns:max-content 1fr;gap:calc(var(--u)*6) calc(var(--u)*12);margin:0 0 calc(var(--u)*8)}
+.marks dt{margin:0}.marks dd{margin:0}.marks .chip{margin-left:0}
 .told.roomy li,.told.roomy p,.told.roomy blockquote{font-size:calc(var(--u)*26)}.told.roomy ul,.told.roomy ol{gap:calc(var(--u)*16)}
 .told .table{margin:0;border:0;border-radius:0;overflow:visible}
 .told table{width:100%;border-collapse:collapse;font-size:calc(var(--u)*18);line-height:1.45}
@@ -350,12 +359,14 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
     def told(markdown):
         """One slide per '## ' heading of the deck script: its first paragraph is the message the slide states,
         the rest (a table, a figure from the model, a short list) supports it."""
-        ctx = Told(claims, {}, {}, svgs, (), t, images)
+        drawn = {**svgs, "screens.svg": "".join(flow)} if flow else svgs
+        ctx = Told(claims, {}, {}, drawn, (), t, images)
         # a tag sits after its text: the space before it goes with it, and a repeated chip shows once
         markdown = re.sub(r"[ \t]+(?=\[[CDG]-\d{3,}\??\])", "", markdown)
 
         def once(fragment):
             return re.sub(r'(<span class="chip [^"]+">[^<]*</span>)(?=.*?\1)', "", fragment)
+        start = len(slides)
         for part in re.split(r"(?m)^## ", markdown)[1:]:
             heading, _, rest = part.partition("\n")
             rows = rest.strip("\n").split("\n")
@@ -373,6 +384,28 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
             room = " roomy" if body and only_text and short else ""
             slide(message + f'<div class="told{room}">{to_html(chr(10).join(rows[i:]), ctx)}</div>', heading.strip(),
                   title)
+        agenda(start)
+
+    def agenda(start):
+        """Before the script's slides, the story they tell and what each mark on them means, so a reader meets
+        the order and the marks once rather than working them out slide by slide."""
+        told_slides = slides[start:]
+        steps = [heading for _, heading, _ in told_slides]
+        if appendix_flow:
+            steps.append(f'{t["deck_appendix"]}: {t["flow_slide"]}')
+        elif data.get("screens"):
+            steps.append(f'{t["deck_appendix"]}: {t["screen_slide"]}')
+        notes = {t["deck_implemented"]: "chip_note_implemented", t["grade"]["inferred"]: "chip_note_inferred",
+                 t["chip_conflict"]: "chip_note_conflict", t["chip_gap"]: "chip_note_gap"}
+        shown = dict.fromkeys(re.findall(r'<span class="chip ([^"]+)">([^<]*)</span>',
+                                         "".join(inner for _, _, inner in told_slides)))
+        marks = "".join(f'<dt><span class="chip {esc(cls)}">{esc(label)}</span></dt><dd>{esc(t[notes[label]])}</dd>'
+                        for cls, label in sorted(shown, key=lambda m: list(notes).index(m[1])))
+        body = ('<ol class="agenda">' + "".join(f"<li>{esc(step)}</li>" for step in steps) + "</ol>"
+                + (f'<div class="marks"><p>{esc(t["deck_marks"])}</p><dl>{marks}</dl><p>{esc(t["deck_plain"])}</p></div>'
+                   if marks else ""))
+        slide(body, t["deck_agenda"], title)
+        slides.insert(start, slides.pop())
 
     def narrative():
         """The deck built from the ledger alone: purpose, changes or requirements and rules, findings, features."""
@@ -489,12 +522,13 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                             for f in group) + "</tbody></table>",
                   t["features_slide"] + (f" ({t['continued']})" if n else ""), t["col_feature"])
 
+    appendix_flow = bool(flow) and not (script and "diagrams/screens.svg" in script)
     if script:
         told(script)
     else:
         narrative()
 
-    for n, svg in enumerate(flow):
+    for n, svg in enumerate(flow if appendix_flow else ()):
         w, h = re.search(r'width="([\d.]+)" height="([\d.]+)"', svg).groups()
         slide(f'<div class="fig" style="max-width:calc(var(--u)*{w});max-height:calc(var(--u)*{h});margin:0 auto">{svg}</div>', t["flow_slide"] + (f" ({t['continued']})" if n else ""), t["deck_appendix"] if script else t["col_screen"])
 

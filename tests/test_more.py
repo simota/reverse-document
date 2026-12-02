@@ -65,7 +65,7 @@ class More(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         headings = re.findall(r"<h2>([^<]+)</h2>", deck)
-        self.assertEqual(headings[:2], ["In one sentence", "The rule"])
+        self.assertEqual(headings[:3], ["What this deck covers", "In one sentence", "The rule"])
         self.assertIn('<p class="lead">The shop refuses an order above the credit limit.</p>', deck)
         self.assertIn('The limit is 500<span class="chip unrecorded">observed in the code</span>', deck)
         self.assertIn('Its currency is open<span class="chip gap">not recorded</span>', deck)
@@ -75,6 +75,37 @@ class More(unittest.TestCase):
         # the script is part of what the deck was rendered from
         (self.out / ledger.DECK).write_text("# Deck\n\n## Changed\n\nA new message [C-001].\n", encoding="utf-8")
         self.assertTrue(any("stale" in p for p in ledger.check(self.out)[0]))
+
+    def test_a_deck_script_opens_with_its_story_and_the_meaning_of_the_marks_it_uses(self):
+        (self.out / ledger.DECK).write_text(
+            "# Deck\n\n## In one sentence\n\nThe shop refuses an order above the credit limit [C-001].\n\n"
+            "- The limit is 500 [C-003?]\n- Its currency is open [G-001]\n\n"
+            "## The rule\n\nAbove the limit an order is refused [C-001].\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        agenda = deck[deck.index("<h2>What this deck covers</h2>"):deck.index("<h2>In one sentence</h2>")]
+        self.assertEqual(re.findall(r"<li>([^<]+)</li>", agenda),
+                         ["In one sentence", "The rule", "Appendix: How the screens connect"])
+        self.assertIn("No record or test; confirmed in the code", agenda)
+        self.assertIn("Not recorded, so not decided", agenda)
+        self.assertNotIn("The written record and the code differ", agenda)
+
+    def test_a_deck_script_showing_the_screen_transitions_draws_them_without_ids_and_once(self):
+        data = self.data()
+        data["screens"].append({"id": "V-009", "name": "Receipt", "route": None, "purpose": "Shows the order",
+                                "sources": ["S-007"], "tags": ["C-005"], "covers": []})
+        data["transitions"].append({"id": "T-009", "from": "V-001", "to": "V-009", "trigger": "Pay", "tags": ["C-005"]})
+        self.save(data)
+        (self.out / ledger.DECK).write_text("# Deck\n\n## The flow\n\nA customer orders, then pays [C-005?].\n\n"
+                                            "![](diagrams/screens.svg)\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        flow = deck[deck.index("<h2>The flow</h2>"):]
+        flow = flow[:flow.index("</svg>")]
+        self.assertIn(">Receipt</text>", flow)
+        self.assertNotIn("V-009", flow)
+        self.assertNotIn("<h2>How the screens connect</h2>", deck)
+        self.assertIn("<li>Appendix: Screen</li>", deck)
 
     def test_a_deck_script_slide_of_little_text_is_set_larger_and_a_table_slide_is_not(self):
         (self.out / ledger.DECK).write_text(

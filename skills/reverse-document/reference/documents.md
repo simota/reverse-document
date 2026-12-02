@@ -122,8 +122,11 @@ data, what is measured, what was decided against, and what is still open.
 Define a term on the slide that first uses it. Every block carries tags, held
 to the same checks as a hand-written document; on the slides a tag shows only
 as the chip that qualifies its statement. With a script, `slides.html` shows
-the cover, the script's slides, then the screen transition diagram and the
-screens as an appendix; without one it falls back to the generated deck below.
+the cover, a slide listing the script's slides in order with what each chip on
+them means, the script's slides, then the screen transition diagram and the
+screens as an appendix; a script slide that links `diagrams/screens.svg`
+shows the deck's drawing of it, without screen ids, and the appendix then
+leaves the diagram out. Without a script it falls back to the generated deck below.
 Keep each slide within the page: `scripts/pdf.py --slides` refuses a slide
 whose content overflows.
 

@@ -30,7 +30,7 @@ SHOT_HEIGHT = 440
 FLOW_LIST_HEIGHT = 470
 FLOW_LIST_FIGURE = 210
 SHORT_COLUMN = 10
-CARD_LINES = 0.8
+CARD_LINES = 1.8
 AGENDA_ROWS = 7
 SCREENS_HEIGHT = 470
 # The documents whose change claims a business reader acts on, in the order the deck shows them.
@@ -40,7 +40,7 @@ SHORT_REVISION = 12
 HEADING_LINE = 30  # full-width characters a slide heading holds on one line
 POINT_LINE = 52
 ROOMY_LINE = 40
-ROOMY_LINES = 8
+ROOMY_LINES = 10
 # Documents whose slides show their own written passages: a requirement cites rules kept in other documents,
 # so the requirement's own claims alone leave its main flow out.
 PROSE_DOCS = ("requirements",)
@@ -143,7 +143,8 @@ border-radius:calc(var(--u)*10)}
 background:var(--accent-soft);border-left:calc(var(--u)*4) solid var(--brand);border-radius:calc(var(--u)*10)}
 .told ol li::before{content:counter(step);font-weight:800;color:var(--accent);flex:none}
 .glue{white-space:nowrap}
-.told.roomy li,.told.roomy p,.told.roomy blockquote{font-size:calc(var(--u)*26)}.told.roomy ul,.told.roomy ol{gap:calc(var(--u)*16)}
+.told.roomy li,.told.roomy p,.told.roomy blockquote{font-size:calc(var(--u)*26)}.told.roomy ul,.told.roomy ol{gap:calc(var(--u)*20)}
+.told.roomy ul li,.told.roomy ol li{padding:calc(var(--u)*26) calc(var(--u)*30)}
 .told .table{margin:0;border:0;border-radius:0;overflow:visible}
 .told table{width:100%;border-collapse:collapse;font-size:calc(var(--u)*18);line-height:1.45}
 .told th{background:var(--accent-soft);color:var(--ink);text-align:left;font-size:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*12)}
@@ -625,12 +626,10 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
 
     for n, svg in enumerate(flow if appendix_flow else ()):
         w, h = re.search(r'width="([\d.]+)" height="([\d.]+)"', svg).groups()
-        drawn = min(float(h) * min(1, FIGURE_WIDTH / float(w)), FLOW_LIST_FIGURE)
-        listing = data.get("screens", []) if len(flow) == 1 else []
+        drawn = float(h) * min(1, FIGURE_WIDTH / float(w))
+        listing = data.get("screens", []) if len(flow) == 1 and drawn <= FLOW_LIST_FIGURE else []
         if listing and drawn + 24 + 32 + sum(map(listed, listing)) > FLOW_LIST_HEIGHT:
             listing = []
-        else:
-            h = f"{min(float(h), FLOW_LIST_FIGURE):g}" if listing else h
         rows = "".join(f'<tr><td>{esc(v["name"])}</td><td>{glued(v.get("purpose"), mark(v.get("tags")))}</td></tr>'
                        for v in listing)
         slide(f'<div class="fig" style="max-width:calc(var(--u)*{w});max-height:calc(var(--u)*{h});margin:0 auto'

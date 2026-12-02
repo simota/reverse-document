@@ -208,6 +208,23 @@ class More(unittest.TestCase):
         self.assertRegex(flow, r'<table class="items compact screen-list">.*<td>Order form</td><td>Place an ord'
                                r'<span class="glue">er<span class="chip unrecorded">')
 
+    def test_a_transition_diagram_too_tall_to_share_its_slide_is_drawn_alone(self):
+        data = self.data()
+        for n in range(2, 6):
+            data["screens"].append({"id": f"V-00{n}", "name": f"Screen {n}", "route": None, "purpose": "Shows a step",
+                                    "sources": ["S-007"], "tags": ["C-005"], "covers": []})
+            data["transitions"].append({"id": f"T-00{n}", "from": "V-001", "to": f"V-00{n}",
+                                        "trigger": f"Open {n}", "tags": ["C-005"]})
+        self.save(data)
+        (self.out / ledger.DECK).write_text("# Deck\n\n## Slide\n\nA point [C-001].\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        flow = deck[deck.index("<h2>How the screens connect</h2>"):]
+        flow = flow[:flow.index("</section>")]
+        height = float(re.search(r'max-height:calc\(var\(--u\)\*([\d.]+)\)', flow)[1])
+        self.assertGreater(height, slides.FLOW_LIST_FIGURE)
+        self.assertNotIn("screen-list", flow)
+
     def test_a_captured_screen_sets_its_items_in_the_compact_table(self):
         data = self.data()
         data["screens"][0]["image"] = "screens/order.png"

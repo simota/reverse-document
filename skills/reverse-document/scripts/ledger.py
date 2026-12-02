@@ -72,6 +72,7 @@ ITEM = re.compile(r"^([-*+]|\d+[.)])\s")
 CONTEXT = "<!-- context -->"
 # The deck script: hand-written slides for slides.html, each "## " heading a slide whose first paragraph is its message.
 DECK = "deck.md"
+DECK_IMAGE = re.compile(r"!\[[^\]]*\]\((screens/[^)\s]+)\)")
 
 
 
@@ -724,6 +725,8 @@ def _check_revision(out, data, repo, problems, base):
     if (out / DECK).exists():
         script = (out / DECK).read_text(encoding="utf-8")
         written(DECK, script)
+        for image in dict.fromkeys(DECK_IMAGE.findall(script)):
+            model.miss_image(miss, DECK, image, out)
         for _ in traced(DECK, script):
             pass
         if not re.search(r"^## \S", script, re.M):
@@ -924,6 +927,12 @@ def render(out):
         if path.is_file():
             mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
             images[v["image"]] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+    script = (out / DECK).read_text(encoding="utf-8") if (out / DECK).exists() else None
+    for image in DECK_IMAGE.findall(script or ""):
+        path = model.asset_path(out, image, "screens")
+        if image not in images and path.is_file():
+            mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+            images[image] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
     issued = datetime.date.today().isoformat()
     extra = {"images": images, "delta": delta, "pal": pal, "logo": logo, "issued": issued}
     (out / "report.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, **extra),
@@ -931,7 +940,6 @@ def render(out):
     (out / "print.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, edition="print",
                                                 **extra), encoding="utf-8")
     flow = generated.screen_pages(data, claims, t, slides.FLOW_BOX)
-    script = (out / DECK).read_text(encoding="utf-8") if (out / DECK).exists() else None
     (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo, flow, docs,
                                                  script), encoding="utf-8")
     write_manifest(out, data, detected_brand)

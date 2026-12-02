@@ -128,7 +128,8 @@ screens as an appendix; a script slide that links `diagrams/screens.svg`
 shows the deck's drawing of it, without screen ids, and the appendix then
 leaves the diagram out. A paragraph of screen captures
 (`![1. Caption](screens/<file>.png) … [C-NNN]`) shows them side by side, each
-above its caption, and a list followed by one capture sets the two side by
+above its caption (a capture under `screens/` need not belong to a screen of
+the model, and the gate refuses one that is missing), and a list followed by one capture sets the two side by
 side. A chip that ends every cell of a table column shows once, in the column's
 heading, and a column whose every value is short stays on one line. A
 script slide's lists are set as cards. A chip keeps the last characters of its

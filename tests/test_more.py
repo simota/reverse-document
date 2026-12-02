@@ -226,6 +226,16 @@ class More(unittest.TestCase):
         self.assertIn('<div class="in"><h2>What this deck covers</h2>', deck)
         self.assertIn('<p class="kick">Appendix</p>', deck)
 
+    def test_a_deck_script_shows_a_capture_no_screen_carries_and_gates_a_missing_one(self):
+        (self.out / ledger.DECK).write_text("# Deck\n\n## Look\n\nThe form in another look [C-005?].\n\n"
+                                            "![Look B](screens/look-b.png) [C-005?]\n", encoding="utf-8")
+        self.assertTrue(any("deck.md: image screens/look-b.png does not exist" in p for p in self.problems()))
+        (self.out / "screens").mkdir()
+        (self.out / "screens" / "look-b.png").write_bytes(PNG)
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        self.assertRegex(deck, r'<figure class="shot"><img src="data:image/png;base64,[^"]+" alt="Look B">')
+
     def test_the_agenda_fills_two_columns_evenly(self):
         (self.out / ledger.DECK).write_text("# Deck\n\n" + "".join(f"## Slide {n}\n\nA point [C-001].\n\n"
                                                                   for n in range(12)), encoding="utf-8")

@@ -125,7 +125,7 @@ font-size:calc(var(--u)*15);color:#3d4451}
 .marks p{margin:0;max-width:none}.marks p:first-child{font-weight:700;color:#16191f;margin-bottom:calc(var(--u)*8)}
 .marks dl{display:grid;grid-template-columns:max-content 1fr;gap:calc(var(--u)*6) calc(var(--u)*12);margin:0 0 calc(var(--u)*8)}
 .marks dt{margin:0}.marks dd{margin:0}.marks .chip{margin-left:0}
-.told .shots{display:flex;justify-content:center;align-items:flex-start;gap:calc(var(--u)*44);flex:1;min-height:0}
+.told .shots{display:flex;justify-content:center;align-items:flex-start;gap:calc(var(--u)*44);flex:none}
 .told .shots figure{margin:0;flex:none;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*10)}
 .told .shots img{display:block;width:auto;height:calc(var(--u)*320);border:1px solid #e3e6eb;border-radius:calc(var(--u)*14);
 box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(22,25,31,.12)}

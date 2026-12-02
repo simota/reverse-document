@@ -209,7 +209,9 @@ tests/                     offline regression tests
   An unresolved request or operation reference can require manual entry for
   the file
 - OpenAPI 3 and Swagger 2 response body schemas appear in the API chapter and
-  in ledger comparisons. The [response body model](skills/reverse-document/reference/model-schema.md#response-bodies)
+  in ledger comparisons, including definitions reached through relative
+  response references within the selected Git commit.
+  The [response body model](skills/reverse-document/reference/model-schema.md#response-bodies)
   explains how unresolved references are carried into the specification and
   where manual verification is needed
 - A foreign key with a single-column unique or primary key is one-to-one.

@@ -50,13 +50,20 @@ A body can have these fields.
   constraints and composition keywords such as `oneOf` as part of the schema.
   OpenAPI 3.2 streaming media can also declare `itemSchema`. A declared
   media type may omit both.
-- `references` maps resolved local JSON Pointers to their schema objects or
-  booleans. A recursive pointer remains a pointer, with its definition recorded
-  once per body.
+- `references` maps resolved locations to their schema objects or booleans.
+  Pointers in the entry document are written as `#/...`. A definition in
+  another file uses a URI-encoded repository path and a fragment, such as
+  `shared/order.json#/properties/total`. An empty fragment denotes the whole
+  referenced document. Recursive references stay as pointers.
+- `schema_document` records the repository-relative file containing a response
+  schema or streaming item schema when that file differs from the entry
+  document. Interpret the root schema's relative references from that file.
+  References inside definitions use the file identified by their own key.
 - `unresolved` lists references that require review. The extractor warns and
   retains the response when a schema reference cannot be resolved, including
-  external references and references whose resolution depends on a schema
-  identifier that changes the scope.
+  untracked or missing files, network URLs, and references whose resolution
+  depends on a schema identifier that changes the scope. When a reference
+  from another file is unresolved, its entry identifies the referring file.
 - `unresolved_ref` records an unresolved Response or Media Type Object
   reference. A Response Object reference is recorded at the response level,
   with its original status.
@@ -90,6 +97,15 @@ checks the ledger shape and the operation's source location. Use
 implementation and test evidence to verify the live response matches the
 declaration. Response headers, examples on the Response or Media Type
 Object, and response links require manual inspection.
+
+The extractor follows repository-relative Response Object, Media Type Object
+and response schema references through tracked JSON and supported YAML at the
+selected Git commit. `--path` filters entry documents. Dependencies may be
+elsewhere in that commit, including a sibling directory. Files are read as
+regular Git blobs within the existing text and size limits. Absolute or
+network URIs, paths outside the repository, symlinks, schema anchors and
+references using a changed base URI stay unresolved. Review those references
+as well as any response parse warnings when drafting the specification.
 
 ## What evidence each element needs
 

@@ -70,6 +70,18 @@ def pointer_part(value):
     return value.replace("~", "~0").replace("/", "~1")
 
 
+def response_reference_key(value):
+    if not isinstance(value, str):
+        return False
+    if value.startswith("#/"):
+        return True
+    path, marker, fragment = value.partition("#")
+    if not marker or "#" in fragment or (fragment and not fragment.startswith("/")):
+        return False
+    return (bool(fragment) if not path else
+            not re.search(r"[\s\\:?#]", path) and all(p not in ("", ".", "..") for p in path.split("/")))
+
+
 def response_body_problems(response, where):
     problems = []
     if "unresolved_ref" in response and not isinstance(response["unresolved_ref"], str):
@@ -95,11 +107,15 @@ def response_body_problems(response, where):
                 problems.append(f"{location}.{field} must be an object or boolean")
         if "unresolved_ref" in body and not isinstance(body["unresolved_ref"], str):
             problems.append(f"{location}.unresolved_ref must be a reference string")
+        if "schema_document" in body:
+            name = body["schema_document"]
+            if not isinstance(name, str) or not name or any(p in ("", ".", "..") for p in name.split("/")):
+                problems.append(f"{location}.schema_document must be a repository-relative path")
         references = body.get("references", {})
         if not isinstance(references, dict) or any(
-                not isinstance(ref, str) or not ref.startswith("#/") or not isinstance(schema, (dict, bool))
+                not response_reference_key(ref) or not isinstance(schema, (dict, bool))
                 for ref, schema in references.items()):
-            problems.append(f"{location}.references must map local JSON Pointers to schema objects or booleans")
+            problems.append(f"{location}.references must map document or JSON Pointer references to schema objects or booleans")
         unresolved = body.get("unresolved", [])
         if not isinstance(unresolved, list) or any(not isinstance(ref, str) for ref in unresolved):
             problems.append(f"{location}.unresolved must be an array of reference strings")

@@ -20,6 +20,7 @@ class Repo:
         self._files = {}
         self._reader = None
         self._objects = None
+        self._symlinks = set()
         # Fail before any extractor opens its output if paths cannot be
         # represented in the UTF-8 ledger and documents.
         self.paths()
@@ -56,9 +57,11 @@ class Repo:
                 if not item:
                     continue
                 header, path = item.split("\t", 1)
-                _, kind, sha = header.split()
+                mode, kind, sha = header.split()
                 if kind == "blob":
                     self._objects[path] = sha
+                    if mode == "120000":
+                        self._symlinks.add(path)
         return list(self._objects)
 
     def file(self, path):
@@ -140,12 +143,12 @@ class Repo:
             finally:
                 self._reader = None
 
-    def read_many(self, paths, max_bytes=1_000_000):
+    def read_many(self, paths, max_bytes=1_000_000, *, regular_only=False):
         """Yield (path, text) for each path at the revision, through one git process."""
-        with self._batch_process() as proc:
+        with self.batch_files():
             for path in paths:
-                if path in self._objects:
-                    data = self._batch_blob(proc, path, max_bytes)
+                if path in self._objects and not (regular_only and path in self._symlinks):
+                    data = self._batch_blob(self._reader, path, max_bytes)
                     if data is not None and b"\0" not in data[:8000]:
                         yield path, data.decode("utf-8", "replace")
 

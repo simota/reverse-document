@@ -47,10 +47,10 @@ class ResponseContracts(unittest.TestCase):
         fixture.git(self.repo, "commit", "-qm", "Update the API contract")
         return fixture.git(self.repo, "rev-parse", "HEAD")
 
-    def restore(self, name, revision):
+    def restore(self, name, revision, *extract_args):
         out = fixture.make_out(self.base / name, self.repo, self.original)
         extracted_path = out / "extracted.json"
-        result = self.cli("apispec.py", self.repo, "--rev", revision, "--out", extracted_path)
+        result = self.cli("apispec.py", self.repo, "--rev", revision, "--out", extracted_path, *extract_args)
         fragment = json.loads(extracted_path.read_text(encoding="utf-8"))
         metadata = fixture.ledger(self.repo, revision)["meta"]
         metadata["documents"].append("api")
@@ -148,6 +148,158 @@ class ResponseContracts(unittest.TestCase):
         chapter = (out / "spec/api.md").read_text(encoding="utf-8")
         for token in ('"itemSchema"', "other.yaml#/OrdersMissing", "other.yaml#/OrderMedia"):
             self.assertIn(token, chapter)
+
+    def test_split_response_compares_the_shared_schema_at_each_commit(self):
+        entry_path = "api/entry.json"
+        document = openapi({
+            "200": {"$ref": "../shared/http/response.yaml", "description": "Order at the requested revision"},
+        }, {})
+        document["openapi"] = "3.2.0"
+        fixture.write(self.repo / entry_path, document)
+        fixture.write(self.repo / "shared/http/response.yaml", (
+            "description: Generic response\n"
+            "content:\n"
+            "  application/json:\n"
+            "    $ref: './formats.yaml#/OrderMedia'\n"
+        ))
+        fixture.write(self.repo / "shared/http/formats.yaml", (
+            "OrderMedia:\n"
+            "  schema:\n"
+            "    $ref: '../models/order.yaml#/Order'\n"
+        ))
+        fixture.write(self.repo / "shared/models/order.yaml", (
+            "Order:\n"
+            "  type: object\n"
+            "  properties:\n"
+            "    previous:\n"
+            "      $ref: './amount%20types.yaml#%2FData'\n"
+            "    local:\n"
+            "      $ref: '#/Amount'\n"
+            "Amount:\n"
+            "  type: boolean\n"
+        ))
+        amount_path = "shared/models/amount types.yaml"
+        amount_document = (
+            "Data:\n"
+            "  type: object\n"
+            "  properties:\n"
+            "    order:\n"
+            "      $ref: './order.yaml#/Order'\n"
+            "    subtotal:\n"
+            "      $ref: '#/Amount'\n"
+            "Amount:\n"
+            "  type: {}\n"
+        )
+        fixture.write(self.repo / amount_path, amount_document.format("integer"))
+        fixture.git(self.repo, "add", "api", "shared")
+        fixture.git(self.repo, "commit", "-qm", "Declare split response")
+        old_sha = fixture.git(self.repo, "rev-parse", "HEAD")
+
+        fixture.write(self.repo / amount_path, amount_document.format("string"))
+        fixture.git(self.repo, "commit", "-qam", "Change only shared amount type")
+        new_sha = fixture.git(self.repo, "rev-parse", "HEAD")
+        fixture.write(self.repo / amount_path, amount_document.format("number"))
+        self.assertEqual(fixture.git(self.repo, "diff", "--name-only", old_sha, new_sha), amount_path)
+
+        old, previous, _ = self.restore("split-old", old_sha, "--path", entry_path)
+        new, current, diagnostics = self.restore("split-new", new_sha, "--path", entry_path)
+        self.assertNotIn("warning:", diagnostics)
+        response = current["/orders/{id}"]["responses"][0]
+        self.assertEqual((response["status"], response["meaning"]), ("200", "Order at the requested revision"))
+        body = response["content"]["application/json"]
+        self.assertEqual(body["schema_document"], "shared/http/formats.yaml")
+        self.assertEqual(body["schema"], {"$ref": "../models/order.yaml#/Order"})
+        references = body["references"]
+        order_ref = "shared/models/order.yaml#/Order"
+        local_ref = "shared/models/order.yaml#/Amount"
+        amount_ref = "shared/models/amount%20types.yaml#/Amount"
+        data_ref = "shared/models/amount%20types.yaml#/Data"
+        self.assertEqual(set(references), {order_ref, local_ref, amount_ref, data_ref})
+        self.assertEqual(references[local_ref], {"type": "boolean"})
+        self.assertEqual(references[amount_ref], {"type": "string"})
+        self.assertEqual(references[data_ref]["properties"]["order"], {"$ref": "./order.yaml#/Order"})
+        old_body = previous["/orders/{id}"]["responses"][0]["content"]["application/json"]
+        self.assertEqual(old_body["references"][amount_ref], {"type": "integer"})
+        self.assertEqual(current["/health"]["responses"], [{"status": "204", "meaning": "Ready"}])
+        comparison = self.cli("compare.py", old, new).stdout
+        self.assertRegex(comparison, rf'{re.escape(amount_ref)}[^\n]*`"integer"` → `"string"`')
+
+        for path in (new / "spec/api.md", new / "report.html", new / "print.html"):
+            with self.subTest(path=path.name):
+                output = html.unescape(path.read_text(encoding="utf-8"))
+                self.assertIn(amount_ref, output)
+                self.assertIn('"type": "string"', output)
+                self.assertNotIn('"type": "number"', output)
+
+    def test_split_response_keeps_unresolved_siblings_and_uses_only_tracked_dependencies(self):
+        entry_path = "api/entry.json"
+        missing_ref = "../shared/not-at-revision.yaml"
+        document = openapi({
+            "200": {"$ref": "../shared/responses.yaml#/Order"},
+            "404": {"$ref": missing_ref, "description": "Unavailable"},
+        }, {})
+        fixture.write(self.repo / entry_path, document)
+        fixture.write(self.repo / "shared/responses.yaml", (
+            "Order:\n"
+            "  description: Committed response\n"
+            "  content:\n"
+            "    application/json:\n"
+            "      schema:\n"
+            "        $ref: './body.yaml'\n"
+        ))
+        fixture.write(self.repo / "shared/body.yaml", "{type: integer} # a standalone schema\n")
+        fixture.git(self.repo, "add", "api", "shared")
+        fixture.git(self.repo, "commit", "-qm", "Declare the committed responses")
+        revision = fixture.git(self.repo, "rev-parse", "HEAD")
+        fixture.write(self.repo / "shared/not-at-revision.yaml", "description: Future response\n")
+        fixture.git(self.repo, "add", "shared/not-at-revision.yaml")
+        fixture.git(self.repo, "commit", "-qm", "Add dependency in a later revision")
+
+        out, endpoints, diagnostics = self.restore("split-partial", revision, "--path", entry_path)
+        ok, missing = endpoints["/orders/{id}"]["responses"]
+        self.assertEqual(ok["meaning"], "Committed response")
+        self.assertEqual(ok["content"]["application/json"]["references"], {
+            "shared/body.yaml#": {"type": "integer"},
+        })
+        self.assertEqual(missing, {"status": "404", "meaning": "Unavailable", "unresolved_ref": missing_ref})
+        self.assertIn(missing_ref, diagnostics)
+        self.assertIn("/health", endpoints)
+        chapter = (out / "spec/api.md").read_text(encoding="utf-8")
+        self.assertIn(missing_ref, chapter)
+        self.assertNotIn("Future response", chapter)
+
+    def test_response_schema_dependencies_require_regular_files_and_literal_path_separators(self):
+        entry_path = "api/entry.json"
+        alias = "../shared/alias.yaml"
+        encoded_separator = "../shared%2Fbody.json"
+        blocked = {
+            "text/plain": alias,
+            "application/problem+json": encoded_separator,
+            "application/network+json": "https://example.invalid/body.json",
+            "application/absolute+json": "/shared/body.json",
+            "application/outside+json": "../../shared/body.json",
+        }
+        document = openapi({
+            "200": {"description": "Schemas", "content": {
+                "application/json": {"schema": {"$ref": "../shared/body.json"}},
+                **{media: {"schema": {"$ref": ref}} for media, ref in blocked.items()},
+            }},
+        }, {})
+        fixture.write(self.repo / entry_path, document)
+        fixture.write(self.repo / "shared/body.json", {"type": "integer"})
+        fixture.write(self.repo / "shared/true", "type: string\n")
+        (self.repo / "shared/alias.yaml").symlink_to("true")
+        fixture.git(self.repo, "add", "api", "shared")
+        fixture.git(self.repo, "commit", "-qm", "Declare a regular schema and unsupported references")
+        revision = fixture.git(self.repo, "rev-parse", "HEAD")
+
+        _, endpoints, diagnostics = self.restore("file-boundary", revision, "--path", entry_path)
+        content = endpoints["/orders/{id}"]["responses"][0]["content"]
+        self.assertEqual(content["application/json"]["references"], {"shared/body.json#": {"type": "integer"}})
+        for media, ref in blocked.items():
+            with self.subTest(media=media):
+                self.assertEqual(content[media], {"schema": {"$ref": ref}, "unresolved": [ref]})
+                self.assertIn(ref, diagnostics)
 
     def test_high_precision_numeric_constraints_do_not_collapse_in_comparison(self):
         responses = {"200": {"description": "Count", "content": {

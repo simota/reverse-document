@@ -14,11 +14,13 @@ exist only in code (an Express route) are entered by hand from the inventory.
 import argparse
 import json
 import math
+import posixpath
 import re
 import sys
 from decimal import Decimal, InvalidOperation
+from functools import lru_cache
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitio import GitError, Repo, file_lines  # noqa: E402
@@ -250,9 +252,12 @@ def json_lines(text, data):
 
 
 def pointer_parts(ref):
-    if not isinstance(ref, str) or not ref.startswith("#/"):
+    if not isinstance(ref, str) or not ref.startswith("#"):
         raise ValueError(f"only local JSON Pointer references are supported: {ref!r}")
-    parts = unquote(ref[2:]).split("/")
+    fragment = uri_text(ref[1:])
+    if not fragment.startswith("/"):
+        raise ValueError(f"only local JSON Pointer references are supported: {ref!r}")
+    parts = fragment[1:].split("/")
     if any(re.search(r"~(?![01])", part) for part in parts):
         raise ValueError(f"invalid JSON Pointer: {ref}")
     return tuple(part.replace("~1", "/").replace("~0", "~") for part in parts)
@@ -277,31 +282,21 @@ def pointer_lookup(spec, parts, ref, *, schema=False):
     return value
 
 
-def resolve(spec, ref, allow_boolean=False, *, response=False):
+def resolve(spec, ref, allow_boolean=False):
     """Resolve a local Reference Object chain without following recursive schemas."""
     seen = set()
-    description = None
     while True:
-        try:
-            pointer = pointer_parts(ref)
-            if pointer in seen:
-                raise ValueError(f"cyclic reference: {ref}")
-            node_ = pointer_lookup(spec, pointer, ref)
-        except ValueError as exc:
-            if response and isinstance(ref, str):
-                raise UnresolvedResponse(ref, str(exc)) from exc
-            raise
+        pointer = pointer_parts(ref)
+        if pointer in seen:
+            raise ValueError(f"cyclic reference: {ref}")
+        node_ = pointer_lookup(spec, pointer, ref)
         seen.add(pointer)
         if allow_boolean and isinstance(node_, bool):
             return node_
         if not isinstance(node_, dict):
             raise ValueError(f"reference does not name an object: {ref}")
         if "$ref" not in node_:
-            if description is not None:
-                return {**node_, "description": description}
             return node_
-        if response and description is None and supports_reference_description(spec):
-            description = node_.get("description")
         ref = node_["$ref"]
 
 
@@ -309,6 +304,92 @@ class UnresolvedResponse(ValueError):
     def __init__(self, reference, detail):
         super().__init__(detail)
         self.reference = reference
+
+
+def uri_text(part):
+    if re.search(r"%(?![0-9a-fA-F]{2})", part):
+        raise ValueError(f"invalid URI escape: {part!r}")
+    return unquote(part, errors="strict")
+
+
+class ResponseDocuments:
+    def __init__(self, entry, spec, load):
+        self.entry = entry
+        self.spec = spec
+        self.load = load
+        self.description_overrides = supports_reference_description(spec)
+
+    def document(self, path):
+        if path == self.entry:
+            return self.spec
+        if self.load is None:
+            raise ValueError(f"referenced document unavailable: {path}")
+        return self.load(path)
+
+    def location(self, origin, ref):
+        if ref != ref.strip() or any(ord(char) < 32 or char == "\\" for char in ref):
+            raise ValueError(f"invalid reference URI: {ref!r}")
+        uri = urlsplit(ref)
+        if uri.scheme or uri.netloc or ref.startswith("/") or "?" in ref.partition("#")[0]:
+            raise ValueError(f"reference must use a repository-relative file or JSON Pointer: {ref!r}")
+        components = [uri_text(part) for part in uri.path.split("/")]
+        if any("/" in part or "\0" in part or "\\" in part for part in components):
+            raise ValueError(f"invalid reference path: {ref!r}")
+        relative = "/".join(components)
+        target = origin
+        if relative:
+            source = self.document(origin)
+            if isinstance(source, dict) and "$self" in source:
+                raise ValueError(f"reference uses an explicit document base URI: {ref!r}")
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(origin), relative))
+            if target == ".." or target.startswith("../"):
+                raise ValueError(f"reference leaves the repository: {ref!r}")
+        if uri.fragment:
+            parts = pointer_parts("#" + uri.fragment)
+        else:
+            parts = ()
+            if target == self.entry:
+                raise ValueError(f"reference needs a JSON Pointer within the entry document: {ref!r}")
+        return target, parts
+
+    def key(self, location, original):
+        target, parts = location
+        if target == self.entry and original.startswith("#/"):
+            return original
+        pointer = "".join("/" + quote(pointer_part(part), safe="") for part in parts)
+        filename = "" if target == self.entry else quote(target, safe="/")
+        return f"{filename}#{pointer}"
+
+    def object(self, origin, value, label):
+        value = mapping_value(value, label)
+        seen = set()
+        description = None
+        while "$ref" in value:
+            ref = value["$ref"]
+            if not isinstance(ref, str):
+                raise ValueError(f"{label} reference must be a string")
+            if description is None and self.description_overrides:
+                description = value.get("description")
+            try:
+                location = self.location(origin, ref)
+                if location in seen:
+                    raise ValueError(f"cyclic reference: {ref}")
+                target, parts = location
+                value = pointer_lookup(self.document(target), parts, ref)
+            except ValueError as exc:
+                unresolved = ref if origin == self.entry else f"{origin}: {ref}"
+                raise UnresolvedResponse(unresolved, f"{origin}: {ref!r}: {exc}") from exc
+            if not isinstance(value, dict):
+                problem = f"reference does not name an object: {ref}"
+                if target != self.entry or origin != self.entry:
+                    unresolved = ref if origin == self.entry else f"{origin}: {ref}"
+                    raise UnresolvedResponse(unresolved, f"{origin}: {problem}")
+                raise ValueError(problem)
+            origin = target
+            seen.add(location)
+        if description is not None:
+            value = {**value, "description": description}
+        return origin, value
 
 
 def supports_reference_description(spec):
@@ -395,36 +476,39 @@ def subschemas(schema):
     yield from (schema.get(key) for key in SCHEMA_FIELDS)
 
 
-def response_schema(spec, media, warn):
+def response_schema(documents, origin, media, warn):
     bundle = {field: json_schema(media[field]) for field in ("schema", "itemSchema") if field in media}
     references, unresolved = {}, set()
-    pending = [(value, False) for value in bundle.values()]
+    pending = [(origin, value, False) for value in bundle.values()]
     while pending:
-        current, scoped = pending.pop()
+        source, current, scoped = pending.pop()
         if not isinstance(current, dict):
             continue
         scoped = scoped or "$id" in current
-        pending.extend((child, scoped) for child in subschemas(current))
+        pending.extend((source, child, scoped) for child in subschemas(current))
         for keyword in ("$ref", "$dynamicRef", "$recursiveRef"):
             if keyword not in current:
                 continue
             ref = current[keyword]
             if not isinstance(ref, str):
                 raise ValueError(f"{keyword} in a response schema must be a string")
-            if scoped or keyword != "$ref":
-                unresolved.add(ref)
-                warn(f"{keyword} {ref!r} uses a schema scope or reference kind that requires manual resolution")
-                continue
-            if ref in references:
-                continue
             try:
-                target = pointer_lookup(spec, pointer_parts(ref), ref, schema=True)
-                references[ref] = json_schema(target)
+                if scoped or keyword != "$ref":
+                    raise ValueError(f"{keyword} {ref!r} uses a schema scope or reference kind that requires manual resolution")
+                location = documents.location(source, ref)
+                key = documents.key(location, ref)
+                if key in references:
+                    continue
+                filename, parts = location
+                target = json_schema(pointer_lookup(documents.document(filename), parts, ref, schema=True))
             except ValueError as exc:
-                unresolved.add(ref)
-                warn(str(exc))
+                unresolved.add(ref if source == documents.entry else f"{source}: {ref}")
+                warn(f"{source}: {ref!r}: {exc}")
             else:
-                pending.append((target, False))
+                references[key] = target
+                pending.append((filename, target, False))
+    if bundle and origin != documents.entry:
+        bundle["schema_document"] = origin
     if references:
         bundle["references"] = references
     if unresolved:
@@ -447,43 +531,32 @@ def preserve_exact_numbers(value, path, numbers):
     return value
 
 
-def response_contracts(spec, operation, warn):
+def response_contracts(documents, operation, warn):
+    spec = documents.spec
     result = []
     for status, value in mapping_value(operation.get("responses"), "responses").items():
         if str(status).startswith("x-"):
             continue
-        response = mapping_value(value, "response")
-        if "$ref" in response:
-            ref = response["$ref"]
-            if not isinstance(ref, str):
-                raise ValueError("response reference must be a string")
-            description = response.get("description") if supports_reference_description(spec) else None
-            try:
-                response = resolve(spec, ref, response=True)
-            except UnresolvedResponse as exc:
-                warn(str(exc))
-                result.append({"status": str(status), "meaning": description, "unresolved_ref": exc.reference})
-                continue
-            if description is not None:
-                response = {**response, "description": description}
+        try:
+            response_origin, response = documents.object(documents.entry, value, "response")
+        except UnresolvedResponse as exc:
+            warn(str(exc))
+            description = value.get("description") if documents.description_overrides else None
+            result.append({"status": str(status), "meaning": description, "unresolved_ref": exc.reference})
+            continue
         entry = {"status": str(status), "meaning": response.get("description")}
         content = {}
         for media, definition in mapping_value(response.get("content"), "response content").items():
-            definition = mapping_value(definition, "response media type")
-            if "$ref" in definition:
-                ref = definition["$ref"]
-                if not isinstance(ref, str):
-                    raise ValueError("response media type reference must be a string")
-                try:
-                    definition = resolve(spec, ref, response=True)
-                except UnresolvedResponse as exc:
-                    warn(str(exc))
-                    content[media] = {"unresolved_ref": exc.reference}
-                    continue
-            content[media] = response_schema(spec, definition, warn)
+            try:
+                origin, definition = documents.object(response_origin, definition, "response media type")
+            except UnresolvedResponse as exc:
+                warn(str(exc))
+                content[media] = {"unresolved_ref": exc.reference}
+                continue
+            content[media] = response_schema(documents, origin, definition, warn)
         if "swagger" in spec and "schema" in response:
             produces = array_value(operation.get("produces", spec.get("produces")), "produces")
-            bundle = response_schema(spec, {"schema": response["schema"]}, warn)
+            bundle = response_schema(documents, response_origin, {"schema": response["schema"]}, warn)
             if produces:
                 content.update(dict.fromkeys(produces, bundle))
             else:
@@ -514,8 +587,9 @@ def authentication(value):
                        for a in alternatives) or None
 
 
-def openapi(path, text, spec, lines):
+def openapi(path, text, spec, lines, load=None):
     out = []
+    documents = ResponseDocuments(path, spec, load)
     global_auth = authentication(spec.get("security"))
     for api_path, item in mapping_value(spec.get("paths"), "paths").items():
         if str(api_path).startswith("x-"):
@@ -558,7 +632,7 @@ def openapi(path, text, spec, lines):
                                 "required": name in needed,
                                 "description": prop.get("description") if isinstance(prop, dict) else None})
             warnings = set()
-            responses = response_contracts(spec, op, warnings.add)
+            responses = response_contracts(documents, op, warnings.add)
             for warning in sorted(warnings):
                 print(f"warning: {path}: {method.upper()} {api_path}: {warning}", file=sys.stderr)
             auth = authentication(op["security"]) if "security" in op else global_auth
@@ -662,13 +736,54 @@ def protobuf(path, text):
     return out
 
 
+OPENAPI_SUFFIXES = {".json", ".yaml", ".yml"}
+
+
+def parse_document(path, text):
+    contents = text.lstrip("\ufeff")
+    if Path(path).suffix == ".json":
+        return json.loads(contents, parse_float=decimal_number), True
+    if contents.lstrip().startswith(("{", "[")):
+        try:
+            return json.loads(contents, parse_float=decimal_number), True
+        except json.JSONDecodeError:
+            lines = [strip_comment(line).strip() for line in file_lines(contents)]
+            lines = [line for line in lines if line]
+            if len(lines) == 1:
+                return scalar(lines[0]), False
+            raise ValueError("multiline YAML flow at document root is not supported") from None
+    return parse_yaml(contents), False
+
+
 def extract(repo, prefixes=()):
-    paths = [p for p in repo.paths()
+    tracked = repo.paths()
+    tracked_set = set(tracked)
+    paths = [p for p in tracked
              if not SKIP_DIR.search(p) and not TEST_PATH.search(p)
              and (not prefixes or p.startswith(tuple(prefixes)))
              and Path(p).suffix in (".json", ".yaml", ".yml", ".graphql", ".gql", ".proto")]
     found = []
-    for path, text in repo.read_many(sorted(paths)):
+
+    @lru_cache(maxsize=128)
+    def read_reference(path):
+        if Path(path).suffix not in OPENAPI_SUFFIXES:
+            return None, f"referenced document must be JSON or YAML: {path}"
+        if path not in tracked_set:
+            return None, f"referenced document unavailable at this revision: {path}"
+        try:
+            for _, text in repo.read_many([path], regular_only=True):
+                return parse_document(path, text)[0], None
+        except (ValueError, TypeError, IndexError, RecursionError) as exc:
+            return None, f"referenced document could not be parsed: {path}: {exc}"
+        return None, f"referenced document unavailable at this revision: {path}"
+
+    def load(path):
+        value, problem = read_reference(path)
+        if problem:
+            raise ValueError(problem)
+        return value
+
+    for path, text in repo.read_many(sorted(paths), regular_only=True):
         suffix = Path(path).suffix
         if suffix in (".graphql", ".gql"):
             found += graphql(path, text)
@@ -679,13 +794,11 @@ def extract(repo, prefixes=()):
             if suffix != ".json" and not candidate:
                 continue
             try:
-                contents = text.lstrip("\ufeff")
-                is_json = suffix == ".json" or contents.lstrip().startswith("{")
-                spec = json.loads(contents, parse_float=decimal_number) if is_json else parse_yaml(contents)
+                spec, is_json = parse_document(path, text)
                 if not isinstance(spec, dict) or not ("openapi" in spec or "swagger" in spec):
                     continue
-                lines = json_lines("\n".join(file_lines(contents)), spec) if is_json else getattr(spec.get("paths"), "lines", {})
-                found += openapi(path, text, spec, lines)
+                lines = json_lines("\n".join(file_lines(text)), spec) if is_json else getattr(spec.get("paths"), "lines", {})
+                found += openapi(path, text, spec, lines, load)
             except (ValueError, TypeError, IndexError) as exc:
                 if candidate:
                     print(f"warning: {path}: could not extract ({exc}); enter its endpoints by hand", file=sys.stderr)
@@ -704,10 +817,10 @@ def main(argv=None):
     try:
         repo = Repo(args.repo, args.rev)
         target = output.file(args.out, repo.root) if args.out else None
+        endpoints = extract(repo, args.path)
     except (GitError, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    endpoints = extract(repo, args.path)
     text = json.dumps({"endpoints": endpoints}, ensure_ascii=False, indent=2) + "\n"
     if target:
         target.write_text(text, encoding="utf-8")

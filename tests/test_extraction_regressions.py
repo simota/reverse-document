@@ -20,7 +20,7 @@ class Files:
     def paths(self):
         return list(self.files)
 
-    def read_many(self, paths):
+    def read_many(self, paths, *, regular_only=False):
         for path in paths:
             yield path, self.files[path]
 

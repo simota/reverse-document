@@ -90,7 +90,7 @@ its evidence entry or documented limitation. This lets a paper reader find
 the source of a specific rule or change in a long appendix.
 `slides.html` is the summary deck for the client's business side (16:9, one
 slide per page when printed): a cover titled with `meta.title` (else
-`meta.scope`) that names the documented version (and in change mode the base) by a short commit ID, the purpose with the context diagram, in system and feature mode the requirements and business rules divided by the section headings of their documents and in the documents' order, the features as a table, the
+`meta.scope`) that names the documented version (and in change mode the base) by a short commit ID, the purpose with the context diagram, in system and feature mode the requirements and business rules divided by the section headings of their documents and in the documents' order (a requirement slide shows each tagged passage of `requirements` as written, so write it in the reader's words without code spans; a rule slide shows the claims of `rules`), the features as a table, the
 screen transition diagram (each group of connected screens on its own slide
 when the stack would print too small), one slide per screen (route when it has one, purpose, image if any,
 items, where it leads; items that would run off the slide continue on the

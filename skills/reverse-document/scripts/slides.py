@@ -31,6 +31,9 @@ DELTA_DOCS = ("requirements", "rules", "history", "screens", "non-functional", "
 SHORT_REVISION = 12
 HEADING_LINE = 30  # full-width characters a slide heading holds on one line
 POINT_LINE = 52
+# Documents whose slides show their own written passages: a requirement cites rules kept in other documents,
+# so the requirement's own claims alone leave its main flow out.
+PROSE_DOCS = ("requirements",)
 
 SLIDE_CSS = """@page{size:338.67mm 190.5mm;margin:0}
 body.deck{background:var(--bg);margin:0;padding:24px 0}
@@ -221,6 +224,30 @@ def screen_height(v, nxt, row=item_height):
     return 40 + max(left, table) + 16
 
 
+TAG_TEXT = re.compile(r"\s*\[[CDG]-\d{3,}\??\]")
+
+
+def passages(docs):
+    """{document: [(section heading, text, tag ids)]}: each paragraph or list item of a document that carries a
+    tag, its tags taken out, in order. Navigation text, headings, figures and tables are left out."""
+    out = {}
+    for name, markdown in docs:
+        heading, context, found = "", False, out.setdefault(name, [])
+        for line in markdown.splitlines():
+            text = line.strip()
+            if text.startswith("## "):
+                heading = text[3:].strip()
+            elif text == "<!-- context -->":
+                context = True
+                continue
+            elif text and not context and not text.startswith(("#", "|", "!", "<!--")):
+                tags = [tag for tag, _ in tags_in(text)]
+                if tags:
+                    found.append((heading, TAG_TEXT.sub("", re.sub(r"^[-*]\s+", "", text)).strip(), tags))
+            context = False
+    return out
+
+
 def placement(docs):
     """{document: {claim id: (the section heading it is first tagged under, its order in the document)}}."""
     out = {}
@@ -345,19 +372,25 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         # Narrow technical restorations can have no overview, model or business rules.
         # Use their actual statements so the deck still describes the documented system.
         sections = list(dict.fromkeys(c["doc"] for c in current))
-    place = placement(docs)
+    place, written = placement(docs), passages(docs)
     for name in sections:
-        entries = [c for c in current if c.get("doc") == name]
-        where = place.get(name, {})
-        # the claims follow the document: its section headings divide the slides and its order is theirs
-        entries.sort(key=lambda c: where.get(c["id"], ("", math.inf))[1])
         parts = {}
-        for c in entries:
-            parts.setdefault(where.get(c["id"], ("", 0))[0], []).append(c)
+        if name in PROSE_DOCS and written.get(name):
+            # a requirement reads as its document wrote it, since its rules are cited from other documents
+            for heading, text, tags in written[name]:
+                parts.setdefault(heading, []).append((text, mark([g for g in tags if g in claims or g[0] in "DG"])))
+        else:
+            entries = [c for c in current if c.get("doc") == name]
+            where = place.get(name, {})
+            # the claims follow the document: its section headings divide the slides and its order is theirs
+            entries.sort(key=lambda c: where.get(c["id"], ("", math.inf))[1])
+            for c in entries:
+                parts.setdefault(where.get(c["id"], ("", 0))[0], []).append((c["statement"], claim_chip(c)))
         for heading, part in parts.items():
             name_title = TITLES[meta["lang"]][name] + (f": {heading}" if heading else "")
-            for n, group in enumerate(fill(part, point_height, PURPOSE_HEIGHT)):
-                slide('<ul class="points">' + "".join(f"<li>{prose(c['statement'])}{claim_chip(c)}</li>" for c in group)
+            height = lambda p: purpose_height({"statement": p[0]}, re.sub(r"<[^>]+>", "", p[1]))
+            for n, group in enumerate(fill(part, height, PURPOSE_HEIGHT)):
+                slide('<ul class="points">' + "".join(f"<li>{prose(text)}{chip}</li>" for text, chip in group)
                       + "</ul>", name_title + (f" ({t['continued']})" if n else ""), title)
 
     # What the evidence leaves open is stated as an observation: a conflict by its summary, a gap by its statement.

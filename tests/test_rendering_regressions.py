@@ -355,6 +355,22 @@ class SlideRegression(unittest.TestCase):
                                                                        "statement": "Why."}]},
                                   {}, {}, labels.TEXT["en"], "", "2026-11-28"))
 
+    def test_requirement_slides_show_each_requirement_as_its_document_wrote_it(self):
+        data = fixture.ledger(Path("unused"), "a" * 40)
+        data["meta"]["mode"] = "feature"
+        data["claims"] = [{"id": "C-001", "doc": "rules", "grade": "stated", "statement": "Rule marker."},
+                          {"id": "C-002", "doc": "requirements", "grade": "implemented", "statement": "Edge marker."}]
+        requirements = ("# Requirements\n\n## FR-01 Order\n\n<!-- context -->\nHow an order goes.\n\n"
+                        "- Main flow: the form accepts the order within the limit [C-001]\n"
+                        "- An open form keeps its order [C-002?]\n\n![Flow](../diagrams/screens.svg)\n")
+        page = slides.deck(data, {}, {}, labels.TEXT["en"], "", "2026-11-28", docs=[("requirements", requirements)])
+        slide = page.split("<h2>Functional requirements: FR-01 Order</h2>")[1].split("</section>")[0]
+        self.assertIn("<li>Main flow: the form accepts the order within the limit</li>", slide)
+        self.assertIn('<li>An open form keeps its order<span class="chip unrecorded">observed in the code</span></li>', slide)
+        self.assertNotIn("How an order goes.", slide)
+        self.assertNotIn("Edge marker.", slide)
+        self.assertNotRegex(slide, r"\[C-\d+")
+
     def test_the_cover_names_the_revision_it_describes_in_every_mode(self):
         data = fixture.ledger(Path("unused"), "b" * 40)
         page = self.deck(data)

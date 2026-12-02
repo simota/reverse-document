@@ -49,7 +49,8 @@ an output directory outside it.
   ],
   "gaps": [
     {"id": "G-001", "doc": "data-model", "question": "How long are voided invoices kept?",
-     "why": "the deletion section cannot be written", "ask": "the billing product owner"}
+     "statement": "The retention period for voided invoices is not recorded.",
+     "why": "the available records do not establish when a voided invoice can be deleted"}
   ]
 }
 ```
@@ -69,8 +70,8 @@ an output directory outside it.
 | `sources` | `kind`, `ref`, `quote`, `note` | `kind` and `ref` per `reference/evidence.md` §Quoting. `note` is required for `requester` and `external` |
 | `claims` | `doc`, `statement`, `grade`, `sources`, `covers`, `reasoning`, `change`, `before` | `doc` is the declared document whose text tags it. `statement` is the claim in plain words, as `evidence.md` will show it. `reasoning` is required for `inferred`. In `change` mode, `change` is `added`, `changed` or `removed`, and `before` (required for the last two) is the behaviour as it was |
 | `conflicts` | `summary`, `intent`, `actual`, `reading` | `intent` sources are of a written-intent kind or `test`; `actual` sources are `code`, `config`, `migration` or `ui`. `reading` is `bug`, `spec-change` or `unknown` |
-| `gaps` | `doc`, `question`, `why`, `ask` | `question` and `why` are required |
-| `conflicts`, `gaps` | `audience`, `plain` | Optional, for the summary deck. `audience` is `client` (the default) or `team`: a point only the development, infrastructure or operations team can settle, and that no customer or operator would notice, is `team` (a likely defect a customer or operator would notice stays `client`); stays in the specification and is only counted on the deck. `plain` is the point as the client reads it on the deck: the decision asked for or what a customer or operator notices, in the client's words, without code, settings, system parts or requirement numbers; `summary` or `question` is shown when it is absent |
+| `gaps` | `doc`, `question`, `why`, `statement`, `ask` | `question` and `why` are required for the audit record. Use the optional `statement` for the declarative description shown to readers. Older ledgers can omit it. `ask` is an optional internal contact role |
+| `conflicts`, `gaps` | `audience`, `plain` | Optional legacy metadata. `audience` accepts `client` or `team`. Old review wording in `plain` remains in the ledger; write new conflict summaries as observations about implementation and the recorded expectation |
 
 IDs are `I-`, `S-`, `C-`, `D-` and `G-` followed by three or more digits,
 unique per kind. Number in any order; merge sorts them.

@@ -55,17 +55,6 @@ def status(tags, claims):
     return "unrecorded" if grades else "gap"
 
 
-def review_order(point):
-    """Keep review numbers consistent across the business deck and the answer sheet."""
-    if point.get("audience") == "team":
-        return 3
-    if point["id"].startswith("C-"):
-        return 4
-    if point.get("reading") == "bug":
-        return 2
-    return 1 if point["id"].startswith("G-") else 0
-
-
 def tag_text(tags, claims):
     out = []
     for t in tags or []:

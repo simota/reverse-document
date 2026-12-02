@@ -52,11 +52,14 @@ DECK_JARGON = ledger.CODE_LIKE + [
     re.compile(r"(?<![A-Za-z0-9-])X(?:-[A-Z][A-Za-z]+)+(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])(?:Content|Set|User|Cache|Access)"
                r"(?:-[A-Z][A-Za-z]+)+(?![A-Za-z0-9-])"),
     re.compile(r"バックエンド|フロントエンド|エンドポイント|マニフェスト|エスケープ|キュー|セッション|マイグレーション|デプロイ|リポジトリ|ペイロード"),
-    re.compile(r"(?<![\d,.])(?:200|201|204|301|302|304|400|401|403|404|409|422|429|500|502|503|504)"
-               r"(?![\d,.]|\s*(?:円|件|文字|名|人|個|日|分|秒|時間|px|%|万))"),
     re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"),
     re.compile(r"[\w./-]+\.(?:c|cs|css|go|html|java|js|json|jsx|kt|md|php|py|rb|rs|scss|sql|swift|toml|ts|tsx|vue|yaml|yml)\b"),
 ]
+STATUS_CODE = re.compile(r"(?<![\d,.])(?:200|201|204|301|302|304|400|401|403|404|409|422|429|500|502|503|504)"
+                         r"(?!\d|[,.]\d|\s*(?:円|件|文字|名|人|個|日|分|秒|時間|px|%|万))")
+STATUS_PREFIX = re.compile(r"(?:\bHTTP|\bstatus(?: code)?|\b(?:responds?|fails?|rejects?)(?: (?:it|requests?))? with"
+                           r"|ステータス(?:コード)?)\s*[:：]?\s*$", re.I)
+STATUS_SUFFIX = re.compile(r"\s*(?:response\b|status\b|error\b|応答|エラー|を返)", re.I)
 
 
 def find_chrome():
@@ -302,7 +305,9 @@ def jargon(page_html):
                   " ", page_html, flags=re.S)
     spans = {html.unescape(m) for m in re.findall(r"<code>(.*?)</code>", text, flags=re.S)}
     text = html.unescape(re.sub(r"<code>.*?</code>|<[^>]+>", " ", text, flags=re.S))
-    return sorted(spans | {m.group(0) for pattern in DECK_JARGON for m in pattern.finditer(text)})
+    codes = {m.group() for m in STATUS_CODE.finditer(text)
+             if STATUS_PREFIX.search(text[max(0, m.start() - 32):m.start()]) or STATUS_SUFFIX.match(text, m.end())}
+    return sorted(spans | codes | {m.group(0) for pattern in DECK_JARGON for m in pattern.finditer(text)})
 
 
 def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):
@@ -369,7 +374,7 @@ def main(argv=None):
               "shorten its labels and box names in the model or split the elements apart", file=sys.stderr)
     if record.get("jargon"):
         print("warning: the slides show words a business reader cannot act on: " + ", ".join(record["jargon"])
-              + "; say it in the client's terms in the conflict summary, gap question or model text "
+              + "; describe the behaviour in business terms in the statement or model text "
               "(file and setting names stay in the sources)", file=sys.stderr)
     return 0
 

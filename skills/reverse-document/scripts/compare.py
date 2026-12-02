@@ -266,7 +266,7 @@ def diff(old, new):
     details = []
     for array, before, after, names in (
             ("claims", oc, nc, ("doc", "reasoning", "change", "before")),
-            ("conflicts", od, nd, ("reading",)), ("gaps", og, ng, ("doc", "why", "ask"))):
+            ("conflicts", od, nd, ("reading",)), ("gaps", og, ng, ("doc", "statement", "why", "ask"))):
         for key in after:
             if key in before:
                 changes = changed_fields({k: before[key][k] for k in names if k in before[key]},
@@ -308,9 +308,19 @@ def code(value):
     return f"{fence} {value} {fence}" if "`" in value else f"{fence}{value}{fence}"
 
 
-def shown(value, t):
+def shown(value, t, gap_refs=None, path=""):
     if value is MISSING:
         return t["absent"]
+    if gap_refs:
+        def display(v, field):
+            if isinstance(v, dict):
+                return {k: display(item, k) for k, item in v.items()}
+            if isinstance(v, list):
+                return [display(item, field) for item in v]
+            if isinstance(v, str) and (field == "tags" or field.startswith("tags[")):
+                return gap_refs.get(v, v)
+            return v
+        value = display(value, path.rsplit(".", 1)[-1])
     return code(json.dumps(value, ensure_ascii=False, sort_keys=True))
 
 
@@ -327,27 +337,44 @@ def markdown(old, new, result):
         empty = False
         out += [f"## {t['regraded']}", ""] + [f"- {prose(n.get('statement'))}: {prose(o.get('grade'))} → {prose(n.get('grade'))}"
                                                for o, n in result["regraded"]] + [""]
-    for key, field in (("conflicts_new", "summary"), ("conflicts_gone", "summary"), ("gaps_new", "question"), ("gaps_gone", "question")):
+    for key in ("conflicts_new", "conflicts_gone", "gaps_new", "gaps_gone"):
         if result[key]:
             empty = False
-            out += [f"## {t[key]}", ""] + [f"- {prose(x.get(field))}" for x in result[key]] + [""]
+            out += [f"## {t[key]}", ""]
+            for entry in result[key]:
+                if key.startswith("gaps_"):
+                    label = code(entry["id"]) + " " if entry.get("id") else ""
+                    out.append(f"- {label}{prose(entry.get('statement') or entry.get('why') or t['absent'])}")
+                else:
+                    out.append(f"- {prose(entry['summary'])}")
+            out.append("")
             if key.endswith("_gone"):
                 out += [t["absence_note"], ""]
     if result["details"]:
         empty = False
         out += [f"## {t['details']}", ""]
+        gap_labels = {norm(g["question"]): g.get("id") or g.get("statement") or g.get("doc") or t["absent"]
+                      for g in new.get("gaps", [])}
         for array, key, changes in result["details"]:
+            if array == "gaps":
+                key = gap_labels[key]
             for path, before, after in changes:
                 out.append(f"- {array} {code(key)} {code(path)}: {shown(before, t)} → {shown(after, t)}")
         out.append("")
     if result["elements"]:
         empty = False
         out += [f"## {t['elements']}", ""]
+        def gap_refs(data):
+            return {"gaps" + json.dumps([norm(g["question"])], ensure_ascii=False):
+                    " ".join(filter(None, (g.get("id"), g.get("statement") or g.get("why"))))
+                    for g in data.get("gaps", [])}
+        old_gaps, new_gaps = gap_refs(old), gap_refs(new)
         for sign, array, key, extra in result["elements"]:
             name = " / ".join(str(part) if part is not None else "∅" for part in key)
             if sign == "~":
                 for path, before, after in extra:
-                    out.append(f"- ~ {array} {code(name)} {code(path)}: {shown(before, t)} → {shown(after, t)}")
+                    out.append(f"- ~ {array} {code(name)} {code(path)}: "
+                               f"{shown(before, t, old_gaps, path)} → {shown(after, t, new_gaps, path)}")
             else:
                 out.append(f"- {sign} {array} {code(name)}")
         out.append("")

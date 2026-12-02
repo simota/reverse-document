@@ -3,10 +3,9 @@
 **Read when:** RECONCILE, and whenever a source of intent and the code seem to
 disagree, or a behaviour may be accidental.
 
-The restored specification states what the system is supposed to do. The code
-states what it does. Most of the time they agree; where they do not, the
-disagreement is the most valuable thing the restoration finds, and it must
-reach a human intact.
+The specification describes observable behaviour at the documented revision.
+Tests and recorded decisions establish which expectations were asserted or
+stated. Retain the sources for both sides wherever they disagree.
 
 ## Comparing
 
@@ -32,9 +31,10 @@ both sides, and a `reading`:
 | `spec-change` | A later change altered the behaviour on purpose (its PR or commit says so) but the earlier record was never updated. The document states the newer intent, cites the later change, and keeps the conflict so the stale record gets fixed |
 | `unknown` | The record does not settle it |
 
-Never resolve a conflict by writing what the code does. The sentence in the
-document states the intent and carries the `[D-NNN]`; the open questions show
-both sides. When the reading is `spec-change`, the newer intent is itself a
+State what happens and then the recorded expectation, with the `[D-NNN]`
+tag. For example, “Line edits to sent invoices are accepted at this revision.
+The original decision specifies a lock on all edits [D-001].” Describe an
+inferred cause as a reading. When the reading is `spec-change`, the newer intent is itself a
 `stated` claim with the later change as its source.
 
 ## Deliberate or accidental
@@ -44,22 +44,23 @@ an `implemented` claim, ask whether anyone could depend on it:
 
 | Behaviour | Treatment |
 |---|---|
-| Observable by a caller or user and plausibly relied on: response shape, ordering of a list, an error code, a default | `implemented` claim in `interfaces` or `requirements`; a reader must confirm it |
+| Observable by a caller or user and plausibly relied on: response shape, ordering of a list, an error code, a default | `implemented` claim in `interfaces` or `requirements`, with the code location supporting that behaviour |
 | Enforced on purpose but unrecorded: a constraint, a validation with its own message, a guard with a test elsewhere | `implemented` (or `pinned` if a test exists) in `rules` or `data-model` |
 | An artefact of how it was built: iteration order of an internal map, a framework default nobody set, a timeout copied from an example | Leave it out. If it affects callers, record it as an `implemented` claim with "not recorded as intended" in its statement and raise a gap |
 | Looks wrong: an off-by-one limit, a check on one path but not another | A gap or, if a source states the intent, a conflict. Never a requirement |
 
 ## Gaps
 
-A gap is a question the specification must answer and no source does. Write
-one when a document's section needs a fact that is not recorded: a retention
+A gap records a limit of the available evidence. Write one when a document's
+section needs a fact that is not recorded: a retention
 period, the owner of a rule, the reason for a limit, what happens on a failure
-the code ignores, who the users are. Each gap has:
+the code ignores, who the users are. Record:
 
-- `question`: the question as the reader would ask it
-- `why`: what the reader cannot do without the answer
-- `ask`: who can answer, by role ("the product owner of billing", "whoever
-  merged #142"), never a guess at a name
+- `question`: the internal audit question required by the ledger
+- `why`: the consequence of the missing information
+- `statement`: the limit as it should appear in the specification, such as
+  “The retention period for voided invoices is not recorded.”
+- `ask`: optional internal provenance of a known contact role
 
 Prefer a gap to an inference when the answer matters and the evidence is thin.
 An `inferred` claim is for conclusions the sources support together; a gap is

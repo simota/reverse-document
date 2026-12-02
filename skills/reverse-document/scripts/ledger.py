@@ -838,9 +838,10 @@ def render(out):
     if not data["gaps"]:
         oq += [f"<!-- context -->", t["none"]]
     for g in data["gaps"]:
-        oq += [f"### [{g['id']}] {norm(g['question'])}", "", f"- {t['why']}: {norm(g['why'])}"]
-        if g.get("ask"):
-            oq.append(f"- {t['ask']}: {norm(g['ask'])}")
+        oq += [f"### [{g['id']}] {norm(g.get('statement') or t['gap_limit'])}", "",
+               f"- {t['why']}: {norm(g['why'])}"]
+        if g.get("doc") in documents:
+            oq.append(f"- [{titles[g['doc']]}]({g['doc']}.md)")
         oq.append("")
     (out / "spec" / f"{GENERATED}.md").write_text("\n".join(oq).rstrip() + "\n", encoding="utf-8")
 

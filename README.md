@@ -1,7 +1,7 @@
 # reverse-document
 
-An agent skill that restores the specification a system should have shipped
-with: its purpose, requirements, business rules, data model, interfaces,
+An agent skill that reconstructs a system's specification at a Git revision:
+its purpose, requirements, business rules, data model, interfaces,
 non-functional constraints, design decisions and the history of its intent.
 It works from what survives: code, tests, schema, commit messages, pull
 requests and their review threads, issues, diffs and whatever documents are
@@ -14,9 +14,9 @@ is the requirement, and the skill shows where someone wrote it down.
 
 > It never invents intent. Every sentence of a restored document carries a tag
 > that leads to a quoted source the gate has found at the documented revision,
-> and to how strong that source is. What no source records becomes an open
-> question, and where the code contradicts the record of intent, the conflict
-> is reported, not smoothed over.
+> and to how strong that source is. Where code and recorded intent disagree,
+> the specification identifies both. Where evidence runs out, it states the
+> limit of what is known.
 
 ## What it does
 
@@ -39,7 +39,7 @@ is the requirement, and the skill shows where someone wrote it down.
 - **Reconcile** compares each recorded intent with what the code does and
   records every disagreement as a conflict read as `bug`, `spec-change` or
   `unknown`; what a complete specification needs and nobody recorded becomes
-  a gap with who can answer it
+  a gap in the evidence
 - **Model** records screens and their items, screen transitions, tables and
   columns (extracted from SQL DDL and Prisma by `scripts/schema.py`), relations,
   state machines and the people and systems around the application, each element
@@ -53,10 +53,10 @@ is the requirement, and the skill shows where someone wrote it down.
   API specification (`api`), the event specification (`events`) and the batch
   and job design (`jobs`). The context diagram, ER diagram, screen transition diagram, state and sequence diagrams
   are drawn from the model as SVG, each box and arrow in the style of its
-  evidence, and `report.html` puts every document, diagram, open question and
+  evidence, and `report.html` puts every document, diagram, evidence limitation and
   source on one self-contained page. Each hand-written paragraph, list item and table row carries
-  `[C-012]` (stated or pinned), `[C-012?]` (implemented or inferred: confirm
-  before relying on it), `[D-003]` (conflict) or `[G-005]` (gap)
+  `[C-012]` (stated or pinned), `[C-012?]` (implemented or inferred),
+  `[D-003]` (conflict) or `[G-005]` (gap)
 - **Check** is the gate (`scripts/ledger.py check`): every quote is found
   at its location at the revision, every grade is backed by a source of the
   right kind and tagged in the form it requires, no paragraph is untraced,
@@ -72,12 +72,12 @@ is the requirement, and the skill shows where someone wrote it down.
   report.html             start here: everything on one page, diagrams inline, every tag linked
   print.html              the A4 client edition: cover, contents, page numbers
   specification.pdf       print.html as a PDF to submit, with bookmarks (scripts/pdf.py)
-  slides.html, slides.pdf the 16:9 summary deck for the client's business side: purpose, features, screens, decisions to ask, likely defects
+  slides.html, slides.pdf the 16:9 business summary of system behaviour and documented changes
   index.md                documents, counts per grade, tag legend
   spec/<document>.md      the restored documents
   spec/screens.md         screen specification (generated from the model)
   spec/database.md        database design document (generated from the model)
-  spec/open-questions.md  every conflict and gap, with both sides quoted (generated)
+  spec/open-questions.md  discrepancies and limits of the evidence (generated)
   diagrams/*.svg          context, ER, screen transition and state diagrams (generated)
   evidence.md             every claim with its sources and quotes (generated)
   ledger.json             the record everything is checked against
@@ -87,12 +87,11 @@ is the requirement, and the skill shows where someone wrote it down.
 
 Documents are written in Japanese or English, following the requester.
 
-For a client review, share `slides.html`, `report.html` and `print.html`
-together so the links between them work. Start with the slides, then follow
-the closing link to the numbered answer sheet. Clients can type responses in
-the browser and use **Print → Save as PDF** before closing or reloading.
-For a paper review, the generated
-`specification.pdf` includes the same numbers and space for handwritten answers.
+For a change, start with what was added, changed or removed at the target
+revision. The specification gives the affected rules, inputs, outputs and
+failure cases. Readers can follow their citations in `report.html` to the
+underlying code, tests and recorded decisions. Share `specification.pdf` for
+the printable edition or `slides.pdf` for the business summary.
 
 ## Install
 
@@ -187,7 +186,7 @@ tests/                     offline regression tests
   title and the classification use CSS page margin boxes (Chrome 131 or later).
   The contents get page numbers from a second print, read from the first
   print's bookmarks
-- Overview claims, features, screen items and points are split across slides
+- Overview claims, features, screen items and changes are split across slides
   by their estimated height. If a slide still overflows, `pdf.py --slides`
   refuses to print and names the slides to split; it does not silently cut
   their content. It also warns about words on the slides, diagrams included, that read as code, a

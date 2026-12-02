@@ -5,8 +5,8 @@ what each must answer, and how to write at the level of intent.
 
 ## The set
 
-A complete specification is these sixteen documents plus the generated open
-questions, the diagrams and the integrated page. Each is declared in
+A complete specification is these sixteen documents plus the generated record
+of discrepancies and evidence limits, the diagrams and the integrated page. Each is declared in
 `meta.documents` or in `meta.not_applicable` with the reason ("no persisted
 data", "no screens", "not requested"). A CLI with no stored state has no
 `data-model` and no `database`; it still has `interfaces`.
@@ -35,8 +35,9 @@ or draw a diagram by hand.
 | `decisions` | Why it is built this way | One record per decision: context, the decision, the alternatives considered, the consequences, and the PR, issue or revert where it was made. Decisions *against* something count |
 | `history` | How the intent changed over time | Per capability or rule: when it appeared, when and why it changed, with the pull request. Not a commit log: only changes of intent |
 
-The generated `spec/open-questions.md` lists every conflict and gap with its
-sources; the hand-written documents tag them where a reader meets them.
+The generated `spec/open-questions.md` preserves the established filename
+for the record of discrepancies and evidence limits. Tag each discrepancy or
+gap in the chapter where it affects interpretation.
 
 `requirements` and `data-model` stay in words even when `screens` and
 `database` exist: the generated documents say what is there, the hand-written
@@ -58,10 +59,10 @@ shows a diagram by linking it: `![請求書の状態](../diagrams/state-M-001.sv
 
 `report.html` puts everything on one self-contained page for a reader who
 will not open folders: the context diagram and the legend, every document in
-order with its diagrams inline, the open questions and the evidence. Every tag
+order with its diagrams inline, the evidence limits and the sources. Every tag
 links to its entry. Follow a citation from that entry to return to the exact
 passage. Repeated citations in a document are numbered in reading order.
-On smaller screens, the Contents, review and Evidence links stay in reach
+On smaller screens, navigation links stay in reach
 while reading. A linked box in a standalone SVG opens its evidence in the
 adjacent report, so keep the diagrams directory with the report when sharing
 those files. The report runs no script and loads nothing from the network.
@@ -70,10 +71,11 @@ those files. The report runs no script and loads nothing from the network.
 as a formal specification: a cover (title, version, the approval stamp boxes
 and a table of recipient, author, version, issue date, classification, scope
 and revision), the revision history, contents to the section level with page
-numbers, then numbered chapters: 1 the introduction (the purpose of the
-document, its scope with the documents not included, how to read the tags and
-the counts), each document from a new page, the open questions, and the
-evidence as an appendix. Sections (`2.1`, `2.1.1`) and figures (`図 2-1`) are
+numbers, then numbered chapters. The introduction describes the scope,
+exclusions and system context. Each document starts on a new page.
+Discrepancies and evidence limits are documented alongside the specification;
+the evidence appendix explains the tags, gives counts and cites sources.
+Sections (`2.1`, `2.1.1`) and figures (`図 2-1`) are
 numbered; tables are ruled; a running title and the classification head every
 page and the page number foots it. Diagrams print at up to
 their own size; `scripts/pdf.py` warns about one wider than 1140 px, whose
@@ -85,29 +87,16 @@ slide per page when printed): a cover titled with `meta.title` (else
 screen transition diagram (each group of connected screens on its own slide
 when the stack would print too small), one slide per screen (route, purpose, image if any,
 items, where it leads; items that would run off the slide continue on the
-next, and screens small enough share a slide), the points to confirm
-(conflicts not read as a bug, then gaps), the likely defects (conflicts read as
-a bug), numbered in that order, each in its `plain` wording when it has one,
-and a closing slide that counts the statements read only from the code and the
-points marked `audience: team`, which the deck leaves out. On narrow screens the
-slides read vertically, with each screen's facts above its items. Wide diagrams
-scroll within the slide. In the HTML deck, use Contents to jump to a slide,
-Previous and Next to step through the deck, and a numbered conflict label to
-open its review point. The closing slide links to the evidence and, when there
-are outstanding items, the answer sheet. Keep the three HTML files together
-when sharing this workflow. The printed deck uses the 16:9 layout.
-The report's review overview and the specification’s answer sheet use the same
-numbers and client wording as the deck. Team follow-ups are marked in the
-overview and in the answer column. In the HTML sheet, each client row accepts
-a multiline response. Use the browser's print menu to save a PDF of the
-completed copy before reloading or closing. Printing the untouched sheet leaves
-space for handwritten decisions. The open questions chapter retains each
-original question or conflict and its evidence.
+next, and screens small enough share a slide). In change mode, use the tagged
+change claims to describe additions, modifications and removals and the
+previous behaviour where applicable. On narrow screens the slides read
+vertically, with each screen's facts above its items. Wide diagrams scroll
+within the slide. Use Contents to jump to a slide and Previous and Next to
+step through the HTML deck.
 
 The summary deck carries no database design, API, job,
-evidence id, screen id or count by grade; an element whose record is weaker
-than stated carries "to confirm", "differs from intent" or "not recorded", and a
-"differs from intent" label names the numbers of the points it concerns. The
+evidence id, screen id or count by grade. Evidence labels distinguish the
+basis of each item. The
 purpose slide comes from the claims of `overview`.
 Write the hand-written documents knowing a client may read them: no internal
 jokes, names of colleagues or guesses about who caused a defect, and no talk of
@@ -144,9 +133,10 @@ drifts in three directions.
 
 - Start each document with what it is for in one sentence, tagged or marked
   `<!-- context -->`
-- Lead with the purpose and the actors, then the behaviour, then the edge
-  cases, then the open points. A reader skimming the first lines of each section
-  should know what the system is supposed to do
+- Lead with the behaviour at the target revision, the actors it affects and
+  the relevant boundary or failure cases. In change mode, name the previous
+  and current outcomes. Describe any evidence limit as a statement alongside
+  the affected rule
 - One claim per sentence where possible; a sentence that needs three tags is
   usually three rules
 - Put a `[D-NNN]` beside the sentence whose intent the code contradicts, and a

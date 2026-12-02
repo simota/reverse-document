@@ -62,57 +62,17 @@ class Print(unittest.TestCase):
         numbered = pdf.number_contents(page, [("1.1 Purpose of this document", 4)])
         self.assertIn('1.1 Purpose of this document</a><span class="leader"></span><span class="pg">4</span>', numbered)
 
-    def test_client_edition_introduction_lists_the_points_to_settle(self):
+    def test_client_edition_opens_with_scope_and_keeps_provenance_in_the_appendix(self):
         page = (self.out / "print.html").read_text(encoding="utf-8")
-        intro = page[page.index('id="intro"'):page.index("</section>", page.index('id="intro"'))]
-        self.assertIn('<p class="share">Statements backed by recorded intent: 20% (1 of 5).</p>', intro)
-        self.assertIn('<h4 id="review-sheet">1.3.2 Points to settle</h4>', intro)
-        self.assertIn('<a href="#review-sheet">1.3.2 Points to settle</a>', page)
-        self.assertIn('<tr class="gap"><td>1</td><td><span class="swatch gap"></span>not recorded</td>', intro)
-        self.assertIn('<span class="who">the product owner</span> <span class="basis">Business rules, Database design</span>', intro)
-        self.assertIn('<tr class="unrecorded"><td>2</td><td><span class="swatch unrecorded"></span>to confirm</td>', intro)
-        self.assertEqual(intro[intro.index('class="settle"'):].count("<tr class="), 5)
-
-    def test_answer_fields_are_empty_named_and_explain_how_to_keep_responses(self):
-        page = (self.out / "print.html").read_text(encoding="utf-8")
-        table = page[page.index('class="settle"'):]
-        table = table[:table.index("</table>")]
-        self.assertIn('<colgroup><col style="width:8mm"><col style="width:19mm"><col style="width:19mm">'
-                      '<col style="width:auto"><col style="width:78mm"><col style="width:42mm"></colgroup>', table)
-        self.assertIn("<th>Answer (to be filled in)</th>", table)
-        self.assertEqual(table.count('contenteditable="plaintext-only" role="textbox" aria-multiline="true"'), 5)
-        self.assertIn('aria-label="Answer (to be filled in) #1 – Which currency is the limit in?"', table)
-        self.assertEqual(table.count('aria-describedby="answer-help"></div></td></tr>'), 5)
-        self.assertIn('id="answer-help"', page)
-        self.assertIn("Save as PDF", page)
-        self.assertIn('Which currency is the limit in?<span class="why">Why it matters: the rule cannot be applied without it</span>',
-                      table)
-        self.assertIn(".print table.settle{table-layout:fixed;line-height:1.35}", page)
-
-    def test_each_point_names_who_answers_from_the_ledger_or_says_the_ledger_names_nobody(self):
-        page = (self.out / "print.html").read_text(encoding="utf-8")
-        table = page[page.index('class="settle"'):]
-        table = table[:table.index("</table>")]
-        # oracle: G-001 asks "the product owner"; claims carry no one to ask, so the ledger names nobody for them
-        self.assertIn('<span class="who">the product owner</span>', table)
-        self.assertEqual(table.count('<span class="who none">no reviewer recorded</span>'), 4)
-        self.assertIn('<td>The limit defaults to 500 and is set by CREDIT_LIMIT.</td>', table)
-        self.assertIn('<span class="who none">no reviewer recorded</span> <span class="basis">S-004 src/app.js:3 · Business rules</span>',
-                      table)
-        self.assertIn('<th>Who answers · source</th>', table)
-        self.assertIn('<p class="settle-note">Record your decision or correction in the Answer column.', page)
-
-    def test_team_only_sheet_needs_no_answers_or_save_instructions(self):
-        data = json.loads((self.out / "ledger.json").read_text())
-        data["gaps"][0]["audience"] = "team"
-        for claim in data["claims"]:
-            claim["grade"] = "stated"
-        fixture.write(self.out / "ledger.json", data)
-        quiet(ledger.render, self.out)
-        sheet = (self.out / "print.html").read_text().split('<div class="review-sheet">')[1].split("</table>")[0]
-        self.assertIn('<p class="settle-note">No client response required</p>', sheet)
-        self.assertNotIn("contenteditable", sheet)
-        self.assertNotIn('id="answer-help"', sheet)
+        intro = page.split('id="intro">', 1)[1].split("</section>", 1)[0]
+        evidence = page.split('id="evidence">', 1)[1].split("</section>", 1)[0]
+        self.assertIn('aria-label="Context diagram"', intro)
+        self.assertNotIn('class="tally"', intro)
+        self.assertIn('class="tally"', evidence)
+        self.assertIn("res.status(422)", evidence)
+        self.assertNotIn("contenteditable", page)
+        self.assertNotIn("review-sheet", page)
+        self.assertNotIn("Record your decision", page)
 
     def test_contents_line_matches_a_heading_with_markup_characters(self):
         import report
@@ -126,6 +86,19 @@ class Print(unittest.TestCase):
                + "</ol></section>")
         numbered = pdf.number_contents(toc, [("1.1 Input & output's <limits>", 6)])
         self.assertIn('<span class="pg">6</span>', numbered)
+
+    def test_change_edition_lists_changed_behaviour_before_the_document_chapters(self):
+        data = json.loads((self.out / "ledger.json").read_text())
+        data["meta"]["mode"] = "change"
+        data["claims"][0].update(change="changed", before="Orders above the credit limit were accepted.")
+        fixture.write(self.out / "ledger.json", data)
+        quiet(ledger.render, self.out)
+        page = (self.out / "print.html").read_text()
+        delta = page.split('<section class="doc" id="delta">', 1)[1].split("</section>", 1)[0]
+        self.assertIn("Orders above the credit limit were accepted.", delta)
+        self.assertIn("An order above the credit limit is refused.", delta)
+        self.assertIn('href="#C-001"', delta)
+        self.assertLess(page.index('id="delta">'), page.index('id="doc-rules">'))
 
     def test_stamp_boxes_keep_their_own_bottom_rule(self):
         import report
@@ -178,22 +151,20 @@ class Print(unittest.TestCase):
         self.assertEqual(ledger.check(self.out)[0], [])
 
     @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1", "set REVERSE_DOCUMENT_LIVE_CHROME=1")
-    def test_phone_answer_expands_inside_its_own_review_row(self):
+    def test_phone_reader_can_follow_a_statement_to_its_source(self):
         browser = pdf.Browser(30)
         self.addCleanup(browser.close)
         browser.call("Emulation.setDeviceMetricsOverride",
                      {"width": 320, "height": 700, "deviceScaleFactor": 1, "mobile": True}, session=True)
-        browser.call("Page.navigate", {"url": (self.out / "print.html").as_uri() + "#review-sheet"}, session=True)
+        browser.call("Page.navigate", {"url": (self.out / "print.html").as_uri() + "#doc-rules"}, session=True)
         browser.wait_event("Page.loadEventFired")
-        browser.call("Runtime.evaluate", {"expression": "document.querySelector('.answer-input').focus()"}, session=True)
-        answer = "Use Japanese yen.\nConfirmed by Finance.\nApplies to all orders."
-        browser.call("Input.insertText", {"text": answer}, session=True)
         result = browser.call("Runtime.evaluate", {"expression": """(() => {
-            const field = document.activeElement, row = field.closest('tr');
-            return [field.innerText, document.documentElement.scrollWidth,
-                    field.getBoundingClientRect().bottom <= row.getBoundingClientRect().bottom];
+            document.querySelector('#doc-rules a[href="#C-001"]').click();
+            return [location.hash, document.querySelector(':target').innerText];
         })()""", "returnByValue": True}, session=True)
-        self.assertEqual(result["result"]["value"], [answer, 320, True])
+        anchor, content = result["result"]["value"]
+        self.assertEqual(anchor, "#C-001")
+        self.assertIn("Orders above the credit limit must be refused", content)
 
 
 if __name__ == "__main__":
@@ -218,75 +189,46 @@ class Slides(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_business_deck_and_answer_sheet_agree_on_document_identity_and_review_numbers(self):
+    def test_client_documents_agree_on_document_identity_and_leave_out_answer_requests(self):
         data = json.loads((self.out / "ledger.json").read_text())
         data["meta"]["title"] = "Order intake"
         data["gaps"].append(dict(id="G-002", question="Internal review?", why="Team follow-up", audience="team"))
-        data["conflicts"] = [dict(id="D-001", summary="Conflicting refusal behaviour", plain="Review refused orders?",
-                                  reading="bug", intent=["S-001"], actual=["S-003"])]
         fixture.write(self.out / "ledger.json", data)
         quiet(ledger.render, self.out)
-        deck, spec = [(self.out / filename).read_text() for filename in ("slides.html", "print.html")]
-        for page in (deck, spec):
+        for filename in ("slides.html", "print.html", "report.html"):
+            page = (self.out / filename).read_text()
             self.assertIn("<h1>Order intake</h1>", page)
             self.assertIn("<dt>Classification</dt><dd>Confidential</dd>", page)
             self.assertIn("<dt>Generated on</dt>", page)
             self.assertNotIn("<dt>Issued</dt>", page)
-        table = spec.split('class="settle"')[1].split("</table>")[0]
-        for number, (kind, question) in enumerate((("gap", "Which currency is the limit in?"),
-                                                   ("conflict", "Review refused orders?")), 1):
-            self.assertIn(f'<span class="no">{number}</span>{question}', deck)
-            row = table.split(f'<tr class="{kind}"><td>{number}</td>')[1].split("</tr>")[0]
-            self.assertIn(question, row)
-        self.assertIn('<td class="reply">No client response required</td>', table)
+            self.assertNotIn('href="print.html#review-sheet"', page)
+        deck = (self.out / "slides.html").read_text()
         self.assertNotIn("Internal review?", deck)
-        self.assertIn("Conflicting refusal behaviour", spec)
-        report = (self.out / "report.html").read_text()
-        header = report.split("<header>")[1].split("</header>")[0]
-        self.assertIn("<dt>Generated on</dt>", header)
-        self.assertIn('href="print.html#review-sheet"', report)
-        self.assertIn("Which currency is the limit in?", header)
-        review = report.split('<ol class="todo">')[1].split("</ol>")[0]
-        rows = review.split("</li>")
-        for number, question in enumerate(("Which currency is the limit in?", "Review refused orders?",
-                                            "Internal review?"), 1):
-            self.assertIn(f"#{number} · ", rows[number - 1])
-            self.assertIn(question, rows[number - 1])
-        self.assertIn("No client response required", rows[2])
-        self.assertIn("Conflicting refusal behaviour", report.split('id="D-001"')[1])
 
     def test_deck_covers_screens_and_features_without_database_or_ids(self):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         self.assertNotIn("<script", deck)
         self.assertIn("@page{size:338.67mm 190.5mm", deck)
-        self.assertEqual(deck.count('<section class="slide'), 7)
+        self.assertEqual(deck.count('<section class="slide'), 6)
         for text in ("<h1>the shop</h1>", "<dd>Example Client</dd>", "<h2>What the system is for</h2>",
                      "<li>The shop takes orders within a credit limit.</li>", 'aria-label="Context diagram"',
                      "<td>Place an order", "<h2>How the screens connect</h2>", "<h2>Order form</h2>",
-                     "<td>Place order</td>", "Points to confirm", "Which currency is the limit in?"):
+                     "<td>Place order</td>", "<h2>Business rules</h2>"):
             self.assertIn(text, deck)
-        self.assertIn('<span class="chip unrecorded">to confirm</span>', deck)
+        self.assertIn('<span class="chip unrecorded">observed in the code</span>', deck)
         self.assertNotRegex(deck, r"\[?[CDG]-\d{3}\??\]?")
         self.assertNotIn("er.svg", deck)
         self.assertNotIn("INTEGER", deck)
         self.assertIn('<span class="mark">Confidential</span>', deck)
 
-    def test_points_slide_asks_for_decisions_and_leaves_statements_to_the_specification(self):
-        deck = (self.out / "slides.html").read_text(encoding="utf-8")
-        points = deck[deck.index("<h2>Points to confirm</h2>"):]
-        self.assertIn('<div class="gap" id="point-1" tabindex="-1"><b><span class="no">1</span>Which currency is the limit in?</b>', points)
-        self.assertNotIn("verdict-strip", deck)
-        self.assertNotIn('<div class="unrecorded">', deck)
-        self.assertNotIn("The limit defaults to 500 and is set by CREDIT_LIMIT.", deck)
-        # oracle: C-002..C-005 are implemented, so four statements are read only from the code
-        self.assertIn('<p class="more-note">4 statements in the specification still need confirmation of their '
-                      "intended behaviour.</p>", deck[deck.index("<h2>Details</h2>"):])
-        report = (self.out / "report.html").read_text(encoding="utf-8")
-        statements = ["The limit defaults to 500", "The order form places an order.", "An order records its total.",
-                      "POST /orders answers 422"]
-        review = report[report.index('id="review"'):]
-        positions = [review.index(text) for text in statements]
-        self.assertEqual(positions, sorted(positions))
+    def test_business_rules_are_readable_without_opening_the_specification(self):
+        deck = (self.out / "slides.html").read_text()
+        rules = deck.split("<h2>Business rules</h2>")[1].split("</section>")[0]
+        self.assertIn("An order above the credit limit is refused.", rules)
+        self.assertIn('The limit defaults to 500 and is set by CREDIT_LIMIT.'
+                      '<span class="chip unrecorded">observed in the code</span>', rules)
+        self.assertNotIn("Points to confirm", deck)
+        self.assertNotIn("Which currency is the limit in?", deck)
 
     def test_slides_pdf_is_written_and_gated(self):
         target, record = pdf.make_pdf(self.out, browser=FakeBrowser, target="slides.pdf")
@@ -308,7 +250,7 @@ class Slides(unittest.TestCase):
         target, record = pdf.make_pdf(self.out, target="slides.pdf")
         original = target.read_bytes()
         self.assertTrue(original.startswith(b"%PDF"))
-        self.assertEqual(record["pages"], 7)
+        self.assertEqual(record["pages"], 6)
         self.assertEqual(record["small_text_slides"], [])
         self.assertEqual(ledger.check(self.out)[0], [])
 
@@ -358,7 +300,7 @@ class Slides(unittest.TestCase):
     def test_a_long_unbroken_code_span_wraps_instead_of_running_off_the_slide(self):
         def change(data):
             data["screens"][0]["items"][0]["spec"] = "Opens `" + "utm_source=shop&utm_campaign=orders" * 4 + "`."
-        self.assertEqual(self.printed(change)["pages"], 7)
+        self.assertEqual(self.printed(change)["pages"], 6)
 
     @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1", "set REVERSE_DOCUMENT_LIVE_CHROME=1")
     def test_a_diagram_whose_text_prints_too_small_is_named_by_its_slide(self):
@@ -390,30 +332,27 @@ class Many(unittest.TestCase):
     def test_the_ledger_passes_the_gate(self):
         self.assertEqual(ledger.check(self.out)[0], [])
 
-    def test_report_shows_twelve_points_and_folds_the_other_twenty_nine(self):
+    def test_report_keeps_every_implemented_statement_with_its_source(self):
         page = (self.out / "report.html").read_text(encoding="utf-8")
-        review = page[page.index('id="review"'):page.index('id="doc-')]
-        # 1 gap + 4 fixture statements + 36 synthetic = 41 points
-        self.assertIn('<a href="#review">all 41 points</a>', page)
-        shown, folded = review.split('<details class="more">', 1)
-        self.assertEqual(shown.count("<li class="), 12)
-        self.assertIn("<summary>29 more points</summary>", folded)
-        self.assertIn('<ol class="todo" start="13">', folded)
-        self.assertEqual(folded.count("<li class="), 29)
+        appendix = page.split('<section class="doc" id="evidence">')[1]
+        self.assertIn('<b>40</b> implemented only', page)
+        for i in range(101, 137):
+            self.assertIn(f'id="C-{i}"', appendix)
+        self.assertNotIn('class="todo"', page)
 
-    def test_deck_counts_the_statements_read_from_the_code_instead_of_listing_them(self):
-        deck = (self.out / "slides.html").read_text(encoding="utf-8")
-        self.assertEqual(deck.count('<div class="unrecorded">'), 0)
-        # 4 fixture statements + 36 synthetic
-        self.assertIn("40 statements in the specification still need confirmation of their intended behaviour.", deck)
-        self.assertEqual(deck.count("<h2>Points to confirm"), 1)
+    def test_deck_paginates_all_business_rules_with_their_evidence_qualifications(self):
+        deck = (self.out / "slides.html").read_text()
+        self.assertGreater(deck.count("<h2>Business rules"), 1)
+        for n in range(1, 37):
+            self.assertEqual(deck.count(f"Synthetic statement {n} read only from the code (test data)."), 1)
+        self.assertNotIn("need confirmation", deck)
 
-    def test_client_edition_tabulates_every_point(self):
+    def test_client_edition_keeps_every_statement_and_source(self):
         page = (self.out / "print.html").read_text(encoding="utf-8")
-        table = page[page.index('class="settle"'):]
-        table = table[:table.index("</table>")]
-        self.assertEqual(table.count("<tr class="), 41)
-        self.assertIn("<td>41</td>", table)
-        self.assertEqual(table.count('<span class="who">the product owner</span>'), 1)
-        self.assertEqual(table.count('<span class="who none">no reviewer recorded</span>'), 40)
-        self.assertIn(".print tr,.print .entry{break-inside:avoid}", page)
+        rules = page.split('id="doc-rules">', 1)[1].split("</section>", 1)[0]
+        evidence = page.split('id="evidence">', 1)[1].split("</section>", 1)[0]
+        for number in range(1, 37):
+            self.assertIn(f"Synthetic statement {number} read only from the code", rules)
+            self.assertIn(f'id="C-{100 + number}"', evidence)
+        self.assertEqual(evidence.count('class="entry"'), 41)
+        self.assertNotIn("contenteditable", page)

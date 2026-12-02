@@ -75,43 +75,33 @@ class Model(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         return (self.out / "report.html").read_text(encoding="utf-8")
 
-    def test_report_header_shows_the_share_backed_by_intent_instead_of_count_cards(self):
-        header = self.page().split("<header>", 1)[1].split("</header>", 1)[0]
-        # oracle: with_model has 5 claims, C-001 stated and C-002..C-005 implemented; one gap, no conflict
-        self.assertIn("<b>20%</b>", header)
-        self.assertIn("1 / 5 statements", header)
-        self.assertIn('<i class="g-stated" style="flex:1"', header)
-        self.assertIn('<i class="g-implemented" style="flex:4"', header)
-        self.assertIn('<li class="k-gap"><i></i>Not recorded anywhere <b>1</b></li>', header)
-        self.assertNotIn('class="stat', header)
-
-    def test_report_header_names_the_first_point_to_settle_and_who_answers_it(self):
-        header = self.page().split("<header>", 1)[1].split("</header>", 1)[0]
-        self.assertIn('<div class="first gap">', header)
-        self.assertIn('<a href="#review">all 5 points</a>', header)
-        self.assertIn('href="#G-001"', header)
-        self.assertIn("Which currency is the limit in?", header)
-        self.assertIn('<p class="note">Who can answer: the product owner</p>', header)
-
-    def test_report_says_why_the_first_gap_matters_in_the_header_and_the_list(self):
+    def test_specification_opens_with_the_document_body_and_links_to_evidence(self):
         page = self.page()
-        header = page.split("<header>", 1)[1].split("</header>", 1)[0]
-        self.assertIn('<p class="note">Why it matters: the rule cannot be applied without it</p>', header)
-        self.assertIn('Which currency is the limit in?<span class="why">Why it matters: the rule cannot be applied without it</span>',
-                      page[page.index('id="review"'):])
+        self.assertIn('<a class="skip" href="#doc-rules">', page)
+        first_chapter = page.split("<main>", 1)[1].lstrip()
+        self.assertTrue(first_chapter.startswith('<section class="doc" id="doc-rules">'))
+        summary = page.split('id="summary">', 1)[1].split("</section>", 1)[0]
+        self.assertIn('<b>4</b> implemented only', summary)
+        self.assertIn('<b>1</b> stated', summary)
+        self.assertNotIn('href="print.html#review-sheet"', page)
 
-    def test_report_lists_each_statement_to_confirm_in_reading_order(self):
+    def test_legacy_gap_keeps_its_evidence_boundary_without_requesting_a_decision(self):
         page = self.page()
-        top = page[page.index('id="summary"'):page.index('id="doc-')]
-        self.assertIn('<li class="gap"><span class="kind">#1 · not recorded</span>', top)
-        self.assertIn('<a href="#doc-rules">Business rules</a>', top)
-        statements = ["The limit defaults to 500", "The order form places an order.", "An order records its total.",
-                      "POST /orders answers 422"]
-        positions = [top.index(text) for text in statements]
-        self.assertEqual(positions, sorted(positions))
-        self.assertIn('<span class="kind">#2 · to confirm</span><span class="what"><a class="tag unrecorded" href="#C-003"', top)
-        self.assertIn("implemented only · <a href=\"#doc-rules\">Business rules</a>", top)
-        self.assertNotIn("<details", top)
+        self.assertNotIn("Which currency is the limit in?", page)
+        self.assertNotIn("the product owner", page)
+        gap = page.split('id="G-001" tabindex="-1"', 1)[1].split("</ul>", 1)[0]
+        self.assertIn("The available sources do not establish this detail.", gap)
+        self.assertIn("the rule cannot be applied without it", gap)
+        self.assertIn('href="#cite-rules-G-001-1"', gap)
+
+    def test_declarative_gap_statement_reaches_both_the_tag_and_the_entry(self):
+        data = self.data()
+        data["gaps"][0]["statement"] = "The currency of the limit is unspecified."
+        self.save(data)
+        page = self.page()
+        self.assertIn('title="The currency of the limit is unspecified."', page)
+        self.assertIn("The currency of the limit is unspecified.</div>", page)
+        self.assertNotIn("Which currency is the limit in?", page)
 
     def test_report_contents_carry_grade_mix_and_open_count_and_entries_link_back(self):
         page = self.page()
@@ -124,7 +114,7 @@ class Model(unittest.TestCase):
         path.write_text(path.read_text(encoding="utf-8") + "\nAlso this [C-001].\n", encoding="utf-8")
         self.assertMiss("report.html is missing or stale", render=False)
 
-    def test_empty_review_and_evidence_are_reachable_in_both_languages(self):
+    def test_empty_specification_and_evidence_are_reachable_in_both_languages(self):
         from labels import TEXT, TITLES
 
         data = self.data()
@@ -133,9 +123,8 @@ class Model(unittest.TestCase):
             data["meta"]["lang"] = lang
             t = TEXT[lang]
             page = report.page(data, [], {}, t, TITLES[lang], "", ledger.GRADES)
-            for key in ("no_points", "no_claims"):
-                self.assertIn(t[key], page)
-            for target in ("report-index", "review", "evidence"):
+            self.assertIn(t["no_claims"], page)
+            for target in ("report-index", "summary", "evidence"):
                 self.assertIn(f'href="#{target}"', page)
                 self.assertIn(f'id="{target}"', page)
             self.assertNotIn("<b>0%</b>", page)
@@ -210,7 +199,7 @@ class Model(unittest.TestCase):
 class Markdown(unittest.TestCase):
     def ctx(self):
         claims = {"C-001": {"grade": "stated", "statement": "s <1>"}, "C-002": {"grade": "inferred"}}
-        return report.Context(claims, {}, {"G-001": {"question": "q"}}, {"er.svg": "<svg>ER</svg>"}, {"rules"}, {})
+        return report.Context(claims, {}, {"G-001": {"statement": "Unspecified."}}, {"er.svg": "<svg>ER</svg>"}, {"rules"}, {})
 
     def test_blocks(self):
         md = ("## Head\n\nText **bold** [C-001] and `[C-002?]` in code.\n\n- one [C-002?]\n- two\n\n"

@@ -1,19 +1,16 @@
 ---
 name: reverse-document
-description: "Restores the specification a system should have had (requirements, rules, screen specs, DB design, ER, screen and state diagrams, one HTML) from code, tests, commits, PRs, issues and diffs. Recovers intent, not a code paraphrase: each sentence and diagram element cites a checked, quoted source; gaps and code-vs-intent conflicts become open questions. Use when docs are missing or stale."
+description: "Restores the specification of a system or change at a Git revision from code, tests, commits, PRs, issues and diffs. Documents behaviour, business rules, screens, data and change history with checked sources, distinguishes implementation from recorded intent, and states evidence limits. Use when docs are missing or stale or a change needs an as-built specification."
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 
 ## Owns
 
-Restoring the documents a system was supposed to come with: what it is for,
-what it must do, which rules it keeps, what its data means, what it promises
-to callers, why it was built this way, and how that intent changed. The
-documents were never written, were lost, or have drifted; the intent behind
-them survives scattered across pull request descriptions, issue threads,
-review comments, commit messages, tests, schema constraints, error messages
-and the code itself. This skill gathers those traces and puts the documents
-back together.
+Document what the system does at the target revision: the inputs it accepts,
+the rules it applies, the data it changes and the results callers receive.
+For a pull request or commit range, describe the change from the base to that
+revision. Use pull requests, issues, reviews and commits to explain the intent
+behind the code where a record exists.
 
 It is restoration, not transcription. A document that says "`OrderService.place`
 calls `validate`, then `repo.save`" describes code and could be regenerated
@@ -31,13 +28,13 @@ Three things separate a restoration from a guess:
   `implemented` (the code does it, with no record that anyone meant it) or
   `inferred` (concluded from several sources). The reader sees which:
   `[C-012]` for the first two, `[C-012?]` for the last two
-- **Intent and implementation are never silently reconciled.** Where the record
-  of intent and the code disagree, the document states the intent, tags the
-  conflict (`[D-003]`), and the open questions say which side looks wrong
-- **Missing intent is a gap, not an invention.** What a complete specification
-  needs and no source records becomes a question (`[G-005]`) with who can answer
-  it. A plausible sentence with no source is the failure this skill exists to
-  prevent
+- **Describe the revision as it is.** For a change, state what was added,
+  changed or removed and what a caller or user observes. When recorded intent
+  differs, describe the actual behaviour first, then the recorded expectation
+  and its source, tagged as a conflict (`[D-003]`).
+- **Give evidence limits as statements.** For example, “The rule uses a limit
+  of 500 [C-012?]. The currency is not recorded [G-005].” Keep questions,
+  review requests and response instructions out of the delivered documents.
 
 The set is complete when it covers every view a successor needs: the
 written documents, a screen specification and a database design document,
@@ -88,9 +85,9 @@ Phases: `SCOPE → HARVEST → MAP → RESTORE → RECONCILE → WRITE → CHECK
 | Coverage | `scripts/inventory.py` lists the candidate surface (routes, screens, commands, options, environment variables, tables, models). Every item is covered by a claim or a model element, or marked `out_of_scope` with a reason. Surface the patterns miss is added by hand |
 | History | Read the history, not only the tree: the commits and pull requests that introduced, changed or reverted each behaviour are where its intent was written down. `scripts/evidence.py harvest` collects them |
 | Language | The documents and the chat summary follow the requester's language (`meta.lang`, `ja` or `en`): a language named in the request, otherwise the user's set language, otherwise the language of the request. Quotes stay in their source language |
-| Client PDF | `scripts/pdf.py <out>` prints `print.html` (the A4 client edition `render` writes, laid out as a formal specification: cover with approval boxes, revision history, numbered contents, an introduction, every document as a numbered chapter, open questions, evidence as an appendix) to `specification.pdf` with headless Chrome. It refuses while the gate fails or while the page carries a local path. Who it is for, who prepared it and the issue date come from `meta.prepared_for`, `meta.prepared_by` and `meta.issued`, and the version, classification, revision history and approval rows from `meta.document`, all given by the requester, never guessed. The contents page gets page numbers from a second print |
+| Client PDF | `scripts/pdf.py <out>` prints the A4 client edition `print.html` to `specification.pdf` with headless Chrome. It contains a cover, document control, numbered contents and chapters, evidence limits and source citations. Printing requires a passing gate and rejects a page containing a local path. Recipient, author and issue date come from `meta.prepared_for`, `meta.prepared_by` and `meta.issued`; version, classification, revision history and approval rows come from `meta.document`. Use supplied metadata. The contents page gets page numbers from a second print |
 | Brand | `ledger.py render` discovers the product's name, colours, typeface and logo in the tracked files at the documented revision. The selected sources are recorded in `generated-manifest.json`. A reviewed `meta.brand` takes precedence. The brand dresses covers, headings, links, the deck and the neutral parts of diagrams (`reference/brand.md`) |
-| Summary deck | `render` also writes `slides.html`, a 16:9 deck for the client's business side: purpose and context, what the system does, how the screens connect, each screen's items and where it leads, the decisions asked of the client, and the likely defects (conflicts read as `bug`) on a slide of their own. It leaves out the database, APIs, jobs, evidence ids, the counts by grade and the statements read only from the code (the closing slide counts them); an element weaker than stated carries a short label instead. Its title is `meta.title`, else `meta.scope`. `scripts/pdf.py <out> --slides` prints it to `slides.pdf` under the same gate and warns about words on the slides that read as code, a setting or a file name |
+| Summary deck | `render` writes `slides.html`, a 16:9 business summary of the changes and observable behaviour, with the available purpose, context, features and screen flows. Its title is `meta.title`, falling back to `meta.scope`. `scripts/pdf.py <out> --slides` prints it to `slides.pdf` under the same gate and warns about words that read as code, a setting or a file name |
 | Gate | `scripts/ledger.py check <out>` must pass before HAND OVER. Report its `MISS` lines as they are if it cannot pass |
 
 ## Phases
@@ -122,11 +119,11 @@ Phases: `SCOPE → HARVEST → MAP → RESTORE → RECONCILE → WRITE → CHECK
 | The requester states intent in the conversation | A source of kind `requester` with their words as the quote and a note of when they said it; graded `stated` |
 | Asked for one document only (for example, only the data model) | Declare that document, put the rest in `not_applicable` with "not requested", and keep every other rule |
 | More than one product or theme in the checkout | Inspect the automatic selection in `generated-manifest.json`. To choose a particular product, run `python3 scripts/brand.py <checkout> --rev <sha> --path <product-dir>/ --out <out> --fragment <scratch>/brand.json`, review the candidates, merge the fragment and render (`reference/brand.md`) |
-| Asked for slides or a summary for a client | Set `meta.title` to the name the client uses for the system or feature (ask when it is not in the request or the repository; never a branch, commit or diff description). Fill the overview claims and the model's features, screens with their items and transitions, render, then `python3 scripts/pdf.py <out> --slides`; hand over `slides.pdf`, never a `slides.html` that has not printed. Screen items, features and points fill each slide by estimated height; printing refuses any remaining overflow and names the slides. Split the presentation content or shorten its wording without inventing screens or changing the model's meaning. Write conflict summaries, gap questions and model text in the client's terms: one point per decision (merge two that ask the same thing), and a likely defect says what a customer or operator would notice. Mark a conflict or gap that only the development, infrastructure or operations team can settle `audience: team` (it stays in the specification, and its "differs from intent" label leaves the deck with it), but keep a likely defect that a customer or operator would notice for the client; and give each one left for the client a `plain` wording: the decision asked for or the effect a customer or operator sees, without code, settings, system parts or requirement numbers; when printing warns about a word, say it plainly there and leave the file or setting name to the sources. Keep screen and actor names to what the client calls them (no requirement numbers or internal codes) and diagram labels to a few words; when printing warns that a slide's diagram prints too small, shorten those labels rather than the slide. Look at every slide and keep every evidence label |
-| Asked for a PDF to submit to a client | PDF phase. Ask for the recipient and the author if they are not in the request; leave them out rather than invent them. The PDF shows the tags and the open questions on purpose: they tell the client what is confirmed and what is not. No Chrome or Chromium: say so and give the command, never print another way |
+| Asked for slides or a summary for a client | Use the system or feature name from the request or repository as the title. Write change claims in the client's vocabulary, including the previous behaviour for a changed or removed rule. Fill the available overview, features, screens, items and transitions from evidence. Render, print with `python3 scripts/pdf.py <out> --slides`, inspect every slide and deliver `slides.pdf`. If printing names an overflowing slide or an illegible diagram, split the material or shorten labels while preserving its meaning and evidence |
+| Asked for a PDF to submit to a client | Use the PDF phase and the document metadata supplied. Omit unspecified recipient or author fields. If Chrome or Chromium is unavailable, report that the PDF has not been produced and give the print command |
 | Asked to put the documents in the repository | After CHECK passes, copy `spec/` and `index.md` where the requester names; keep `ledger.json` and `evidence.md` beside them or in the output directory, as asked. Do not commit unless asked |
 | The application has no screens, or no database | Declare `screens` or `database` not applicable with that reason; the other diagrams are still drawn |
-| A screen or table exists that no source explains | Put it in the model with a gap as its tag: it is drawn dotted, and the open questions ask what it is for. Never leave it out to keep the drawing clean |
+| A screen or table exists that no source explains | Put it in the model with a gap tag and state that its purpose is undocumented. Its dotted outline identifies the evidence limit |
 | The code is too large to read whole | Close documents and features in the order the readers need them; list what was not read in `meta.limitations` and as gaps where a section depends on it. Never fill an unread area from naming alone |
 
 ## Always / Never
@@ -135,8 +132,8 @@ Phases: `SCOPE → HARVEST → MAP → RESTORE → RECONCILE → WRITE → CHECK
 - Always: write the purpose and the why where the record holds them: the
   problem a pull request or issue described, the alternative a review rejected,
   the reason a revert gave
-- Always: keep every unknown visible as a gap with who can answer it
-- Always: state each conflict on the intent's side and route the decision to a human
+- Always: record what the evidence leaves unspecified in the gap's `statement` and tag the relevant passage
+- Always: distinguish the behaviour at the revision from a conflicting documented expectation, citing each side
 - Never: invent a requirement, a reason, a number, a limit, a user or an SLA
   that no source states, even when it is the usual one
 - Never: grade a claim `stated` from a function name, a variable name or a
@@ -144,7 +141,7 @@ Phases: `SCOPE → HARVEST → MAP → RESTORE → RECONCILE → WRITE → CHECK
   at best, with the reasoning written down
 - Never: describe the implementation in place of the requirement, or list every
   function as if it were a feature
-- Never: resolve a conflict by writing whatever the code does as the specification
+- Never: treat the current implementation alone as proof that a departure from recorded intent was deliberate
 - Never: edit the code, the tests or the existing documents to remove a conflict
 
 ## Final handoff
@@ -153,11 +150,10 @@ In the requester's language, with full absolute paths: `report.html` (the
 integrated page: start here), `index.md`, the `spec/` folder with each restored
 document, the `diagrams/` folder, `spec/open-questions.md`, `evidence.md` and
 `ledger.json`, and `specification.pdf` and `slides.pdf` when they were made, then the gate result. First line: status and
-the counts by grade, conflicts and gaps. Then the conflicts read as `bug`, one
-per line, and the gaps a person must answer before the documents can be
-relied on. Name what was not reachable (pull requests without `gh`, unread
-areas) and the share of claims that are `implemented` or `inferred`, since
-those are the ones a reader must confirm.
+the documented revision. Summarize the behaviour or version changes and the
+gate result. Report material discrepancies and limits as factual findings,
+with their evidence IDs. Identify unavailable sources and distinguish
+implementation-only observations from inferences.
 
 ## Done when
 
@@ -165,5 +161,5 @@ those are the ones a reader must confirm.
 `reference/documents.md` is written or declared not applicable with a reason,
 every inventory item is covered or ruled out, every screen and table the
 system has is in the model, every conflict and gap is
-tagged where a reader meets it, and the cold read found no sentence that
-describes code instead of intent.
+tagged where a reader meets it, and the cold read shows what changed or how
+the system behaves, with recorded intent and evidence limits clearly identified.

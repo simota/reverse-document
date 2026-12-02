@@ -215,7 +215,8 @@ class More(unittest.TestCase):
         self.assertIn("## Statements: Added\n\n- Orders above the limit go to review.", text)
         self.assertIn("## Statements: Removed\n\n- An order above the credit limit is refused.", text)
         self.assertIn("implemented → inferred", text)
-        self.assertIn("## Open points no longer found\n\n- Which currency is the limit in?", text)
+        self.assertIn("## Open points no longer found\n\n- `G-001` the rule cannot be applied without it", text)
+        self.assertNotIn("Which currency is the limit in?", text)
         self.assertIn("- ~ entities `orders` `columns.note`: not recorded →", text)
 
 

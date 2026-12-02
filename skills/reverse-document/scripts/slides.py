@@ -1,14 +1,10 @@
 """slides.html: a 16:9 summary deck for the client, from the same ledger.
 
 It is written for the client's business side: the purpose, the context, what the
-system does, how the screens connect, each screen's items and where it leads, the
-decisions the client is asked for and the likely defects, apart. Database design,
-APIs, jobs, the evidence trail, the counts by grade and the statements read only
-from the code stay in the specification. Nothing is written by hand: every line
-comes from a claim or a model element, and an element whose record is weaker than
-stated carries a short label (to confirm, differs from intent, not recorded)
-instead of a tag id, and a "differs from intent" label names the numbers of the
-points it concerns. Screen items and points fill a slide by their estimated
+system does, business rules, how the screens connect and each screen's items.
+In change mode, marked claims describe what was added, changed or removed.
+Statements and model elements carry their evidence qualifications without
+turning gaps or conflicts into questions for the reader. Screen items fill a slide by their estimated
 height, shared out evenly, so long text continues on the next slide instead of
 running off it, and screens small enough share a slide.
 Text is escaped; the page runs no script and loads nothing from the network.
@@ -17,7 +13,7 @@ import html
 import math
 import re
 
-from model import review_order, status
+from labels import TITLES
 from report import CSS as BASE_CSS, COVER_ART, brand_css, brand_name, logo_html
 
 PURPOSE_HEIGHT = 480
@@ -27,8 +23,6 @@ FLOW_BOX = (FIGURE_WIDTH, 480)
 FEATURES_HEIGHT = 440
 ITEMS_HEIGHT = 430
 SCREENS_HEIGHT = 470
-POINTS_HEIGHT = 500
-LEAD_HEIGHT = 56
 
 SLIDE_CSS = """@page{size:338.67mm 190.5mm;margin:0}
 body.deck{background:var(--bg);margin:0;padding:24px 0}
@@ -40,7 +34,6 @@ display:flex;flex-direction:column;font-size:calc(var(--u)*20);line-height:1.6}
 .slide h2{font-size:calc(var(--u)*36);line-height:1.25;margin:0 0 calc(var(--u)*8);letter-spacing:-.025em}
 .slide .kick{display:flex;align-items:center;gap:calc(var(--u)*12);color:var(--accent);font-weight:700;font-size:calc(var(--u)*15);letter-spacing:.08em;margin:0 0 calc(var(--u)*10)}
 .slide .kick::before{content:"";width:calc(var(--u)*30);height:calc(var(--u)*3);background:var(--brand)}
-.slide .lead{color:#3d4451;margin:0 0 calc(var(--u)*24);font-size:calc(var(--u)*19)}
 .slide .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .slide footer{position:absolute;left:calc(var(--u)*72);right:calc(var(--u)*72);bottom:calc(var(--u)*26);display:flex;gap:calc(var(--u)*16);
 font-size:calc(var(--u)*12);color:#5f6775;border-top:1px solid #e3e6eb;padding-top:calc(var(--u)*10)}
@@ -57,6 +50,8 @@ padding-top:calc(var(--u)*16);border-top:1px solid var(--line-2);font-size:calc(
 .slide.cover dt{color:#5f6775}.slide.cover dd{margin:0;font-weight:600}
 .points{list-style:none;padding:0;margin:0 0 calc(var(--u)*12);display:grid;gap:calc(var(--u)*14)}
 .points li{max-width:none;padding:calc(var(--u)*14) calc(var(--u)*20);background:var(--accent-soft);border-radius:calc(var(--u)*10);border-left:calc(var(--u)*4) solid var(--brand)}
+.points .delta-kind{display:block;font-size:calc(var(--u)*14);color:var(--accent)}
+.points .prior{display:block;margin-top:calc(var(--u)*5);font-size:calc(var(--u)*16);color:var(--ink-2)}
 .features .c-feature{width:26%}.features .c-screens{width:28%}.features td:last-child{color:#3d4451}
 .features .lbl{display:block;color:var(--accent);font-size:calc(var(--u)*12);font-weight:700;letter-spacing:.06em}
 .chip{display:inline-block;font-size:calc(var(--u)*12);font-weight:700;border-radius:999px;padding:0 calc(var(--u)*10);
@@ -68,7 +63,6 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .stack{display:grid;gap:calc(var(--u)*16)}
 .panel h3{font-size:calc(var(--u)*20);margin:0 0 calc(var(--u)*8);border:none;padding:0}
 .panel .split{flex:none}.panel .facts{margin:0}
-.qa .no{display:inline-block;min-width:calc(var(--u)*26);margin-right:calc(var(--u)*8);color:var(--accent);font-weight:800}
 .split .shot{max-width:100%;max-height:calc(var(--u)*380);border:1px solid #e3e6eb;border-radius:calc(var(--u)*8)}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:calc(var(--u)*6) calc(var(--u)*18);margin:0 0 calc(var(--u)*18);font-size:calc(var(--u)*16)}
 .slide code{overflow-wrap:anywhere}
@@ -80,21 +74,7 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .items td:first-child{font-weight:600}
 .kind{display:inline-block;white-space:nowrap;font-size:calc(var(--u)*12);color:#3d4451;background:#f1f3f6;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*8)}
 .next{margin-top:calc(var(--u)*16);font-size:calc(var(--u)*15);color:#3d4451}.next b{color:#16191f}
-.legend-note{margin-top:auto;font-size:calc(var(--u)*13);color:#5f6775}
-.qa{display:grid;gap:calc(var(--u)*12)}
-.qa div{border:1px solid #e3e6eb;border-radius:calc(var(--u)*10);padding:calc(var(--u)*12) calc(var(--u)*18)}
-.qa b{display:block;font-size:calc(var(--u)*17)}.qa span{font-size:calc(var(--u)*14);color:#5f6775}
-.qa .conflict{border-left:calc(var(--u)*5) solid #b42318}.qa .gap{border-left:calc(var(--u)*5) dotted #6b7280}
-.single-point .qa{margin:auto 0}
-.single-point .qa>div{padding:calc(var(--u)*32) calc(var(--u)*40);background:var(--zebra)}
-.single-point .qa b{font-size:calc(var(--u)*36);line-height:1.45;letter-spacing:-.025em;overflow-wrap:anywhere}
-.single-point .qa .no{display:block;font:700 calc(var(--u)*18)/1.4 var(--mono);margin:0 0 calc(var(--u)*16)}
-.single-point .qa b+span{display:block;font-size:calc(var(--u)*18);margin-top:calc(var(--u)*16)}
-.more-note{font-size:calc(var(--u)*14);color:#5f6775;margin:calc(var(--u)*10) 0 0}
-.handoff{display:none}
 @media screen{
-.handoff{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0}
-.handoff a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
 body.deck{padding-top:0}.deck main{padding:0}
 .deck-page,.deck-index{width:min(1280px,calc(100% - 32px));margin:auto}
 .deck-page .slide{width:100%;margin-bottom:0}
@@ -112,8 +92,6 @@ border:1px solid transparent;background:transparent;color:var(--accent);font-wei
 .deck-index a{gap:14px}.deck-index .pg{min-width:2ch;font:600 13px var(--mono);color:var(--muted)}
 .deck-page:focus-visible,.deck-index:focus-visible{outline-offset:-2px}
 .deck-page .chip{white-space:normal}
-.chip a{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;color:inherit}
-.qa [id]:target{outline:2px solid var(--accent);outline-offset:2px}
 }
 @media screen and (min-width:1221px){
 .deck-page .slide{aspect-ratio:auto}.deck-page .slide .in{position:relative;min-height:calc(var(--u)*720);
@@ -125,14 +103,13 @@ padding-bottom:calc(var(--u)*26);overflow-wrap:anywhere}
 body.deck{padding:12px}.slide{width:100%;aspect-ratio:auto;margin:0 0 12px}
 .deck-page,.deck-index{width:100%}
 .slide .in{--u:1px;position:static;display:block;padding:22px 16px;overflow-wrap:anywhere;font-size:16px}
-.slide h2{font-size:24px;margin-bottom:16px}.slide .kick{font-size:12px}.slide .lead{font-size:16px}
+.slide h2{font-size:24px;margin-bottom:16px}.slide .kick{font-size:12px}
 .slide.cover .in{padding:0 16px 22px}.slide.cover .cover-art{position:relative;inset:auto;height:120px;margin:0 -16px 22px}
 .slide.cover .brandmark{max-width:100%;max-height:38px;margin-bottom:12px}.slide.cover h1{font-size:32px}
 .slide.cover .sub{font-size:18px}.slide.cover dl{font-size:14px;margin-top:20px}
 .slide .body{display:block}.split{grid-template-columns:minmax(0,1fr);gap:16px}.facts{grid-template-columns:auto minmax(0,1fr)}
 .items th,.items td{padding:8px 6px}.items th,.kind,.chip{white-space:normal}.items .c-kind{width:22%}
 .chip{margin:2px 0 2px 4px}.fig{display:block;width:100%;overflow:auto}.fig svg{display:block;width:auto;height:auto;margin:0 auto}
-.single-point .qa>div{padding:18px}.single-point .qa b{font-size:24px}.single-point .qa b+span{font-size:15px}
 .slide footer{position:static;flex-wrap:wrap;margin-top:24px;gap:4px 12px}.slide footer .pg{white-space:nowrap}
 }
 @media screen and (min-width:650px) and (max-width:1220px){
@@ -140,7 +117,6 @@ body.deck{padding:12px}.slide{width:100%;aspect-ratio:auto;margin:0 0 12px}
 .slide.cover .cover-art{position:absolute;inset:0 0 0 64%;margin:0;height:auto}
 .slide .split{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px}}
 @media print{body.deck{background:#fff;padding:0}.deck main{padding:0}.deck-page{display:contents}
-.chip a{color:inherit;text-decoration:none}
 .deck-tools,.deck-index{display:none}.slide{width:100vw;margin:0;box-shadow:none;border-radius:0;break-after:page}}"""
 
 
@@ -175,8 +151,15 @@ def fill(entries, height, budget):
     no slide is left with a stray entry; one entry always fits."""
     heights = [height(entry) for entry in entries]
     count = len(_pack(heights, budget))
-    sums = sorted({sum(heights[i:j]) for i in range(len(heights)) for j in range(i + 1, len(heights) + 1)})
-    even = next((s for s in sums if s <= budget and len(_pack(heights, s)) == count), budget)
+    # Only groups that fit on one slide can influence its balanced height.
+    sums = set()
+    for start in range(len(heights)):
+        for end in range(start, len(heights)):
+            used = sum(heights[start:end + 1])
+            if used > budget:
+                break
+            sums.add(used)
+    even = next((s for s in sorted(sums) if len(_pack(heights, s)) == count), budget)
     return [[entries[i] for i in page] for page in _pack(heights, even)]
 
 
@@ -197,24 +180,11 @@ def purpose_height(claim):
     return 42 + 32 * lines(claim["statement"], 54)
 
 
-def point_height(point):
-    return 62 + 27.2 * lines(point[2], 58)
-
-
 def feature_height(f, label=""):
     """A row of the feature table; label is the text of the chip after the feature's name, if it has one."""
     room = "　" * (round(len(label) * 0.8) + 2) if label else ""
     return 18 + max(18 + 22.5 * lines(f'{f["name"]}{room}', 16),
                     22.5 * lines(f.get("description"), 31), 22.5 * lines(f.get("_screens"), 18))
-
-
-def chip(cls, t, refs=()):
-    """The label of an element weaker than stated; refs are the numbers of the points it concerns."""
-    if cls in ("unrecorded", "conflict", "gap"):
-        label = esc(t["chip_" + cls])
-        links = "・".join(f'<a href="#point-{n}" aria-label="{label} {n}">{n}</a>' for n in refs)
-        return f'<span class="chip {cls}">{label}{" " + links if links else ""}</span>'
-    return ""
 
 
 def screen_height(v, nxt, row=item_height):
@@ -235,34 +205,28 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     doc = meta.get("document") or {}
     claims = {c["id"]: c for c in data["claims"]}
 
-    client = [d for d in data["conflicts"] + data["gaps"] if d.get("audience") != "team"]
-    decide = [d for d in client if d["id"].startswith("G-") or d.get("reading") != "bug"]
-    decide.sort(key=review_order)
-    defects = [d for d in client if d["id"].startswith("D-") and d.get("reading") == "bug"]
-    number = {p["id"]: n for n, p in enumerate(decide + defects, 1)}
-
-    team = {d["id"] for d in data["conflicts"] + data["gaps"]} - {d["id"] for d in client}
-
     def mark(tags):
-        if tags and all(g in team for g in tags):
-            return ""
-        tags = [g for g in tags or [] if g not in team]
-        cls = status(tags, claims)
-        points = sorted({number[g] for g in tags if g in number and g.startswith("D-")})
-        gaps = sorted({number[g] for g in tags if g in number and g.startswith("G-")})
-        if cls == "gap":
-            return chip("gap", t, gaps)
-        return chip(cls, t, points) + (chip("gap", t, gaps) if gaps else "")
+        tags = tags or []
+        grades = {claims[g]["grade"] for g in tags if g in claims}
+        labels = []
+        if "inferred" in grades:
+            labels.append(("unrecorded", t["grade"]["inferred"]))
+        if "implemented" in grades:
+            labels.append(("unrecorded", t["deck_implemented"]))
+        if any(g.startswith("D-") for g in tags):
+            labels.append(("conflict", t["chip_conflict"]))
+        if not tags or any(g.startswith("G-") for g in tags):
+            labels.append(("gap", t["chip_gap"]))
+        return "".join(f'<span class="chip {cls}">{esc(label)}</span>' for cls, label in labels)
 
     def claim_chip(c):
-        return chip("unrecorded" if c.get("grade") in ("implemented", "inferred") else "stated", t)
+        return mark([c["id"]])
 
     slides = []
 
-    def slide(body, title=None, kicker=None, lead=None, cls=""):
-        head = (f'<p class="kick">{esc(kicker)}</p>' if kicker else "") + (f"<h2>{esc(title)}</h2>" if title else "")
-        head += f'<p class="lead">{esc(lead)}</p>' if lead else ""
-        slides.append((cls, title, head + f'<div class="body">{body}</div>'))
+    def slide(body, title, kicker):
+        head = f'<p class="kick">{esc(kicker)}</p><h2>{esc(title)}</h2>'
+        slides.append(("", title, head + f'<div class="body">{body}</div>'))
 
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
             (t["version"], doc.get("version")), (t["issued"] if meta.get("issued") else t["generated_on"], meta.get("issued") or issued),
@@ -271,7 +235,23 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
                             f'<p class="sub">{esc(t["deck"])}</p><dl>'
                             + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v) + "</dl>"))
 
-    purpose = [c for c in data["claims"] if c.get("doc") == "overview"]
+    changes = [c for c in claims.values() if c.get("change")] if meta["mode"] == "change" else []
+    if changes:
+        def change_height(c):
+            return 70 + 32 * (lines(c["statement"], 48) + (lines(c["before"], 48) if c.get("before") else 0))
+
+        for n, group in enumerate(fill(changes, change_height, PURPOSE_HEIGHT)):
+            items = []
+            for c in group:
+                before = (f'<span class="prior"><b>{esc(t["before"])}</b> {prose(c["before"])}</span>'
+                          if c.get("before") else "")
+                items.append(f'<li><b class="delta-kind">{esc(t["changes"][c["change"]])}</b>'
+                             f'{prose(c["statement"])}{claim_chip(c)}{before}</li>')
+            slide('<ul class="points">' + "".join(items) + "</ul>",
+                  t["delta"] + (f" ({t['continued']})" if n else ""), title)
+
+    current = [c for c in claims.values() if not (meta["mode"] == "change" and c.get("change"))]
+    purpose = [c for c in current if c.get("doc") == "overview"]
     if purpose:
         picture = f'<div class="fig">{svgs["context.svg"]}</div>' if "context.svg" in svgs else ""
         together = bool(picture) and sum(map(purpose_height, purpose)) + figure_height(svgs["context.svg"]) <= PURPOSE_HEIGHT
@@ -283,6 +263,19 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
             slide(picture, t["context"], title)
     elif "context.svg" in svgs:
         slide(f'<div class="fig">{svgs["context.svg"]}</div>', t["context"], title)
+
+    sections = ["requirements", "rules"]
+    if not (changes or purpose or any(c["doc"] in sections for c in current)
+            or data.get("features") or data.get("screens")):
+        # Narrow technical restorations can have no overview, model or business rules.
+        # Use their actual statements so the deck still describes the documented system.
+        sections = list(dict.fromkeys(c["doc"] for c in current))
+    for name in sections:
+        entries = [c for c in current if c.get("doc") == name]
+        if entries:
+            for n, group in enumerate(fill(entries, purpose_height, PURPOSE_HEIGHT)):
+                slide('<ul class="points">' + "".join(f"<li>{prose(c['statement'])}{claim_chip(c)}</li>" for c in group)
+                      + "</ul>", TITLES[meta["lang"]][name] + (f" ({t['continued']})" if n else ""), title)
 
     screens = {v["id"]: v for v in data.get("screens", [])}
     features = data.get("features", [])
@@ -363,38 +356,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
         screen_slides(v)
     flush()
 
-    def point_slides(points, head, lead=None):
-        budget = POINTS_HEIGHT - (LEAD_HEIGHT if lead else 0)
-        for n, group in enumerate(fill(points, point_height, budget)):
-            if not group:
-                break
-            short_question = len(group) == 1 and lines(group[0][2], 28) <= 4 and lines(group[0][3], 48) <= 3
-            slide('<div class="qa">' + "".join(
-                f'<div class="{cls}" id="point-{number[pid]}" tabindex="-1"><b><span class="no">{number[pid]}</span>{prose(text)}</b>'
-                f'<span>{esc(t["chip_" + cls])}{" · " + prose(note) if note else ""}</span></div>'
-                for pid, cls, text, note in group) + "</div>", head + (f" ({t['continued']})" if n else ""),
-                lead=None if n else lead, cls="single-point" if short_question else "")
-
-    point_slides([(d["id"], "conflict", d.get("plain") or d["summary"], t["readings"].get(d.get("reading"), ""))
-                  if d["id"].startswith("D-")
-                  else (d["id"], "gap", d.get("plain") or d["question"], d.get("ask") and f'{t["ask"]}: {d["ask"]}')
-                  for d in decide], t["open_slide"])
-    point_slides([(d["id"], "conflict", d.get("plain") or d["summary"], "") for d in defects], t["bugs_slide"],
-                 t["bugs_lead"])
-
-    unsure = sum(1 for c in data["claims"] if c.get("grade") in ("implemented", "inferred"))
-    more = "".join(f'<p class="more-note">{esc(t.get(key + "_one" if n == 1 else key, t[key]).format(n=n))}</p>'
-                   for key, n in (("deck_more", unsure), ("deck_team", len(team))) if n)
-    more = f'<p>{esc(t["review_numbers"] if client else t["no_client_points"])}</p>' + more
-    # Both HTML companions are rendered with the deck. Keep their links off the PDF,
-    # where Chrome would resolve them against the preparer's local output directory.
-    links = []
-    if client or team or unsure:
-        links.append(f'<a href="print.html#review-sheet">{esc(t["settle_table"])}</a>')
-    links.append(f'<a href="report.html#evidence">{esc(t["evidence"])}</a>')
-    handoff = f'<div class="handoff">{"".join(links)}</div>'
-    slide(f'<p class="lead">{esc(t["closing_text"])}</p>{more}{handoff}<p class="legend-note">{esc(t["chip_legend"])}</p>',
-          t["closing"], title)
+    if len(slides) == 1:
+        slide(f'<p>{esc(t["deck_no_behavior"])}</p>', t["deck_scope"], title)
 
     total = len(slides)
     marking = esc(doc.get("classification") or "")
@@ -403,7 +366,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     for i, (cls, heading, inner) in enumerate(slides, 1):
         contents.append(f'<li><a href="#slide-{i}"><span class="pg">{i:02}</span>{esc(heading)}</a></li>')
         prev = f'<a href="#slide-{i - 1}">{esc(t["deck_prev"])}</a>' if i > 1 else ""
-        nxt = f'<a href="#slide-{i + 1}">{esc(t["deck_next"])}</a>' if i < total else ""
+        nxt = (f'<a href="#slide-{i + 1}">{esc(t["deck_next"])}</a>' if i < total else
+               f'<a href="report.html#evidence">{esc(t["evidence"])}</a>')
         tools = (f'<nav class="deck-tools" aria-label="{esc(t["page"])} {i}">'
                  f'<a href="#deck-contents">{esc(t["contents"])}</a>'
                  f'<span class="pg">{i} / {total}</span>{prev}{nxt}</nav>')

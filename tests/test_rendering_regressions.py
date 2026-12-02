@@ -101,15 +101,24 @@ print(json.dumps([report.to_html(s, ctx) for s in
 
 
 class SlideRegression(unittest.TestCase):
-    def test_a_backed_feature_keeps_its_open_question_and_public_label(self):
+    def test_a_backed_feature_notes_missing_evidence_and_keeps_its_public_label(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         feature = data["features"][0]
         feature.update(label="Ordering", tags=["C-001", "G-001"])
         page = self.deck(data)
         row = page.split('<table class="items features">')[1].split("</table>")[0]
         self.assertIn('<span class="lbl">Ordering</span>', row)
-        self.assertIn('href="#point-1"', row)
+        self.assertIn('<span class="chip gap">not recorded</span>', row)
+        self.assertNotIn("href=", row)
         self.assertNotIn(feature["id"], row)
+
+    def test_technical_only_scope_shows_its_behavior_and_distinguishes_inference(self):
+        data = fixture.ledger(Path("unused"), "a" * 40)
+        data["claims"] = [dict(data["claims"][1], grade="inferred")]
+        deck = self.deck(data)
+        self.assertIn("<h2>Interfaces</h2>", deck)
+        self.assertIn('POST /orders answers 422 over_limit when refused.<span class="chip unrecorded">inferred</span>', deck)
+        self.assertNotIn("observed in the code", deck)
 
     def test_contents_and_adjacent_links_follow_the_actual_paginated_deck(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
@@ -123,17 +132,16 @@ class SlideRegression(unittest.TestCase):
             self.assertTrue(part.startswith(f' id="slide-{i}" tabindex="-1">'))
             links = [attrs["href"] for tag, attrs in Elements(part).tags if tag == "a"]
             adjacent = [f"#slide-{j}" for j in (i - 1, i + 1) if 1 <= j <= count]
-            handoff = ["print.html#review-sheet", "report.html#evidence"] if i == count else []
+            handoff = ["report.html#evidence"] if i == count else []
             self.assertEqual(links, ["#deck-contents", *adjacent, *handoff])
 
-    def test_closing_links_to_the_sheet_only_when_review_rows_exist(self):
+    def test_closing_has_the_same_evidence_destination_with_or_without_gaps(self):
         data = fixture.ledger(Path("unused"), "a" * 40)
-        data.update(gaps=[], conflicts=[], claims=[data["claims"][0]])
-        page = self.deck(data)
-        self.assertNotIn('href="print.html#review-sheet"', page)
-        self.assertIn('href="report.html#evidence"', page)
-        data["gaps"].append(dict(id="G-008", audience="team", question="Internal?"))
-        self.assertIn('href="print.html#review-sheet"', self.deck(data))
+        for gaps in (list(data["gaps"]), [], [dict(id="G-008", audience="team", question="Internal?")]):
+            data["gaps"] = gaps
+            page = self.deck(data)
+            self.assertIn('href="report.html#evidence"', page)
+            self.assertNotIn("review-sheet", page)
 
     def test_overview_claims_are_paginated_without_omitting_any(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
@@ -181,16 +189,14 @@ class SlideRegression(unittest.TestCase):
         self.assertIn("Context marker", purpose[0])
         self.assertNotIn("<h2>Context", rendered)
 
-    def test_a_conflict_chip_names_the_points_it_concerns(self):
+    def test_a_conflict_qualifies_a_feature_without_presenting_a_review_task(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
-        data["conflicts"] = [{"id": "D-001", "summary": "Limit marker differs.", "intent": [], "actual": [], "reading": "bug"}]
+        data["conflicts"] = [dict(id="D-001", summary="Limit marker differs.", reading="bug")]
         data["features"][0]["tags"].append("D-001")
         rendered = self.deck(data)
-        # oracle: the one gap is point 1, the defect after it is point 2
-        self.assertIn('Place an order<span class="chip conflict">differs from intent ', rendered)
-        self.assertIn('<a href="#point-2" aria-label="differs from intent 2">2</a>', rendered)
-        self.assertIn('id="point-2" tabindex="-1"><b><span class="no">2</span>Limit marker differs.', rendered)
-        self.assertIn('<b><span class="no">2</span>Limit marker differs.</b>', rendered)
+        self.assertIn('Place an order<span class="chip conflict">differs from intent</span>', rendered)
+        self.assertNotIn("#point-", rendered)
+        self.assertNotIn("Limit marker differs.", rendered)
 
     def test_small_screens_share_a_slide_and_a_large_one_keeps_its_own(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
@@ -234,55 +240,53 @@ class SlideRegression(unittest.TestCase):
         self.assertIn("<h2>How the screens connect (continued)</h2>", rendered)
         self.assertIn('max-width:calc(var(--u)*500);max-height:calc(var(--u)*200)', rendered)
 
-    def test_code_spans_show_as_code_and_the_route_stays_apart(self):
+    def test_code_spans_in_business_rules_show_as_code_and_the_route_stays_apart(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
-        data["gaps"][0]["question"] = "Should `/contact` keep its option?"
-        rendered = slides.deck(data, {}, {}, labels.TEXT["en"], "", "2026-11-28")
-        self.assertIn('<b><span class="no">1</span>Should <code>/contact</code> keep its option?</b>', rendered)
-        self.assertNotIn("`", rendered)
-        self.assertIn('<code class="route">', rendered)
+        data["claims"][0]["statement"] = "The order form uses `/contact`."
+        page = self.deck(data)
+        self.assertIn("The order form uses <code>/contact</code>.", page)
+        self.assertIn('<code class="route">', page)
 
 
     def deck(self, data):
         return slides.deck(data, {}, {}, labels.TEXT["en"], "", "2026-11-28")
 
-    def test_likely_defects_get_their_own_slide_after_the_decisions(self):
-        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
-        data["conflicts"] = [
-            {"id": "D-001", "summary": "Refusal marker differs.", "intent": [], "actual": [], "reading": "bug"},
-            {"id": "D-002", "summary": "Limit marker differs.", "intent": [], "actual": [], "reading": "unknown"},
-        ]
-        rendered = self.deck(data)
-        decide = rendered.index("<h2>Points to confirm</h2>")
-        defects = rendered.index("<h2>Likely defects</h2>")
-        self.assertLess(decide, defects)
-        self.assertIn("Limit marker differs.", rendered[decide:defects])
-        self.assertIn("Refusal marker differs.", rendered[defects:])
-        self.assertEqual(rendered.count("Refusal marker differs."), 1)
+    def test_change_mode_distinguishes_previous_behavior_and_never_presents_removed_purpose_as_current(self):
+        data = fixture.ledger(Path("unused"), "a" * 40)
+        data["meta"]["mode"] = "change"
+        for c, change in zip(data["claims"], ("removed", "changed", "added")):
+            c.update(doc="overview", change=change, statement=f"Result of {change}")
+            if change != "added":
+                c["before"] = f"Original {change}"
+        page = self.deck(data)
+        self.assertIn("<h2>Changes in this version</h2>", page)
+        for c in data["claims"]:
+            self.assertEqual(page.count(c["statement"]), 1)
+            self.assertIn(f'<b class="delta-kind">{c["change"]}</b>', page)
+            if "before" in c:
+                self.assertIn(f'<b>Before</b> {c["before"]}', page)
+        self.assertNotIn("<h2>What the system is for</h2>", page)
 
-    def test_the_deck_asks_the_client_in_plain_words_and_only_counts_the_team_points(self):
+    def test_gap_and_conflict_questions_are_absent_for_both_audiences(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         data["gaps"][0]["plain"] = "Which currency do customers pay in?"
-        data["gaps"].append({"id": "G-002", "doc": "data-model", "question": "Does the CDN keep the client IP?",
-                             "why": "limits", "audience": "team"})
-        data["conflicts"] = [{"id": "D-001", "summary": "The backend returns 400 on long emails.", "intent": [],
-                              "actual": [], "reading": "bug", "plain": "A long email address is refused after the review."}]
-        rendered = self.deck(data)
-        self.assertIn('<span class="no">1</span>Which currency do customers pay in?', rendered)
-        self.assertIn('<span class="no">2</span>A long email address is refused after the review.', rendered)
-        self.assertNotIn(data["gaps"][0]["question"], rendered)
-        self.assertNotIn("CDN", rendered)
-        self.assertNotIn("backend", rendered)
-        self.assertIn("One point in the specification is for the development team to settle.", rendered)
+        data["gaps"].append(dict(id="G-002", question="Internal review?", audience="team"))
+        data["conflicts"] = [dict(id="D-001", summary="Uncertain cause.", reading="bug", plain="Is that intended?")]
+        page = self.deck(data)
+        for point in data["gaps"] + data["conflicts"]:
+            for field in ("question", "summary", "plain"):
+                if field in point:
+                    self.assertNotIn(point[field], page)
+        self.assertNotIn("Points to confirm", page)
+        self.assertNotIn("Likely defects", page)
 
-    def test_an_element_differing_only_in_a_team_point_carries_no_unnumbered_label(self):
+    def test_team_classification_does_not_hide_uncertainty_about_a_presented_feature(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
-        data["conflicts"] = [{"id": "D-001", "summary": "Dev stub trims late.", "intent": [], "actual": [],
-                              "reading": "bug", "audience": "team"}]
+        data["conflicts"] = [dict(id="D-001", summary="Dev stub trims late.", reading="bug", audience="team")]
         data["features"][0]["tags"].append("D-001")
-        rendered = self.deck(data)
-        self.assertNotIn('chip conflict', rendered)
-        self.assertIn("<td>Place an order</td>", rendered)
+        page = self.deck(data)
+        self.assertIn('Place an order<span class="chip conflict">differs from intent</span>', page)
+        self.assertNotIn("Dev stub", page)
 
     def test_the_title_replaces_the_scope_on_every_slide(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
@@ -306,7 +310,7 @@ class SlideRegression(unittest.TestCase):
 
     def test_jargon_names_system_words_and_response_codes_but_not_amounts_or_urls(self):
         page = ("<p>The backend API rejects it with 400 and the 201 応答 waits on a キュー; the マニフェスト lacks it. "
-                "A URL, 400 円, 254 文字 and 2000 件 are plain.</p>")
+                "A URL, 400 円, 254 文字 and 2000 件 are plain. 与信限度額は500でした。 The default was 500.</p>")
         self.assertEqual(pdf.jargon(page), ["201", "400", "API", "backend", "キュー", "マニフェスト"])
 
     def test_jargon_names_code_settings_and_files_but_not_routes_or_box_subtitles(self):

@@ -24,6 +24,7 @@ FIGURE_SCALE = 0.8
 FLOW_BOX = (FIGURE_WIDTH, 480)
 FEATURES_HEIGHT = 440
 ITEMS_HEIGHT = 430
+SHOT_LINE = 40
 SCREENS_HEIGHT = 470
 # The documents whose change claims a business reader acts on, in the order the deck shows them.
 # A screens claim appears only with its previous behaviour: what a screen shows now is on its own slide.
@@ -87,7 +88,10 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .stack{display:grid;gap:calc(var(--u)*16)}
 .panel h3{font-size:calc(var(--u)*20);margin:0 0 calc(var(--u)*8);border:none;padding:0}
 .panel .split{flex:none}.panel .facts{margin:0}
-.split .shot{max-width:100%;max-height:calc(var(--u)*380);border:1px solid #e3e6eb;border-radius:calc(var(--u)*8)}
+.shotted{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*36);flex:1;min-height:0;align-items:start}
+.shotted .phone{display:block;width:auto;height:auto;max-height:calc(var(--u)*430);max-width:calc(var(--u)*420);
+border:1px solid #e3e6eb;border-radius:calc(var(--u)*14);box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(22,25,31,.12)}
+.shotted .next{margin:0 0 calc(var(--u)*14)}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:calc(var(--u)*6) calc(var(--u)*18);margin:0 0 calc(var(--u)*18);font-size:calc(var(--u)*16)}
 .slide code{overflow-wrap:anywhere}
 .facts dt{color:#5f6775}.facts dd{margin:0}.facts code{font-size:calc(var(--u)*15)}
@@ -114,6 +118,11 @@ font-size:calc(var(--u)*15);color:#3d4451}
 .marks p{margin:0;max-width:none}.marks p:first-child{font-weight:700;color:#16191f;margin-bottom:calc(var(--u)*8)}
 .marks dl{display:grid;grid-template-columns:max-content 1fr;gap:calc(var(--u)*6) calc(var(--u)*12);margin:0 0 calc(var(--u)*8)}
 .marks dt{margin:0}.marks dd{margin:0}.marks .chip{margin-left:0}
+.told .shots{display:flex;justify-content:center;align-items:flex-start;gap:calc(var(--u)*44);flex:1;min-height:0}
+.told .shots figure{margin:0;flex:none;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*10)}
+.told .shots img{display:block;width:auto;height:calc(var(--u)*320);border:1px solid #e3e6eb;border-radius:calc(var(--u)*14);
+box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(22,25,31,.12)}
+.told .shots figcaption{display:block;font-size:calc(var(--u)*16);font-weight:700;color:#16191f;text-align:center}
 .told.roomy li,.told.roomy p,.told.roomy blockquote{font-size:calc(var(--u)*26)}.told.roomy ul,.told.roomy ol{gap:calc(var(--u)*16)}
 .told .table{margin:0;border:0;border-radius:0;overflow:visible}
 .told table{width:100%;border-collapse:collapse;font-size:calc(var(--u)*18);line-height:1.45}
@@ -157,7 +166,7 @@ body.deck{padding:12px}.slide{width:100%;aspect-ratio:auto;margin:0 0 12px}
 .slide.cover .in{padding:0 16px 22px}.slide.cover .cover-art{position:relative;inset:auto;height:120px;margin:0 -16px 22px}
 .slide.cover .brandmark{max-width:100%;max-height:38px;margin-bottom:12px}.slide.cover h1{font-size:32px}
 .slide.cover .sub{font-size:18px}.slide.cover dl{font-size:14px;margin-top:20px}
-.slide .body{display:block}.split{grid-template-columns:minmax(0,1fr);gap:16px}.facts{grid-template-columns:auto minmax(0,1fr)}
+.slide .body{display:block}.split{grid-template-columns:minmax(0,1fr);gap:16px}.shotted{grid-template-columns:minmax(0,1fr);gap:16px}.shotted .phone{max-width:100%}.facts{grid-template-columns:auto minmax(0,1fr)}
 .items th,.items td{padding:8px 6px}.items th,.kind,.chip{white-space:normal}.items .c-kind{width:22%}
 .chip{margin:2px 0 2px 4px}.fig{display:block;width:100%;overflow:auto}.fig svg{display:block;width:auto;height:auto;margin:0 auto}
 .slide footer{position:static;flex-wrap:wrap;margin-top:24px;gap:4px 12px}.slide footer .pg{white-space:nowrap}
@@ -382,8 +391,11 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
             only_text = not any(line.lstrip().startswith(("|", "!")) for line in body)
             short = sum(lines(TAG_TEXT.sub("", line), ROOMY_LINE) for line in body) <= ROOMY_LINES
             room = " roomy" if body and only_text and short else ""
-            slide(message + f'<div class="told{room}">{to_html(chr(10).join(rows[i:]), ctx)}</div>', heading.strip(),
-                  title)
+            supports = re.sub(r'<p>((?:<figure class="shot">.*?</figure>\s*)+)(.*?)</p>', r"\1\2",
+                              to_html(chr(10).join(rows[i:]), ctx), flags=re.S)
+            supports = re.sub(r'((?:<figure class="shot">.*?</figure>\s*)+)', r'<div class="shots">\1</div>', supports,
+                              flags=re.S)
+            slide(message + f'<div class="told{room}">{supports}</div>', heading.strip(), title)
         agenda(start)
 
     def agenda(start):
@@ -564,12 +576,20 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         return not images.get(v.get("image") or "") and screen_height(v, goes_to(v)[0], row) <= SCREENS_HEIGHT
 
     def screen_slides(v):
-        nxt = goes_to(v)[1]
+        text, nxt = goes_to(v)
         shot = images.get(v.get("image") or "")
+        kicker = t["deck_appendix"] if script else t["screen_slide"]
+        if shot:
+            above = 6 + 25.6 * lines(v.get("purpose"), SHOT_LINE) + (26 if v.get("route") else 0)
+            for n, items in enumerate(fill(v.get("items", []), row,
+                                           ITEMS_HEIGHT - above - (16 + 24 * next_lines(text) if text else 0))):
+                slide(f'<div class="shotted"><img class="phone" src="{esc(shot)}" alt="{esc(v["name"])}">'
+                      f'<div>{facts(v)}{nxt if not n else ""}{table(items)}</div></div>',
+                      v["name"] + (f" ({t['continued']})" if n else ""), kicker)
+            return
         for n, items in enumerate(fill(v.get("items", []), row, ITEMS_HEIGHT)):
-            left = facts(v) + (f'<img class="shot" src="{esc(shot)}" alt="{esc(v["name"])}">' if shot else "") + (nxt if not n else "")
-            slide(f'<div class="split"><div>{left}</div><div>{table(items)}</div></div>',
-                  v["name"] + (f" ({t['continued']})" if n else ""), t["deck_appendix"] if script else t["screen_slide"])
+            slide(f'<div class="split"><div>{facts(v) + (nxt if not n else "")}</div><div>{table(items)}</div></div>',
+                  v["name"] + (f" ({t['continued']})" if n else ""), kicker)
 
     run = []
 

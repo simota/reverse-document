@@ -107,6 +107,24 @@ class More(unittest.TestCase):
         self.assertNotIn("<h2>How the screens connect</h2>", deck)
         self.assertIn("<li>Appendix: Screen</li>", deck)
 
+    def test_a_captured_screen_stands_beside_its_facts_and_a_script_can_show_captures_side_by_side(self):
+        data = self.data()
+        data["screens"][0]["image"] = "screens/order.png"
+        self.save(data)
+        (self.out / "screens").mkdir()
+        (self.out / "screens" / "order.png").write_bytes(PNG)
+        (self.out / ledger.DECK).write_text(
+            "# Deck\n\n## On screen\n\nA customer places an order on the form [C-005?].\n\n"
+            "![1. The form](screens/order.png) ![2. The form again](screens/order.png) [C-005?]\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        self.assertRegex(deck, r'<div class="shotted"><img class="phone" src="data:image/png;base64,[^"]+" alt="Order form">'
+                               r'<div><dl class="facts">')
+        told = deck[deck.index("<h2>On screen</h2>"):]
+        self.assertRegex(told, r'<div class="told"><div class="shots"><figure class="shot">.*?</figure>\s*'
+                               r'<figure class="shot">.*?<figcaption>2. The form again</figcaption></figure>\s*</div>')
+        self.assertNotIn("<p><figure", deck)
+
     def test_a_deck_script_slide_of_little_text_is_set_larger_and_a_table_slide_is_not(self):
         (self.out / ledger.DECK).write_text(
             "# Deck\n\n## Short\n\nThe shop refuses an order above the credit limit [C-001].\n\n"

@@ -126,7 +126,10 @@ the cover, a slide listing the script's slides in order with what each chip on
 them means, the script's slides, then the screen transition diagram and the
 screens as an appendix; a script slide that links `diagrams/screens.svg`
 shows the deck's drawing of it, without screen ids, and the appendix then
-leaves the diagram out. Without a script it falls back to the generated deck below.
+leaves the diagram out. A paragraph of screen captures
+(`![1. Caption](screens/<file>.png) … [C-NNN]`) shows them side by side, each
+above its caption; on its appendix slide a captured screen stands beside its
+purpose, transitions and items. Without a script it falls back to the generated deck below.
 Keep each slide within the page: `scripts/pdf.py --slides` refuses a slide
 whose content overflows.
 

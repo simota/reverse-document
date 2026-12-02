@@ -49,8 +49,8 @@ id (`V-001`) and tables by name rather than repeating their tables.
 `scripts/ledger.py render` draws, from the model, `diagrams/context.svg` (the
 system, the people who use it and the systems around it), `diagrams/er.svg`,
 `diagrams/screens.svg` (screen transitions), `diagrams/state-<M-NNN>.svg`
-for each state machine and `diagrams/sequence-<Q-NNN>.svg` for each processing
-flow. The CRUD, permission and traceability matrices are tables in `features`.
+for each state machine, `diagrams/sequence-<Q-NNN>.svg` for each processing
+flow and `diagrams/chart-<W-NNN>.svg` for each decision flow, read left to right in rows. The CRUD, permission and traceability matrices are tables in `features`.
 A screen may carry an image of the running screen (`screens/<name>.png`),
 captured from the application at the documented revision; never a mock-up. Each box and arrow is drawn in the style of its
 evidence: solid for stated or pinned, dashed amber for implemented or

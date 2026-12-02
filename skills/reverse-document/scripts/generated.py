@@ -32,7 +32,12 @@ def resolvable(data):
         states = {s.get("name") for s in m.get("states", [])} | {"[*]"}
         machines.append({**m, "transitions": [t for t in m.get("transitions", [])
                                               if t.get("from") in states and t.get("to") in states]})
-    return {**data, "machines": machines,
+    charts = []
+    for c in data.get("charts", []):
+        steps = {s.get("name") for s in c.get("steps", [])}
+        charts.append({**c, "links": [link for link in c.get("links", [])
+                                      if link.get("from") in steps and link.get("to") in steps]})
+    return {**data, "machines": machines, "charts": charts,
             "relations": [r for r in data.get("relations", []) if r.get("from") in entities and r.get("to") in entities
                           and r.get("kind") in RELATION_KINDS],
             "transitions": [t for t in data.get("transitions", [])
@@ -57,6 +62,8 @@ def diagram_set(data):
         names[output.filename(f"state-{m['id']}.svg")] = ("machine", m)
     for q in data.get("sequences", []):
         names[output.filename(f"sequence-{q['id']}.svg")] = ("sequence", q)
+    for c in data.get("charts", []):
+        names[output.filename(f"chart-{c['id']}.svg")] = ("chart", c)
     return names
 
 
@@ -92,6 +99,8 @@ def write_diagrams(out, data, claims, t, stamp):
             svg = diagrams.screens(data["screens"], data.get("transitions", []), traced, t, stamp)
         elif kind == "sequence":
             svg = diagrams.sequence(element, traced, t, stamp)
+        elif kind == "chart":
+            svg = diagrams.chart(element, traced, t, stamp)
         else:
             svg = diagrams.machine(element, traced, t, stamp)
         (folder / name).write_text(svg.replace('<a href="#', '<a href="../report.html#'), encoding="utf-8")
@@ -259,6 +268,18 @@ def flows_md(data, claims, t, titles, stamp):
         out += table([t["col_step"], t["col_from"], t["col_to"], t["col_message"], t["col_step_kind"], t["col_tags"]],
                      [(i, s["from"], s["to"], s["message"], t["step_kinds"].get(s.get("kind", "call")),
                        tag_text(s.get("tags"), claims)) for i, s in enumerate(q.get("steps", []), 1)])
+    for c in data.get("charts", []):
+        out += ["", f"## {c['id']} {c['name']}", ""]
+        if c.get("description"):
+            out += [f"{c['description']} {tag_text(c.get('tags'), claims)}".strip(), ""]
+        out += [f"![{c['name']}](../diagrams/chart-{c['id']}.svg)", ""]
+        out += table([t["col_name"], t["col_chart_kind"], t["col_desc"], t["col_tags"]],
+                     [(code(s["name"]), t["chart_kinds"].get(s.get("kind")), s.get("label"), tag_text(s.get("tags"), claims))
+                      for s in c.get("steps", [])])
+        out.append("")
+        out += table([t["col_from"], t["col_to"], t["col_condition"], t["col_tags"]],
+                     [(code(link["from"]), code(link["to"]), link.get("label"), tag_text(link.get("tags"), claims))
+                      for link in c.get("links", [])])
     return "\n".join(out).rstrip() + "\n"
 
 

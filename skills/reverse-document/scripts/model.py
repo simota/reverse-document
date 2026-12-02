@@ -1,6 +1,6 @@
 """The structured model behind the generated documents and diagrams.
 
-Twelve arrays in ledger.json, each element carrying `tags` (ids of claims, conflicts
+Thirteen arrays in ledger.json, each element carrying `tags` (ids of claims, conflicts
 or gaps) so every box, column, row and arrow is traced like a sentence:
 
   actors       A-NNN  people and external systems around the system (context diagram)
@@ -9,6 +9,7 @@ or gaps) so every box, column, row and arrow is traced like a sentence:
   screens      V-NNN  screens with their items (screen specification)
   transitions  T-NNN  moves between screens (screen transition diagram)
   machines     M-NNN  state machines, usually of one entity (state diagrams)
+  charts       W-NNN  decision flows of steps and branches (flowcharts)
   features     F-NNN  functions, linked to screens, endpoints and tables (feature list, CRUD, traceability)
   permissions  P-NNN  which actor may use which feature, screen or endpoint (permission matrix)
   sequences    Q-NNN  message flows between participants (sequence diagrams, processing flows)
@@ -23,10 +24,10 @@ from pathlib import Path
 
 from gitio import file_lines
 
-MODEL = ("actors", "entities", "relations", "screens", "transitions", "machines",
+MODEL = ("actors", "entities", "relations", "screens", "transitions", "machines", "charts",
          "features", "permissions", "sequences", "endpoints", "events", "jobs")
 MODEL_PREFIX = {"actors": "A", "entities": "E", "relations": "K", "screens": "V", "transitions": "T", "machines": "M",
-                "features": "F", "permissions": "P", "sequences": "Q", "endpoints": "N", "events": "B", "jobs": "J"}
+                "charts": "W", "features": "F", "permissions": "P", "sequences": "Q", "endpoints": "N", "events": "B", "jobs": "J"}
 DOC_SOURCE = {"features": "features", "flows": "sequences", "screens": "screens", "database": "entities",
               "api": "endpoints", "events": "events", "jobs": "jobs"}
 CRUD = set("CRUD")
@@ -39,6 +40,7 @@ IMAGE_TYPES = {b"\x89PNG\r\n\x1a\n": ".png", b"\xff\xd8\xff": ".jpg"}
 ACTOR_KINDS = ("person", "external")
 DIRECTIONS = ("in", "out", "both")
 ITEM_KINDS = ("display", "input", "action", "message")
+CHART_KINDS = ("start", "step", "decision", "end")
 RELATION_KINDS = ("many-to-one", "one-to-one", "one-to-many", "many-to-many")
 KEYS = {"PK", "FK", "UK"}
 TERMINAL = "[*]"
@@ -151,6 +153,11 @@ def elements(data):
             yield f"{m['id']}.{s.get('name')}", s.get("tags"), True
         for i, t in enumerate(m.get("transitions", []), 1):
             yield f"{m['id']} transition {i}", t.get("tags"), True
+    for c in data.get("charts", []):
+        for s in c.get("steps", []):
+            yield f"{c['id']}.{s.get('name')}", s.get("tags"), True
+        for i, link in enumerate(c.get("links", []), 1):
+            yield f"{c['id']} link {i}", link.get("tags"), True
     for key in ("features", "permissions", "endpoints", "events", "jobs"):
         for x in data.get(key, []):
             yield x["id"], x.get("tags"), True
@@ -324,6 +331,22 @@ def check(data, ids, repo, documents, out=None):
                 if t.get(side) not in (*states, TERMINAL):
                     miss(f"{mid} transition {i}: {side} {t.get(side)!r} is not a state or {TERMINAL}")
             require(miss, f"{mid} transition {i}", t, "event")
+
+    for wid, c in ids["charts"].items():
+        require(miss, wid, c, "name")
+        steps = [s.get("name") for s in c.get("steps", [])]
+        if not steps:
+            miss(f"{wid}: no steps")
+        if len(set(steps)) != len(steps):
+            miss(f"{wid}: a step appears twice")
+        for s in c.get("steps", []):
+            require(miss, f"{wid}.{s.get('name')}", s, "label")
+            if s.get("kind") not in CHART_KINDS:
+                miss(f"{wid}.{s.get('name')}: kind must be one of {CHART_KINDS}")
+        for i, link in enumerate(c.get("links", []), 1):
+            for side in ("from", "to"):
+                if link.get(side) not in steps:
+                    miss(f"{wid} link {i}: {side} {link.get(side)!r} is not a step")
 
     for vid, v in screens.items():
         if v.get("image"):

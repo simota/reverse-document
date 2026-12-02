@@ -676,6 +676,92 @@ def context(system, actors, status, t, stamp):
     return "\n".join(out) + "\n"
 
 
+CHART_COLUMNS, CHART_GAP, CHART_ROW_GAP, CHART_STACK, CHART_LANE = 4, 48, 84, 18, 24
+
+
+def chart(c, status, t, stamp):
+    """A decision flow read left to right in rows of CHART_COLUMNS steps: steps of equal depth share a column,
+    stacked; a link to the next column is drawn straight across, any other link runs through the gap under its
+    row, so no line crosses a box. A label sits beside its own line: where it enters its target when drawn across,
+    where it leaves its step when run under the row, the first of two on the left. A start and an end are rounded boxes, a step a box, a decision a hexagon."""
+    nodes = {s["name"]: {**_box_node(s["name"], s.get("label") or s["name"], None, status(s.get("tags")), s.get("tags")),
+                         "kind": s.get("kind")} for s in c.get("steps", [])}
+    for n in nodes.values():
+        if n["kind"] == "decision":
+            n["w"] += 28
+    links = c.get("links", [])
+    depth = {name: 0 for name in nodes}
+    for _ in nodes:
+        for link in links:
+            if link["from"] in depth and link["to"] in depth and depth[link["from"]] >= depth[link["to"]]:
+                depth[link["to"]] = min(depth[link["from"]] + 1, len(nodes))
+    cells = {}
+    for name in nodes:
+        cells.setdefault(depth[name], []).append(name)
+    cell_w = max(n["w"] for n in nodes.values())
+    row_h = max(sum(nodes[m]["h"] for m in members) + CHART_STACK * (len(members) - 1) for members in cells.values())
+    rows = max(cells) // CHART_COLUMNS + 1
+    box = {}
+    for d, members in cells.items():
+        row, col = divmod(d, CHART_COLUMNS)
+        cx = PAD + col * (cell_w + CHART_GAP) + cell_w / 2
+        top = PAD + row * (row_h + CHART_ROW_GAP)
+        stack = sum(nodes[m]["h"] for m in members) + CHART_STACK * (len(members) - 1)
+        y = top + (row_h - stack) / 2
+        for m in members:
+            box[m] = (cx - nodes[m]["w"] / 2, y, nodes[m]["w"], nodes[m]["h"])
+            y += nodes[m]["h"] + CHART_STACK
+    width_ = PAD * 2 + CHART_COLUMNS * cell_w + (CHART_COLUMNS - 1) * CHART_GAP
+    height = PAD * 2 + rows * row_h + rows * CHART_ROW_GAP
+    prefix, body, labels, lanes = f"wf{c['id'][2:]}", [], [], {}
+    drawn = [i for i, link in enumerate(links) if link["from"] in box and link["to"] in box]
+    def across(link):
+        a, b = depth[link["from"]], depth[link["to"]]
+        return b == a + 1 and a // CHART_COLUMNS == b // CHART_COLUMNS
+    down = {}
+    for i in drawn:
+        if not across(links[i]):
+            down.setdefault(links[i]["from"], []).append(i)
+    for i in drawn:
+        link = links[i]
+        (sx, sy, sw, sh), (tx, ty, tw, th) = box[link["from"]], box[link["to"]]
+        cls = status(link.get("tags"))
+        text = link.get("label") or ""
+        if across(link):
+            x0, y0, x1, y1 = sx + sw, sy + sh / 2, tx, ty + th / 2
+            xm = (x0 + x1) / 2
+            path = f"M{x0:.0f},{y0:.0f} C{xm:.0f},{y0:.0f} {xm:.0f},{y1:.0f} {x1:.0f},{y1:.0f}"
+            labels.append(_label(x1 - width(text, 12.5) / 2 - 6, y1 - 6, text))
+        else:
+            row = depth[link["from"]] // CHART_COLUMNS
+            k = lanes.get(row, 0)
+            lanes[row] = k + 1
+            siblings = down[link["from"]]
+            j = siblings.index(i)
+            gutter = PAD + row * (row_h + CHART_ROW_GAP) + row_h + 22 + 14 * k
+            x0 = sx + sw / 2 + CHART_LANE * (j - (len(siblings) - 1) / 2)
+            y0, x1 = sy + sh, tx + tw / 2 - CHART_LANE * k
+            y1 = ty if depth[link["to"]] // CHART_COLUMNS > row else ty + th
+            path = f"M{x0:.0f},{y0:.0f} L{x0:.0f},{gutter:.0f} L{x1:.0f},{gutter:.0f} L{x1:.0f},{y1:.0f}"
+            side = -1 if j == 0 and len(siblings) > 1 else 1
+            labels.append(_label(x0 + side * (width(text, 12.5) / 2 + 6), y0 + 16, text))
+        body.append(f'<g class="edge {cls}"><path d="{path}" marker-end="url(#{prefix}-arrow-{cls})"/></g>')
+    for name, n in nodes.items():
+        body.append(_linked(_chart_node(n, box[name]), n["title"], n["tags"], n["cls"], t))
+    svg = "\n".join(body + [label for label in labels if label])
+    return _stack(f'{t["chart"]}: {c["name"]}', [(svg, width_, height)], t, prefix, stamp)
+
+
+def _chart_node(n, b):
+    if n["kind"] != "decision":
+        return _two_line_box(n, b, rx=22 if n["kind"] in ("start", "end") else 8)
+    x, y, w, h = b
+    points = f"{x + 14:.0f},{y:.0f} {x + w - 14:.0f},{y:.0f} {x + w:.0f},{y + h / 2:.0f} {x + w - 14:.0f},{y + h:.0f} " \
+             f"{x + 14:.0f},{y + h:.0f} {x:.0f},{y + h / 2:.0f}"
+    return (f'<g class="{n["cls"]}"><polygon class="box" points="{points}"/>'
+            f'<text class="title" x="{x + w / 2:.0f}" y="{y + h / 2 + 5:.0f}" text-anchor="middle">{esc(n["title"])}</text></g>')
+
+
 def sequence(q, status, t, stamp):
     """Participants as columns with lifelines; each step an arrow in order, numbered."""
     names = q.get("participants", [])

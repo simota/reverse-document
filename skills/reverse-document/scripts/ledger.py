@@ -141,7 +141,7 @@ def structure_problems(data):
                     if field in value:
                         objects(value[field], f"meta.document.{field}")
     nested = {"entities": ("columns",), "screens": ("items",), "machines": ("states", "transitions"),
-              "sequences": ("steps",), "endpoints": ("request", "responses")}
+              "charts": ("steps", "links"), "sequences": ("steps",), "endpoints": ("request", "responses")}
     boolean_fields = {("entities", "columns"): ("nullable", "implicit"),
                       ("endpoints", "request"): ("required",)}
     for key in ARRAYS:

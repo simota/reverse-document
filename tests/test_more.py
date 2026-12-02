@@ -236,6 +236,38 @@ class More(unittest.TestCase):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         self.assertRegex(deck, r'<figure class="shot"><img src="data:image/png;base64,[^"]+" alt="Look B">')
 
+    def test_a_decision_flow_is_checked_drawn_and_listed_with_the_processing_flows(self):
+        data = self.data()
+        data["charts"] = [{"id": "W-001", "name": "Ordering", "steps": [
+            {"name": "start", "label": "Open the form", "kind": "start", "tags": ["C-005"]},
+            {"name": "limit", "label": "Above the limit?", "kind": "decision", "tags": ["C-001"]},
+            {"name": "refuse", "label": "Refuse", "kind": "end", "tags": ["C-001"]},
+            {"name": "place", "label": "Place", "kind": "end", "tags": ["C-001"]}],
+            "links": [{"from": "start", "to": "limit", "tags": ["C-005"]},
+                      {"from": "limit", "to": "refuse", "label": "yes", "tags": ["C-001"]},
+                      {"from": "limit", "to": "place", "label": "no", "tags": ["C-001"]}]}]
+        self.save(data)
+        self.assertEqual(self.problems(), [])
+        svg = (self.out / "diagrams" / "chart-W-001.svg").read_text(encoding="utf-8")
+        ET.fromstring(svg)
+        self.assertIn('<polygon class="box"', svg)
+        self.assertIn(">Above the limit?</text>", svg)
+        for label, target in (("yes", "Refuse"), ("no", "Place")):
+            x, y = map(float, re.search(rf'<text class="label" x="([\d.]+)" y="([\d.]+)"[^>]*>{label}</text>', svg).groups())
+            left, top, h = map(float, re.search(rf'<rect class="box" x="([\d.]+)" y="([\d.]+)" width="[\d.]+" '
+                                                rf'height="([\d.]+)"[^>]*/><text class="title"[^>]*>{target}</text>', svg).groups())
+            self.assertLess(left - x, 60, label)
+            self.assertTrue(top - 4 <= y <= top + h / 2, label)
+        flows = (self.out / "spec" / "flows.md").read_text(encoding="utf-8")
+        self.assertIn("## W-001 Ordering", flows)
+        self.assertIn("![Ordering](../diagrams/chart-W-001.svg)", flows)
+        data["charts"][0]["steps"][0]["kind"] = "loop"
+        data["charts"][0]["links"].append({"from": "place", "to": "nowhere", "tags": ["C-001"]})
+        self.save(data)
+        found = self.problems()
+        for fragment in ("W-001.start: kind must be one of", "W-001 link 4: to 'nowhere' is not a step"):
+            self.assertTrue(any(fragment in p for p in found), f"{fragment!r} not in {found}")
+
     def test_the_agenda_fills_two_columns_evenly(self):
         (self.out / ledger.DECK).write_text("# Deck\n\n" + "".join(f"## Slide {n}\n\nA point [C-001].\n\n"
                                                                   for n in range(12)), encoding="utf-8")

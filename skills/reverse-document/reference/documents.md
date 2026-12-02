@@ -128,8 +128,11 @@ screens as an appendix; a script slide that links `diagrams/screens.svg`
 shows the deck's drawing of it, without screen ids, and the appendix then
 leaves the diagram out. A paragraph of screen captures
 (`![1. Caption](screens/<file>.png) … [C-NNN]`) shows them side by side, each
-above its caption; on its appendix slide a captured screen stands beside its
-purpose, transitions and items. Without a script it falls back to the generated deck below.
+above its caption, and a list followed by one capture sets the two side by
+side. A chip that ends every cell of a table column shows once, in the column's
+heading. On its appendix slide a captured screen stands beside its purpose,
+transitions (one a line) and items; a continuation slide shows only the
+remaining items. Without a script it falls back to the generated deck below.
 Keep each slide within the page: `scripts/pdf.py --slides` refuses a slide
 whose content overflows.
 

@@ -25,6 +25,8 @@ FLOW_BOX = (FIGURE_WIDTH, 480)
 FEATURES_HEIGHT = 440
 ITEMS_HEIGHT = 430
 SHOT_LINE = 40
+NEXT_LINE = 22
+AGENDA_ROWS = 7
 SCREENS_HEIGHT = 470
 # The documents whose change claims a business reader acts on, in the order the deck shows them.
 # A screens claim appears only with its previous behaviour: what a screen shows now is on its own slide.
@@ -91,7 +93,6 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .shotted{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*36);flex:1;min-height:0;align-items:start}
 .shotted .phone{display:block;width:auto;height:auto;max-height:calc(var(--u)*430);max-width:calc(var(--u)*420);
 border:1px solid #e3e6eb;border-radius:calc(var(--u)*14);box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(22,25,31,.12)}
-.shotted .next{margin:0 0 calc(var(--u)*14)}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:calc(var(--u)*6) calc(var(--u)*18);margin:0 0 calc(var(--u)*18);font-size:calc(var(--u)*16)}
 .slide code{overflow-wrap:anywhere}
 .facts dt{color:#5f6775}.facts dd{margin:0}.facts code{font-size:calc(var(--u)*15)}
@@ -102,15 +103,14 @@ border:1px solid #e3e6eb;border-radius:calc(var(--u)*14);box-shadow:0 calc(var(-
 .items td:first-child{font-weight:600}
 .kind{display:inline-block;white-space:nowrap;font-size:calc(var(--u)*12);color:#3d4451;background:#f1f3f6;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*8)}
 .next{margin-top:calc(var(--u)*16);font-size:calc(var(--u)*15);color:#3d4451}.next b{color:#16191f}
-.next .to{display:inline-block}
+.facts .next .to{display:block}
 .slide .lead{font-size:calc(var(--u)*27);font-weight:700;line-height:1.45;margin:calc(var(--u)*6) 0 calc(var(--u)*20);
 color:#16191f;max-width:none;text-wrap:pretty}
 .told{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*18);font-size:calc(var(--u)*22)}
 .told li,.told p,.told blockquote{font-size:calc(var(--u)*22);line-height:1.55}
 .told p{margin:0;max-width:none}.told ul,.told ol{margin:0;padding-left:1.2em;display:grid;gap:calc(var(--u)*8)}
 .told li{max-width:none;margin:0}.told strong{color:var(--accent)}
-.agenda{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;grid-auto-flow:column;
-grid-template-rows:repeat(6,auto);gap:calc(var(--u)*10) calc(var(--u)*40);font-size:calc(var(--u)*20)}
+.agenda{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;grid-auto-flow:column;gap:calc(var(--u)*10) calc(var(--u)*40);font-size:calc(var(--u)*20)}
 .agenda li{counter-increment:step;margin:0;max-width:none;display:flex;gap:calc(var(--u)*12);align-items:baseline}
 .agenda li::before{content:counter(step,decimal-leading-zero);color:var(--accent);font-weight:800;font-size:calc(var(--u)*16)}
 .marks{margin-top:calc(var(--u)*28);padding:calc(var(--u)*14) calc(var(--u)*18);background:#f6f7f9;border-radius:calc(var(--u)*8);
@@ -123,6 +123,9 @@ font-size:calc(var(--u)*15);color:#3d4451}
 .told .shots img{display:block;width:auto;height:calc(var(--u)*320);border:1px solid #e3e6eb;border-radius:calc(var(--u)*14);
 box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(22,25,31,.12)}
 .told .shots figcaption{display:block;font-size:calc(var(--u)*16);font-weight:700;color:#16191f;text-align:center}
+.told .beside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--u)*44);align-items:start}
+.told .beside .shots{flex:none}
+.told th .chip{margin-left:calc(var(--u)*6)}
 .told.roomy li,.told.roomy p,.told.roomy blockquote{font-size:calc(var(--u)*26)}.told.roomy ul,.told.roomy ol{gap:calc(var(--u)*16)}
 .told .table{margin:0;border:0;border-radius:0;overflow:visible}
 .told table{width:100%;border-collapse:collapse;font-size:calc(var(--u)*18);line-height:1.45}
@@ -255,12 +258,8 @@ def feature_height(f, label=""):
 
 
 def next_lines(nxt):
-    """Lines of a screen's transitions, given as its label, a tab, then one transition a line: each transition is
-    kept whole, so one that does not fit beside the label starts the line after it."""
-    label, _, rest = nxt.partition("\t")
-    first, *others = rest.split("\n")
-    beside = lines(f"{label}　{first}", 30) == 1
-    return (0 if beside else 1) + sum(lines(to, 30) for to in [first, *others])
+    """Lines of a screen's transitions, one transition a line, each on its own line of the facts' value column."""
+    return sum(lines(to, NEXT_LINE) for to in nxt.split("\n"))
 
 
 def screen_height(v, nxt, row=item_height):
@@ -388,15 +387,43 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                 i += 1
             message = f'<p class="lead">{once(inline(" ".join(lead), ctx))}</p>' if lead else ""
             body = [line for line in rows[i:] if line.strip() and not line.lstrip().startswith("<!--")]
-            only_text = not any(line.lstrip().startswith(("|", "!")) for line in body)
-            short = sum(lines(TAG_TEXT.sub("", line), ROOMY_LINE) for line in body) <= ROOMY_LINES
-            room = " roomy" if body and only_text and short else ""
-            supports = re.sub(r'<p>((?:<figure class="shot">.*?</figure>\s*)+)(.*?)</p>', r"\1\2",
-                              to_html(chr(10).join(rows[i:]), ctx), flags=re.S)
-            supports = re.sub(r'((?:<figure class="shot">.*?</figure>\s*)+)', r'<div class="shots">\1</div>', supports,
-                              flags=re.S)
+            words = [line for line in body if not line.lstrip().startswith("!")]
+            only_text = not any(line.lstrip().startswith("|") for line in body)
+            short = sum(lines(TAG_TEXT.sub("", line), ROOMY_LINE) for line in words) <= ROOMY_LINES
+            room = " roomy" if words and only_text and short else ""
+            supports = re.sub(r'(?:<p>)?((?:<figure class="shot">.*?</figure>\s*)+)((?:<span class="chip [^"]+">[^<]*</span>)*)'
+                              r'(?:</p>)?', captures, to_html(chr(10).join(rows[i:]), ctx), flags=re.S)
+            supports = re.sub(r'^(<[uo]l>.*?</[uo]l>)\s*(<div class="shots">(?:(?!</figure>).)*</figure>\s*</div>)$',
+                              r'<div class="beside">\1\2</div>', lift(supports), flags=re.S)
             slide(message + f'<div class="told{room}">{supports}</div>', heading.strip(), title)
         agenda(start)
+
+    def captures(m):
+        """A run of screen captures side by side; the chips that qualify them close the last caption."""
+        figures = m[1].rstrip()
+        if m[2]:
+            at = figures.rindex("</figcaption>")
+            figures = figures[:at] + m[2] + figures[at:]
+        return f'<div class="shots">{figures}</div>'
+
+    def lift(fragment):
+        """A chip that ends every cell of a table column says the same of each row; it is shown once, in the
+        column's heading."""
+        def table(m):
+            head, body = m[1], m[2]
+            rows = [re.findall(r"<td>(.*?)</td>", r, flags=re.S) for r in re.findall(r"<tr>(.*?)</tr>", body, flags=re.S)]
+            heads = re.findall(r"<th>(.*?)</th>", head, flags=re.S)
+            if len(rows) < 2 or any(len(r) != len(heads) for r in rows):
+                return m[0]
+            for c in range(len(heads)):
+                ends = {re.search(r'((?:<span class="chip [^"]+">[^<]*</span>)*)$', r[c])[1] for r in rows}
+                if len(ends) == 1 and (end := ends.pop()):
+                    heads[c] += end
+                    for r in rows:
+                        r[c] = r[c][:-len(end)]
+            return ("<thead><tr>" + "".join(f"<th>{h}</th>" for h in heads) + "</tr></thead><tbody>"
+                    + "".join("<tr>" + "".join(f"<td>{d}</td>" for d in r) + "</tr>" for r in rows) + "</tbody>")
+        return re.sub(r"<thead>(.*?)</thead><tbody>(.*?)</tbody>", table, fragment, flags=re.S)
 
     def agenda(start):
         """Before the script's slides, the story they tell and what each mark on them means, so a reader meets
@@ -413,7 +440,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                                          "".join(inner for _, _, inner in told_slides)))
         marks = "".join(f'<dt><span class="chip {esc(cls)}">{esc(label)}</span></dt><dd>{esc(t[notes[label]])}</dd>'
                         for cls, label in sorted(shown, key=lambda m: list(notes).index(m[1])))
-        body = ('<ol class="agenda">' + "".join(f"<li>{esc(step)}</li>" for step in steps) + "</ol>"
+        rows = math.ceil(len(steps) / (2 if len(steps) <= AGENDA_ROWS * 2 else 3))
+        body = (f'<ol class="agenda" style="grid-template-rows:repeat({rows},auto)">' + "".join(f"<li>{esc(step)}</li>" for step in steps) + "</ol>"
                 + (f'<div class="marks"><p>{esc(t["deck_marks"])}</p><dl>{marks}</dl><p>{esc(t["deck_plain"])}</p></div>'
                    if marks else ""))
         slide(body, t["deck_agenda"], title)
@@ -548,11 +576,9 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
 
     def goes_to(v):
         outgoing = [tr for tr in transitions if tr.get("from") == v["id"]]
-        return ((t["goes_to"] + "\t" + "\n".join(f"{tr['trigger']} → {screens[tr['to']]['name']}" for tr in outgoing)
-                 if outgoing else ""),
-                ("<p class=\"next\"><b>" + esc(t["goes_to"]) + "</b>　"
-                 + "　/　".join(f'<span class="to">{prose(tr["trigger"])} → {esc(screens[tr["to"]]["name"])}'
-                               f'{mark(tr.get("tags"))}</span>' for tr in outgoing) + "</p>") if outgoing else "")
+        return ("\n".join(f"{tr['trigger']} → {screens[tr['to']]['name']}" for tr in outgoing),
+                "".join(f'<span class="to">{prose(tr["trigger"])} → {esc(screens[tr["to"]]["name"])}'
+                        f'{mark(tr.get("tags"))}</span>' for tr in outgoing))
 
     def row(item):
         return item_height(item, re.sub(r"<[^>]+>", "", mark(item.get("tags"))))
@@ -560,8 +586,10 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
     def facts(v):
         route = (f'<dt>{esc(t["col_route"])}</dt><dd><code class="route">{esc(v["route"])}</code></dd>'
                  if v.get("route") else "")
+        nxt = goes_to(v)[1]
         return (f'<dl class="facts">{route}'
-                f'<dt>{esc(t["col_purpose"])}</dt><dd>{prose(v.get("purpose"))}{mark(v.get("tags"))}</dd></dl>')
+                f'<dt>{esc(t["col_purpose"])}</dt><dd>{prose(v.get("purpose"))}{mark(v.get("tags"))}</dd>'
+                + (f'<dt>{esc(t["goes_to"])}</dt><dd class="next">{nxt}</dd>' if nxt else "") + "</dl>")
 
     def table(items):
         if not items:
@@ -576,20 +604,20 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         return not images.get(v.get("image") or "") and screen_height(v, goes_to(v)[0], row) <= SCREENS_HEIGHT
 
     def screen_slides(v):
-        text, nxt = goes_to(v)
+        text = goes_to(v)[0]
         shot = images.get(v.get("image") or "")
         kicker = t["deck_appendix"] if script else t["screen_slide"]
-        if shot:
-            above = 6 + 25.6 * lines(v.get("purpose"), SHOT_LINE) + (26 if v.get("route") else 0)
-            for n, items in enumerate(fill(v.get("items", []), row,
-                                           ITEMS_HEIGHT - above - (16 + 24 * next_lines(text) if text else 0))):
+        above = (6 + 25.6 * lines(v.get("purpose"), SHOT_LINE) + (26 if v.get("route") else 0)
+                 + (16 + 24 * next_lines(text) if text else 0))
+        pages = fill(v.get("items", []), row, ITEMS_HEIGHT - above if shot else ITEMS_HEIGHT)
+        for n, items in enumerate(pages):
+            if n:
+                slide(table(items), f"{v['name']} ({t['continued']})", kicker)
+            elif shot:
                 slide(f'<div class="shotted"><img class="phone" src="{esc(shot)}" alt="{esc(v["name"])}">'
-                      f'<div>{facts(v)}{nxt if not n else ""}{table(items)}</div></div>',
-                      v["name"] + (f" ({t['continued']})" if n else ""), kicker)
-            return
-        for n, items in enumerate(fill(v.get("items", []), row, ITEMS_HEIGHT)):
-            slide(f'<div class="split"><div>{facts(v) + (nxt if not n else "")}</div><div>{table(items)}</div></div>',
-                  v["name"] + (f" ({t['continued']})" if n else ""), kicker)
+                      f'<div>{facts(v)}{table(items)}</div></div>', v["name"], kicker)
+            else:
+                slide(f'<div class="split"><div>{facts(v)}</div><div>{table(items)}</div></div>', v["name"], kicker)
 
     run = []
 
@@ -605,7 +633,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                 screen_slides(group[0])
             elif group:
                 slide('<div class="stack">' + "".join(
-                    f'<section class="panel"><h3>{esc(v["name"])}</h3><div class="split"><div>{facts(v)}{goes_to(v)[1]}</div>'
+                    f'<section class="panel"><h3>{esc(v["name"])}</h3><div class="split"><div>{facts(v)}</div>'
                     f'<div>{table(v.get("items", []))}</div></div></section>' for v in group) + "</div>",
                     group_title(group), t["deck_appendix"] if script else t["screen_slide"])
         run.clear()

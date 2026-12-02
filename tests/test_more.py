@@ -122,7 +122,8 @@ class More(unittest.TestCase):
                                r'<div><dl class="facts">')
         told = deck[deck.index("<h2>On screen</h2>"):]
         self.assertRegex(told, r'<div class="told"><div class="shots"><figure class="shot">.*?</figure>\s*'
-                               r'<figure class="shot">.*?<figcaption>2. The form again</figcaption></figure>\s*</div>')
+                               r'<figure class="shot">.*?<figcaption>2. The form again<span class="chip unrecorded">[^<]+</span>'
+                               r'</figcaption></figure></div>')
         self.assertNotIn("<p><figure", deck)
 
     def test_a_deck_script_slide_of_little_text_is_set_larger_and_a_table_slide_is_not(self):
@@ -139,15 +140,55 @@ class More(unittest.TestCase):
         told = re.findall(r'<div class="(told[^"]*)">', deck)
         self.assertEqual(told, ["told roomy", "told", "told"])
 
-    def test_a_screen_keeps_each_transition_whole_with_its_chip(self):
+    def test_a_screen_lists_each_transition_whole_with_its_chip_among_its_facts(self):
         data = self.data()
-        data["transitions"].append({"id": "T-002", "from": "V-001", "to": "V-001", "trigger": "Reload",
-                                    "tags": ["C-003"]})
+        data["transitions"] += [{"id": "T-002", "from": "V-001", "to": "V-001", "trigger": "Reload", "tags": ["C-003"]},
+                                {"id": "T-003", "from": "V-001", "to": "V-001", "trigger": "Back", "tags": ["C-005"]}]
         self.save(data)
         quiet(ledger.render, self.out)
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
-        self.assertRegex(deck, r'<p class="next"><b>[^<]+</b>　<span class="to">Reload → Order form'
-                               r'<span class="chip unrecorded">[^<]+</span></span></p>')
+        self.assertRegex(deck, r'<dt>Goes to</dt><dd class="next"><span class="to">Reload → Order form'
+                               r'<span class="chip unrecorded">[^<]+</span></span><span class="to">Back → Order form')
+        self.assertNotIn("　/　", deck)
+
+    def test_a_continued_screen_shows_only_its_remaining_items(self):
+        data = self.data()
+        data["screens"][0]["items"] = [{"name": f"Field {n}", "kind": "input", "spec": "Takes a value " * 6,
+                                        "tags": ["C-005"]} for n in range(14)]
+        self.save(data)
+        quiet(ledger.render, self.out)
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        more = deck[deck.index("<h2>Order form (continued)</h2>"):]
+        more = more[:more.index("</section>")]
+        self.assertIn('<table class="items">', more)
+        self.assertNotIn('class="facts"', more)
+
+    def test_a_deck_script_shows_a_chip_every_row_shares_once_and_sets_a_list_beside_one_capture(self):
+        data = self.data()
+        data["screens"][0]["image"] = "screens/order.png"
+        self.save(data)
+        (self.out / "screens").mkdir()
+        (self.out / "screens" / "order.png").write_bytes(PNG)
+        (self.out / ledger.DECK).write_text(
+            "# Deck\n\n## Limits\n\nThe limit applies to every order [C-001].\n\n"
+            "| Case | Result |\n| --- | --- |\n| Small | Placed [C-003?] |\n| Large | Refused [C-003?] |\n\n"
+            "## Form\n\nThe form places an order [C-005?].\n\n- One field [C-005?]\n- One button [C-005?]\n\n"
+            "![The form](screens/order.png) [C-005?]\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        limits = deck[deck.index("<h2>Limits</h2>"):deck.index("<h2>Form</h2>")]
+        self.assertRegex(limits, r'<th>Result<span class="chip unrecorded">[^<]+</span></th>')
+        self.assertIn("<td>Placed</td>", limits)
+        self.assertEqual(limits.count('class="chip unrecorded"'), 1)
+        form = deck[deck.index("<h2>Form</h2>"):]
+        self.assertRegex(form, r'<div class="told roomy"><div class="beside"><ul>.*?</ul>\s*<div class="shots">')
+
+    def test_the_agenda_fills_two_columns_evenly(self):
+        (self.out / ledger.DECK).write_text("# Deck\n\n" + "".join(f"## Slide {n}\n\nA point [C-001].\n\n"
+                                                                  for n in range(12)), encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        self.assertIn('<ol class="agenda" style="grid-template-rows:repeat(7,auto)">', deck)
 
     def test_a_deck_script_is_held_to_the_same_tracing_as_the_documents(self):
         (self.out / ledger.DECK).write_text("# Deck\n\n## Slide\n\nAn untraced message.\n\n- A claim [C-999]\n"

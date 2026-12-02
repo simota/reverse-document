@@ -48,14 +48,19 @@ SLIDE_TEXT_PT = 7
 
 DECK_JARGON = ledger.CODE_LIKE + [
     re.compile(r"(?<![A-Za-z0-9])(?:backend|frontend|API|DB|SQL|JSON|React|Vue|ECS|EC2|S3|CDN|CloudFront|ALB|ELB|"
-               r"SMTP|SES|AWS|GCP|Azure|Lambda|Redis|Docker|Kubernetes|HTTP|SDK|CSRF|JWT|OAuth|[Ww]ebhook|[Cc]ookie)"
+               r"SMTP|SES|SQS|DLQ|AWS|GCP|Azure|Lambda|Redis|Docker|Kubernetes|HTTP|SDK|CSRF|JWT|OAuth|[Ww]ebhook|[Cc]ookie)"
                r"(?![A-Za-z0-9])"),
     re.compile(r"(?<![A-Za-z0-9-])X(?:-[A-Z][A-Za-z]+)+(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])(?:Content|Set|User|Cache|Access)"
                r"(?:-[A-Z][A-Za-z]+)+(?![A-Za-z0-9-])"),
-    re.compile(r"バックエンド|フロントエンド|エンドポイント|マニフェスト|エスケープ|キュー|セッション|マイグレーション|デプロイ|リポジトリ|ペイロード"),
+    re.compile(r"バックエンド|フロントエンド|エンドポイント|マニフェスト|エスケープ|キュー|セッション|マイグレーション|デプロイ|リポジトリ|ペイロード"
+               r"|環境変数|テーブル|キャッシュ"),
     re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"),
     re.compile(r"[\w./-]+\.(?:c|cs|css|go|html|java|js|json|jsx|kt|md|php|py|rb|rs|scss|sql|swift|toml|ts|tsx|vue|yaml|yml)\b"),
+    # a commit ID
+    re.compile(r"(?<![0-9A-Za-z])(?=[0-9a-f]*[a-f])(?=[0-9a-f]*[0-9])[0-9a-f]{7,40}(?![0-9A-Za-z])"),
 ]
+# In a Japanese deck a word in lower-case Latin letters is a value, a key or a setting, not a word the reader uses.
+DECK_JARGON_JA = [re.compile(r"(?<![A-Za-z0-9_.-])[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![A-Za-z0-9_.-])")]
 STATUS_CODE = re.compile(r"(?<![\d,.])(?:200|201|204|301|302|304|400|401|403|404|409|422|429|500|502|503|504)"
                          r"(?!\d|[,.]\d|\s*(?:円|件|文字|名|人|個|日|分|秒|時間|px|%|万))")
 STATUS_PREFIX = re.compile(r"(?:\bHTTP|\bstatus(?: code)?|\b(?:responds?|fails?|rejects?)(?: (?:it|requests?))? with"
@@ -324,14 +329,15 @@ def small_text(page_html):
 
 def jargon(page_html):
     """Words on the slides, diagrams included, that read as code, a setting, a file name or a system part; a screen's
-    route, a box's second line and a diagram's legend are left out."""
-    text = re.sub(r"<style\b.*?</style>|<text class=\"(?:sub|legend)\"[^>]*>.*?</text>|<code class=\"route\">.*?</code>",
-                  " ", page_html, flags=re.S)
+    route, a box's second line, a diagram's legend and the cover's document details are left out."""
+    patterns = DECK_JARGON + (DECK_JARGON_JA if re.search(r'<html lang="ja"', page_html) else [])
+    text = re.sub(r"<head\b.*?</head>|<style\b.*?</style>|<text class=\"(?:sub|legend)\"[^>]*>.*?</text>"
+                  r"|<code class=\"route\">.*?</code>|<dl class=\"cover-meta\">.*?</dl>", " ", page_html, flags=re.S)
     spans = {html.unescape(m) for m in re.findall(r"<code>(.*?)</code>", text, flags=re.S)}
     text = html.unescape(re.sub(r"<code>.*?</code>|<[^>]+>", " ", text, flags=re.S))
     codes = {m.group() for m in STATUS_CODE.finditer(text)
              if STATUS_PREFIX.search(text[max(0, m.start() - 32):m.start()]) or STATUS_SUFFIX.match(text, m.end())}
-    return sorted(spans | codes | {m.group(0) for pattern in DECK_JARGON for m in pattern.finditer(text)})
+    return sorted(spans | codes | {m.group(0) for pattern in patterns for m in pattern.finditer(text)})
 
 
 def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):

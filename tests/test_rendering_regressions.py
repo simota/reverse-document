@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import unittest
@@ -12,6 +13,7 @@ import xml.etree.ElementTree as ET
 
 import fixture
 import diagrams
+import generated
 import labels
 import pdf
 import report
@@ -189,14 +191,16 @@ class SlideRegression(unittest.TestCase):
         self.assertIn("Context marker", purpose[0])
         self.assertNotIn("<h2>Context", rendered)
 
-    def test_a_conflict_qualifies_a_feature_without_presenting_a_review_task(self):
+    def test_a_conflict_qualifies_a_feature_and_is_stated_as_an_observation_not_a_review_task(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         data["conflicts"] = [dict(id="D-001", summary="Limit marker differs.", reading="bug")]
         data["features"][0]["tags"].append("D-001")
         rendered = self.deck(data)
         self.assertIn('Place an order<span class="chip conflict">differs from intent</span>', rendered)
         self.assertNotIn("#point-", rendered)
-        self.assertNotIn("Limit marker differs.", rendered)
+        findings = rendered.split("<h2>Discrepancies and limits of the evidence</h2>")[1].split("</section>")[0]
+        self.assertIn('<li>Limit marker differs.<span class="chip conflict">differs from intent</span></li>', findings)
+        self.assertEqual(rendered.count("Limit marker differs."), 1)
 
     def test_small_screens_share_a_slide_and_a_large_one_keeps_its_own(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
@@ -207,7 +211,13 @@ class SlideRegression(unittest.TestCase):
                                 "items": [{"name": f"Column {n}", "kind": "display", "spec": "Long rule text. " * 12}
                                           for n in range(8)]})
         rendered = self.deck(data)
-        self.assertIn("<h2>Order form and 2 more</h2>", rendered)
+        self.assertIn("<h2>Order form, Entry 2, Entry 3</h2>", rendered)
+        # names that would not fit the heading's line give way to the count; each panel still names its screen
+        for screen in data["screens"][1:3]:
+            screen["name"] += " of a very long ordering journey"
+        long_names = self.deck(data)
+        self.assertIn("<h2>3 screens</h2>", long_names)
+        self.assertIn('<section class="panel"><h3>Entry 2 of a very long ordering journey</h3>', long_names)
         for name in ("Order form", "Entry 2", "Entry 3"):
             self.assertEqual(rendered.count(f'<section class="panel"><h3>{name}</h3>'), 1)
         self.assertIn("<h2>Long list</h2>", rendered)
@@ -260,17 +270,77 @@ class SlideRegression(unittest.TestCase):
                 c["before"] = f"Original {change}"
         page = self.deck(data)
         self.assertIn("<h2>Changes in this version</h2>", page)
+        # an added purpose is the purpose of the change, shown first; a purpose with a previous one is a change
+        purpose = page.split("<h2>What this change is for</h2>")[1].split("</section>")[0]
+        self.assertIn("<li>Result of added<span", purpose)
+        self.assertLess(page.index("<h2>What this change is for</h2>"), page.index("<h2>Changes in this version</h2>"))
         for c in data["claims"]:
             cid = c["id"]
             self.assertEqual(page.count(c["statement"]), 1)
+            if "before" not in c:
+                continue
             self.assertIn(f'<b class="delta-kind">{c["change"]}</b>', page)
             self.assertIn(f'href="report.html#{cid}" id="source-{cid}" aria-labelledby="source-{cid} change-{cid}"', page)
             current = f'<dt>This version</dt><dd><span id="change-{cid}">{c["statement"]}</span>'
-            self.assertIn(current, page)
-            if "before" in c:
-                prior = f'<dt>Before</dt><dd>{c["before"]}</dd>'
-                self.assertLess(page.index(prior), page.index(current))
+            prior = f'<dt>Before</dt><dd>{c["before"]}</dd>'
+            self.assertLess(page.index(prior), page.index(current))
         self.assertNotIn("<h2>What the system is for</h2>", page)
+
+    def test_change_mode_groups_business_changes_and_leaves_technical_ones_to_the_specification(self):
+        data = fixture.ledger(Path("unused"), "a" * 40)
+        data["meta"]["mode"] = "change"
+        data["claims"] = [
+            {"id": "C-001", "doc": "overview", "grade": "stated", "change": "added", "statement": "Purpose marker."},
+            {"id": "C-002", "doc": "rules", "grade": "stated", "change": "added", "statement": "Rule marker."},
+            {"id": "C-003", "doc": "rules", "grade": "stated", "statement": "Kept rule marker."},
+            {"id": "C-009", "doc": "rules", "grade": "stated", "change": "changed", "before": "Old rule marker.",
+             "statement": "Changed rule marker."},
+            {"id": "C-004", "doc": "interfaces", "grade": "stated", "change": "added", "statement": "Endpoint marker."},
+            {"id": "C-005", "doc": "data-model", "grade": "stated", "change": "added", "statement": "Event marker."},
+            {"id": "C-006", "doc": "screens", "grade": "stated", "change": "added", "statement": "Screen text marker."},
+            {"id": "C-007", "doc": "screens", "grade": "stated", "change": "changed", "before": "Old screen marker.",
+             "statement": "New screen marker."},
+            {"id": "C-008", "doc": "decisions", "grade": "stated", "statement": "Decision marker."},
+        ]
+        page = self.deck(data)
+        headings = re.findall(r"<h2>([^<]+)</h2>", page)
+        self.assertEqual(headings[:4], ["What this change is for", "Changes: Business rules",
+                                        "Changes: Screen specifications", "Changes: Decisions"])
+        rules = page.split("<h2>Changes: Business rules</h2>")[1].split("</section>")[0]
+        # an addition reads as one statement, and what changed comes before what the version keeps
+        self.assertIn('<p class="said"><span id="change-C-002">Rule marker.</span></p>', rules)
+        self.assertLess(rules.index("Changed rule marker."), rules.index('"change-C-002"'))
+        self.assertNotIn("This version", rules.split("Changed rule marker.")[1])
+        self.assertLess(rules.index('"change-C-002"'), rules.index("Kept rule marker."))
+        self.assertNotIn('<b class="delta-kind">', rules.split("Rule marker.")[1])
+        for technical in ("Endpoint marker.", "Event marker.", "Screen text marker."):
+            self.assertNotIn(technical, page)
+        self.assertIn("<dt>Before</dt><dd>Old screen marker.</dd>", page)
+
+    def test_the_deck_states_what_the_evidence_leaves_open_without_asking_or_showing_team_notes(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["gaps"] = [dict(id="G-001", doc="rules", question="Which currency?", why="Not written.",
+                             statement="The currency of the limit is not recorded."),
+                        dict(id="G-002", doc="rules", question="Old gap?", why="No statement.")]
+        data["conflicts"] = [dict(id="D-001", summary="The limit in the code differs from the PR.", reading="unknown"),
+                             dict(id="D-002", summary="Team-only marker.", reading="bug", audience="team")]
+        page = self.deck(data)
+        findings = page.split("<h2>Discrepancies and limits of the evidence</h2>")[1].split("</section>")[0]
+        self.assertIn('The limit in the code differs from the PR.<span class="chip conflict">', findings)
+        self.assertIn('The currency of the limit is not recorded.<span class="chip gap">', findings)
+        for hidden in ("Which currency?", "Old gap?", "Team-only marker."):
+            self.assertNotIn(hidden, page)
+
+    def test_the_deck_shows_no_screen_ids_and_no_empty_route(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        data["screens"][0]["route"] = None
+        data["features"][0]["screens"] = []
+        page = self.deck(data)
+        self.assertNotIn("<dt>Route</dt>", page)
+        self.assertIn("<td>No related screen</td>", page)
+        claims = {c["id"]: c for c in data["claims"]}
+        for svg in generated.screen_pages(data, claims, labels.TEXT["en"], slides.FLOW_BOX):
+            self.assertNotIn(data["screens"][0]["id"], svg)
 
     def test_gap_and_conflict_questions_are_absent_for_both_audiences(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
@@ -279,7 +349,7 @@ class SlideRegression(unittest.TestCase):
         data["conflicts"] = [dict(id="D-001", summary="Uncertain cause.", reading="bug", plain="Is that intended?")]
         page = self.deck(data)
         for point in data["gaps"] + data["conflicts"]:
-            for field in ("question", "summary", "plain"):
+            for field in ("question", "plain"):
                 if field in point:
                     self.assertNotIn(point[field], page)
         self.assertNotIn("Points to confirm", page)
@@ -291,6 +361,7 @@ class SlideRegression(unittest.TestCase):
         data["features"][0]["tags"].append("D-001")
         page = self.deck(data)
         self.assertIn('Place an order<span class="chip conflict">differs from intent</span>', page)
+        # a summary written for the team stays in the specification
         self.assertNotIn("Dev stub", page)
 
     def test_the_title_replaces_the_scope_on_every_slide(self):
@@ -325,6 +396,15 @@ class SlideRegression(unittest.TestCase):
                 '<text class="label">Relays the IP in X-Forwarded-For</text><text class="title">ALB</text></svg>')
         self.assertEqual(pdf.jargon(page), ["ALB", "CREDIT_LIMIT", "OrderForm.tsx", "X-Forwarded-For", "createdAt", "limit"])
 
+    def test_a_japanese_deck_names_lower_case_values_commit_ids_and_storage_words_but_not_its_cover_details(self):
+        page = ('<html lang="ja"><head><title>受注 要点サマリー</title></head><body>'
+                '<dl class="cover-meta"><dt>対象リビジョン</dt><dd>46bc5d198f8c</dd></dl>'
+                "<p>対象外は ineligible として返し、OpenAI の既定は fast なし。LLM と A/B テストと OFF は使える。"
+                "設計書のコミット f0a2173c9 は DLQ と環境変数とテーブルに触れる。</p></body></html>")
+        self.assertEqual(pdf.jargon(page), ["DLQ", "f0a2173c9", "fast", "ineligible", "テーブル", "環境変数"])
+        english = page.replace('lang="ja"', 'lang="en"')
+        self.assertNotIn("ineligible", pdf.jargon(english))
+
 
 class DiagramRegression(unittest.TestCase):
     def test_model_ids_cannot_create_svg_elements_or_attributes(self):
@@ -335,6 +415,47 @@ class DiagramRegression(unittest.TestCase):
         ET.fromstring(rendered)
         self.assertNotIn("<script>", rendered)
         self.assertIn("&lt;script&gt;", rendered)
+
+    def test_a_return_line_never_drops_through_a_box_stacked_below_where_it_starts_or_ends(self):
+        screens = [{"id": i, "name": f"Screen {i}"} for i in ("A", "B", "C", "D", "E")]
+        moves = [("A", "B"), ("B", "C"), ("B", "D"), ("C", "D"), ("D", "B"), ("D", "C"), ("C", "E")]
+        svg = diagrams.screens(screens, [{"from": f, "to": to, "trigger": f"{f} to {to}"} for f, to in moves],
+                               lambda tags: "stated", labels.TEXT["en"], "")
+        boxes, starts, ends, runs = [], [], [], []
+
+        def walk(node, dx, dy):
+            if node.tag.endswith("g") and node.get("transform", "").startswith("translate("):
+                tx, ty = node.get("transform")[10:-1].split(",")
+                dx, dy = dx + float(tx), dy + float(ty)
+            if node.tag.endswith("rect") and node.get("class") == "box":
+                boxes.append((float(node.get("x")) + dx, float(node.get("y")) + dy,
+                              float(node.get("width")), float(node.get("height"))))
+            if node.tag.endswith("path") and node.get("d", "").startswith("M"):
+                points = re.findall(r"(-?[\d.]+),(-?[\d.]+)", node.get("d"))
+                starts.append((float(points[0][0]) + dx, float(points[0][1]) + dy))
+                ends.append((float(points[-1][0]) + dx, float(points[-1][1]) + dy))
+                # the straight runs of a line: a move or line command and the point before it
+                steps = re.findall(r"([MLCQ])((?:\s*-?[\d.]+,-?[\d.]+)+)", node.get("d"))
+                last = None
+                for command, coords in steps:
+                    pts = [(float(x) + dx, float(y) + dy) for x, y in re.findall(r"(-?[\d.]+),(-?[\d.]+)", coords)]
+                    if command == "L" and last:
+                        runs.append((last, pts[-1]))
+                    last = pts[-1]
+            for child in node:
+                walk(child, dx, dy)
+        walk(ET.fromstring(svg), 0, 0)
+        self.assertEqual(len(boxes), 5)
+        for px, py in starts + ends:
+            for x, y, w, h in boxes:
+                if abs(py - (y + h)) < 1 and x <= px <= x + w:
+                    below = [b for b in boxes if b[1] > y + h and b[0] <= px <= b[0] + b[2]]
+                    self.assertEqual(below, [], f"a line meets the bottom of the box at {x},{y} above another box")
+        for (x0, y0), (x1, y1) in runs:
+            for x, y, w, h in boxes:
+                inside = (min(x0, x1) < x + w - 1 and max(x0, x1) > x + 1 and min(y0, y1) < y + h - 1
+                          and max(y0, y1) > y + 1)
+                self.assertFalse(inside, f"a straight run {x0},{y0} to {x1},{y1} crosses the box at {x},{y}")
 
     def screen_geometry(self, wordy=""):
         """Boxes and labels of a screen diagram with two separate flows and returns between neighbouring screens."""

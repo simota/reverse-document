@@ -61,11 +61,12 @@ def diagram_set(data):
 
 
 def screen_pages(data, claims, t, box):
-    """The screen transition diagram as drawings that each fit box (width, height), for the deck."""
+    """The screen transition diagram as drawings that each fit box (width, height), for the deck, which shows no ids."""
     if not data.get("screens"):
         return []
     data = resolvable(data)
-    return diagrams.screens(data["screens"], data.get("transitions", []), lambda tags: status(tags, claims), t, "", box)
+    return diagrams.screens(data["screens"], data.get("transitions", []), lambda tags: status(tags, claims), t, "", box,
+                            ids=False)
 
 
 def write_diagrams(out, data, claims, t, stamp):

@@ -90,13 +90,22 @@ its evidence entry or documented limitation. This lets a paper reader find
 the source of a specific rule or change in a long appendix.
 `slides.html` is the summary deck for the client's business side (16:9, one
 slide per page when printed): a cover titled with `meta.title` (else
-`meta.scope`), the purpose with the context diagram, the features as a table, the
+`meta.scope`) that names each version by a short commit ID, the purpose with the context diagram, the features as a table, the
 screen transition diagram (each group of connected screens on its own slide
-when the stack would print too small), one slide per screen (route, purpose, image if any,
+when the stack would print too small), one slide per screen (route when it has one, purpose, image if any,
 items, where it leads; items that would run off the slide continue on the
-next, and screens small enough share a slide). In change mode, use the tagged
-change claims to describe additions, modifications and removals and the
-previous behaviour where applicable. On narrow screens the slides read
+next, and screens small enough share a slide under their names). In change mode the
+purpose of the change comes first, then the changes grouped by document
+(`requirements`, `rules`, `history`, `screens`, `non-functional`, `decisions`),
+each addition as one statement and each modification or removal beside its
+previous behaviour; a `screens` claim appears only with a previous behaviour,
+since the screen slides show the rest. Claims of `interfaces`, `data-model`,
+`database` and `glossary` stay in the specification, so write the business
+consequence of a technical change as its own claim in one of the deck's
+documents. A slide of discrepancies and evidence limits follows the changes:
+each conflict by its `summary` and each gap by its `statement`, as observations;
+questions and points marked `audience: team` are left out. Mark every claim
+that describes this change, a consequence included, with `change`. On narrow screens the slides read
 vertically, with each screen's facts above its items. Wide diagrams scroll
 within the slide. Use Contents to jump to a slide and Previous and Next to
 step through the HTML deck.
@@ -104,7 +113,9 @@ step through the HTML deck.
 The summary deck carries no database design, API, job,
 evidence id, screen id or count by grade. Evidence labels distinguish the
 basis of each item. The
-purpose slide comes from the claims of `overview`.
+purpose slide comes from the claims of `overview`. Every statement the deck shows is written in
+the reader's words: `scripts/pdf.py --slides` warns about code, settings, file names, system parts,
+response codes and commit IDs, and in a Japanese deck about any word in lower-case Latin letters.
 Write the hand-written documents knowing a client may read them: no internal
 jokes, names of colleagues or guesses about who caused a defect, and no talk of
 the documents being restored or reverse-engineered; they are the specification,

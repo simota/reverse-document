@@ -221,7 +221,9 @@ SLIDE_TEXT = {
         "purpose": "What the system is for", "features_slide": "What it does",
         "flow_slide": "How the screens connect", "screen_slide": "Screen", "continued": "continued",
         "chip_conflict": "differs from intent", "chip_gap": "not recorded",
-        "goes_to": "Goes to", "screens_of": "Screens", "col_does": "What it does", "screens_group": "{name} and {n} more",
+        "goes_to": "Goes to", "screens_of": "Screens", "col_does": "What it does", "no_screen": "No related screen",
+        "change_purpose": "What this change is for", "delta_of": "Changes: {doc}",
+        "screens_group": "{n} screens",
     },
     "ja": {
         "deck": "要点サマリー", "deck_prev": "前へ", "deck_next": "次へ",
@@ -230,7 +232,9 @@ SLIDE_TEXT = {
         "purpose": "このシステムの目的", "features_slide": "できること",
         "flow_slide": "画面のつながり", "screen_slide": "画面", "continued": "続き",
         "chip_conflict": "意図と相違", "chip_gap": "記録なし",
-        "goes_to": "遷移先", "screens_of": "関連する画面", "col_does": "内容", "screens_group": "{name} ほか {n} 画面",
+        "goes_to": "遷移先", "screens_of": "関連する画面", "col_does": "内容", "no_screen": "関連する画面なし",
+        "change_purpose": "この変更の目的", "delta_of": "変更点: {doc}",
+        "screens_group": "{n} 画面",
     },
 }
 

@@ -119,7 +119,6 @@ def _legend(y, t, drawn):
 def _bezier_mid(p0, p1, p2, p3):
     return ((p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8)
 
-
 AFTER = set(" 、・，」）をのではへ")
 BEFORE = set("「（")
 
@@ -237,10 +236,34 @@ def _route(a, b, span, k, depth, ceiling, ports=None):
         tail = f" L{p3[0]:.0f},{p3[1]:.0f}" if round(p3[0]) != round(q3[0]) else ""
         return (f"M{p0[0]:.0f},{p0[1]:.0f} L{q0[0]:.0f},{q0[1]:.0f} C{q1[0]:.0f},{q1[1]:.0f} {q2[0]:.0f},{q2[1]:.0f} "
                 f"{q3[0]:.0f},{q3[1]:.0f}{tail}", (mx, my - 6 if span == 1 else my + 16), None)
-    p0, p3 = (ax + aw / 2, ay + ah), (bx + bw / 2, by + bh)
+    # A loop leaves a's bottom and meets b's bottom. When a box sits below an end in its column (ports: the x
+    # outside that column, beyond a's right or b's left), the line runs round the column's outer side instead, so it
+    # neither crosses that box nor the gaps between columns where the other lines and their labels are.
+    out, into = ports or (None, None)
     low = depth + 30 + 18 * k
-    mx, my = _bezier_mid(p0, (p0[0], low), (p3[0], low), p3)
-    return f"M{p0[0]:.0f},{p0[1]:.0f} C{p0[0]:.0f},{low:.0f} {p3[0]:.0f},{low:.0f} {p3[0]:.0f},{p3[1]:.0f}", (mx, my + 4), low
+    if out is None and into is None:
+        p0, p3 = (ax + aw / 2, ay + ah), (bx + bw / 2, by + bh)
+        mx, my = _bezier_mid(p0, (p0[0], low), (p3[0], low), p3)
+        return (f"M{p0[0]:.0f},{p0[1]:.0f} C{p0[0]:.0f},{low:.0f} {p3[0]:.0f},{low:.0f} {p3[0]:.0f},{p3[1]:.0f}",
+                (mx, my + 4), low)
+    r, ya, yb = 20, ay + ah / 2, by + bh / 2
+    if out is not None:
+        xs, path = out, f"M{ax + aw:.0f},{ya:.0f} L{out:.0f},{ya:.0f} "
+    else:
+        xs, path = ax + aw / 2, f"M{ax + aw / 2:.0f},{ay + ah:.0f} "
+    xe = into if into is not None else bx + bw / 2
+    path += (f"L{xs:.0f},{low - r:.0f} Q{xs:.0f},{low:.0f} {xs - r:.0f},{low:.0f} L{xe + r:.0f},{low:.0f} "
+             f"Q{xe:.0f},{low:.0f} {xe:.0f},{low - r:.0f} ")
+    path += f"L{into:.0f},{yb:.0f} L{bx:.0f},{yb:.0f}" if into is not None else f"L{xe:.0f},{by + bh:.0f}"
+    return path, ((xs + xe) / 2, low + 4), low
+
+
+def _covered(nid, box, rank, nodes):
+    """Whether another box of nid's column sits below it, so a line dropped from its bottom would cross that box."""
+    x, y, w, _ = box[nid]
+    return any(rank[n["id"]] == rank[nid] and n["id"] != nid and not n.get("dot")
+               and box[n["id"]][1] > y and box[n["id"]][0] < x + w and box[n["id"]][0] + box[n["id"]][2] > x
+               for n in nodes)
 
 
 def _groups(nodes, edges):
@@ -370,6 +393,9 @@ def _band(nodes, edges, prefix, draw_node):
             exits = ((right[rank[e["from"]]], left[rank[e["to"]]]) if span == 1
                      else (left[rank[e["from"]]], right[rank[e["to"]]]))
             ports = (*exits, port[(i, "from")], port[(i, "to")], anchor, _label_width(e.get("label") or ""))
+        elif lane == "under" and span < 0:
+            ports = (right[rank[e["from"]]] + 16 if _covered(e["from"], box, rank, nodes) else None,
+                     left[rank[e["to"]]] - 16 if _covered(e["to"], box, rank, nodes) else None)
         path, (lx, ly), extent = _route(box[e["from"]], box[e["to"]], span, k, h - PAD, PAD, ports)
         if extent is not None:
             if lane == "over":
@@ -459,12 +485,14 @@ def _box_node(nid, title, sub, cls, tags=None):
     return {"id": nid, "title": title, "sub": sub, "cls": cls, "w": w, "h": 60 if sub else 44, "tags": tags or []}
 
 
-def screens(screens_, transitions, status, t, stamp, box=None):
-    """The screen transition diagram; with box (width, height), a list of drawings that each fit it better."""
+def screens(screens_, transitions, status, t, stamp, box=None, ids=True):
+    """The screen transition diagram; with box (width, height), a list of drawings that each fit it better.
+    Without ids a screen with no route shows its name alone, as the deck needs."""
     entries = [tr["to"] for tr in transitions if tr.get("from") is None]
     nodes = [{"id": f"entry:{to}", "w": 16, "h": 16, "dot": True} for to in dict.fromkeys(entries)]
     for v in screens_:
-        nodes.append(_box_node(v["id"], v["name"], v.get("route") or v["id"], status(v.get("tags")), v.get("tags")))
+        sub = v.get("route") or (v["id"] if ids else None)
+        nodes.append(_box_node(v["id"], v["name"], sub, status(v.get("tags")), v.get("tags")))
     edges = [{"from": tr.get("from") or f"entry:{tr['to']}", "to": tr["to"], "label": tr.get("trigger"),
               "cls": status(tr.get("tags"))} for tr in transitions]
     def draw(n, b):

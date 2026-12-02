@@ -120,8 +120,11 @@ class More(unittest.TestCase):
                     content = (self.out / name).read_text()
                     self.assertIn(old, content, name)
                     self.assertIn(new, content, name)
+                deck = (self.out / "slides.html").read_text()
                 for label, sha in ((base_label, self.sha), (target_label, target)):
-                    self.assertIn(f"<dt>{label}</dt><dd>{sha}</dd>", (self.out / "slides.html").read_text())
+                    # the deck's cover names each version by its short commit ID
+                    self.assertIn(f"<dt>{label}</dt><dd>{sha[:12]}</dd>", deck)
+                    self.assertNotIn(sha, deck)
                 self.assertIn(f"{target_label} {target} · web/orders.html:1", (self.out / "spec/screens.md").read_text())
 
     def test_everything_renders_and_passes(self):

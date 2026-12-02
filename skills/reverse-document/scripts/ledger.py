@@ -36,7 +36,7 @@ import model  # noqa: E402
 import output  # noqa: E402
 import report  # noqa: E402
 import slides  # noqa: E402
-from gitio import GitError, Repo  # noqa: E402
+from gitio import GitError, Repo, file_lines  # noqa: E402
 from labels import GENERATED, TEXT, TITLES, revision_rows, source_ref  # noqa: E402
 
 ARRAYS = ("inventory", "sources", "claims", "conflicts", "gaps") + model.MODEL
@@ -165,7 +165,10 @@ def structure_problems(data):
                     if key == "endpoints" and entry[field] is None:
                         continue
                     for i, child in enumerate(objects(entry[field], f"{where}.{field}")):
-                        fields(child, f"{where}.{field}[{i}]", boolean_fields.get((key, field), ()))
+                        location = f"{where}.{field}[{i}]"
+                        fields(child, location, boolean_fields.get((key, field), ()))
+                        if key == "endpoints" and field == "responses":
+                            problems.extend(model.response_body_problems(child, location))
     if "remove" in data:
         strings(data["remove"], "remove")
     return problems
@@ -398,7 +401,7 @@ def resolve(source, repo, out, base=None):
         text = repo.file(m["path"])
         if text is None:
             return f"{m['path']} does not exist at {repo.revision[:12]}"
-        lines = text.splitlines()
+        lines = file_lines(text)
         a = int(m["a"])
         b = int(m["b"] or a)
         if not 1 <= a <= b <= len(lines):

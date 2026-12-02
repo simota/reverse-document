@@ -8,6 +8,11 @@ class GitError(Exception):
     pass
 
 
+def file_lines(text):
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    return lines if lines[-1] else lines[:-1]
+
+
 class Repo:
     def __init__(self, root, rev="HEAD"):
         self.root = Path(root).resolve()

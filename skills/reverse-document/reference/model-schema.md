@@ -26,7 +26,7 @@ a sentence in another form, so it needs evidence like one.
 | `features` | `F-NNN` | `name`, `label` (the requirement number, `FR-01`), `description`, `screens`, `endpoints`, `sequences` (ids), `crud` (`{"E-001": "CRU"}`), `tags` | Feature list, CRUD matrix, traceability matrix (tests come from the test sources of its claims) |
 | `permissions` | `P-NNN` | `role` (a person actor), `target` (a feature, screen or endpoint id), `access` (`allow`, `deny`, `conditional` with `condition`), `tags` | Permission matrix; a cell with no entry reads "not recorded" |
 | `sequences` | `Q-NNN` | `name`, `description`, `participants` (names), `steps` (`from`, `to`, `message`, `kind`: `call`, `return` or `async`, `tags`) | Sequence diagram and step table in `flows` |
-| `endpoints` | `N-NNN` | `method`, `path`, `summary`, `auth`, `request` (`name`, `in`: path, query, header, body or cookie, `type`, `required`, `description`), `responses` (`status`, `meaning`), `ref` (its line names the path), `tags`, `covers` | API specification |
+| `endpoints` | `N-NNN` | `method`, `path`, `summary`, `auth`, `request` (`name`, `in`: path, query, header, body or cookie, `type`, `required`, `description`), `responses` (`status`, `meaning`, optional `content` and `body`), `ref` (its line names the path), `tags`, `covers` | API specification |
 | `events` | `B-NNN` | `name`, `direction` (`publish` or `consume`), `channel`, `description`, `producer`, `consumer`, `payload` (`name`, `type`, `description`), `ref` (its line names the event), `tags`, `covers` | Event specification |
 | `jobs` | `J-NNN` | `name`, `schedule` or `trigger`, `purpose`, `inputs`, `outputs`, `on_failure`, `ref` (its line names the job), `tags`, `covers` | Batch and job design |
 
@@ -35,6 +35,61 @@ and endpoint request `required`. Strings such as `"false"`, numbers and
 containers are rejected by merge, render and check. Omitted values and `null`
 remain accepted with their existing defaults: `no` for nullable, `optional`
 for required, and ordinary column-location checks for implicit.
+
+## Response bodies
+
+`responses[].content` maps media types to documented bodies. Swagger 2 uses the
+operation's `produces` list, falling back to the document's list when the
+operation omits it. Swagger 2 schemas without a declared media type use
+`responses[].body` with the same body fields. A response with only `status`
+and `meaning` remains valid.
+
+A body can have these fields.
+
+- `schema` holds the response schema as a JSON object or boolean. Keep
+  constraints and composition keywords such as `oneOf` as part of the schema.
+  OpenAPI 3.2 streaming media can also declare `itemSchema`. A declared
+  media type may omit both.
+- `references` maps resolved local JSON Pointers to their schema objects or
+  booleans. A recursive pointer remains a pointer, with its definition recorded
+  once per body.
+- `unresolved` lists references that require review. The extractor warns and
+  retains the response when a schema reference cannot be resolved, including
+  external references and references whose resolution depends on a schema
+  identifier that changes the scope.
+- `unresolved_ref` records an unresolved Response or Media Type Object
+  reference. A Response Object reference is recorded at the response level,
+  with its original status.
+- `exact_numbers` maps pointers relative to the body to exact decimal
+  literals. The corresponding values in the schema or referenced definitions
+  are stored as strings when a floating-point round trip would alter them.
+
+```json
+{
+  "status": "200",
+  "meaning": "Invoice returned",
+  "content": {
+    "application/json": {
+      "schema": {"$ref": "#/components/schemas/Invoice"},
+      "references": {
+        "#/components/schemas/Invoice": {
+          "type": "object",
+          "required": ["total"],
+          "properties": {"total": {"type": "number", "minimum": 0}}
+        }
+      }
+    }
+  }
+}
+```
+
+The generated API chapter shows the schema, its referenced definitions and
+unresolved references for each response. `compare.py` reports changes in
+those fields even if the HTTP status and description stay the same. The gate
+checks the ledger shape and the operation's source location. Use
+implementation and test evidence to verify the live response matches the
+declaration. Response headers, examples on the Response or Media Type
+Object, and response links require manual inspection.
 
 ## What evidence each element needs
 
@@ -82,7 +137,9 @@ for required, and ordinary column-location checks for implicit.
 5. `python3 scripts/apispec.py <checkout> --rev <sha> --out <scratch>/api.json`
    extracts endpoints from OpenAPI (JSON or YAML), GraphQL and protobuf.
    OpenAPI scalar and array request bodies use a `$` row for the entire body,
-   with its type and required flag. GraphQL descriptions and protobuf comments
+   with its type and required flag. Review the [response bodies](#response-bodies)
+   against the implementation, and record evidence gaps for unresolved
+   references. GraphQL descriptions and protobuf comments
    or string literals do not define operations. Add tags, translate summaries
    if needed, and add by hand every route the
    inventory lists that the definition lacks: a route missing from the API

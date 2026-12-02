@@ -21,6 +21,8 @@ The format is in reference/model-schema.md.
 import re
 from pathlib import Path
 
+from gitio import file_lines
+
 MODEL = ("actors", "entities", "relations", "screens", "transitions", "machines",
          "features", "permissions", "sequences", "endpoints", "events", "jobs")
 MODEL_PREFIX = {"actors": "A", "entities": "E", "relations": "K", "screens": "V", "transitions": "T", "machines": "M",
@@ -64,6 +66,54 @@ def tag_text(tags, claims):
     return " ".join(out)
 
 
+def pointer_part(value):
+    return value.replace("~", "~0").replace("/", "~1")
+
+
+def response_body_problems(response, where):
+    problems = []
+    if "unresolved_ref" in response and not isinstance(response["unresolved_ref"], str):
+        problems.append(f"{where}.unresolved_ref must be a reference string")
+    bodies = []
+    if "body" in response:
+        bodies.append((response["body"], f"{where}.body"))
+    if "content" in response:
+        content = response["content"]
+        if not isinstance(content, dict):
+            problems.append(f"{where}.content must map media types to response bodies")
+        else:
+            for media, body in content.items():
+                if not isinstance(media, str) or not media or media.strip() != media or len(media.splitlines()) != 1:
+                    problems.append(f"{where}.content needs single-line media types without surrounding whitespace")
+                bodies.append((body, f"{where}.content[{media!r}]"))
+    for body, location in bodies:
+        if not isinstance(body, dict):
+            problems.append(f"{location} must be an object")
+            continue
+        for field in ("schema", "itemSchema"):
+            if field in body and not isinstance(body[field], (bool, dict)):
+                problems.append(f"{location}.{field} must be an object or boolean")
+        if "unresolved_ref" in body and not isinstance(body["unresolved_ref"], str):
+            problems.append(f"{location}.unresolved_ref must be a reference string")
+        references = body.get("references", {})
+        if not isinstance(references, dict) or any(
+                not isinstance(ref, str) or not ref.startswith("#/") or not isinstance(schema, (dict, bool))
+                for ref, schema in references.items()):
+            problems.append(f"{location}.references must map local JSON Pointers to schema objects or booleans")
+        unresolved = body.get("unresolved", [])
+        if not isinstance(unresolved, list) or any(not isinstance(ref, str) for ref in unresolved):
+            problems.append(f"{location}.unresolved must be an array of reference strings")
+        numbers = body.get("exact_numbers", {})
+        if not isinstance(numbers, dict) or any(
+                not isinstance(path, str) or not path.startswith("/") or not isinstance(number, str)
+                or not re.fullmatch(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?", number)
+                for path, number in numbers.items()):
+            problems.append(f"{location}.exact_numbers must map JSON Pointers to numeric literals")
+        if not (body.keys() & {"schema", "itemSchema"}) and (references or unresolved or numbers):
+            problems.append(f"{location} needs a schema for its references")
+    return problems
+
+
 def elements(data):
     """Yield (label, tags, required) for every traced element of the model."""
     for a in data.get("actors", []):
@@ -101,7 +151,7 @@ def located(repo, ref, name, *alternatives):
     text = repo.file(m["path"])
     if text is None:
         return f"{m['path']} does not exist at {repo.revision[:12]}"
-    lines = text.splitlines()
+    lines = file_lines(text)
     n = int(m["line"])
     if not 1 <= n <= len(lines):
         return f"line {n} is outside {m['path']}"

@@ -1,8 +1,12 @@
 """The documents generated from the model: spec/database.md and spec/screens.md, and the diagrams."""
+import json
+
 import diagrams
 import output
 from labels import source_ref
 from model import ACTOR_KINDS, RELATION_KINDS, status, tag_text
+
+JSON_LINE_SEPARATORS = {0x85: r"\u0085", 0x2028: r"\u2028", 0x2029: r"\u2029"}
 
 
 def cell(value):
@@ -276,6 +280,23 @@ def api_md(data, claims, t, titles, stamp):
         if n.get("responses"):
             out += [f"### {t['responses']}", ""]
             out += table([t["col_status"], t["col_desc"]], [(code(r.get("status")), r.get("meaning")) for r in n["responses"]])
+            for response in n["responses"]:
+                bodies = sorted(response.get("content", {}).items())
+                if "body" in response:
+                    bodies.append((t["media_unspecified"], response["body"]))
+                if "unresolved_ref" in response:
+                    bodies.append((t["media_unspecified"], {"unresolved_ref": response["unresolved_ref"]}))
+                for media, body in bodies:
+                    out += ["", f"#### {t['response_body']} {code(response.get('status'))} · {code(media)}", ""]
+                    if body.keys() & {"schema", "itemSchema", "unresolved_ref"}:
+                        if body.get("unresolved") or "unresolved_ref" in body:
+                            out += [t["response_unresolved"], ""]
+                        if body.get("exact_numbers"):
+                            out += [t["response_exact_numbers"], ""]
+                        payload = json.dumps(body, ensure_ascii=False, indent=2, sort_keys=True)
+                        out += ["```json", payload.translate(JSON_LINE_SEPARATORS), "```"]
+                    else:
+                        out.append(t["response_schema_unspecified"])
     return "\n".join(out).rstrip() + "\n"
 
 

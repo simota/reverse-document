@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 import output
+from model import response_body_problems
 
 TEXT = {
     "en": {"title": "Changes between restorations", "from": "From", "to": "To", "claims": "Statements",
@@ -170,6 +171,12 @@ def reference_map(data):
 
 def semantic(entry, array, references):
     entry = dict(entry)
+    if array == "endpoints.responses":
+        problems = response_body_problems(entry, array)
+        if problems:
+            raise ValueError("; ".join(problems))
+        if entry.get("content") == {}:
+            del entry["content"]
     for field in OPTIONAL_TEXT.get(array, ()):
         if entry.get(field) in (None, ""):
             entry[field] = None

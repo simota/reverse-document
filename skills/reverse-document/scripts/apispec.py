@@ -13,17 +13,24 @@ exist only in code (an Express route) are entered by hand from the inventory.
 """
 import argparse
 import json
+import math
 import re
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gitio import GitError, Repo  # noqa: E402
+from gitio import GitError, Repo, file_lines  # noqa: E402
 from inventory import SKIP_DIR, TEST_PATH  # noqa: E402
+from model import pointer_part, response_body_problems  # noqa: E402
 import output  # noqa: E402
 
 METHODS = ("get", "put", "post", "delete", "patch", "head", "options", "trace")
+SCHEMA_MAPS = ("properties", "patternProperties", "dependentSchemas", "dependencies", "$defs", "definitions")
+SCHEMA_LISTS = ("allOf", "anyOf", "oneOf", "prefixItems")
+SCHEMA_FIELDS = ("additionalItems", "additionalProperties", "contains", "contentSchema", "else", "if",
+                 "not", "propertyNames", "then", "unevaluatedItems", "unevaluatedProperties")
 
 
 class Map(dict):
@@ -32,6 +39,17 @@ class Map(dict):
     def __init__(self):
         super().__init__()
         self.lines = {}
+
+
+def decimal_number(text):
+    try:
+        exact = Decimal(text)
+    except InvalidOperation as exc:
+        raise ValueError(f"unsupported number: {text}") from exc
+    approx = float(text)
+    if math.isfinite(approx) and exact == Decimal(repr(approx)):
+        return approx
+    return exact
 
 
 def yaml_colon(text, index, quoted_key=False):
@@ -106,6 +124,8 @@ def scalar(text):
         return out
     if re.fullmatch(r"-?\d+", text):
         return int(text)
+    if re.fullmatch(r"-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?", text):
+        return decimal_number(text)
     return text
 
 
@@ -141,7 +161,7 @@ def strip_comment(line):
 def parse_yaml(text):
     """Parse the block YAML subset; returns nested Map/list/scalars."""
     rows = []
-    lines = text.splitlines()
+    lines = file_lines(text)
     i = 0
     while i < len(lines):
         raw = strip_comment(lines[i])
@@ -229,34 +249,70 @@ def json_lines(text, data):
     return lines
 
 
-def resolve(spec, ref, allow_boolean=False):
+def pointer_parts(ref):
+    if not isinstance(ref, str) or not ref.startswith("#/"):
+        raise ValueError(f"only local JSON Pointer references are supported: {ref!r}")
+    parts = unquote(ref[2:]).split("/")
+    if any(re.search(r"~(?![01])", part) for part in parts):
+        raise ValueError(f"invalid JSON Pointer: {ref}")
+    return tuple(part.replace("~1", "/").replace("~0", "~") for part in parts)
+
+
+def pointer_lookup(spec, parts, ref, *, schema=False):
+    value = spec
+    for part in parts:
+        if isinstance(value, dict):
+            if schema and isinstance(value.get("$id"), str):
+                raise ValueError(f"reference crosses a schema resource boundary: {ref}")
+            key = part
+            if key not in value and isinstance(value, Map) and re.fullmatch(r"0|[1-9]\d*", part):
+                key = int(part)
+            if key not in value:
+                raise ValueError(f"unresolved reference: {ref}")
+            value = value[key]
+        elif isinstance(value, list) and re.fullmatch(r"0|[1-9]\d*", part) and int(part) < len(value):
+            value = value[int(part)]
+        else:
+            raise ValueError(f"unresolved reference: {ref}")
+    return value
+
+
+def resolve(spec, ref, allow_boolean=False, *, response=False):
     """Resolve a local Reference Object chain without following recursive schemas."""
     seen = set()
+    description = None
     while True:
-        if not isinstance(ref, str) or not ref.startswith("#/"):
-            raise ValueError(f"only local JSON Pointer references are supported: {ref!r}")
-        pointer = unquote(ref[2:])
-        if pointer in seen:
-            raise ValueError(f"cyclic reference: {ref}")
+        try:
+            pointer = pointer_parts(ref)
+            if pointer in seen:
+                raise ValueError(f"cyclic reference: {ref}")
+            node_ = pointer_lookup(spec, pointer, ref)
+        except ValueError as exc:
+            if response and isinstance(ref, str):
+                raise UnresolvedResponse(ref, str(exc)) from exc
+            raise
         seen.add(pointer)
-        node_ = spec
-        for part in pointer.split("/"):
-            if re.search(r"~(?![01])", part):
-                raise ValueError(f"invalid JSON Pointer: {ref}")
-            part = part.replace("~1", "/").replace("~0", "~")
-            if isinstance(node_, dict) and part in node_:
-                node_ = node_[part]
-            elif isinstance(node_, list) and re.fullmatch(r"0|[1-9]\d*", part) and int(part) < len(node_):
-                node_ = node_[int(part)]
-            else:
-                raise ValueError(f"unresolved reference: {ref}")
         if allow_boolean and isinstance(node_, bool):
             return node_
         if not isinstance(node_, dict):
             raise ValueError(f"reference does not name an object: {ref}")
         if "$ref" not in node_:
+            if description is not None:
+                return {**node_, "description": description}
             return node_
+        if response and description is None and supports_reference_description(spec):
+            description = node_.get("description")
         ref = node_["$ref"]
+
+
+class UnresolvedResponse(ValueError):
+    def __init__(self, reference, detail):
+        super().__init__(detail)
+        self.reference = reference
+
+
+def supports_reference_description(spec):
+    return re.match(r"3\.[1-9]\d*\.", str(spec.get("openapi", ""))) is not None
 
 
 def mapping_value(value, label):
@@ -303,6 +359,142 @@ def array_value(value, label):
     if not isinstance(value, list):
         raise ValueError(f"{label} must be an array")
     return value
+
+
+def json_schema(value):
+    if not isinstance(value, (dict, bool)):
+        raise ValueError("response schema must be an object or a boolean")
+    pending = [value]
+    while pending:
+        node_ = pending.pop()
+        if isinstance(node_, dict):
+            if any(not isinstance(key, str) for key in node_):
+                raise ValueError("response schema object keys must be strings")
+            pending.extend(node_.values())
+        elif isinstance(node_, list):
+            pending.extend(node_)
+        elif isinstance(node_, float) and not math.isfinite(node_):
+            raise ValueError("response schema numbers must be finite")
+    return value
+
+
+def subschemas(schema):
+    for key in SCHEMA_MAPS:
+        children = schema.get(key)
+        if isinstance(children, dict):
+            yield from children.values()
+    for key in SCHEMA_LISTS:
+        children = schema.get(key)
+        if isinstance(children, list):
+            yield from children
+    items = schema.get("items")
+    if isinstance(items, list):
+        yield from items
+    else:
+        yield items
+    yield from (schema.get(key) for key in SCHEMA_FIELDS)
+
+
+def response_schema(spec, media, warn):
+    bundle = {field: json_schema(media[field]) for field in ("schema", "itemSchema") if field in media}
+    references, unresolved = {}, set()
+    pending = [(value, False) for value in bundle.values()]
+    while pending:
+        current, scoped = pending.pop()
+        if not isinstance(current, dict):
+            continue
+        scoped = scoped or "$id" in current
+        pending.extend((child, scoped) for child in subschemas(current))
+        for keyword in ("$ref", "$dynamicRef", "$recursiveRef"):
+            if keyword not in current:
+                continue
+            ref = current[keyword]
+            if not isinstance(ref, str):
+                raise ValueError(f"{keyword} in a response schema must be a string")
+            if scoped or keyword != "$ref":
+                unresolved.add(ref)
+                warn(f"{keyword} {ref!r} uses a schema scope or reference kind that requires manual resolution")
+                continue
+            if ref in references:
+                continue
+            try:
+                target = pointer_lookup(spec, pointer_parts(ref), ref, schema=True)
+                references[ref] = json_schema(target)
+            except ValueError as exc:
+                unresolved.add(ref)
+                warn(str(exc))
+            else:
+                pending.append((target, False))
+    if references:
+        bundle["references"] = references
+    if unresolved:
+        bundle["unresolved"] = sorted(unresolved)
+    numbers = {}
+    bundle = preserve_exact_numbers(bundle, "", numbers)
+    if numbers:
+        bundle["exact_numbers"] = numbers
+    return bundle
+
+
+def preserve_exact_numbers(value, path, numbers):
+    if isinstance(value, Decimal):
+        numbers[path] = str(value)
+        return numbers[path]
+    if isinstance(value, dict):
+        return {k: preserve_exact_numbers(v, f"{path}/{pointer_part(k)}", numbers) for k, v in value.items()}
+    if isinstance(value, list):
+        return [preserve_exact_numbers(v, f"{path}/{index}", numbers) for index, v in enumerate(value)]
+    return value
+
+
+def response_contracts(spec, operation, warn):
+    result = []
+    for status, value in mapping_value(operation.get("responses"), "responses").items():
+        if str(status).startswith("x-"):
+            continue
+        response = mapping_value(value, "response")
+        if "$ref" in response:
+            ref = response["$ref"]
+            if not isinstance(ref, str):
+                raise ValueError("response reference must be a string")
+            description = response.get("description") if supports_reference_description(spec) else None
+            try:
+                response = resolve(spec, ref, response=True)
+            except UnresolvedResponse as exc:
+                warn(str(exc))
+                result.append({"status": str(status), "meaning": description, "unresolved_ref": exc.reference})
+                continue
+            if description is not None:
+                response = {**response, "description": description}
+        entry = {"status": str(status), "meaning": response.get("description")}
+        content = {}
+        for media, definition in mapping_value(response.get("content"), "response content").items():
+            definition = mapping_value(definition, "response media type")
+            if "$ref" in definition:
+                ref = definition["$ref"]
+                if not isinstance(ref, str):
+                    raise ValueError("response media type reference must be a string")
+                try:
+                    definition = resolve(spec, ref, response=True)
+                except UnresolvedResponse as exc:
+                    warn(str(exc))
+                    content[media] = {"unresolved_ref": exc.reference}
+                    continue
+            content[media] = response_schema(spec, definition, warn)
+        if "swagger" in spec and "schema" in response:
+            produces = array_value(operation.get("produces", spec.get("produces")), "produces")
+            bundle = response_schema(spec, {"schema": response["schema"]}, warn)
+            if produces:
+                content.update(dict.fromkeys(produces, bundle))
+            else:
+                entry["body"] = bundle
+        if content:
+            entry["content"] = content
+        problems = response_body_problems(entry, f"response {status}")
+        if problems:
+            raise ValueError("; ".join(problems))
+        result.append(entry)
+    return result
 
 
 def authentication(value):
@@ -365,9 +557,10 @@ def openapi(path, text, spec, lines):
                 request.append({"name": name, "in": "body", "type": schema_type(spec, prop, "property schema"),
                                 "required": name in needed,
                                 "description": prop.get("description") if isinstance(prop, dict) else None})
-            responses = [{"status": str(code), "meaning": object_value(spec, r, "response").get("description")}
-                         for code, r in mapping_value(op.get("responses"), "responses").items()
-                         if not str(code).startswith("x-")]
+            warnings = set()
+            responses = response_contracts(spec, op, warnings.add)
+            for warning in sorted(warnings):
+                print(f"warning: {path}: {method.upper()} {api_path}: {warning}", file=sys.stderr)
             auth = authentication(op["security"]) if "security" in op else global_auth
             out.append({"method": method.upper(), "path": api_path,
                         "summary": op.get("summary") or op.get("operationId") or op.get("description"),
@@ -488,10 +681,10 @@ def extract(repo, prefixes=()):
             try:
                 contents = text.lstrip("\ufeff")
                 is_json = suffix == ".json" or contents.lstrip().startswith("{")
-                spec = json.loads(contents) if is_json else parse_yaml(contents)
+                spec = json.loads(contents, parse_float=decimal_number) if is_json else parse_yaml(contents)
                 if not isinstance(spec, dict) or not ("openapi" in spec or "swagger" in spec):
                     continue
-                lines = json_lines(text, spec) if is_json else getattr(spec.get("paths"), "lines", {})
+                lines = json_lines("\n".join(file_lines(contents)), spec) if is_json else getattr(spec.get("paths"), "lines", {})
                 found += openapi(path, text, spec, lines)
             except (ValueError, TypeError, IndexError) as exc:
                 if candidate:

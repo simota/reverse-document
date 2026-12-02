@@ -1,0 +1,199 @@
+"""Response contracts survive the public restoration workflow."""
+import html
+import json
+import re
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+import fixture
+
+
+ORDER_REF = "#/components/schemas/Order"
+MONEY_REF = "#/components/schemas/Money"
+REMOTE_REF = "remote.json#/Totals"
+
+
+def openapi(responses, schemas):
+    return {
+        "openapi": "3.1.0",
+        "info": {"title": "Shop", "version": "1"},
+        "paths": {
+            "/orders/{id}": {"get": {"summary": "Read an order", "responses": responses}},
+            "/health": {"get": {"summary": "Check readiness",
+                                "responses": {"204": {"description": "Ready"}}}},
+        },
+        "components": {"schemas": schemas},
+    }
+
+
+class ResponseContracts(unittest.TestCase):
+    def setUp(self):
+        tmp = fixture.tmpdir()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.repo, self.original = fixture.make_repo(self.base)
+
+    def cli(self, script, *args):
+        result = subprocess.run([sys.executable, str(fixture.SCRIPTS / script), *map(str, args)],
+                                capture_output=True, text=True, env=fixture.GIT_ENV)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result
+
+    def commit(self, spec):
+        fixture.write(self.repo / "api.json", spec)
+        fixture.git(self.repo, "add", "api.json")
+        fixture.git(self.repo, "commit", "-qm", "Update the API contract")
+        return fixture.git(self.repo, "rev-parse", "HEAD")
+
+    def restore(self, name, revision):
+        out = fixture.make_out(self.base / name, self.repo, self.original)
+        extracted_path = out / "extracted.json"
+        result = self.cli("apispec.py", self.repo, "--rev", revision, "--out", extracted_path)
+        fragment = json.loads(extracted_path.read_text(encoding="utf-8"))
+        metadata = fixture.ledger(self.repo, revision)["meta"]
+        metadata["documents"].append("api")
+        del metadata["not_applicable"]["api"]
+        fragment.update(meta=metadata, claims=[], sources=[])
+        for index, endpoint in enumerate(fragment["endpoints"], 6):
+            claim_id = f"C-{index:03d}"
+            source_id = f"S-{index:03d}"
+            endpoint["tags"] = [claim_id]
+            fragment["sources"].append({"id": source_id, "kind": "doc", "ref": endpoint["ref"],
+                                        "quote": json.dumps(endpoint["path"])})
+            fragment["claims"].append({"id": claim_id, "doc": "api", "grade": "stated",
+                                       "statement": endpoint["summary"], "sources": [source_id]})
+        fragment_path = out / "reviewed.json"
+        fixture.write(fragment_path, fragment)
+        self.cli("ledger.py", "merge", out / "ledger.json", fragment_path)
+        self.cli("ledger.py", "render", out)
+        self.cli("ledger.py", "check", out)
+        model = json.loads((out / "ledger.json").read_text(encoding="utf-8"))
+        return out, {entry["path"]: entry for entry in model["endpoints"]}, result.stderr
+
+    def test_referenced_type_change_reaches_the_document_and_comparison(self):
+        responses = {"200": {"description": "Order details", "content": {
+            "application/json": {"schema": {"$ref": ORDER_REF}},
+            "text/plain": {"schema": {"type": "string", "const": "配送\u0085状況\u2028連絡\u2029完了"}},
+        }}}
+        order = {"type": "object", "required": ["total"], "properties": {
+            "total": {"$ref": MONEY_REF}, "previous": {"$ref": ORDER_REF},
+        }}
+        old_sha = self.commit(openapi(responses, {"Order": order, "Money": {"type": "integer"}}))
+        new_sha = self.commit(openapi(responses, {"Order": order, "Money": {"type": "string"}}))
+
+        old, previous, _ = self.restore("old", old_sha)
+        new, current, _ = self.restore("new", new_sha)
+        comparison = self.cli("compare.py", old, new).stdout
+        self.assertRegex(comparison, r'GET[^\n]*/orders/\{id\}[^\n]*Money[^\n]*"integer"[^\n]*→[^\n]*"string"')
+        old_json = previous["/orders/{id}"]["responses"][0]["content"]["application/json"]
+        self.assertEqual(old_json["references"][MONEY_REF], {"type": "integer"})
+        response = current["/orders/{id}"]["responses"][0]
+        self.assertEqual(response["content"]["application/json"], {
+            "schema": {"$ref": ORDER_REF}, "references": {ORDER_REF: order, MONEY_REF: {"type": "string"}},
+        })
+        plain = responses["200"]["content"]["text/plain"]["schema"]
+        self.assertEqual(response["content"]["text/plain"]["schema"], plain)
+        for path in (new / "spec/api.md", new / "report.html", new / "print.html"):
+            with self.subTest(path=path.name):
+                output = html.unescape(path.read_text(encoding="utf-8"))
+                for token in ("Order details", "application/json", "text/plain", ORDER_REF, MONEY_REF,
+                              '"required"', '"total"', '"type": "string"'):
+                    self.assertIn(token, output)
+        report = (new / "report.html").read_text(encoding="utf-8")
+        blocks = [json.loads(html.unescape(block)) for block in re.findall(r"<pre><code>(.*?)</code></pre>", report, re.S)]
+        self.assertIn({"schema": plain}, blocks)
+
+    def test_unresolved_body_reference_preserves_boolean_schema_and_other_operations(self):
+        responses = {"200": {"description": "Order details", "content": {
+            "application/json": {"schema": {"$ref": REMOTE_REF}},
+            "application/problem+json": {"schema": False},
+        }}}
+        revision = self.commit(openapi(responses, {}))
+        out, endpoints, diagnostics = self.restore("unresolved", revision)
+
+        self.assertIn(REMOTE_REF, diagnostics)
+        content = endpoints["/orders/{id}"]["responses"][0]["content"]
+        self.assertEqual(content["application/json"]["schema"], {"$ref": REMOTE_REF})
+        self.assertEqual(content["application/json"]["unresolved"], [REMOTE_REF])
+        self.assertIs(content["application/problem+json"]["schema"], False)
+        self.assertEqual(endpoints["/health"]["responses"], [{"status": "204", "meaning": "Ready"}])
+        output = html.unescape((out / "report.html").read_text(encoding="utf-8"))
+        self.assertIn("Ready", output)
+        self.assertIn(REMOTE_REF, output)
+        self.assertRegex(output, r"(?i)unresolved")
+
+    def test_response_objects_and_stream_items_are_preserved(self):
+        document = openapi({
+            "200": {"$ref": "#/components/responses/List", "description": "Orders for this request"},
+            "404": {"$ref": "other.yaml#/OrdersMissing", "description": "Unavailable"},
+        }, {})
+        document["openapi"] = "3.2.0"
+        document["components"].update(
+            responses={"List": {"description": "Generic response", "content": {
+                "application/jsonl": {"$ref": "#/components/mediaTypes/OrderStream"},
+                "application/yaml": {"$ref": "other.yaml#/OrderMedia"},
+            }}},
+            mediaTypes={"OrderStream": {"itemSchema": {"type": "integer"}}},
+        )
+        out, endpoints, diagnostics = self.restore("stream", self.commit(document))
+        ok, missing = endpoints["/orders/{id}"]["responses"]
+        self.assertEqual(ok["meaning"], "Orders for this request")
+        self.assertEqual(ok["content"]["application/jsonl"], {"itemSchema": {"type": "integer"}})
+        self.assertEqual(ok["content"]["application/yaml"], {"unresolved_ref": "other.yaml#/OrderMedia"})
+        self.assertEqual(missing, {"status": "404", "meaning": "Unavailable", "unresolved_ref": "other.yaml#/OrdersMissing"})
+        self.assertIn("other.yaml#/OrdersMissing", diagnostics)
+        self.assertIn("/health", endpoints)
+        chapter = (out / "spec/api.md").read_text(encoding="utf-8")
+        for token in ('"itemSchema"', "other.yaml#/OrdersMissing", "other.yaml#/OrderMedia"):
+            self.assertIn(token, chapter)
+
+    def test_high_precision_numeric_constraints_do_not_collapse_in_comparison(self):
+        responses = {"200": {"description": "Count", "content": {
+            "application/json": {"schema": {"maximum": "INSERT_MAXIMUM"}},
+        }}}
+        template = json.dumps(openapi(responses, {}), indent=2)
+        before = self.commit(template.replace('"INSERT_MAXIMUM"', "9007199254740992.125"))
+        after = self.commit(template.replace('"INSERT_MAXIMUM"', "9007199254740992.126"))
+        old, _, _ = self.restore("precision-before", before)
+        new, endpoints, _ = self.restore("precision-after", after)
+        response = endpoints["/orders/{id}"]["responses"][0]["content"]["application/json"]
+        self.assertEqual(response["exact_numbers"], {"/schema/maximum": "9007199254740992.126"})
+        comparison = self.cli("compare.py", old, new).stdout
+        self.assertIn('`"9007199254740992.125"` → `"9007199254740992.126"`', comparison)
+        self.assertIn("9007199254740992.126", (new / "report.html").read_text(encoding="utf-8"))
+
+    def test_swagger_response_without_produces_keeps_its_schema(self):
+        spec = {
+            "swagger": "2.0", "info": {"title": "Shop", "version": "1"},
+            "paths": {"/orders": {"get": {"summary": "List orders", "responses": {
+                "200": {"description": "Orders", "schema": {"type": "array", "items": {"type": "integer"}}},
+            }}}},
+        }
+        revision = self.commit(spec)
+        out, endpoints, _ = self.restore("swagger", revision)
+
+        response = endpoints["/orders"]["responses"][0]
+        self.assertEqual(response["body"]["schema"], {"type": "array", "items": {"type": "integer"}})
+        self.assertIn('"type": "integer"', (out / "spec/api.md").read_text(encoding="utf-8"))
+
+    def test_swagger_operation_media_type_replaces_the_global_default(self):
+        response = {"200": {"description": "Orders", "schema": {"type": "string"}}}
+        spec = {
+            "swagger": "2.0", "info": {"title": "Shop", "version": "1"}, "produces": ["application/json"],
+            "paths": {
+                "/orders": {"get": {"summary": "List orders", "responses": response}},
+                "/export": {"get": {"summary": "Export orders", "produces": ["text/csv"], "responses": response}},
+                "/raw": {"get": {"summary": "Read raw orders", "produces": [], "responses": response}},
+            },
+        }
+        revision = self.commit(spec)
+        _, endpoints, _ = self.restore("swagger-media", revision)
+
+        for path, media in (("/orders", "application/json"), ("/export", "text/csv")):
+            with self.subTest(path=path):
+                self.assertEqual(endpoints[path]["responses"][0]["content"], {media: {"schema": {"type": "string"}}})
+        raw = endpoints["/raw"]["responses"][0]
+        self.assertNotIn("content", raw)
+        self.assertEqual(raw["body"], {"schema": {"type": "string"}})

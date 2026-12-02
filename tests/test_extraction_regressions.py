@@ -313,7 +313,11 @@ class ApiExtraction(unittest.TestCase):
                     self.assertIn("JSON Schema true" if value else "JSON Schema false", params["q"]["type"])
                     self.assertIn("any value" if value else "no valid value", params["q"]["type"])
                     self.assertEqual(params["flag"]["type"], "boolean")
-                    self.assertEqual(by_path["/foo"]["responses"], [{"status": "200", "meaning": "OK"}])
+                    body = by_path["/foo"]["responses"][0]["content"]["application/json"]
+                    self.assertEqual(body["schema"], parameter_schema)
+                    if referenced:
+                        self.assertEqual(body["references"], {"#/components/schemas/Alias": {"$ref": "#/components/schemas/Value"},
+                                                               "#/components/schemas/Value": value})
 
     def test_boolean_body_and_property_schemas_keep_meaning(self):
         for value in (False, True):
@@ -387,6 +391,72 @@ class ApiExtraction(unittest.TestCase):
             self.assertEqual(ledger.check(out)[0], [])
             rendered = (out / "spec" / "api.md").read_text(encoding="utf-8")
             self.assertIn("| `$` | body | `JSON Schema false (no valid value)` | required | Entire request body |", rendered)
+
+    def test_yaml_response_preserves_numeric_constraints_and_pointer_targets(self):
+        text = """openapi: 3.1.0
+paths:
+  /orders:
+    get:
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Value~1kg'
+components:
+  schemas:
+    Value/kg:
+      type: number
+      minimum: 1.25
+      multipleOf: 1e-1
+"""
+        response = apispec.extract(Files({"api.yaml": text}))[0]["responses"][0]
+        body = response["content"]["application/json"]
+        self.assertEqual(body["references"], {"#/components/schemas/Value~1kg": {
+            "type": "number", "minimum": 1.25, "multipleOf": 0.1,
+        }})
+
+    def test_response_references_respect_resource_boundaries_and_literal_data(self):
+        pointer = "#/components/schemas/Root"
+        local = "#/components/schemas/Conflicting"
+        extras = "#/components/schemas/Root/$defs/Child"
+        schema = {"allOf": [{"$ref": pointer}, {"$ref": extras}], "examples": [{"$ref": "literal"}]}
+        spec = api_spec({"responses": {"200": {"description": "OK", "content": {
+            "application/json": {"schema": schema},
+        }}}})
+        spec["components"] = {"schemas": {
+            "Root": {"$id": "https://example.invalid/order", "$defs": {"Child": {"$ref": local}}},
+            "Conflicting": {"type": "integer"},
+        }}
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            response = apispec.extract(Files({"api.json": json.dumps(spec)}))[0]["responses"][0]
+        body = response["content"]["application/json"]
+        self.assertEqual(body["schema"], schema)
+        self.assertEqual(body["references"], {pointer: spec["components"]["schemas"]["Root"]})
+        self.assertCountEqual(body["unresolved"], [local, extras])
+        self.assertIn("schema resource boundary", errors.getvalue())
+
+    def test_invalid_response_body_is_rejected_before_merging(self):
+        with fixture.tmpdir() as tmp:
+            root, sha = fixture.make_repo(tmp)
+            out = fixture.make_out(tmp, root, sha)
+            target = out / "ledger.json"
+            original = target.read_bytes()
+            fragment = out / "unreviewed.json"
+            invalid = (
+                {"content": []},
+                {"content": {"application/json": {"schema": "object"}}},
+                {"body": {"references": {"#/schemas/Value": {"type": "integer"}}}},
+                {"body": {"schema": False, "unresolved": "remote.json"}},
+            )
+            for body in invalid:
+                with self.subTest(body=body):
+                    fixture.write(fragment, {"endpoints": [{"id": "N-001", "responses": [{"status": "200", **body}]}]})
+                    with self.assertRaisesRegex(ValueError, r"endpoints\[0\].responses\[0\]"):
+                        ledger.merge(target, [fragment])
+                    self.assertEqual(target.read_bytes(), original)
 
 
 class SchemaExtraction(unittest.TestCase):

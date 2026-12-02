@@ -203,12 +203,15 @@ tests/                     offline regression tests
   application when one can be started
 - `schema.py` and `apispec.py` use regular expressions and a small YAML reader
   (no anchors or tags); ORMs and definitions they do not read are entered by hand
-- OpenAPI local references are followed; external, missing or cyclic references
-  produce a warning and leave that file for manual entry. Boolean schemas in
-  parameters and request bodies retain their accept-all or reject-all meaning.
-  Scalar and array request bodies retain an entire-body row and its required flag.
-  Response payload schemas and composition such as `allOf` and `oneOf` still
-  need inspection
+- OpenAPI scalar and array request bodies retain an entire-body row and its
+  required flag. Boolean schemas in parameters and request bodies retain their
+  accept-all or reject-all meaning. Inspect request composition by hand.
+  An unresolved request or operation reference can require manual entry for
+  the file
+- OpenAPI 3 and Swagger 2 response body schemas appear in the API chapter and
+  in ledger comparisons. The [response body model](skills/reverse-document/reference/model-schema.md#response-bodies)
+  explains how unresolved references are carried into the specification and
+  where manual verification is needed
 - A foreign key with a single-column unique or primary key is one-to-one.
   Composite uniqueness is kept as a combined constraint. SQL and Prisma
   composite foreign keys keep their column constraints but need their relations

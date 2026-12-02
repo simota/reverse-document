@@ -12,6 +12,7 @@ import compare
 import ledger
 import pdf
 import schema
+import slides
 from gitio import Repo
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"\0" * 32
@@ -85,7 +86,7 @@ class More(unittest.TestCase):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         agenda = deck[deck.index("<h2>What this deck covers</h2>"):deck.index("<h2>In one sentence</h2>")]
         self.assertEqual(re.findall(r"<li>([^<]+)</li>", agenda),
-                         ["In one sentence", "The rule", "Appendix: How the screens connect"])
+                         ["In one sentence", "The rule", "Appendix: How the screens connect, and each screen"])
         self.assertIn("No record or test; confirmed in the code", agenda)
         self.assertIn("Not recorded, so not decided", agenda)
         self.assertNotIn("The written record and the code differ", agenda)
@@ -177,22 +178,26 @@ class More(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         limits = deck[deck.index("<h2>Limits</h2>"):deck.index("<h2>Form</h2>")]
-        self.assertRegex(limits, r'<th>Result<span class="chip unrecorded">[^<]+</span></th>')
-        self.assertIn("<td>Placed</td>", limits)
+        self.assertRegex(limits, r'<th( class="nowrap")?>Result<span class="chip unrecorded">[^<]+</span></th>')
+        self.assertRegex(limits, r'<td( class="nowrap")?>Placed</td>')
         self.assertEqual(limits.count('class="chip unrecorded"'), 1)
         form = deck[deck.index("<h2>Form</h2>"):]
         self.assertRegex(form, r'<div class="told roomy"><div class="beside"><ul>.*?</ul>\s*<div class="shots">')
 
-    def test_a_script_table_sizes_its_columns_by_what_they_hold(self):
+    def test_a_script_table_keeps_a_column_of_short_values_on_one_line(self):
         (self.out / ledger.DECK).write_text(
-            "# Deck\n\n## Rules\n\nThe rules [C-001].\n\n| No | Rule |\n| --- | --- |\n"
-            "| 1 | An order above the credit limit is refused before it is saved [C-001] |\n", encoding="utf-8")
+            "# Deck\n\n## Rules\n\nThe rules [C-001].\n\n| Rank | Rule |\n| --- | --- |\n"
+            "| First | An order above the credit limit is refused before it is saved [C-001] |\n", encoding="utf-8")
         self.assertEqual(self.problems(), [])
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
-        widths = re.search(r'<table style="table-layout:fixed"><colgroup><col style="width:([\d.]+)%">'
-                           r'<col style="width:([\d.]+)%"></colgroup>', deck)
-        self.assertIsNotNone(widths)
-        self.assertLess(float(widths[1]), float(widths[2]))
+        self.assertIn('<th class="nowrap">Rank</th><th>Rule</th>', deck)
+        self.assertIn('<td class="nowrap">First</td><td>An order above', deck)
+
+    def test_a_chip_holds_the_last_characters_of_its_statement_on_its_line(self):
+        self.assertEqual(slides.glued("Submits the order", '<span class="chip">x</span>'),
+                         'Submits the ord<span class="glue">er<span class="chip">x</span></span>')
+        self.assertEqual(slides.glued("Opens `/a`", "<b>c</b>"), "Opens <code>/a</code><b>c</b>")
+        self.assertEqual(slides.glued("Plain", ""), "Plain")
 
     def test_the_appendix_lists_the_screens_under_a_short_transition_diagram(self):
         (self.out / ledger.DECK).write_text("# Deck\n\n## Slide\n\nA point [C-001].\n", encoding="utf-8")
@@ -200,7 +205,8 @@ class More(unittest.TestCase):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         flow = deck[deck.index("<h2>How the screens connect</h2>"):]
         flow = flow[:flow.index("</section>")]
-        self.assertRegex(flow, r'<table class="items compact screen-list">.*<td>Order form</td><td>Place an order')
+        self.assertRegex(flow, r'<table class="items compact screen-list">.*<td>Order form</td><td>Place an ord'
+                               r'<span class="glue">er<span class="chip unrecorded">')
 
     def test_a_captured_screen_sets_its_items_in_the_compact_table(self):
         data = self.data()

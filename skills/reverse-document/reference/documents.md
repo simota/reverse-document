@@ -130,8 +130,9 @@ leaves the diagram out. A paragraph of screen captures
 (`![1. Caption](screens/<file>.png) … [C-NNN]`) shows them side by side, each
 above its caption, and a list followed by one capture sets the two side by
 side. A chip that ends every cell of a table column shows once, in the column's
-heading, and each column is as wide as the longest text it holds, within
-bounds. A short list of a script slide is set as cards. On its appendix slide
+heading, and a column whose every value is short stays on one line. A
+script slide's lists are set as cards. A chip keeps the last characters of its
+statement on its line. On its appendix slide
 a captured screen stands beside its purpose, transitions (one a line) and its
 items in a compact table; a continuation slide shows only the remaining items.
 A transition diagram short enough to leave room has the list of screens and

@@ -29,7 +29,8 @@ NEXT_LINE = 22
 SHOT_HEIGHT = 440
 FLOW_LIST_HEIGHT = 470
 FLOW_LIST_FIGURE = 210
-COLUMN_WEIGHT = 30
+SHORT_COLUMN = 10
+CARD_LINES = 0.8
 AGENDA_ROWS = 7
 SCREENS_HEIGHT = 470
 # The documents whose change claims a business reader acts on, in the order the deck shows them.
@@ -133,9 +134,15 @@ box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(22,25,31,.12)}
 .told .beside .shots{flex:none}
 .told th .chip{margin-left:calc(var(--u)*6)}
 .screen-list{margin-top:calc(var(--u)*24)}
-.told.roomy ul{list-style:none;padding:0;gap:calc(var(--u)*14)}
-.told.roomy ul li{padding:calc(var(--u)*14) calc(var(--u)*22);background:var(--accent-soft);border-left:calc(var(--u)*4) solid var(--brand);
+.told ul{list-style:none;padding:0;gap:calc(var(--u)*12)}
+.told ul li{padding:calc(var(--u)*14) calc(var(--u)*22);background:var(--accent-soft);border-left:calc(var(--u)*4) solid var(--brand);
 border-radius:calc(var(--u)*10)}
+.told .nowrap{white-space:nowrap}
+.told ol{list-style:none;padding:0;counter-reset:step;gap:calc(var(--u)*12)}
+.told ol li{counter-increment:step;display:flex;gap:calc(var(--u)*14);padding:calc(var(--u)*14) calc(var(--u)*22);
+background:var(--accent-soft);border-left:calc(var(--u)*4) solid var(--brand);border-radius:calc(var(--u)*10)}
+.told ol li::before{content:counter(step);font-weight:800;color:var(--accent);flex:none}
+.glue{white-space:nowrap}
 .told.roomy li,.told.roomy p,.told.roomy blockquote{font-size:calc(var(--u)*26)}.told.roomy ul,.told.roomy ol{gap:calc(var(--u)*16)}
 .told .table{margin:0;border:0;border-radius:0;overflow:visible}
 .told table{width:100%;border-collapse:collapse;font-size:calc(var(--u)*18);line-height:1.45}
@@ -201,6 +208,14 @@ def esc(value):
 def prose(value):
     """Escaped text whose `code spans` show as code instead of as backticks."""
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(value))
+
+
+def glued(text, chips):
+    """The text with its chips, the last characters held to the chips so that a chip never starts a line alone."""
+    text = str(text or "")
+    if not chips or len(text) < 2 or "`" in text[-2:]:
+        return prose(text) + chips
+    return f'{prose(text[:-2])}<span class="glue">{prose(text[-2:])}{chips}</span>'
 
 
 def lines(text, per_line):
@@ -404,7 +419,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
             body = [line for line in rows[i:] if line.strip() and not line.lstrip().startswith("<!--")]
             words = [line for line in body if not line.lstrip().startswith("!")]
             only_text = not any(line.lstrip().startswith("|") for line in body)
-            short = sum(lines(TAG_TEXT.sub("", line), ROOMY_LINE) for line in words) <= ROOMY_LINES
+            items = sum(1 for line in words if re.match(r"\s*(?:[-*]|\d+\.)\s", line))
+            short = sum(lines(TAG_TEXT.sub("", line), ROOMY_LINE) for line in words) + CARD_LINES * items <= ROOMY_LINES
             room = " roomy" if words and only_text and short else ""
             supports = re.sub(r'(?:<p>)?((?:<figure class="shot">.*?</figure>\s*)+)((?:<span class="chip [^"]+">[^<]*</span>)*)'
                               r'(?:</p>)?', captures, to_html(chr(10).join(rows[i:]), ctx), flags=re.S)
@@ -441,16 +457,22 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         return widths(re.sub(r"<thead>(.*?)</thead><tbody>(.*?)</tbody>", table, fragment, flags=re.S))
 
     def widths(fragment):
-        """Each column of a script table is as wide as the longest text it holds, within bounds, so a column of
-        short values does not take the room a column of sentences needs."""
+        """A column of a script table whose every value is short keeps each on one line; the browser shares the
+        rest of the width among the columns of sentences by what they hold."""
         def sized(m):
-            cells = [re.findall(r"<t[hd]>(.*?)</t[hd]>", r, flags=re.S) for r in re.findall(r"<tr>(.*?)</tr>", m[0], flags=re.S)]
+            rows = re.findall(r"<tr>(.*?)</tr>", m[0], flags=re.S)
+            cells = [re.findall(r"<(t[hd])>(.*?)</t[hd]>", r, flags=re.S) for r in rows]
             if not cells or any(len(r) != len(cells[0]) for r in cells):
                 return m[0]
-            text = [[re.sub(r'<span class="chip[^>]*>[^<]*</span>|<[^>]+>', "", c) for c in r] for r in cells]
-            weight = [min(max(max(lines(r[c], 1) for r in text) + 2, 4), COLUMN_WEIGHT) for c in range(len(cells[0]))]
-            cols = "".join(f'<col style="width:{100 * w / sum(weight):.1f}%">' for w in weight)
-            return m[0].replace("<table>", f'<table style="table-layout:fixed"><colgroup>{cols}</colgroup>', 1)
+            short = {c for c in range(len(cells[0]))
+                     if max(lines(re.sub(r'<span class="chip[^>]*>[^<]*</span>|<[^>]+>', "", r[c][1]), 1)
+                            for r in cells) <= SHORT_COLUMN}
+            table = m[0]
+            for row, cell in zip(rows, cells):
+                table = table.replace(f"<tr>{row}</tr>", "<tr>" + "".join(
+                    f'<{tag} class="nowrap">{body}</{tag}>' if c in short else f"<{tag}>{body}</{tag}>"
+                    for c, (tag, body) in enumerate(cell)) + "</tr>", 1)
+            return table
         return re.sub(r"<table>.*?</table>", sized, fragment, flags=re.S)
 
     def agenda(start):
@@ -458,7 +480,9 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         the order and the marks once rather than working them out slide by slide."""
         told_slides = slides[start:]
         steps = [heading for _, heading, _ in told_slides]
-        if appendix_flow:
+        if appendix_flow and data.get("screens"):
+            steps.append(f'{t["deck_appendix"]}: {t["deck_appendix_screens"]}')
+        elif appendix_flow:
             steps.append(f'{t["deck_appendix"]}: {t["flow_slide"]}')
         elif data.get("screens"):
             steps.append(f'{t["deck_appendix"]}: {t["screen_slide"]}')
@@ -607,7 +631,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
             listing = []
         else:
             h = f"{min(float(h), FLOW_LIST_FIGURE):g}" if listing else h
-        rows = "".join(f'<tr><td>{esc(v["name"])}</td><td>{prose(v.get("purpose"))}{mark(v.get("tags"))}</td></tr>'
+        rows = "".join(f'<tr><td>{esc(v["name"])}</td><td>{glued(v.get("purpose"), mark(v.get("tags")))}</td></tr>'
                        for v in listing)
         slide(f'<div class="fig" style="max-width:calc(var(--u)*{w});max-height:calc(var(--u)*{h});margin:0 auto'
               f'{";flex:none" if listing else ""}">{svg}</div>'
@@ -635,7 +659,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                  if v.get("route") else "")
         nxt = goes_to(v)[1]
         return (f'<dl class="facts">{route}'
-                f'<dt>{esc(t["col_purpose"])}</dt><dd>{prose(v.get("purpose"))}{mark(v.get("tags"))}</dd>'
+                f'<dt>{esc(t["col_purpose"])}</dt><dd>{glued(v.get("purpose"), mark(v.get("tags")))}</dd>'
                 + (f'<dt>{esc(t["goes_to"])}</dt><dd class="next">{nxt}</dd>' if nxt else "") + "</dl>")
 
     def table(items, compact=False):
@@ -644,7 +668,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         return (f'<table class="items{" compact" if compact else ""}"><colgroup><col class="c-name"><col class="c-kind"><col></colgroup><thead><tr><th>{esc(t["col_item"])}</th><th>{esc(t["col_item_kind"])}</th>'
                 f'<th>{esc(t["col_spec"])}</th></tr></thead><tbody>'
                 + "".join(f'<tr><td>{esc(i["name"])}</td><td><span class="kind">{esc(t["item_kinds"].get(i.get("kind"), i.get("kind")))}</span></td>'
-                          f'<td>{prose(i.get("spec"))}{mark(i.get("tags"))}</td></tr>' for i in items)
+                          f'<td>{glued(i.get("spec"), mark(i.get("tags")))}</td></tr>' for i in items)
                 + "</tbody></table>")
 
     def small(v):

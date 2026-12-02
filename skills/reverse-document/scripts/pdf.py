@@ -28,6 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ledger  # noqa: E402
 import output  # noqa: E402
+from labels import TEXT  # noqa: E402
 
 CHROME_CANDIDATES = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -238,13 +239,14 @@ def pdf_text(raw):
     return data.decode("latin-1")
 
 
-def outline(data):
-    """[(title, page number)] for every bookmark, in document order; [] when the PDF cannot be read this way."""
+def page_locations(data):
+    """Resolve Chrome's outline and named evidence destinations against the same printed page tree."""
     objs = {int(m.group(1)): m.group(2) for m in OBJ.finditer(data)}
     catalog = next((b for b in objs.values() if re.search(rb"/Type\s*/Catalog", b)), None)
-    if catalog is None or not re.search(rb"/Outlines\s+" + REF, catalog):
-        return []
-    order, stack = [], [int(re.search(rb"/Pages\s+" + REF, catalog).group(1))]
+    pages = re.search(rb"/Pages\s+" + REF, catalog or b"")
+    if not pages:
+        return [], {}
+    order, stack = [], [int(pages.group(1))]
     while stack:
         n = stack.pop()
         body = objs.get(n, b"")
@@ -254,7 +256,12 @@ def outline(data):
         else:
             order.append(n)
     number = {n: i for i, n in enumerate(order, 1)}
-    root = objs.get(int(re.search(rb"/Outlines\s+" + REF, catalog).group(1)), b"")
+    dests = re.search(rb"/Dests\s+" + REF, catalog)
+    destinations = objs.get(int(dests.group(1)), b"") if dests else b""
+    evidence = {tag.decode("ascii"): number[int(ref)] for tag, ref in
+                re.findall(rb"/([CDG]-\d+)\s*\[\s*" + REF, destinations) if int(ref) in number}
+    outlines = re.search(rb"/Outlines\s+" + REF, catalog)
+    root = objs.get(int(outlines.group(1)), b"") if outlines else b""
     found, pending = [], []
     first = re.search(rb"/First\s+" + REF, root)
     node = int(first.group(1)) if first else None
@@ -272,7 +279,11 @@ def outline(data):
         if nxt:
             pending.append(int(nxt.group(1)))
         node = int(child.group(1)) if child else None
-    return found
+    return found, evidence
+
+
+def outline(data):
+    return page_locations(data)[0]
 
 
 def number_contents(page_html, marks):
@@ -290,6 +301,19 @@ def number_contents(page_html, marks):
         return page_html
     numbered = re.sub(r'(<li[^>]*><a href="#[\w-]+">)([^<]*)</a></li>', add, toc.group(0))
     return page_html[:toc.start()] + numbered + page_html[toc.end():]
+
+
+def numbered_specification(page_html, marks, destinations, lang):
+    numbered = number_contents(page_html, marks)
+
+    def citation(match):
+        page = destinations.get(match[2])
+        if page is None:
+            return match[0]
+        label = TEXT[lang]["page_ref"].format(page=page)
+        return f'{match[1]}{match[3]} · {label}</a>'
+
+    return re.sub(r'(<a class="tag [\w-]+" href="#([CDG]-\d+)"[^>]*>)([CDG]-\d+\??)</a>', citation, numbered)
 
 
 def small_text(page_html):
@@ -331,11 +355,21 @@ def make_pdf(out, timeout=120.0, browser=Browser, target=ledger.PDF):
     work = tempfile.mkdtemp(prefix="reverse-document-print-")
     try:
         data = chrome.print_pdf(source.as_uri())
-        marks = outline(data) if target == ledger.PDF else []
-        if marks:
-            numbered = Path(work) / source.name
-            numbered.write_text(number_contents(source.read_text(encoding="utf-8"), marks), encoding="utf-8")
-            data = chrome.print_pdf(numbered.as_uri())
+        marks = []
+        if target == ledger.PDF:
+            original = source.read_text(encoding="utf-8")
+            current = original
+            for attempt in range(5):
+                marks, destinations = page_locations(data)
+                numbered = numbered_specification(original, marks, destinations, meta["lang"])
+                if numbered == current:
+                    break
+                if attempt == 4:
+                    raise PrintError("the specification's page references did not stabilize after pagination")
+                current = numbered
+                numbered_path = Path(work) / f"numbered-{attempt}.html"
+                numbered_path.write_text(numbered, encoding="utf-8")
+                data = chrome.print_pdf(numbered_path.as_uri())
         version = chrome.version
         small = chrome.small_slides
     finally:

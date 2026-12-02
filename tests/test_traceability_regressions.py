@@ -62,6 +62,20 @@ class TraceabilityRegression(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(self.check_rules(text), [])
 
+    def test_chapter_outline_keeps_repeated_headings_distinct_and_cites_each_passage_once(self):
+        self.assertEqual(self.check_rules("## **Credit** & limits\n\nRule one [C-001].\n\n"
+                                          "## Credit & limits [C-001]\n\nRule two [C-001]."), [])
+        page = (self.out / "report.html").read_text()
+        outline = page.split('<details class="chapter-outline">')[1].split("</details>")[0]
+        for number in (1, 2):
+            anchor = f"section-rules-{number}"
+            self.assertIn(f'<a href="#{anchor}">Credit &amp; limits</a>', outline)
+            self.assertEqual(page.count(f'id="{anchor}"'), 1)
+        self.assertNotIn('href="#C-001"', outline)
+        self.assertIn('href="#cite-rules-C-001-3">Business rules · Credit &amp; limits (3)</a>', page)
+        self.assertNotIn("cite-rules-C-001-4", page)
+        self.assertNotIn('class="chapter-outline"', (self.out / "print.html").read_text())
+
     def test_each_visible_citation_has_a_distinct_return_link_in_the_screen_report(self):
         self.assertEqual(self.check_rules("Literal `[C-001]` and a rule [C-001].\n\n"
                                           "| Rule | Evidence |\n|---|---|\n| Repeat | **[C-001]** |"), [])

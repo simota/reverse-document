@@ -61,7 +61,11 @@ shows a diagram by linking it: `![請求書の状態](../diagrams/state-M-001.sv
 will not open folders: the context diagram and the legend, every document in
 order with its diagrams inline, the evidence limits and the sources. Every tag
 links to its entry. Follow a citation from that entry to return to the exact
-passage. Repeated citations in a document are numbered in reading order.
+passage. Each change shows its previous behaviour when available and its
+description in this version, with a direct link to the supporting entry.
+Repeated citations in a document are numbered in reading order.
+Chapters with multiple sections have a collapsible outline. Each linked
+heading is a destination that can be bookmarked and links back to the outline.
 On smaller screens, navigation links stay in reach
 while reading. A linked box in a standalone SVG opens its evidence in the
 adjacent report, so keep the diagrams directory with the report when sharing
@@ -81,6 +85,9 @@ page and the page number foots it. Diagrams print at up to
 their own size; `scripts/pdf.py` warns about one wider than 1140 px, whose
 smallest text would print below 8pt.
 `scripts/pdf.py` prints it to `specification.pdf` with a bookmark per heading.
+Beside each evidence tag in the text and tables, the PDF shows the page of
+its evidence entry or documented limitation. This lets a paper reader find
+the source of a specific rule or change in a long appendix.
 `slides.html` is the summary deck for the client's business side (16:9, one
 slide per page when printed): a cover titled with `meta.title` (else
 `meta.scope`), the purpose with the context diagram, the features as a table, the

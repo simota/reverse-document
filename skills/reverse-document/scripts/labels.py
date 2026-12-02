@@ -111,7 +111,7 @@ PRINT_TEXT = {
         "about": "This specification describes the system at the revision identified below. Its code, tests "
                  "and change history provide the evidence for each statement. The evidence entries distinguish "
                  "implemented behaviour, recorded intent and inference.",
-        "page": "Page", "intro": "Introduction", "doc_purpose": "Purpose of this document",
+        "page": "Page", "page_ref": "p. {page}", "intro": "Introduction", "doc_purpose": "Purpose of this document",
         "applicability": "Scope of this document", "notation": "Evidence and notation",
         "record_status": "Status of the record", "col_category": "Category", "col_count": "Count",
         "appendix": "Appendix", "figure": "Figure",
@@ -120,7 +120,7 @@ PRINT_TEXT = {
         "prepared_for": "提出先", "prepared_by": "作成", "issued": "発行日",
         "about": "本書は、下記リビジョンのコード、テスト、変更履歴に基づく仕様書です。"
                  "根拠一覧には各記述の出典を示し、実装上の動作、記録された意図、推定を区別しています。",
-        "page": "ページ", "intro": "はじめに", "doc_purpose": "本書の目的",
+        "page": "ページ", "page_ref": "{page}頁", "intro": "はじめに", "doc_purpose": "本書の目的",
         "applicability": "適用範囲", "notation": "記述の根拠と表記",
         "record_status": "記述の状況", "col_category": "区分", "col_count": "件数",
         "appendix": "付録", "figure": "図",
@@ -150,7 +150,8 @@ MORE_TEXT = {
         "col_schedule": "Schedule", "col_trigger": "Trigger", "inputs": "Inputs", "outputs": "Outputs",
         "on_failure": "On failure", "image": "Screen image",
         "delta": "Changes in this version", "changes": {"added": "added", "changed": "changed", "removed": "removed"},
-        "before": "Before", "col_change": "Change",
+        "before": "Before", "this_version": "This version", "item_evidence": "View evidence", "col_change": "Change",
+        "chapter_contents": "In this chapter", "document_start": "Start of text",
         "revision_history": "Revision history", "approvals": "Approvals", "col_version": "Version",
         "col_date": "Date", "col_author": "Author", "col_role_name": "Role", "col_sign": "Name and date",
         "classification": "Classification", "version": "Version",
@@ -170,7 +171,8 @@ MORE_TEXT = {
         "col_schedule": "スケジュール", "col_trigger": "契機", "inputs": "入力", "outputs": "出力",
         "on_failure": "失敗時", "image": "画面イメージ",
         "delta": "この版の変更点", "changes": {"added": "追加", "changed": "変更", "removed": "削除"},
-        "before": "変更前", "col_change": "区分",
+        "before": "変更前", "this_version": "この版", "item_evidence": "根拠を見る", "col_change": "区分",
+        "chapter_contents": "章内目次", "document_start": "本文の先頭",
         "revision_history": "改訂履歴", "approvals": "承認", "col_version": "版",
         "col_date": "日付", "col_author": "作成者", "col_role_name": "役割", "col_sign": "氏名・日付",
         "classification": "機密区分", "version": "版",

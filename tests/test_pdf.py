@@ -3,6 +3,8 @@ import io
 import json
 import os
 import unittest
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 import fixture
 import ledger
@@ -141,6 +143,38 @@ class Print(unittest.TestCase):
             pdf.make_pdf(self.out, browser=FakeBrowser)
         self.assertIn("was not harvested", str(caught.exception))
         self.assertFalse((self.out / "specification.pdf").exists())
+
+    def test_page_references_follow_reflow_without_changing_the_html_edition(self):
+        class ReflowBrowser(FakeBrowser):
+            documents = []
+            oscillate = False
+
+            def print_pdf(self, url):
+                page = Path(unquote(urlsplit(url).path)).read_text(encoding="utf-8")
+                self.documents.append(page)
+                # Adding the first reference pushes its target onto the second page.
+                ref = 12 if "C-003? · p." in page else 11
+                if self.oscillate and "C-003? · p. 2" in page:
+                    ref = 11
+                return (b"%PDF-1.7\n1 0 obj <</Type /Catalog /Pages 2 0 R /Dests 3 0 R>> endobj\n"
+                        b"2 0 obj <</Type /Pages /Kids [11 0 R 12 0 R]>> endobj\n"
+                        + f"3 0 obj <</C-003 [{ref} 0 R /XYZ 0 0 0]>> endobj\n".encode()
+                        + b"11 0 obj <</Type /Page>> endobj\n12 0 obj <</Type /Page>> endobj\n%%EOF\n")
+
+        source = self.out / "print.html"
+        original = source.read_bytes()
+        target, _ = pdf.make_pdf(self.out, browser=ReflowBrowser)
+        first, second, final = ReflowBrowser.documents
+        self.assertNotIn("C-003? · p.", first)
+        self.assertIn("C-003? · p. 1</a>", second)
+        self.assertIn("C-003? · p. 2</a>", final)
+        self.assertNotIn("C-003? · p. 1", final)
+        self.assertEqual(source.read_bytes(), original)
+        saved = target.read_bytes()
+        ReflowBrowser.oscillate = True
+        with self.assertRaisesRegex(pdf.PrintError, "did not stabilize"):
+            pdf.make_pdf(self.out, browser=ReflowBrowser)
+        self.assertEqual(target.read_bytes(), saved)
 
     @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1", "set REVERSE_DOCUMENT_LIVE_CHROME=1")
     def test_live_chrome(self):

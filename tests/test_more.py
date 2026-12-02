@@ -186,7 +186,8 @@ class More(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         index = (self.out / "index.md").read_text(encoding="utf-8")
         self.assertIn("## Changes in this version", index)
-        self.assertIn("| changed | An order above the credit limit is refused. | Orders over the limit went to review. |", index)
+        self.assertIn("| Change | Before | This version | Evidence |", index)
+        self.assertIn("| changed | Orders over the limit went to review. | An order above the credit limit is refused. |", index)
         self.assertIn('id="delta"', (self.out / "report.html").read_text(encoding="utf-8"))
 
     def test_code_in_prose_is_flagged(self):

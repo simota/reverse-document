@@ -319,7 +319,7 @@ def delta_md(data, claims, t):
     if not changed:
         return []
     out = [f"## {t['delta']}", ""]
-    out += table([t["col_change"], t["col_desc"], t["before"], t["col_tags"]],
-                 [(t["changes"][c["change"]], c["statement"], c.get("before"), tag_text([c["id"]], claims))
+    out += table([t["col_change"], t["before"], t["this_version"], t["col_tags"]],
+                 [(t["changes"][c["change"]], c.get("before"), c["statement"], tag_text([c["id"]], claims))
                   for c in changed])
     return out

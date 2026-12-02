@@ -50,8 +50,18 @@ padding-top:calc(var(--u)*16);border-top:1px solid var(--line-2);font-size:calc(
 .slide.cover dt{color:#5f6775}.slide.cover dd{margin:0;font-weight:600}
 .points{list-style:none;padding:0;margin:0 0 calc(var(--u)*12);display:grid;gap:calc(var(--u)*14)}
 .points li{max-width:none;padding:calc(var(--u)*14) calc(var(--u)*20);background:var(--accent-soft);border-radius:calc(var(--u)*10);border-left:calc(var(--u)*4) solid var(--brand)}
-.points .delta-kind{display:block;font-size:calc(var(--u)*14);color:var(--accent)}
-.points .prior{display:block;margin-top:calc(var(--u)*5);font-size:calc(var(--u)*16);color:var(--ink-2)}
+.changes{list-style:none;padding:0;margin:0;display:grid;gap:calc(var(--u)*12)}
+.changes li{max-width:none;margin:0;padding:calc(var(--u)*12) calc(var(--u)*16);
+border:1px solid var(--line-2);border-radius:calc(var(--u)*8)}
+.change-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.delta-kind{font-size:calc(var(--u)*15);color:var(--accent)}
+.change-source{display:none}
+.changes dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:calc(var(--u)*6) 0 0;gap:calc(var(--u)*16)}
+.changes dl>div{min-width:0}.changes dl>div:only-child{grid-column:1/-1}
+.changes dt{font-size:calc(var(--u)*14);font-weight:700;color:var(--muted)}
+.changes dd{margin:0;font-size:calc(var(--u)*18);line-height:1.45;overflow-wrap:anywhere}
+.changes .current{padding-inline-start:calc(var(--u)*12);border-inline-start:3px solid var(--brand)}
+.changes .current dt{color:var(--accent)}.changes .current dd{font-weight:600}
 .features .c-feature{width:26%}.features .c-screens{width:28%}.features td:last-child{color:#3d4451}
 .features .lbl{display:block;color:var(--accent);font-size:calc(var(--u)*12);font-weight:700;letter-spacing:.06em}
 .chip{display:inline-block;font-size:calc(var(--u)*12);font-weight:700;border-radius:999px;padding:0 calc(var(--u)*10);
@@ -75,6 +85,7 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .kind{display:inline-block;white-space:nowrap;font-size:calc(var(--u)*12);color:#3d4451;background:#f1f3f6;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*8)}
 .next{margin-top:calc(var(--u)*16);font-size:calc(var(--u)*15);color:#3d4451}.next b{color:#16191f}
 @media screen{
+.change-source{display:inline-flex;align-items:center;min-height:32px;color:var(--accent);font-size:14px}
 body.deck{padding-top:0}.deck main{padding:0}
 .deck-page,.deck-index{width:min(1280px,calc(100% - 32px));margin:auto}
 .deck-page .slide{width:100%;margin-bottom:0}
@@ -116,6 +127,8 @@ body.deck{padding:12px}.slide{width:100%;aspect-ratio:auto;margin:0 0 12px}
 .deck .slide .in{padding:32px}.deck .slide.cover .in{padding-right:42%;min-height:300px}
 .slide.cover .cover-art{position:absolute;inset:0 0 0 64%;margin:0;height:auto}
 .slide .split{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px}}
+@media screen and (max-width:650px){
+.changes dl{grid-template-columns:minmax(0,1fr);gap:10px}.changes dd{font-size:16px}.change-source{min-height:44px}}
 @media print{body.deck{background:#fff;padding:0}.deck main{padding:0}.deck-page{display:contents}
 .deck-tools,.deck-index{display:none}.slide{width:100vw;margin:0;box-shadow:none;border-radius:0;break-after:page}}"""
 
@@ -238,16 +251,22 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     changes = [c for c in claims.values() if c.get("change")] if meta["mode"] == "change" else []
     if changes:
         def change_height(c):
-            return 70 + 32 * (lines(c["statement"], 48) + (lines(c["before"], 48) if c.get("before") else 0))
+            columns = 27 if c.get("before") else 55
+            label = re.sub(r"<[^>]+>", "", claim_chip(c))
+            return 86 + 27 * max(lines(c.get("before"), columns), lines(c["statement"] + label, columns))
 
         for n, group in enumerate(fill(changes, change_height, PURPOSE_HEIGHT)):
             items = []
             for c in group:
-                before = (f'<span class="prior"><b>{esc(t["before"])}</b> {prose(c["before"])}</span>'
+                before = (f'<div><dt>{esc(t["before"])}</dt><dd>{prose(c["before"])}</dd></div>'
                           if c.get("before") else "")
-                items.append(f'<li><b class="delta-kind">{esc(t["changes"][c["change"]])}</b>'
-                             f'{prose(c["statement"])}{claim_chip(c)}{before}</li>')
-            slide('<ul class="points">' + "".join(items) + "</ul>",
+                cid = esc(c["id"])
+                items.append(f'<li><div class="change-head"><b class="delta-kind">{esc(t["changes"][c["change"]])}</b>'
+                             f'<a class="change-source" href="report.html#{cid}" id="source-{cid}" '
+                             f'aria-labelledby="source-{cid} change-{cid}">{esc(t["item_evidence"])}</a></div>'
+                             f'<dl>{before}<div class="current"><dt>{esc(t["this_version"])}</dt>'
+                             f'<dd><span id="change-{cid}">{prose(c["statement"])}</span>{claim_chip(c)}</dd></div></dl></li>')
+            slide('<ul class="changes">' + "".join(items) + "</ul>",
                   t["delta"] + (f" ({t['continued']})" if n else ""), title)
 
     current = [c for c in claims.values() if not (meta["mode"] == "change" and c.get("change"))]

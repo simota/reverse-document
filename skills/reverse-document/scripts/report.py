@@ -128,6 +128,16 @@ header .meta{margin-top:4px;font-size:12px}header .meta code{font-size:12px}
 @media print{nav{display:none}.layout{display:block}section.doc{break-inside:auto;border:none;box-shadow:none}}"""
 
 READER_CSS = """
+.changes{list-style:none;padding:0;max-width:none}
+.changes>li{max-width:none;margin:0;padding:18px 0;border-block-end:1px solid var(--line)}
+.changes>li:first-child{padding-top:0}.changes>li:last-child{border:0;padding-bottom:0}
+.change-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.change-meta strong{color:var(--accent);border:1px solid var(--line-2);border-radius:4px;padding:0 6px}
+.change-source{margin-inline-start:auto}
+.changes dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px;
+margin:10px 0 0}.changes dl div{min-width:0;padding:8px 12px;border-inline-start:3px solid var(--line-2)}
+.changes dl div:last-child{border-color:var(--accent);background:var(--accent-soft)}
+.changes dt{font-size:13px;font-weight:700;color:var(--ink-2)}.changes dd{margin:2px 0 0}
 .shortcuts,.skip{display:none}
 @media screen{
 .skip:focus{display:block;position:fixed;inset:8px auto auto 8px;z-index:5;padding:8px 14px;background:var(--panel)}
@@ -135,6 +145,16 @@ READER_CSS = """
 #report-index{overflow-wrap:anywhere}
 #report-index a{border-inline-start:3px solid transparent}
 #report-index .open{display:inline-flex;align-items:center;gap:3px}
+.chapter-outline{margin:0 0 24px;border:1px solid var(--line-2);border-radius:8px}
+.chapter-outline summary{padding:10px 16px;cursor:pointer;color:var(--accent);font-weight:700;scroll-margin-top:4.5rem}
+.chapter-outline summary small{font:600 .85em var(--mono);margin-inline-start:8px;color:var(--muted)}
+.chapter-outline ul{list-style:none;margin:0;padding:6px 16px 12px;border-top:1px solid var(--line);
+display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));column-gap:20px}
+.chapter-outline li{margin:0}.chapter-outline a{display:block;padding:8px 4px;line-height:1.5}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:30px 0 10px}
+.section-heading h3{min-width:0;margin:0;scroll-margin-top:4.5rem}
+.section-heading h3:target{border-inline-start:3px solid var(--accent);padding-inline-start:10px}
+.section-heading>a{flex:none;padding:5px 0;font-size:12px}
 .open+.open{grid-column:2;grid-row:2}
 .open+.open+.mini{grid-row:3}
 .tag:target{outline:3px solid var(--accent);outline-offset:2px}
@@ -204,6 +224,7 @@ body.print{background:#fff;color:#16191f;font-size:9.8pt;line-height:1.8;-webkit
 .print figcaption{color:var(--ink-2);font-size:8.5pt;font-weight:600;margin-top:1.5mm;padding-top:1mm}
 .print .table{overflow:visible;border:none;border-radius:0;margin:2mm 0 3mm}
 .print table{font-size:8.3pt;min-width:0;width:100%;line-height:1.55;border-collapse:collapse}
+.print table:has(th:nth-child(5)) td:has(>.tag:nth-child(4)){max-width:62mm}
 .print th,.print td{padding:1.4mm 2.4mm;border:.6pt solid var(--line-2)}
 .print th{white-space:normal;font-size:7.8pt;background:var(--accent-soft);color:var(--ink);letter-spacing:0}
 .print tbody tr:nth-child(even){background:var(--zebra)}.print .table tbody tr:last-child td{border-bottom:.6pt solid var(--line-2)}.print td:first-child{font-weight:400}
@@ -285,11 +306,13 @@ class Context:
         self.occurrences = {}
 
     def tag(self, m):
-        tid = f"{m[1]}-{m[2]}"
+        return self.citation(f"{m[1]}-{m[2]}", bool(m[3]))
+
+    def citation(self, tid, unsure=False):
         number = self.occurrences.get(tid, 0) + 1
         self.occurrences[tid] = number
         anchor = citation_id(self.document, tid, number) if self.document else None
-        return self.badge(tid, bool(m[3]), anchor)
+        return self.badge(tid, unsure, anchor)
 
     def badge(self, tid, unsure=False, anchor=None, *, linked=True):
         if tid[0] == "C":
@@ -431,6 +454,30 @@ def document_body(markdown):
     return re.sub(r"^#\s+.*\n", "", markdown, count=1)
 
 
+def chapter_outline(body, name, label, citation_sections):
+    """Link top-level sections in a rendered chapter without repeating their evidence anchors."""
+    parts = re.split(r"<h3>(.*?)</h3>", body, flags=re.S)
+    if len(parts) < 5:
+        return body
+    links = []
+    contents_id = f"contents-{esc(name)}"
+
+    for i in range(1, len(parts), 2):
+        number = len(links) + 1
+        anchor = f"section-{esc(name)}-{number}"
+        heading = parts[i]
+        title = plain(heading) or html.unescape(re.sub(r"<[^>]+>", "", heading))
+        for fragment in (heading, parts[i + 1]):
+            for citation in re.findall(r' id="(cite-[^"]+)"', fragment):
+                citation_sections[citation] = title
+        links.append(f'<li><a href="#{anchor}">{esc(title)}</a></li>')
+        parts[i] = (f'<div class="section-heading"><h3 id="{anchor}" tabindex="-1">{heading}</h3>'
+                    f'<a href="#{contents_id}">{esc(label)}</a></div>')
+
+    return (f'<details class="chapter-outline"><summary id="{contents_id}">{esc(label)}'
+            f'<small>({len(links)})</small></summary><ul>{"".join(links)}</ul></details>{"".join(parts)}')
+
+
 def tags_in(markdown):
     """Evidence tags that the Markdown renderer turns into badges, not literal examples or links."""
     found = []
@@ -460,6 +507,24 @@ def table(rows, ctx):
     out.append("<tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c, ctx)}</td>" for c in cells(r)) + "</tr>"
                                    for r in body) + "</tbody></table></div>")
     return "".join(out)
+
+
+def change_list(ctx, titles):
+    t = ctx.t
+    rows = []
+    for claim in ctx.claims.values():
+        kind = claim.get("change")
+        if not kind:
+            continue
+        source = ctx.citation(claim["id"], claim.get("grade") in UNRECORDED)
+        doc = claim["doc"]
+        chapter = f'<a href="#doc-{esc(doc)}">{esc(titles.get(doc, doc))}</a>' if doc in ctx.documents else ""
+        entries = [(t["before"], claim["before"])] if claim.get("before") else []
+        entries.append((t["this_version"], claim["statement"]))
+        terms = "".join(f'<div><dt>{esc(label)}</dt><dd>{inline(value, ctx)}</dd></div>' for label, value in entries)
+        rows.append(f'<li><div class="change-meta"><strong>{esc(t["changes"][kind])}</strong>{chapter}'
+                    f'<span class="change-source">{esc(t["col_tags"])} {source}</span></div><dl>{terms}</dl></li>')
+    return f'<h2>{esc(t["delta"])}</h2><ul class="changes" role="list">{"".join(rows)}</ul>'
 
 
 def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issued=None, images=None, delta=None,
@@ -495,14 +560,21 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
     tally = [("unrecorded" if g in UNRECORDED else "stated", t["grade"][g],
               sum(1 for c in claims.values() if c.get("grade") == g)) for g in grade_order]
     tally += [("conflict", t["conflicts"], len(conflicts)), ("gap", t["gaps"], len(gaps))]
-    sections, nav = [], []
+    sections, nav, citation_sections = [], [], {}
     context_svg = svgs.get("context.svg")
     context_figure = ""
     if context_svg and not any(context_svg in body for body in bodies.values()):
         context_figure = figure(esc(t["context"]), "diagrams/context.svg", ctx)
     if delta:
         nav.append(f'<a href="#delta">{esc(t["delta"])}</a>')
-        sections.append(f'<section class="doc" id="delta">{to_html(chr(10).join(delta), ctx, shift=0)}</section>')
+        if edition == "screen":
+            delta_ctx = Context(claims, conflicts, gaps, svgs, ctx.documents, t, images, document="delta")
+            content = change_list(delta_ctx, titles)
+            for tid, count in delta_ctx.occurrences.items():
+                cited.setdefault(tid, {})["delta"] = count
+        else:
+            content = to_html("\n".join(delta), ctx, shift=0)
+        sections.append(f'<section class="doc" id="delta">{content}</section>')
     if docs:
         nav.append(f'<p>{esc(t["documents"])}</p>')
     for name, _ in docs:
@@ -515,8 +587,11 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
                                                          (" g", t["gaps"], "?", n_gap)) if count)
         bar = f'<span class="mini" aria-hidden="true">{segments(mine)}</span>' if mine else ""
         nav.append(f'<a class="docl" href="#doc-{esc(name)}"><span>{esc(titles.get(name, name))}</span>{badge}{bar}</a>')
+        body = bodies[name]
+        if edition == "screen":
+            body = chapter_outline(body, name, t["chapter_contents"], citation_sections)
         sections.append(f'<section class="doc" id="doc-{esc(name)}"><h2>{esc(titles.get(name, name))}</h2>'
-                        f"{bodies[name]}</section>")
+                        f"{body}</section>")
 
     if edition == "screen":
         nav.append(f'<a href="#summary">{esc(t["notation"])}</a>')
@@ -535,10 +610,12 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
         if edition == "screen":
             items = []
             for name, count in cited[tid].items():
-                title = esc(titles.get(name, name))
+                title = esc(t["delta"] if name == "delta" else titles.get(name, name))
                 for number in range(1, count + 1):
-                    label = f"{title} ({number})" if count > 1 else title
-                    items.append(f'<a href="#{esc(citation_id(name, tid, number))}">{label}</a>')
+                    anchor = citation_id(name, tid, number)
+                    place = f"{title} · {esc(citation_sections[anchor])}" if anchor in citation_sections else title
+                    label = f"{place} ({number})" if count > 1 else title
+                    items.append(f'<a href="#{esc(anchor)}">{label}</a>')
             links = ", ".join(items)
         else:
             links = where_links(tid)
@@ -546,7 +623,7 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
 
     def entry_head(entry):
         focus = ' tabindex="-1"' if edition == "screen" else ""
-        badge = ctx.badge(entry["id"], entry.get("grade") in UNRECORDED, linked=edition != "screen")
+        badge = ctx.badge(entry["id"], entry.get("grade") in UNRECORDED, linked=False)
         return f'<div class="entry" id="{esc(entry["id"])}"{focus}><div class="head">{badge} '
 
     oq = [f'<section class="doc" id="open-questions"><h2>{esc(t["questions"])}</h2><h3>{esc(t["conflicts"])}</h3>']
@@ -608,7 +685,7 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
         start, start_label = "delta", t["delta"]
     elif docs:
         first = docs[0][0]
-        start, start_label = f"doc-{first}", titles.get(first, first)
+        start, start_label = f"doc-{first}", t["document_start"]
     else:
         start, start_label = "summary", t["notation"]
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}">\n<head>\n<meta charset="utf-8">\n'

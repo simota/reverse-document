@@ -261,10 +261,15 @@ class SlideRegression(unittest.TestCase):
         page = self.deck(data)
         self.assertIn("<h2>Changes in this version</h2>", page)
         for c in data["claims"]:
+            cid = c["id"]
             self.assertEqual(page.count(c["statement"]), 1)
             self.assertIn(f'<b class="delta-kind">{c["change"]}</b>', page)
+            self.assertIn(f'href="report.html#{cid}" id="source-{cid}" aria-labelledby="source-{cid} change-{cid}"', page)
+            current = f'<dt>This version</dt><dd><span id="change-{cid}">{c["statement"]}</span>'
+            self.assertIn(current, page)
             if "before" in c:
-                self.assertIn(f'<b>Before</b> {c["before"]}', page)
+                prior = f'<dt>Before</dt><dd>{c["before"]}</dd>'
+                self.assertLess(page.index(prior), page.index(current))
         self.assertNotIn("<h2>What the system is for</h2>", page)
 
     def test_gap_and_conflict_questions_are_absent_for_both_audiences(self):

@@ -42,6 +42,22 @@ class Model(unittest.TestCase):
         found = self.problems(render)
         self.assertTrue(any(fragment in p for p in found), f"{fragment!r} not in {found}")
 
+    def test_a_current_screen_cannot_point_to_its_old_ui_as_the_implementation(self):
+        data = self.data()
+        fixture.git(self.root, "commit", "--allow-empty", "-qm", "Advance the target")
+        data["meta"].update(mode="change", base_revision=self.sha,
+                            revision=fixture.git(self.root, "rev-parse", "HEAD"))
+        old_ui = dict(data["sources"][-1], id="S-008", side="base")
+        data["sources"].append(old_ui)
+        data["screens"][0]["sources"] = [old_ui["id"]]
+        self.save(data)
+        self.assertMiss("cite the target UI")
+        data["screens"][0]["sources"] = ["S-007"]
+        claim = data["claims"][-1]
+        claim.update(change="removed", before="The old form submitted orders.", sources=["S-008"])
+        self.save(data)
+        self.assertMiss("V-001: the tags only cite base files")
+
     def test_valid_model_renders_everything(self):
         self.assertEqual(self.problems(), [])
         names = sorted(p.name for p in (self.out / "diagrams").glob("*.svg"))

@@ -113,6 +113,10 @@ and the evidence says where each statement comes from.
 In `change` mode, write the sections the change adds or alters, as they
 should read after it, and add a `history` entry for the change. Untouched
 sections are not rewritten; the `overview` says what the change is for.
+When the ledger supplies a base, the editions identify the comparison
+commits and each file citation identifies its revision. Use separate source
+entries for previous and current behaviour even when both quote the same
+path and line number. See `reference/ledger-schema.md` for a paired example.
 
 ## Altitude
 

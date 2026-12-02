@@ -144,12 +144,15 @@ class Repo:
                     if data is not None and b"\0" not in data[:8000]:
                         yield path, data.decode("utf-8", "replace")
 
+    def includes_commit(self, sha):
+        return self.git("merge-base", "--is-ancestor", sha, self.revision, check=False).returncode == 0
+
     def commit(self, sha):
         """(full sha, message) for a commit reachable from the revision, or None."""
         result = self.git("rev-parse", "--verify", "--quiet", f"{sha}^{{commit}}", check=False)
         if result.returncode != 0:
             return None
         full = result.stdout.strip()
-        if self.git("merge-base", "--is-ancestor", full, self.revision, check=False).returncode != 0:
+        if not self.includes_commit(full):
             return None
         return full, self.git("log", "-1", "--format=%B", full).stdout

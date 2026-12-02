@@ -13,7 +13,7 @@ import html
 import math
 import re
 
-from labels import TITLES
+from labels import TITLES, revision_rows
 from report import CSS as BASE_CSS, COVER_ART, brand_css, brand_name, logo_html
 
 PURPOSE_HEIGHT = 480
@@ -244,6 +244,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
             (t["version"], doc.get("version")), (t["issued"] if meta.get("issued") else t["generated_on"], meta.get("issued") or issued),
             (t["classification"], doc.get("classification"))]
+    if meta.get("base_revision"):
+        rows.extend(revision_rows(meta, t))
     slides.append(("cover", title, COVER_ART + logo_html(logo, brand_name(meta), "brandmark") + f'<h1>{esc(title)}</h1>'
                             f'<p class="sub">{esc(t["deck"])}</p><dl>'
                             + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v) + "</dl>"))

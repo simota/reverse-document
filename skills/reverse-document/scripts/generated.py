@@ -1,6 +1,7 @@
 """The documents generated from the model: spec/database.md and spec/screens.md, and the diagrams."""
 import diagrams
 import output
+from labels import source_ref
 from model import ACTOR_KINDS, RELATION_KINDS, status, tag_text
 
 
@@ -168,7 +169,7 @@ def screens_md(data, claims, sources, t, titles, stamp):
                  [(v["id"], v["name"], code(v.get("route")), v.get("purpose"), tag_text(v.get("tags"), claims))
                   for v in screens])
     for v in screens:
-        refs = ", ".join(code(sources[s]["ref"]) for s in v.get("sources", []) if s in sources)
+        refs = ", ".join(code(source_ref(sources[s], data["meta"], t)) for s in v.get("sources", []) if s in sources)
         out += ["", f"## {v['id']} {v['name']}", "", f"{v.get('purpose')} {tag_text(v.get('tags'), claims)}", "",
                 f"- {t['col_route']}: {code(v.get('route'))}", f"- {t['implemented_in']}: {refs or '—'}", ""]
         if v.get("image"):
@@ -232,7 +233,7 @@ def features_md(data, claims, sources, t, titles, stamp):
     out += ["", f"## {t['traceability']}", ""]
     rows = []
     for f in features:
-        tests = sorted({sources[s]["ref"] for c in f.get("tags") or [] if c in claims
+        tests = sorted({source_ref(sources[s], data["meta"], t) for c in f.get("tags") or [] if c in claims
                         for s in claims[c].get("sources", []) if sources.get(s, {}).get("kind") == "test"})
         crud = ", ".join(f"{entities[e]['name']}({ops})" for e, ops in (f.get("crud") or {}).items() if e in entities)
         rows.append((f"{f['id']} {f['name']}", names_of(f.get("screens"), screens),

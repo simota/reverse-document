@@ -9,7 +9,7 @@ merge   adds or replaces entries by id (and drops the ids listed in "remove").
 render  writes the generated files: index.md, evidence.md, spec/open-questions.md,
         spec/database.md and spec/screens.md when declared, diagrams/*.svg from the
         model, and report.html with everything on one page.
-check   is the gate: every source resolves at the recorded revision and contains
+check   is the gate: each located source resolves at its recorded revision and contains
         its quote, every claim's grade matches its sources and its tag, every
         paragraph of the hand-written documents carries a tag, every element of
         the model is tagged and every schema location names its table or column,
@@ -25,6 +25,7 @@ import os
 import json
 import re
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,7 +37,7 @@ import output  # noqa: E402
 import report  # noqa: E402
 import slides  # noqa: E402
 from gitio import GitError, Repo  # noqa: E402
-from labels import GENERATED, TEXT, TITLES  # noqa: E402
+from labels import GENERATED, TEXT, TITLES, revision_rows, source_ref  # noqa: E402
 
 ARRAYS = ("inventory", "sources", "claims", "conflicts", "gaps") + model.MODEL
 PREFIX = {"inventory": "I", "sources": "S", "claims": "C", "conflicts": "D", "gaps": "G", **model.MODEL_PREFIX}
@@ -56,7 +57,7 @@ PROSE_ONLY = re.compile(r"`[^`]*`|!?\[[^\]]*\]\([^)]*\)|<!--.*?-->|https?://\S+"
 DRAWN_BY_HAND = re.compile(r"^\s*(```|~~~)\s*(mermaid|plantuml|puml|dot|graphviz)\b", re.M | re.I)
 GRADES = ("stated", "pinned", "implemented", "inferred")
 UNRECORDED = {"implemented", "inferred"}
-LOCATED = {"code", "test", "config", "migration", "doc", "ui"}
+LOCATED = model.LOCATED
 KINDS = LOCATED | {"commit", "pr", "issue", "requester", "external"}
 INTENT_KINDS = {"pr", "issue", "commit", "doc", "requester", "external"}
 IMPL_KINDS = {"code", "config", "migration", "ui"}
@@ -113,7 +114,7 @@ def structure_problems(data):
     if not isinstance(meta, dict):
         problems.append("meta must be an object")
     else:
-        for key in ("repo", "revision", "lang", "mode", "scope", "title"):
+        for key in ("repo", "revision", "base_revision", "lang", "mode", "scope", "title"):
             if key in meta and not isinstance(meta[key], str):
                 problems.append(f"meta.{key} must be a string")
         if "documents" in meta:
@@ -148,6 +149,8 @@ def structure_problems(data):
             if not isinstance(entry.get("id"), str):
                 problems.append(f"{where} needs a string id")
             fields(entry, where)
+            if key == "sources" and "side" in entry and entry["side"] not in ("base", "target"):
+                problems.append(f"{where}.side must be base or target")
             if key == "features":
                 for field in ("screens", "endpoints", "sequences"):
                     if field in entry and entry[field] is not None:
@@ -372,11 +375,17 @@ def evidence_text(out, kind, ref):
     return "\n".join(p or "" for p in parts), None
 
 
-def resolve(source, repo, out):
+def resolve(source, repo, out, base=None):
     """Return the problem with one source, or None."""
     kind, ref, quote = source.get("kind"), source.get("ref"), source.get("quote")
     if kind not in KINDS:
         return f"kind {kind!r} is not one of {sorted(KINDS)}"
+    if "side" in source and kind not in LOCATED:
+        return "side is only valid for a located source"
+    if source.get("side") == "base":
+        if base is None:
+            return "side base requires meta.base_revision"
+        repo = base
     if not ref:
         return "has no ref"
     if not isinstance(quote, str) or not quote.strip():
@@ -512,11 +521,29 @@ def _check(out, repo_root=None):
     except GitError as exc:
         return problems + [str(exc)], {}
 
-    with repo.batch_files():
-        return _check_revision(out, data, repo, problems)
+    base = None
+    if "base_revision" in meta:
+        sha = meta["base_revision"]
+        if meta["mode"] != "change":
+            return problems + ["meta.base_revision is only valid in change mode"], {}
+        if not re.fullmatch(r"[0-9a-f]{40}", sha):
+            return problems + ["meta.base_revision must be a full commit SHA"], {}
+        try:
+            base = Repo(repo.root, sha)
+        except GitError as exc:
+            return problems + [f"meta.base_revision: {exc}"], {}
+        if base.revision != sha:
+            return problems + ["meta.base_revision must identify the commit itself"], {}
+        if repo.revision != meta["revision"]:
+            return problems + ["meta.revision must identify the target commit itself"], {}
+        if sha == repo.revision or not repo.includes_commit(sha):
+            return problems + ["meta.base_revision must be a strict ancestor of meta.revision"], {}
+
+    with repo.batch_files(), base.batch_files() if base else nullcontext():
+        return _check_revision(out, data, repo, problems, base)
 
 
-def _check_revision(out, data, repo, problems):
+def _check_revision(out, data, repo, problems, base):
     meta = data["meta"]
     ledger_path = out / "ledger.json"
     miss = problems.append
@@ -548,7 +575,7 @@ def _check_revision(out, data, repo, problems):
     sources, claims = ids["sources"], ids["claims"]
 
     for sid, source in sources.items():
-        why = resolve(source, repo, out)
+        why = resolve(source, repo, out, base)
         if why:
             miss(f"{sid} ({source.get('kind')} {source.get('ref')}): {why}")
 
@@ -565,7 +592,19 @@ def _check_revision(out, data, repo, problems):
         if unknown:
             miss(f"{cid}: unknown sources {unknown}")
         used.update(refs)
-        kinds = {sources[s].get("kind") for s in refs if s in sources}
+        graded = [sources[s] for s in dict.fromkeys(refs) if s in sources]
+        if base is not None:
+            change = claim.get("change")
+            sides = {s.get("side", "target") for s in graded if s.get("kind") in LOCATED}
+            if change in ("changed", "removed") and "base" not in sides:
+                miss(f"{cid}: a {change} claim needs a located source at the base revision")
+            if change in ("added", "changed") and "target" not in sides:
+                miss(f"{cid}: a {change} claim needs a located source at the target revision")
+            if change != "removed":
+                graded = [s for s in graded if s.get("side") != "base"]
+                if not graded:
+                    miss(f"{cid}: a current claim needs evidence beyond the base revision")
+        kinds = {s.get("kind") for s in graded}
         if grade not in GRADES:
             miss(f"{cid}: grade {grade!r} is not one of {GRADES}")
         elif grade == "stated" and not kinds & INTENT_KINDS:
@@ -574,7 +613,7 @@ def _check_revision(out, data, repo, problems):
             miss(f"{cid}: pinned needs a test source")
         elif grade == "implemented" and not kinds & IMPL_KINDS:
             miss(f"{cid}: implemented needs a source of kind {sorted(IMPL_KINDS)}")
-        elif grade == "inferred" and (len(set(refs)) < 2 or not str(claim.get("reasoning") or "").strip()):
+        elif grade == "inferred" and (len(graded) < 2 or not str(claim.get("reasoning") or "").strip()):
             miss(f"{cid}: inferred needs at least two sources and its reasoning")
         for iid in claim.get("covers") or []:
             if iid not in ids["inventory"]:
@@ -592,6 +631,10 @@ def _check_revision(out, data, repo, problems):
                 elif sources[s].get("kind") not in allowed:
                     miss(f"{did}: {side} source {s} is a {sources[s].get('kind')}, not one of {sorted(allowed)}")
             used.update(refs)
+        if base is not None and actual and not any(
+                s in sources and sources[s].get("side") != "base" and sources[s].get("kind") in IMPL_KINDS
+                for s in actual):
+            miss(f"{did}: actual needs implementation evidence at the target revision")
         if conflict.get("reading") not in READINGS:
             miss(f"{did}: reading must be one of {READINGS}")
         if not str(conflict.get("summary", "")).strip():
@@ -750,7 +793,7 @@ def render(out):
 
     def cite(sid):
         s = sources.get(sid, {})
-        return f"`{sid}` {s.get('kind')} `{s.get('ref')}`: “{norm(s.get('quote', ''))}”"
+        return f"`{sid}` {s.get('kind')} `{source_ref(s, meta, t)}`: “{norm(s.get('quote', ''))}”"
 
     def tag(claim):
         return f"[{claim['id']}{'?' if claim.get('grade') in UNRECORDED else ''}]"
@@ -780,9 +823,10 @@ def render(out):
             if stale.is_file() and DIGEST.search(stale.read_text(encoding="utf-8")):
                 stale.unlink()
 
+    revisions = [f"{label}: `{sha}`" for label, sha in revision_rows(meta, t)]
     index = [f"# {t['title']}", "", stamp, f"<!-- {t['generated']} -->", "",
              f"- {t['scope']}: {meta['scope']}", f"- {t['mode']}: {meta['mode']}",
-             f"- {t['revision']}: `{meta['revision']}`", f"- [{t['report']}](report.html)", ""]
+             *(f"- {revision}" for revision in revisions), f"- [{t['report']}](report.html)", ""]
     if "context.svg" in svgs:
         index += [f"![{t['context']}](diagrams/context.svg)", ""]
     delta = generated.delta_md(data, claims, t)
@@ -809,8 +853,7 @@ def render(out):
     index += ["", f"## {t['legend']}", ""] + [f"- {line}" for line in t["legend_lines"]]
     (out / "index.md").write_text("\n".join(index) + "\n", encoding="utf-8")
 
-    ev = [f"# {t['evidence']}", "", stamp, f"<!-- {t['generated']} -->", "",
-          f"{t['revision']}: `{meta['revision']}`"]
+    ev = [f"# {t['evidence']}", "", stamp, f"<!-- {t['generated']} -->", "", "\n\n".join(revisions)]
     for name in documents:
         mine = [c for c in data["claims"] if c.get("doc") == name]
         if not mine:

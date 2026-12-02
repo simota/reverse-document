@@ -5,7 +5,7 @@
                         [--path P]... [--max N] [--prs] [--pr N]... [--issue N]...
 
 Writes:
-  evidence/meta.json      repository, revision, range, paths, whether gh was used,
+  evidence/meta.json      repository, revision, range and its resolved endpoints, paths, whether gh was used,
                           and each #N that could not be fetched, with the error
   evidence/commits.jsonl  one commit per line: sha, date, parents, subject, body,
                           files, refs (#N mentioned), revert
@@ -38,22 +38,30 @@ PR_FIELDS = ("number,title,body,url,state,mergedAt,baseRefName,headRefName,"
 ISSUE_FIELDS = "number,title,body,url,state,closedAt,labels,comments"
 
 
-def log(repo, rng, paths, limit):
+def resolve_range(repo, rng):
     if rng:
         if "..." in rng or rng.count("..") != 1:
             raise GitError("--range must be a commit range A..B")
         start, end = rng.split("..", 1)
         start, end = repo.resolve(start), repo.resolve(end)
-        if repo.git("merge-base", "--is-ancestor", end, repo.revision, check=False).returncode:
+        if not repo.includes_commit(end):
             raise GitError("the end of --range is not reachable from --rev")
-        rng = f"{start}..{end}"
+        return start, end
+    return None
+
+
+def log(repo, rng, paths, limit):
+    return commit_records(repo, resolve_range(repo, rng), paths, limit)
+
+
+def commit_records(repo, endpoints, paths, limit):
     # Git messages can contain the old RS/US separators. NUL framing also
     # makes --name-only emit literal paths instead of quoted/escaped names.
     # A leading empty field marks each record; its five metadata fields have
     # fixed positions, followed by nonempty paths up to the next marker.
     fmt = "%x00%H%x00%aI%x00%P%x00%s%x00%b"
     args = ["log", f"--max-count={limit}", "--no-show-signature", "-z", f"--format={fmt}", "--name-only",
-            rng or repo.revision, "--", *paths]
+            "..".join(endpoints) if endpoints else repo.revision, "--", *paths]
     fields = repo.git(*args).stdout.split("\0")
     offset = 0
     while offset < len(fields) - 1:
@@ -215,7 +223,8 @@ def harvest(args):
         print("error: --max, --pr and --issue must be positive", file=sys.stderr)
         return 2
     try:
-        commits = list(log(repo, args.range, args.path, args.max))
+        endpoints = resolve_range(repo, args.range)
+        commits = list(commit_records(repo, endpoints, args.path, args.max))
     except (GitError, ValueError) as exc:
         print(f"error: could not read history: {exc}", file=sys.stderr)
         return 2
@@ -228,6 +237,8 @@ def harvest(args):
             "paths": args.path, "commits": len(commits), "gh": "not requested",
             "harvested_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "fetched": {"prs": [], "issues": []}, "not_found": [], "incomplete": []}
+    if endpoints:
+        meta["range_start"], meta["range_end"] = endpoints
     wanted = {n: "pr" for n in args.pr}
     wanted.update({n: "issue" for n in args.issue})
     if args.prs:

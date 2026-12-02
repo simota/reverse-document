@@ -60,6 +60,7 @@ an output directory outside it.
 | Entry | Field | Rule |
 |---|---|---|
 | `meta` | `repo`, `revision`, `lang`, `mode`, `scope`, `documents` | Required. `revision` is the full SHA the documents describe; `lang` is `ja` or `en`; `mode` is `system`, `feature` or `change` |
+| `meta` | `base_revision` | Pin this full commit ID for a new `change` ledger. It must resolve in the checkout and be a strict ancestor of `revision`. Older change ledgers may omit it. |
 | `meta` | `not_applicable` | Every document name in `reference/documents.md` is in exactly one of `documents` and `not_applicable`, and each one left out has a reason |
 | `meta` | `readers`, `assessor`, `limitations` | Recorded for the handoff; `limitations` lists what was not read or not reachable |
 | `meta` | `prepared_for`, `prepared_by`, `issued` | Optional cover metadata. Without an issue date the covers label the render date “Generated on”. |
@@ -67,7 +68,7 @@ an output directory outside it.
 | `meta` | `brand`, `brand_candidates` | Optional, written by `scripts/brand.py`: `primary`, `accent`, `font`, `name` (each `value`, `ref`, `quote`) and `logo` (`ref` in the repository, `path` of its copy under `brand/`) (`reference/brand.md`) |
 | `meta` | `document` | Optional document control for the client edition: `version`, `classification` (printed on every page), `history` (`version`, `date`, `author`, `summary`), `approvals` (`role`, `name`; empty rows to sign) |
 | `inventory` | `kind`, `name`, `where`, `out_of_scope` | From `scripts/inventory.py`, plus items added by hand. `out_of_scope` is `null` or the reason |
-| `sources` | `kind`, `ref`, `quote`, `note` | `kind` and `ref` per `reference/evidence.md` §Quoting. `note` is required for `requester` and `external` |
+| `sources` | `kind`, `ref`, `quote`, `note`, `side` | `kind` and `ref` per `reference/evidence.md` §Quoting. `note` is required for `requester` and `external`. Only file-based sources accept `side`: `base` reads `base_revision`, `target` (the default) reads `revision`. |
 | `claims` | `doc`, `statement`, `grade`, `sources`, `covers`, `reasoning`, `change`, `before` | `doc` is the declared document whose text tags it. `statement` is the claim in plain words, as `evidence.md` will show it. `reasoning` is required for `inferred`. In `change` mode, `change` is `added`, `changed` or `removed`, and `before` (required for the last two) is the behaviour as it was |
 | `conflicts` | `summary`, `intent`, `actual`, `reading` | `intent` sources are of a written-intent kind or `test`; `actual` sources are `code`, `config`, `migration` or `ui`. `reading` is `bug`, `spec-change` or `unknown` |
 | `gaps` | `doc`, `question`, `why`, `statement`, `ask` | `question` and `why` are required for the audit record. Use the optional `statement` for the declarative description shown to readers. Older ledgers can omit it. `ask` is an optional internal contact role |
@@ -76,6 +77,55 @@ an output directory outside it.
 IDs are `I-`, `S-`, `C-`, `D-` and `G-` followed by three or more digits,
 unique per kind. Number in any order; merge sorts them.
 
+## Citing a change
+
+For a PR branch, resolve the target with `git rev-parse --verify 'feature^{commit}'`
+and, when the change is measured from its branch point with `main`, resolve
+the base with `git merge-base main feature`. Store the full IDs from the
+checkout. An example fragment for a change from 30 to 60 days is shown below;
+replace the placeholders and sample citations with the actual commits, paths
+and quotes.
+
+```json
+{
+  "meta": {
+    "mode": "change",
+    "base_revision": "<full SHA before the change>",
+    "revision": "<full SHA after the change>"
+  },
+  "sources": [
+    {"id": "S-014", "kind": "config", "side": "base", "ref": "config/returns.yml:7", "quote": "window_days: 30"},
+    {"id": "S-015", "kind": "config", "side": "target", "ref": "config/returns.yml:7", "quote": "window_days: 60"}
+  ],
+  "claims": [
+    {"id": "C-009", "doc": "rules", "grade": "implemented", "change": "changed",
+     "before": "The configured return window was 30 days.",
+     "statement": "The configured return window is 60 days.", "sources": ["S-014", "S-015"]}
+  ]
+}
+```
+
+With `base_revision` set, each marked claim needs citations in its own
+`sources` list for the sides below. A file citation can be `code`, `test`,
+`config`, `migration`, `doc` or `ui`.
+
+| Change | Previous behaviour in `before` | Required file citations |
+|---|---|---|
+| `added` | Optional | Target |
+| `changed` | Required | Base and target |
+| `removed` | Required | Base |
+
+For a removal, use the base to quote the earlier path even if it no longer
+exists at the target. Inspect the target and the diff to substantiate what
+disappeared. For claims about current behaviour, only sources other than
+base-file citations count toward the evidence grade. For instance, the base
+test alone cannot establish that the target behaviour is pinned by a test.
+A conflict's `actual` citations must include target implementation evidence.
+PRs, issues and commits can additionally explain intent. An
+older ledger without a base continues to check its file quotes against the
+target. When introducing a base to that ledger, verify the old snapshot and
+update the citations of all marked claims before running `check`.
+
 ## What check enforces
 
 `scripts/ledger.py check <out>` prints one `MISS` line per problem and exits 1
@@ -83,7 +133,7 @@ if there is any:
 
 - The revision exists in the checkout (`--repo` overrides `meta.repo`)
 - The document declarations are complete and each declared `spec/<name>.md` exists; no undeclared document is in `spec/`
-- Every source resolves at the revision and its quote is found there (whitespace collapsed); a pull request or issue was harvested
+- Every file citation resolves at its selected revision and its quote is found there (whitespace collapsed); a pull request or issue was harvested. With a pinned base, the change citations above are checked for each marked claim
 - Every claim's grade is backed by a source of the right kind: `stated` by written intent, `pinned` by a test, `implemented` by code, configuration, migration or UI text, `inferred` by two distinct source ids and its reasoning
 - Every source is cited; every inventory item is covered by a claim or marked out of scope
 - Every claim is tagged in its own document, in the form its grade requires (`[C-NNN]` or `[C-NNN?]`); every conflict and gap is tagged in some document; every tag names an entry in the ledger

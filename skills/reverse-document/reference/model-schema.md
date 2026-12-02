@@ -45,7 +45,10 @@ for required, and ordinary column-location checks for implicit.
   with its `[G-NNN]`
 - **Locations are checked**: an entity's `ref` line must mention its name, a
   column's `ref` line its name, a relation's `ref` line its `via` column, all
-  at `meta.revision`. A screen's `sources` are ordinary sources with quotes
+  at `meta.revision`. All model definition locations refer to this target
+  revision. Screen implementation sources must describe the target UI.
+  In a two-revision ledger, required model tags cannot all derive solely
+  from base files. Cite the current behaviour or record a gap
 - **The style follows the tags**: any conflict draws it red; otherwise any
   `stated` or `pinned` claim draws it solid; otherwise an `implemented` or
   `inferred` claim draws it dashed amber; only gaps draw it dotted grey

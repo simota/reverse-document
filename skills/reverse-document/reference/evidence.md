@@ -58,13 +58,23 @@ carries the claim: the sentence in the PR, the assertion line in the test, the
 constraint in the migration. Locations:
 
 - `code`, `test`, `config`, `migration`, `doc`, `ui`: `path:line` or
-  `path:start-end`, at `meta.revision`. The quote must lie within those lines
+  `path:start-end`. The quote must lie within those lines of the selected
+  file. Omitting `side`, or specifying `"side": "target"`, reads
+  `meta.revision`. In a change ledger with a pinned `meta.base_revision`,
+  `"side": "base"` reads the file at that earlier commit. Use the old path
+  and line numbers after a rename or deletion
 - `commit`: the SHA (seven or more characters), reachable from the revision;
   the quote is from its message
 - `pr`, `issue`: `#N`, harvested into `<out>/evidence/prs/N.json` or
   `issues/N.json` by `scripts/evidence.py`; the quote is from the title, the
   body, a comment, a review or an inline review reply (`reviewComments`)
 - `requester`, `external`: the quote as given, and a `note` saying who and where
+
+Only the six file-based kinds accept `side`. The gate checks the text of
+each citation against the specified Git object. Reading the surrounding code
+and tests establishes whether the quote supports the claimed behaviour. A
+single matching line in a base file, for instance, does not prove that an
+equivalent implementation disappeared from every path in the target.
 
 A quote is evidence, so never shorten it into something the source does not
 say, and never translate it.
@@ -103,8 +113,12 @@ conversation section or diff appears in `evidence/meta.json` under `incomplete`
 and prints a warning. Copy those limits into `meta.limitations` before writing.
 
 `--range` accepts `A..B`, resolves both ends to commits and requires B to be
-reachable from `--rev`. It does not accept Git options or revisions beyond the
-documented snapshot.
+reachable from `--rev`. A ranged harvest records their full IDs as
+`range_start` and `range_end` in `evidence/meta.json`. These identify the
+history that was collected. Pin `meta.base_revision` and `meta.revision`
+in the ledger to identify the two snapshots used for file quotations. When
+documenting exactly the harvested change, use the same two commits and
+verify that the start is a strict ancestor of the end.
 
 ## Mapping the surface
 

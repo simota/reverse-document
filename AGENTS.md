@@ -8,7 +8,7 @@ every sentence is tagged to a quoted source with a grade (`stated`, `pinned`,
 a gap or a conflict, never filled in.
 
 - `make check` before reporting done (it runs the tests).
-- Scripts are standard library only and read the repository through `scripts/gitio.py` at one revision; nothing writes into the documented checkout.
+- Scripts use only the standard library. Read the target tree through `scripts/gitio.py`; change ledgers with a pinned base read historical citations through a separate base tree. Keep the documented checkout read-only.
 - `scripts/ledger.py` owns the format. A change to a grade, a source kind, a tag form or a document name touches `ledger.py`, `reference/ledger-schema.md`, `reference/evidence.md` or `reference/documents.md`, and `tests/` together; `tests/test_docs.py` compares the document list in `reference/documents.md` with `ledger.DOCS`.
 - Every `reference/*.md` is cited from SKILL.md and opens with a `**Read when:**` line; the tests enforce it. Paths in the skill's own docs are relative to the skill directory.
 - Labels live in `scripts/labels.py` (`TEXT`, `TITLES`) and exist in both `ja` and `en`.

@@ -97,6 +97,33 @@ class More(unittest.TestCase):
         # context 1, screens 1, state 2, sequence 2, er 2 (both ends of K-001)
         self.assertEqual(ends, 8)
 
+    def test_comparison_outputs_distinguish_same_line_at_different_revisions(self):
+        path = self.root / "tests/app.test.js"
+        path.write_text(path.read_text().replace("rejects orders over the credit limit", "rejects excessive orders"))
+        fixture.git(self.root, "commit", "-qam", "Clarify the credit limit test")
+        target = fixture.git(self.root, "rev-parse", "HEAD")
+        data = self.data()
+        data["meta"].update(mode="change", base_revision=self.sha, revision=target)
+        prior = next(s for s in data["sources"] if s["id"] == "S-002")
+        prior["side"] = "base"
+        data["sources"].append({**prior, "id": "S-008", "side": "target", "quote": "rejects excessive orders"})
+        data["claims"][0]["sources"].append("S-008")
+        for lang, base_label, target_label in (("en", "Base revision", "Target revision"),
+                                             ("ja", "比較元リビジョン", "対象リビジョン")):
+            with self.subTest(language=lang):
+                data["meta"]["lang"] = lang
+                self.save(data)
+                self.assertEqual(self.problems(), [])
+                old = f"{base_label} {self.sha} · tests/app.test.js:1"
+                new = f"{target_label} {target} · tests/app.test.js:1"
+                for name in ("spec/features.md", "evidence.md", "report.html", "print.html"):
+                    content = (self.out / name).read_text()
+                    self.assertIn(old, content, name)
+                    self.assertIn(new, content, name)
+                for label, sha in ((base_label, self.sha), (target_label, target)):
+                    self.assertIn(f"<dt>{label}</dt><dd>{sha}</dd>", (self.out / "slides.html").read_text())
+                self.assertIn(f"{target_label} {target} · web/orders.html:1", (self.out / "spec/screens.md").read_text())
+
     def test_everything_renders_and_passes(self):
         self.assertEqual(self.problems(), [])
         features = (self.out / "spec" / "features.md").read_text(encoding="utf-8")

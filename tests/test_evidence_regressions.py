@@ -120,6 +120,11 @@ class EvidenceRegression(unittest.TestCase):
                 list(evidence.log(pinned, f"{original}..{current}", [], 10))
             entries = list(evidence.log(evidence.Repo(root), "HEAD~1..HEAD", [], 10))
             self.assertEqual([entry["sha"] for entry in entries], [current])
+            out = Path(tmp) / "out"
+            self.assertEqual(evidence.main(["harvest", str(out), "--repo", str(root),
+                                            "--range", "HEAD~1..HEAD"]), 0)
+            meta = json.loads((out / "evidence/meta.json").read_text())
+            self.assertEqual((meta["range_start"], meta["range_end"]), (original, current))
 
     def test_collection_reads_all_concatenated_json_pages(self):
         pages = '[{"id": 1, "body": "first"}]\n[{"id": 2, "body": "reply"}]\n[]\n'

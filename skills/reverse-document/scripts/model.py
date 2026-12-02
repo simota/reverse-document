@@ -41,6 +41,7 @@ RELATION_KINDS = ("many-to-one", "one-to-one", "one-to-many", "many-to-many")
 KEYS = {"PK", "FK", "UK"}
 TERMINAL = "[*]"
 UNRECORDED = {"implemented", "inferred"}
+LOCATED = {"code", "test", "config", "migration", "doc", "ui"}
 LOC = re.compile(r"^(?P<path>[^:]+):(?P<line>\d+)$")
 
 
@@ -151,6 +152,12 @@ def check(data, ids, repo, documents, out=None):
     miss = problems.append
     known = {**ids["claims"], **ids["conflicts"], **ids["gaps"]}
     claims = ids["claims"]
+    historical_only = set()
+    if data["meta"].get("base_revision"):
+        for cid, claim in claims.items():
+            refs = claim.get("sources") or []
+            if refs and all(ids["sources"].get(s, {}).get("side") == "base" for s in refs):
+                historical_only.add(cid)
 
     for label, tags, required in elements(data):
         for t in tags or []:
@@ -158,6 +165,8 @@ def check(data, ids, repo, documents, out=None):
                 miss(f"{label}: tag {t} is not in the ledger")
         if required and not tags:
             miss(f"{label}: no tags")
+        elif required and historical_only.issuperset(tags):
+            miss(f"{label}: the tags only cite base files; trace the target model or record a gap")
 
     for aid, a in ids["actors"].items():
         require(miss, aid, a, "name", "interaction")
@@ -219,6 +228,8 @@ def check(data, ids, repo, documents, out=None):
         for s in refs:
             if s not in ids["sources"]:
                 miss(f"{vid}: unknown source {s}")
+            elif ids["sources"][s].get("side") == "base":
+                miss(f"{vid}: source {s} describes a base revision screen; cite the target UI")
         used.update(refs)
         for item in v.get("items", []):
             require(miss, f"{vid}.{item.get('name')}", item, "name", "spec")

@@ -1,4 +1,22 @@
 """Reader-facing labels for every generated file, in Japanese and English."""
+from model import LOCATED
+
+
+def revision_rows(meta, t):
+    if meta.get("base_revision"):
+        return [(t["base_revision"], meta["base_revision"]), (t["target_revision"], meta["revision"])]
+    return [(t["revision"], meta["revision"])]
+
+
+def source_ref(source, meta, t):
+    ref = source.get("ref", "")
+    if meta.get("base_revision") and source.get("kind") in LOCATED:
+        if source.get("side") == "base":
+            return f"{t['base_revision']} {meta['base_revision']} · {ref}"
+        return f"{t['target_revision']} {meta['revision']} · {ref}"
+    return ref
+
+
 GENERATED = "open-questions"
 
 TEXT = {
@@ -7,6 +25,7 @@ TEXT = {
         "gap_limit": "The available sources do not establish this detail.",
         "cited_in": "Cited in", "generated_on": "Generated on", "no_claims": "No statements are recorded for this scope.",
         "scope": "Scope", "revision": "Revision", "mode": "Mode", "documents": "Documents",
+        "base_revision": "Base revision", "target_revision": "Target revision",
         "not_applicable": "Not applicable", "legend": "How to read the tags",
         "conflicts": "Intent and implementation disagree", "gaps": "Details not established by the sources",
         "intent": "Intent", "actual": "Implementation", "reading": "Reading",
@@ -29,6 +48,7 @@ TEXT = {
         "gap_limit": "この点を特定できる根拠はありません。",
         "cited_in": "参照箇所", "generated_on": "資料生成日", "no_claims": "この対象範囲には記録された仕様項目がありません。",
         "scope": "対象", "revision": "リビジョン", "mode": "モード", "documents": "文書",
+        "base_revision": "比較元リビジョン", "target_revision": "対象リビジョン",
         "not_applicable": "対象外の文書", "legend": "タグの読み方",
         "conflicts": "意図と実装の食い違い", "gaps": "根拠から特定できない事項",
         "intent": "意図", "actual": "実装", "reading": "見立て",
@@ -108,6 +128,8 @@ for _lang, _extra in MODEL_TEXT.items():
 PRINT_TEXT = {
     "en": {
         "prepared_for": "Prepared for", "prepared_by": "Prepared by", "issued": "Issued",
+        "about_change": "This specification compares the base and target revisions below. Each file citation "
+                        "identifies the revision containing the quoted lines.",
         "about": "This specification describes the system at the revision identified below. Its code, tests "
                  "and change history provide the evidence for each statement. The evidence entries distinguish "
                  "implemented behaviour, recorded intent and inference.",
@@ -118,6 +140,8 @@ PRINT_TEXT = {
     },
     "ja": {
         "prepared_for": "提出先", "prepared_by": "作成", "issued": "発行日",
+        "about_change": "本書は、下記の比較元と対象のリビジョンを比較した仕様書です。"
+                        "ファイルからの引用には、その行を収録しているリビジョンを併記しています。",
         "about": "本書は、下記リビジョンのコード、テスト、変更履歴に基づく仕様書です。"
                  "根拠一覧には各記述の出典を示し、実装上の動作、記録された意図、推定を区別しています。",
         "page": "ページ", "page_ref": "{page}頁", "intro": "はじめに", "doc_purpose": "本書の目的",

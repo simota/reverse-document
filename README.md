@@ -13,7 +13,7 @@ It restores intent rather than transcribing code. "`OrderService.place` calls
 is the requirement, and the skill shows where someone wrote it down.
 
 > It never invents intent. Every sentence of a restored document carries a tag
-> that leads to a quoted source the gate has found at the documented revision,
+> that leads to a quote the gate has checked against its source,
 > and to how strong that source is. Where code and recorded intent disagree,
 > the specification identifies both. Where evidence runs out, it states the
 > limit of what is known.
@@ -57,8 +57,8 @@ is the requirement, and the skill shows where someone wrote it down.
   source on one self-contained page. Each hand-written paragraph, list item and table row carries
   `[C-012]` (stated or pinned), `[C-012?]` (implemented or inferred),
   `[D-003]` (conflict) or `[G-005]` (gap)
-- **Check** is the gate (`scripts/ledger.py check`): every quote is found
-  at its location at the revision, every grade is backed by a source of the
+- **Check** is the gate (`scripts/ledger.py check`): each file quote is found
+  at its location in the designated revision, every grade is backed by a source of the
   right kind and tagged in the form it requires, no paragraph is untraced,
   every document is written or declared not applicable, every model element is
   tagged and every schema location names its table or column, no diagram is drawn
@@ -87,8 +87,15 @@ is the requirement, and the skill shows where someone wrote it down.
 
 Documents are written in Japanese or English, following the requester.
 
-For a change, start with what was added, changed or removed at the target
-revision. The specification gives the affected rules, inputs, outputs and
+For a new change specification, record the full commit IDs of the version
+before the change (`meta.base_revision`) and the version being described
+(`meta.revision`). The base must be a strict ancestor of the target. A change
+to an order limit, for example, can cite the old limit in the base file and
+the new limit in the target file, even when their paths and line numbers are
+identical. Older change ledgers without a base still use target-only file
+citations. See the [change ledger example](skills/reverse-document/reference/ledger-schema.md#citing-a-change).
+
+The specification gives the affected rules, inputs, outputs and
 failure cases. Readers can follow their citations in `report.html` to the
 underlying code, tests and recorded decisions. Share `specification.pdf` for
 the printable edition or `slides.pdf` for the business summary.
@@ -166,7 +173,7 @@ skills/reverse-document/
     slides.py              slides.html, the 16:9 summary deck
     pdf.py                 print.html or slides.html to PDF through headless Chrome
     labels.py              Japanese and English labels
-    gitio.py               read-only git access at one revision
+    gitio.py               read-only git access to pinned revisions
     output.py              validate output paths before writing or removing files
 tests/                     offline regression tests
 ```

@@ -9,6 +9,7 @@ styled by its strength. Text is escaped; the page runs no script.
 import html
 import re
 
+from labels import revision_rows, source_ref
 from model import UNRECORDED
 
 TAG = re.compile(r"\[([CDG])-(\d{3,})(\?)?\]")
@@ -539,7 +540,7 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
 
     def cite(sid):
         s = sources.get(sid, {})
-        return (f"<li><code>{esc(sid)}</code> {esc(s.get('kind'))} <code>{esc(s.get('ref'))}</code> "
+        return (f"<li><code>{esc(sid)}</code> {esc(s.get('kind'))} <code>{esc(source_ref(s, meta, t))}</code> "
                 f"<span class=\"quote\">“{esc(' '.join(str(s.get('quote', '')).split()))}”</span></li>")
 
     cited, bodies = {}, {}
@@ -681,6 +682,8 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
                 (t["issued"] if meta.get("issued") else t["generated_on"], meta.get("issued") or issued),
                 (t["classification"], control.get("classification"))]
     details = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in metadata if v)
+    revisions = "".join(f'<p class="meta">{esc(label)} <code>{esc(sha[:20])}<wbr>{esc(sha[20:])}</code></p>'
+                        for label, sha in revision_rows(meta, t))
     if delta:
         start, start_label = "delta", t["delta"]
     elif docs:
@@ -695,7 +698,7 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
             f'<header><div class="inner"><div class="masthead"><div class="identity">{logo_html(logo, brand_name(meta))}'
             f'<p class="kicker">{esc(t["title"])}</p><h1>{esc(title)}</h1>'
             + (f"<dl>{details}</dl>" if details else "") +
-            f'<p class="meta">{esc(t["revision"])} <code>{esc(meta["revision"][:20])}<wbr>{esc(meta["revision"][20:])}</code></p>'
+            f'{revisions}'
             f'</div>{COVER_ART}</div></div></header>\n'
             f'<div class="shortcuts" role="navigation" aria-label="{esc(t["report"])}"><a href="#report-index">{esc(t["contents"])}</a>'
             f'<a href="#{esc(start)}">{esc(start_label)}</a><a href="#evidence">{esc(t["evidence"])}</a></div>'
@@ -755,8 +758,7 @@ def print_page(meta, sections, t, titles, stamp, issued, pal=None, logo=None, co
     title = meta.get("title") or meta["scope"]
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
             (t["version"], doc.get("version")), (t["issued"] if meta.get("issued") else t["generated_on"], meta.get("issued") or issued),
-            (t["classification"], doc.get("classification")), (t["scope"], meta["scope"]),
-            (t["revision"], meta["revision"])]
+            (t["classification"], doc.get("classification")), (t["scope"], meta["scope"]), *revision_rows(meta, t)]
     dl = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v)
     stamps = ""
     if doc.get("approvals"):
@@ -777,12 +779,13 @@ def print_page(meta, sections, t, titles, stamp, issued, pal=None, logo=None, co
                              f"<td>{esc(h.get('author', ''))}</td><td>{esc(h.get('summary', ''))}</td></tr>"
                              for h in doc["history"]) + "</tbody></table></div></section>")
     na = meta.get("not_applicable") or {}
-    scope_rows = [(t["scope"], esc(meta["scope"])), (t["revision"], f"<code>{esc(meta['revision'])}</code>")]
+    scope_rows = [(t["scope"], esc(meta["scope"]))]
+    scope_rows.extend((label, f"<code>{esc(sha)}</code>") for label, sha in revision_rows(meta, t))
     if na:
         scope_rows.append((t["not_applicable"], "<ul>" + "".join(
             f"<li>{esc(titles.get(n, n))}: {esc(r)}</li>" for n, r in na.items()) + "</ul>"))
     intro = (f'<section class="doc" id="intro"><h2>{esc(t["intro"])}</h2>'
-             f'<h3>{esc(t["doc_purpose"])}</h3><p>{esc(t["about"])}</p>'
+             f'<h3>{esc(t["doc_purpose"])}</h3><p>{esc(t["about_change"] if meta.get("base_revision") else t["about"])}</p>'
              f'<h3>{esc(t["applicability"])}</h3><div class="table"><table class="attrs"><tbody>'
              + "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in scope_rows)
              + f"</tbody></table></div>{context_figure}</section>")

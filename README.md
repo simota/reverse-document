@@ -87,6 +87,13 @@ is the requirement, and the skill shows where someone wrote it down.
 
 Documents are written in Japanese or English, following the requester.
 
+For a client review, share `slides.html`, `report.html` and `print.html`
+together so the links between them work. Start with the slides, then follow
+the closing link to the numbered answer sheet. Clients can type responses in
+the browser and use **Print → Save as PDF** before closing or reloading.
+For a paper review, the generated
+`specification.pdf` includes the same numbers and space for handwritten answers.
+
 ## Install
 
 ```sh

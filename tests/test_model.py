@@ -103,13 +103,13 @@ class Model(unittest.TestCase):
     def test_report_lists_each_statement_to_confirm_in_reading_order(self):
         page = self.page()
         top = page[page.index('id="summary"'):page.index('id="doc-')]
-        self.assertIn('<li class="gap"><span class="kind">not recorded</span>', top)
+        self.assertIn('<li class="gap"><span class="kind">#1 · not recorded</span>', top)
         self.assertIn('<a href="#doc-rules">Business rules</a>', top)
         statements = ["The limit defaults to 500", "The order form places an order.", "An order records its total.",
                       "POST /orders answers 422"]
         positions = [top.index(text) for text in statements]
         self.assertEqual(positions, sorted(positions))
-        self.assertIn('<span class="kind">to confirm</span><span class="what"><a class="tag unrecorded" href="#C-003"', top)
+        self.assertIn('<span class="kind">#2 · to confirm</span><span class="what"><a class="tag unrecorded" href="#C-003"', top)
         self.assertIn("implemented only · <a href=\"#doc-rules\">Business rules</a>", top)
         self.assertNotIn("<details", top)
 

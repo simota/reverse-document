@@ -122,7 +122,18 @@ class SlideRegression(unittest.TestCase):
         for i, part in enumerate(parts[1:], 1):
             self.assertTrue(part.startswith(f' id="slide-{i}" tabindex="-1">'))
             links = [attrs["href"] for tag, attrs in Elements(part).tags if tag == "a"]
-            self.assertEqual(links, ["#deck-contents"] + [f"#slide-{j}" for j in (i - 1, i + 1) if 1 <= j <= count])
+            adjacent = [f"#slide-{j}" for j in (i - 1, i + 1) if 1 <= j <= count]
+            handoff = ["print.html#review-sheet", "report.html#evidence"] if i == count else []
+            self.assertEqual(links, ["#deck-contents", *adjacent, *handoff])
+
+    def test_closing_links_to_the_sheet_only_when_review_rows_exist(self):
+        data = fixture.ledger(Path("unused"), "a" * 40)
+        data.update(gaps=[], conflicts=[], claims=[data["claims"][0]])
+        page = self.deck(data)
+        self.assertNotIn('href="print.html#review-sheet"', page)
+        self.assertIn('href="report.html#evidence"', page)
+        data["gaps"].append(dict(id="G-008", audience="team", question="Internal?"))
+        self.assertIn('href="print.html#review-sheet"', self.deck(data))
 
     def test_overview_claims_are_paginated_without_omitting_any(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))

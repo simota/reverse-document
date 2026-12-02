@@ -73,14 +73,18 @@ class Print(unittest.TestCase):
         self.assertIn('<tr class="unrecorded"><td>2</td><td><span class="swatch unrecorded"></span>to confirm</td>', intro)
         self.assertEqual(intro[intro.index('class="settle"'):].count("<tr class="), 5)
 
-    def test_points_to_settle_leave_a_blank_answer_for_the_client_and_keep_fixed_widths(self):
+    def test_answer_fields_are_empty_named_and_explain_how_to_keep_responses(self):
         page = (self.out / "print.html").read_text(encoding="utf-8")
         table = page[page.index('class="settle"'):]
         table = table[:table.index("</table>")]
         self.assertIn('<colgroup><col style="width:8mm"><col style="width:19mm"><col style="width:19mm">'
                       '<col style="width:auto"><col style="width:78mm"><col style="width:42mm"></colgroup>', table)
         self.assertIn("<th>Answer (to be filled in)</th>", table)
-        self.assertEqual(table.count('<td class="reply"></td></tr>'), 5)
+        self.assertEqual(table.count('contenteditable="plaintext-only" role="textbox" aria-multiline="true"'), 5)
+        self.assertIn('aria-label="Answer (to be filled in) #1 – Which currency is the limit in?"', table)
+        self.assertEqual(table.count('aria-describedby="answer-help"></div></td></tr>'), 5)
+        self.assertIn('id="answer-help"', page)
+        self.assertIn("Save as PDF", page)
         self.assertIn('Which currency is the limit in?<span class="why">Why it matters: the rule cannot be applied without it</span>',
                       table)
         self.assertIn(".print table.settle{table-layout:fixed;line-height:1.35}", page)
@@ -97,6 +101,18 @@ class Print(unittest.TestCase):
                       table)
         self.assertIn('<th>Who answers · source</th>', table)
         self.assertIn('<p class="settle-note">Record your decision or correction in the Answer column.', page)
+
+    def test_team_only_sheet_needs_no_answers_or_save_instructions(self):
+        data = json.loads((self.out / "ledger.json").read_text())
+        data["gaps"][0]["audience"] = "team"
+        for claim in data["claims"]:
+            claim["grade"] = "stated"
+        fixture.write(self.out / "ledger.json", data)
+        quiet(ledger.render, self.out)
+        sheet = (self.out / "print.html").read_text().split('<div class="review-sheet">')[1].split("</table>")[0]
+        self.assertIn('<p class="settle-note">No client response required</p>', sheet)
+        self.assertNotIn("contenteditable", sheet)
+        self.assertNotIn('id="answer-help"', sheet)
 
     def test_contents_line_matches_a_heading_with_markup_characters(self):
         import report
@@ -161,6 +177,24 @@ class Print(unittest.TestCase):
         self.assertIn(b"/Outlines", target.read_bytes())
         self.assertEqual(ledger.check(self.out)[0], [])
 
+    @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1", "set REVERSE_DOCUMENT_LIVE_CHROME=1")
+    def test_phone_answer_expands_inside_its_own_review_row(self):
+        browser = pdf.Browser(30)
+        self.addCleanup(browser.close)
+        browser.call("Emulation.setDeviceMetricsOverride",
+                     {"width": 320, "height": 700, "deviceScaleFactor": 1, "mobile": True}, session=True)
+        browser.call("Page.navigate", {"url": (self.out / "print.html").as_uri() + "#review-sheet"}, session=True)
+        browser.wait_event("Page.loadEventFired")
+        browser.call("Runtime.evaluate", {"expression": "document.querySelector('.answer-input').focus()"}, session=True)
+        answer = "Use Japanese yen.\nConfirmed by Finance.\nApplies to all orders."
+        browser.call("Input.insertText", {"text": answer}, session=True)
+        result = browser.call("Runtime.evaluate", {"expression": """(() => {
+            const field = document.activeElement, row = field.closest('tr');
+            return [field.innerText, document.documentElement.scrollWidth,
+                    field.getBoundingClientRect().bottom <= row.getBoundingClientRect().bottom];
+        })()""", "returnByValue": True}, session=True)
+        self.assertEqual(result["result"]["value"], [answer, 320, True])
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -207,6 +241,19 @@ class Slides(unittest.TestCase):
         self.assertIn('<td class="reply">No client response required</td>', table)
         self.assertNotIn("Internal review?", deck)
         self.assertIn("Conflicting refusal behaviour", spec)
+        report = (self.out / "report.html").read_text()
+        header = report.split("<header>")[1].split("</header>")[0]
+        self.assertIn("<dt>Generated on</dt>", header)
+        self.assertIn('href="print.html#review-sheet"', report)
+        self.assertIn("Which currency is the limit in?", header)
+        review = report.split('<ol class="todo">')[1].split("</ol>")[0]
+        rows = review.split("</li>")
+        for number, question in enumerate(("Which currency is the limit in?", "Review refused orders?",
+                                            "Internal review?"), 1):
+            self.assertIn(f"#{number} · ", rows[number - 1])
+            self.assertIn(question, rows[number - 1])
+        self.assertIn("No client response required", rows[2])
+        self.assertIn("Conflicting refusal behaviour", report.split('id="D-001"')[1])
 
     def test_deck_covers_screens_and_features_without_database_or_ids(self):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")

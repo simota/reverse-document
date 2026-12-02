@@ -855,12 +855,12 @@ def render(out):
         if path.is_file():
             mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
             images[v["image"]] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
-    extra = {"images": images, "delta": delta, "pal": pal, "logo": logo}
+    issued = datetime.date.today().isoformat()
+    extra = {"images": images, "delta": delta, "pal": pal, "logo": logo, "issued": issued}
     (out / "report.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, **extra),
                                      encoding="utf-8")
-    issued = datetime.date.today().isoformat()
     (out / "print.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, edition="print",
-                                                issued=issued, **extra), encoding="utf-8")
+                                                **extra), encoding="utf-8")
     flow = generated.screen_pages(data, claims, t, slides.FLOW_BOX)
     (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo, flow),
                                      encoding="utf-8")

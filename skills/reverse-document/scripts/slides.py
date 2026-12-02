@@ -91,7 +91,10 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .single-point .qa .no{display:block;font:700 calc(var(--u)*18)/1.4 var(--mono);margin:0 0 calc(var(--u)*16)}
 .single-point .qa b+span{display:block;font-size:calc(var(--u)*18);margin-top:calc(var(--u)*16)}
 .more-note{font-size:calc(var(--u)*14);color:#5f6775;margin:calc(var(--u)*10) 0 0}
+.handoff{display:none}
 @media screen{
+.handoff{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0}
+.handoff a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
 body.deck{padding-top:0}.deck main{padding:0}
 .deck-page,.deck-index{width:min(1280px,calc(100% - 32px));margin:auto}
 .deck-page .slide{width:100%;margin-bottom:0}
@@ -383,7 +386,14 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     more = "".join(f'<p class="more-note">{esc(t.get(key + "_one" if n == 1 else key, t[key]).format(n=n))}</p>'
                    for key, n in (("deck_more", unsure), ("deck_team", len(team))) if n)
     more = f'<p>{esc(t["review_numbers"] if client else t["no_client_points"])}</p>' + more
-    slide(f'<p class="lead">{esc(t["closing_text"])}</p>{more}<p class="legend-note">{esc(t["chip_legend"])}</p>',
+    # Both HTML companions are rendered with the deck. Keep their links off the PDF,
+    # where Chrome would resolve them against the preparer's local output directory.
+    links = []
+    if client or team or unsure:
+        links.append(f'<a href="print.html#review-sheet">{esc(t["settle_table"])}</a>')
+    links.append(f'<a href="report.html#evidence">{esc(t["evidence"])}</a>')
+    handoff = f'<div class="handoff">{"".join(links)}</div>'
+    slide(f'<p class="lead">{esc(t["closing_text"])}</p>{more}{handoff}<p class="legend-note">{esc(t["chip_legend"])}</p>',
           t["closing"], title)
 
     total = len(slides)

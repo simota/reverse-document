@@ -248,7 +248,7 @@ body.print{background:#fff;color:#16191f;font-size:9.8pt;line-height:1.8;-webkit
 .print tbody tr:nth-child(even){background:var(--zebra)}.print .table tbody tr:last-child td{border-bottom:.6pt solid var(--line-2)}.print td:first-child{font-weight:400}
 .print table.attrs{width:auto;min-width:120mm}.print table.attrs th{width:34mm}.print table.attrs ul{margin:0;padding-left:4mm}
 .print table.attrs:has(ul){width:100%}.print table.attrs ul{columns:2;column-gap:9mm}.print table.attrs li{break-inside:avoid}
-.print table.tally{table-layout:fixed;break-inside:avoid}.print table.tally th:first-child{width:18mm}
+.print table.tally{table-layout:fixed;break-inside:avoid}.print table.tally th:first-child{width:24mm}
 .print table.tally td{text-align:center;font-variant-numeric:tabular-nums}.print table.tally thead th:not(:first-child){text-align:center}
 .print .swatch{display:inline-block;width:2.4mm;height:2.4mm;margin-right:2mm;background:var(--c);vertical-align:0}
 .print .swatch.stated{--c:var(--stated)}.print .swatch.unrecorded{--c:var(--unrecorded)}.print .swatch.conflict{--c:var(--conflict)}.print .swatch.gap{--c:var(--gap)}
@@ -257,7 +257,7 @@ body.print{background:#fff;color:#16191f;font-size:9.8pt;line-height:1.8;-webkit
 .print code{font-size:8.3pt;overflow-wrap:anywhere}
 .print figure.shot img{max-height:190mm;width:auto}
 .print pre{white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere}
-.print ul.legend{font-size:9pt;gap:1.5mm}
+.print ul.legend{font-size:9pt;gap:1.5mm;break-inside:avoid}
 .print .share{font-weight:700;margin:3mm 0 0}
 .print .review-sheet{break-inside:avoid}
 .print table.settle{table-layout:fixed;line-height:1.35}
@@ -274,6 +274,39 @@ body.print{background:#fff;color:#16191f;font-size:9.8pt;line-height:1.8;-webkit
 .print .entry{padding:2.5mm 4mm;border-radius:2mm;border-color:var(--line-2);margin:2.5mm 0}
 .print .entry ul{padding-top:1.5mm;margin-top:1.5mm;font-size:9pt}"""
 WIDE = 1140  # wider than this, a diagram's 12px text prints below 8pt on the A4 landscape page (1017px wide)
+
+WORKSHEET_CSS = """
+.answer-input{white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.answer-help,.answer-label{display:none}
+@media print{.answer-input:focus{outline:none;caret-color:transparent}}
+@media screen{
+.print main{max-width:1280px;margin:auto;padding:clamp(12px,2vw,32px)}
+.print .table,.print figure{overflow-x:auto}
+.print .review-sheet h4{font-size:1.25rem}
+.print .answer-help{display:block;background:var(--accent-soft);border-left:3px solid var(--accent);
+padding:10px 14px;font-size:.95rem}
+.print .settle-note{font-size:.95rem}
+.print table.settle{font-size:.9rem}
+.print table.settle col:last-child{width:23% !important}
+.print .settle a.tag{color:var(--accent);text-decoration:underline}
+.answer-input{background:white;border:1px solid var(--line-2);border-radius:4px;min-height:48px;
+padding:8px;color:var(--ink);font:1rem/1.5 var(--sans);cursor:text}
+}
+@media screen and (max-width:940px){
+.print .review-sheet .table{overflow:visible}
+.print table.settle,.print table.settle tbody{display:block}
+.print table.settle colgroup{display:none}
+.print table.settle thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.print table.settle tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;
+gap:8px 12px;border:1px solid var(--line-2);border-radius:8px;padding:14px;margin:10px 0}
+.print table.settle tbody td,.print .table table.settle tbody tr:last-child td{border:0;padding:0;height:auto}
+.print table.settle td:nth-child(n+4){grid-column:1/-1}
+.print table.settle td:nth-child(4){font-size:1rem;line-height:1.5}
+.print table.settle .basis,.print table.settle .tag{font-size:.8rem}
+.print table.settle td.reply{height:auto;background:transparent}
+.print .answer-label{display:block;font-weight:600;margin-bottom:4px}
+}
+"""
 
 
 LEGEND = re.compile(r"`\[([CDG])-001(\?)?\]`\s*(.*)")
@@ -549,8 +582,11 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
     sections = []
     summary = [f'<section class="doc" id="summary"><h2>{esc(t["overview_label"])}</h2>']
     summary.append(review(todo, ctx, t, titles, where_links))
-    if "context.svg" in svgs and not any("diagrams/context.svg" in markdown for _, markdown in docs):
-        summary.append(f'<figure>{svgs["context.svg"]}<figcaption>{esc(t["context"])}</figcaption></figure>')
+    context_svg = svgs.get("context.svg")
+    context_figure = ""
+    if context_svg and not any(context_svg in body for body in bodies.values()):
+        context_figure = figure(esc(t["context"]), "diagrams/context.svg", ctx)
+        summary.append(context_figure)
     summary.append(f"<h3>{esc(t['legend'])}</h3>{legend(t)}")
     na = meta.get("not_applicable") or {}
     if na:
@@ -629,7 +665,8 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
 
     if edition == "print":
         return print_page(meta, sections[1:], tally, t, titles, stamp, issued, pal, logo,
-                          settle=settle_table(todo, claims, ctx, t, titles, cited, sources))
+                          settle=settle_table(todo, claims, ctx, t, titles, cited, sources),
+                          context_figure=context_figure)
     landmarks = ["summary", "open-questions", "evidence", *(f"doc-{name}" for name, _ in docs)]
     if delta:
         landmarks.append("delta")
@@ -640,7 +677,8 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
     control = meta.get("document") or {}
     metadata = [(t["scope"], meta["scope"] if title != meta["scope"] else None),
                 (t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
-                (t["version"], control.get("version")), (t["issued"], meta.get("issued")),
+                (t["version"], control.get("version")),
+                (t["issued"] if meta.get("issued") else t["generated_on"], meta.get("issued") or issued),
                 (t["classification"], control.get("classification"))]
     details = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in metadata if v)
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}">\n<head>\n<meta charset="utf-8">\n'
@@ -661,25 +699,32 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
 
 
 def pending(claims, conflicts, gaps, docs):
-    """What to settle, most pressing first: conflicts, then gaps, then statements read only from the code."""
+    """Use answer-sheet order, preserving document order among statements to confirm."""
     order = {name: i for i, (name, _) in enumerate(docs)}
     unsure = sorted((c for c in claims.values() if c.get("grade") in UNRECORDED),
                     key=lambda c: order.get(c.get("doc"), len(order)))
-    return ([("conflict", d) for d in conflicts.values()] + [("gap", g) for g in gaps.values()]
-            + [("unrecorded", c) for c in unsure])
+    points = ([("conflict", d) for d in conflicts.values()] + [("gap", g) for g in gaps.values()]
+              + [("unrecorded", c) for c in unsure])
+    return sorted(points, key=lambda item: review_order(item[1]))
 
 
 def point_text(kind, entry):
+    if entry.get("audience") != "team" and entry.get("plain"):
+        return entry["plain"]
     return entry["summary"] if kind == "conflict" else entry["question"] if kind == "gap" else entry.get("statement", "")
 
 
 def point_note(kind, entry, t, titles):
     """Who or what settles the point: the reading of a conflict, who can answer a gap, the grade of a statement."""
     if kind == "conflict":
-        return f'{t["reading"]}: {t["readings"].get(entry["reading"], entry["reading"])}'
-    if kind == "gap":
-        return f'{t["ask"]}: {entry["ask"]}' if entry.get("ask") else ""
-    return t["grade"].get(entry.get("grade"), entry.get("grade"))
+        note = f'{t["reading"]}: {t["readings"].get(entry["reading"], entry["reading"])}'
+    elif kind == "gap":
+        note = f'{t["ask"]}: {entry["ask"]}' if entry.get("ask") else ""
+    else:
+        note = t["grade"].get(entry.get("grade"), entry.get("grade"))
+    if entry.get("audience") == "team":
+        return " · ".join(filter(None, (t["team_followup"], t["team_reply"], note)))
+    return note
 
 
 def share(claims):
@@ -719,20 +764,24 @@ def review(todo, ctx, t, titles, where_links):
     if not todo:
         return f'<h3 id="review">{esc(t["review_first"])}</h3><p class="empty">{esc(t["no_points"])}</p>'
 
-    def item(kind, entry):
+    def item(number, kind, entry):
         where = where_links(entry["id"]) if kind != "unrecorded" else (
             f'<a href="#doc-{esc(entry.get("doc"))}">{esc(titles.get(entry.get("doc"), entry.get("doc")))}</a>')
         note = " · ".join(x for x in (esc(point_note(kind, entry, t, titles)), where) if x)
         why = f'<span class="why">{esc(t["why"])}: {esc(entry["why"])}</span>' if kind == "gap" and entry.get("why") else ""
-        return (f'<li class="{kind}"><span class="kind">{esc(t["chip_" + kind])}</span><span class="what">'
+        return (f'<li class="{kind}"><span class="kind">#{number} · {esc(t["chip_" + kind])}</span><span class="what">'
                 f'{ctx.badge(entry["id"], kind == "unrecorded")} {esc(point_text(kind, entry))}{why}</span>'
                 f'<span class="where">{note}</span></li>')
 
-    out = [f'<h3 id="review">{esc(t["review_first"])}</h3><p class="lead">{esc(t["review_lead"])}</p>',
-           '<ol class="todo">' + "".join(item(*p) for p in todo[:SHOWN]) + "</ol>"]
+    client_rows = any(entry.get("audience") != "team" for _, entry in todo)
+    lead = t["review_lead"] if client_rows else t["team_reply"]
+    link = t["open_sheet"] if client_rows else t["settle_table"]
+    out = [f'<h3 id="review">{esc(t["review_first"])}</h3><p class="lead">{esc(lead)} '
+           f'<a href="print.html#review-sheet">{esc(link)}</a></p>',
+           '<ol class="todo">' + "".join(item(n, *p) for n, p in enumerate(todo[:SHOWN], 1)) + "</ol>"]
     if len(todo) > SHOWN:
         out.append(f'<details class="more"><summary>{esc(t["more_points"].format(n=len(todo) - SHOWN))}</summary>'
-                   f'<ol class="todo" start="{SHOWN + 1}">' + "".join(item(*p) for p in todo[SHOWN:]) + "</ol></details>")
+                   f'<ol class="todo" start="{SHOWN + 1}">' + "".join(item(n, *p) for n, p in enumerate(todo[SHOWN:], SHOWN + 1)) + "</ol></details>")
     return "".join(out)
 
 
@@ -744,7 +793,7 @@ def settle_table(todo, claims, ctx, t, titles, cited, sources):
     if not todo:
         return out
     rows = []
-    for n, (kind, entry) in enumerate(sorted(todo, key=lambda item: review_order(item[1])), 1):
+    for n, (kind, entry) in enumerate(todo, 1):
         where = [entry.get("doc")] if kind == "unrecorded" else cited.get(entry["id"], [])
         if kind == "gap":
             extra = f'{t["why"]}: {entry["why"]}' if entry.get("why") else ""
@@ -758,8 +807,11 @@ def settle_table(todo, claims, ctx, t, titles, cited, sources):
         ids = entry.get("sources") or (entry.get("intent", []) + entry.get("actual", []))
         refs = ", ".join(f'{sid} {sources.get(sid, {}).get("ref", "")}'.strip() for sid in ids[:2])
         basis = " · ".join(x for x in (refs, ", ".join(titles.get(w, w) for w in where)) if x)
-        question = (entry.get("plain") if not team else None) or point_text(kind, entry)
-        reply = esc(t["team_reply"]) if team else ""
+        question = point_text(kind, entry)
+        reply = esc(t["team_reply"]) if team else (
+            f'<span class="answer-label">{esc(t["col_reply"])}</span>'
+            f'<div class="answer-input" contenteditable="plaintext-only" role="textbox" aria-multiline="true"'
+            f' aria-label="{esc(t["col_reply"])} #{n} – {esc(question)}" aria-describedby="answer-help"></div>')
         rows.append(f'<tr class="{kind}"><td>{n}</td><td><span class="swatch {kind}"></span>{esc(t["chip_" + kind])}</td>'
                     f'<td>{ctx.badge(entry["id"], kind == "unrecorded")}</td><td>{esc(question)}'
                     + (f'<span class="why">{esc(extra)}</span>' if extra else "") + "</td>"
@@ -767,7 +819,10 @@ def settle_table(todo, claims, ctx, t, titles, cited, sources):
                     f' <span class="basis">{esc(basis)}</span></td><td class="reply">{reply}</td></tr>')
     # fixed widths keep the point on one line where it fits; the last column is left blank for the client's answer
     cols = "".join(f'<col style="width:{w}">' for w in ("8mm", "19mm", "19mm", "auto", "78mm", "42mm"))
-    note = f'<p class="settle-note">{esc(t["settle_note"])}</p>'
+    accepts_answers = any(entry.get("audience") != "team" for _, entry in todo)
+    note = f'<p class="settle-note">{esc(t["settle_note"] if accepts_answers else t["team_reply"])}</p>'
+    if accepts_answers:
+        note += f'<p id="answer-help" class="answer-help">{esc(t["answer_help"])}</p>'
     return (out + f'<div class="review-sheet"><h4>{esc(t["settle_table"])}</h4>{note}<div class="table"><table class="settle"><colgroup>{cols}</colgroup><thead><tr>'
             + "".join(f"<th>{esc(h)}</th>" for h in ("#", t["col_category"], "ID", t["col_point"], t["col_answer"], t["col_reply"]))
             + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div></div>")
@@ -823,7 +878,7 @@ def number_sections(sections, t):
     return out, toc
 
 
-def print_page(meta, sections, tally, t, titles, stamp, issued, pal=None, logo=None, settle=""):
+def print_page(meta, sections, tally, t, titles, stamp, issued, pal=None, logo=None, settle="", context_figure=""):
     doc = meta.get("document") or {}
     title = meta.get("title") or meta["scope"]
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
@@ -857,7 +912,8 @@ def print_page(meta, sections, tally, t, titles, stamp, issued, pal=None, logo=N
     intro = (f'<section class="doc" id="intro"><h2>{esc(t["intro"])}</h2>'
              f'<h3>{esc(t["doc_purpose"])}</h3><p>{esc(t["about"])}</p>'
              f'<h3>{esc(t["applicability"])}</h3><div class="table"><table class="attrs"><tbody>'
-             + "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in scope_rows) + "</tbody></table></div>"
+             + "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in scope_rows)
+             + f"</tbody></table></div>{context_figure}"
              f'<h3>{esc(t["notation"])}</h3>{legend(t)}'
              f'<h4>{esc(t["record_status"])}</h4><div class="table"><table class="tally"><thead><tr>'
              f'<th scope="col">{esc(t["col_category"])}</th>'
@@ -874,7 +930,8 @@ def print_page(meta, sections, tally, t, titles, stamp, issued, pal=None, logo=N
     running = css_string(label)
     marking = css_string(doc.get("classification") or "")
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}" data-theme="light">\n<head>\n<meta charset="utf-8">\n'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<title>{esc(title)} {esc(t['title'])}</title>\n{stamp}\n"
-            f"<style>{CSS}\n{PRINT_CSS.replace('%(running)s', running).replace('%(marking)s', marking)}{brand_css(pal)}</style>\n"
+            f"<style>{CSS}\n{PRINT_CSS.replace('%(running)s', running).replace('%(marking)s', marking)}{WORKSHEET_CSS}{brand_css(pal)}</style>\n"
             f"</head>\n<body class=\"print\">\n"
             f"<main>\n{cover}\n{control}\n{toc}\n" + "\n".join(body) + "\n</main>\n</body>\n</html>\n")

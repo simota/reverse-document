@@ -93,11 +93,18 @@ points marked `audience: team`, which the deck leaves out. On narrow screens the
 slides read vertically, with each screen's facts above its items. Wide diagrams
 scroll within the slide. In the HTML deck, use Contents to jump to a slide,
 Previous and Next to step through the deck, and a numbered conflict label to
-open its review point. The printed deck uses the 16:9 layout.
-The specification’s answer sheet uses the same numbers and client wording as
-the deck. Team follow-ups are marked in the answer column. The open questions
-chapter retains each original question or conflict and its evidence.
-It carries no database design, API, job,
+open its review point. The closing slide links to the evidence and, when there
+are outstanding items, the answer sheet. Keep the three HTML files together
+when sharing this workflow. The printed deck uses the 16:9 layout.
+The report's review overview and the specification’s answer sheet use the same
+numbers and client wording as the deck. Team follow-ups are marked in the
+overview and in the answer column. In the HTML sheet, each client row accepts
+a multiline response. Use the browser's print menu to save a PDF of the
+completed copy before reloading or closing. Printing the untouched sheet leaves
+space for handwritten decisions. The open questions chapter retains each
+original question or conflict and its evidence.
+
+The summary deck carries no database design, API, job,
 evidence id, screen id or count by grade; an element whose record is weaker
 than stated carries "to confirm", "differs from intent" or "not recorded", and a
 "differs from intent" label names the numbers of the points it concerns. The

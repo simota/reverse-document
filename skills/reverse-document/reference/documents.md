@@ -94,6 +94,9 @@ slides read vertically, with each screen's facts above its items. Wide diagrams
 scroll within the slide. In the HTML deck, use Contents to jump to a slide,
 Previous and Next to step through the deck, and a numbered conflict label to
 open its review point. The printed deck uses the 16:9 layout.
+The specification’s answer sheet uses the same numbers and client wording as
+the deck. Team follow-ups are marked in the answer column. The open questions
+chapter retains each original question or conflict and its evidence.
 It carries no database design, API, job,
 evidence id, screen id or count by grade; an element whose record is weaker
 than stated carries "to confirm", "differs from intent" or "not recorded", and a

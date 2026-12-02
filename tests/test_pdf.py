@@ -66,7 +66,8 @@ class Print(unittest.TestCase):
         page = (self.out / "print.html").read_text(encoding="utf-8")
         intro = page[page.index('id="intro"'):page.index("</section>", page.index('id="intro"'))]
         self.assertIn('<p class="share">Statements backed by recorded intent: 20% (1 of 5).</p>', intro)
-        self.assertIn("<h4>1.3.2 Points to settle</h4>", intro)
+        self.assertIn('<h4 id="review-sheet">1.3.2 Points to settle</h4>', intro)
+        self.assertIn('<a href="#review-sheet">1.3.2 Points to settle</a>', page)
         self.assertIn('<tr class="gap"><td>1</td><td><span class="swatch gap"></span>not recorded</td>', intro)
         self.assertIn('<span class="who">the product owner</span> <span class="basis">Business rules, Database design</span>', intro)
         self.assertIn('<tr class="unrecorded"><td>2</td><td><span class="swatch unrecorded"></span>to confirm</td>', intro)
@@ -90,12 +91,12 @@ class Print(unittest.TestCase):
         table = table[:table.index("</table>")]
         # oracle: G-001 asks "the product owner"; claims carry no one to ask, so the ledger names nobody for them
         self.assertIn('<span class="who">the product owner</span>', table)
-        self.assertEqual(table.count('<span class="who none">not recorded in the ledger</span>'), 4)
+        self.assertEqual(table.count('<span class="who none">no reviewer recorded</span>'), 4)
         self.assertIn('<td>The limit defaults to 500 and is set by CREDIT_LIMIT.</td>', table)
-        self.assertIn('<span class="who none">not recorded in the ledger</span> <span class="basis">S-004 src/app.js:3 · Business rules</span>',
+        self.assertIn('<span class="who none">no reviewer recorded</span> <span class="basis">S-004 src/app.js:3 · Business rules</span>',
                       table)
         self.assertIn('<th>Who answers · source</th>', table)
-        self.assertIn('<p class="settle-note">Who answers comes from the ledger; where it names nobody, the column says so.', page)
+        self.assertIn('<p class="settle-note">Record your decision or correction in the Answer column.', page)
 
     def test_contents_line_matches_a_heading_with_markup_characters(self):
         import report
@@ -183,6 +184,30 @@ class Slides(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_business_deck_and_answer_sheet_agree_on_document_identity_and_review_numbers(self):
+        data = json.loads((self.out / "ledger.json").read_text())
+        data["meta"]["title"] = "Order intake"
+        data["gaps"].append(dict(id="G-002", question="Internal review?", why="Team follow-up", audience="team"))
+        data["conflicts"] = [dict(id="D-001", summary="Conflicting refusal behaviour", plain="Review refused orders?",
+                                  reading="bug", intent=["S-001"], actual=["S-003"])]
+        fixture.write(self.out / "ledger.json", data)
+        quiet(ledger.render, self.out)
+        deck, spec = [(self.out / filename).read_text() for filename in ("slides.html", "print.html")]
+        for page in (deck, spec):
+            self.assertIn("<h1>Order intake</h1>", page)
+            self.assertIn("<dt>Classification</dt><dd>Confidential</dd>", page)
+            self.assertIn("<dt>Generated on</dt>", page)
+            self.assertNotIn("<dt>Issued</dt>", page)
+        table = spec.split('class="settle"')[1].split("</table>")[0]
+        for number, (kind, question) in enumerate((("gap", "Which currency is the limit in?"),
+                                                   ("conflict", "Review refused orders?")), 1):
+            self.assertIn(f'<span class="no">{number}</span>{question}', deck)
+            row = table.split(f'<tr class="{kind}"><td>{number}</td>')[1].split("</tr>")[0]
+            self.assertIn(question, row)
+        self.assertIn('<td class="reply">No client response required</td>', table)
+        self.assertNotIn("Internal review?", deck)
+        self.assertIn("Conflicting refusal behaviour", spec)
+
     def test_deck_covers_screens_and_features_without_database_or_ids(self):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         self.assertNotIn("<script", deck)
@@ -190,7 +215,7 @@ class Slides(unittest.TestCase):
         self.assertEqual(deck.count('<section class="slide'), 7)
         for text in ("<h1>the shop</h1>", "<dd>Example Client</dd>", "<h2>What the system is for</h2>",
                      "<li>The shop takes orders within a credit limit.</li>", 'aria-label="Context diagram"',
-                     "</span>Place an order", "<h2>How the screens connect</h2>", "<h2>Order form</h2>",
+                     "<td>Place an order", "<h2>How the screens connect</h2>", "<h2>Order form</h2>",
                      "<td>Place order</td>", "Points to confirm", "Which currency is the limit in?"):
             self.assertIn(text, deck)
         self.assertIn('<span class="chip unrecorded">to confirm</span>', deck)
@@ -207,8 +232,8 @@ class Slides(unittest.TestCase):
         self.assertNotIn('<div class="unrecorded">', deck)
         self.assertNotIn("The limit defaults to 500 and is set by CREDIT_LIMIT.", deck)
         # oracle: C-002..C-005 are implemented, so four statements are read only from the code
-        self.assertIn('<p class="more-note">4 statements read only from the code, with no record of the intent, '
-                      "are listed in the specification.</p>", deck[deck.index("<h2>Details</h2>"):])
+        self.assertIn('<p class="more-note">4 statements in the specification still need confirmation of their '
+                      "intended behaviour.</p>", deck[deck.index("<h2>Details</h2>"):])
         report = (self.out / "report.html").read_text(encoding="utf-8")
         statements = ["The limit defaults to 500", "The order form places an order.", "An order records its total.",
                       "POST /orders answers 422"]
@@ -333,7 +358,7 @@ class Many(unittest.TestCase):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         self.assertEqual(deck.count('<div class="unrecorded">'), 0)
         # 4 fixture statements + 36 synthetic
-        self.assertIn("40 statements read only from the code, with no record of the intent, are listed in the specification.", deck)
+        self.assertIn("40 statements in the specification still need confirmation of their intended behaviour.", deck)
         self.assertEqual(deck.count("<h2>Points to confirm"), 1)
 
     def test_client_edition_tabulates_every_point(self):
@@ -343,5 +368,5 @@ class Many(unittest.TestCase):
         self.assertEqual(table.count("<tr class="), 41)
         self.assertIn("<td>41</td>", table)
         self.assertEqual(table.count('<span class="who">the product owner</span>'), 1)
-        self.assertEqual(table.count('<span class="who none">not recorded in the ledger</span>'), 40)
+        self.assertEqual(table.count('<span class="who none">no reviewer recorded</span>'), 40)
         self.assertIn(".print tr,.print .entry{break-inside:avoid}", page)

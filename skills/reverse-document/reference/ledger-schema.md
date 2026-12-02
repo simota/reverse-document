@@ -61,8 +61,8 @@ an output directory outside it.
 | `meta` | `repo`, `revision`, `lang`, `mode`, `scope`, `documents` | Required. `revision` is the full SHA the documents describe; `lang` is `ja` or `en`; `mode` is `system`, `feature` or `change` |
 | `meta` | `not_applicable` | Every document name in `reference/documents.md` is in exactly one of `documents` and `not_applicable`, and each one left out has a reason |
 | `meta` | `readers`, `assessor`, `limitations` | Recorded for the handoff; `limitations` lists what was not read or not reachable |
-| `meta` | `prepared_for`, `prepared_by`, `issued` | Optional; printed on the cover of the client edition. `issued` defaults to the day of rendering |
-| `meta` | `title` | Optional; the name the client uses for what is documented. The summary deck and the context diagram show it instead of `scope` |
+| `meta` | `prepared_for`, `prepared_by`, `issued` | Optional cover metadata. Without an issue date the covers label the render date “Generated on”. |
+| `meta` | `title` | Optional name the client uses for the subject. Both PDF covers and the context diagram use it, with `scope` as the fallback. The specification also records the full scope. |
 | `meta` | `brand`, `brand_candidates` | Optional, written by `scripts/brand.py`: `primary`, `accent`, `font`, `name` (each `value`, `ref`, `quote`) and `logo` (`ref` in the repository, `path` of its copy under `brand/`) (`reference/brand.md`) |
 | `meta` | `document` | Optional document control for the client edition: `version`, `classification` (printed on every page), `history` (`version`, `date`, `author`, `summary`), `approvals` (`role`, `name`; empty rows to sign) |
 | `inventory` | `kind`, `name`, `where`, `out_of_scope` | From `scripts/inventory.py`, plus items added by hand. `out_of_scope` is `null` or the reason |

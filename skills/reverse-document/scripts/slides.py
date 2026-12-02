@@ -17,7 +17,7 @@ import html
 import math
 import re
 
-from model import status
+from model import review_order, status
 from report import CSS as BASE_CSS, COVER_ART, brand_css, brand_name, logo_html
 
 PURPOSE_HEIGHT = 480
@@ -234,17 +234,22 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
 
     client = [d for d in data["conflicts"] + data["gaps"] if d.get("audience") != "team"]
     decide = [d for d in client if d["id"].startswith("G-") or d.get("reading") != "bug"]
-    decide.sort(key=lambda d: d["id"].startswith("G-"))
+    decide.sort(key=review_order)
     defects = [d for d in client if d["id"].startswith("D-") and d.get("reading") == "bug"]
     number = {p["id"]: n for n, p in enumerate(decide + defects, 1)}
 
     team = {d["id"] for d in data["conflicts"] + data["gaps"]} - {d["id"] for d in client}
 
     def mark(tags):
+        if tags and all(g in team for g in tags):
+            return ""
         tags = [g for g in tags or [] if g not in team]
         cls = status(tags, claims)
-        kind = "D-" if cls == "conflict" else "G-" if cls == "gap" else None
-        return chip(cls, t, sorted(number[g] for g in tags or [] if kind and g.startswith(kind) and g in number))
+        points = sorted({number[g] for g in tags if g in number and g.startswith("D-")})
+        gaps = sorted({number[g] for g in tags if g in number and g.startswith("G-")})
+        if cls == "gap":
+            return chip("gap", t, gaps)
+        return chip(cls, t, points) + (chip("gap", t, gaps) if gaps else "")
 
     def claim_chip(c):
         return chip("unrecorded" if c.get("grade") in ("implemented", "inferred") else "stated", t)
@@ -257,7 +262,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
         slides.append((cls, title, head + f'<div class="body">{body}</div>'))
 
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
-            (t["version"], doc.get("version")), (t["issued"], meta.get("issued") or issued)]
+            (t["version"], doc.get("version")), (t["issued"] if meta.get("issued") else t["generated_on"], meta.get("issued") or issued),
+            (t["classification"], doc.get("classification"))]
     slides.append(("cover", title, COVER_ART + logo_html(logo, brand_name(meta), "brandmark") + f'<h1>{esc(title)}</h1>'
                             f'<p class="sub">{esc(t["deck"])}</p><dl>'
                             + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v) + "</dl>"))
@@ -277,7 +283,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
 
     screens = {v["id"]: v for v in data.get("screens", [])}
     features = data.get("features", [])
-    sized = [{**f, "_screens": "、".join(screens[s]["name"] for s in f.get("screens") or [] if s in screens)}
+    separator = "、" if meta["lang"] == "ja" else ", "
+    sized = [{**f, "_screens": separator.join(screens[s]["name"] for s in f.get("screens") or [] if s in screens)}
              for f in features]
     for n, group in enumerate(fill(sized, lambda f: feature_height(f, re.sub(r"<[^>]+>", "", mark(f.get("tags")))),
                                    FEATURES_HEIGHT)):
@@ -286,8 +293,9 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
         slide(f'<table class="items features"><colgroup><col class="c-feature"><col><col class="c-screens"></colgroup>'
               f'<thead><tr><th>{esc(t["col_feature"])}</th><th>{esc(t["col_does"])}</th><th>{esc(t["screens_of"])}</th>'
               f'</tr></thead><tbody>'
-              + "".join(f'<tr><td><span class="lbl">{esc(f.get("label") or f["id"])}</span>{esc(f["name"])}'
-                        f'{mark(f.get("tags"))}</td><td>{prose(f.get("description"))}</td><td>{esc(f["_screens"])}</td></tr>'
+              + "".join("<tr><td>" + (f'<span class="lbl">{esc(f["label"])}</span>' if f.get("label") else "")
+                        + f'{esc(f["name"])}{mark(f.get("tags"))}</td><td>{prose(f.get("description") or t["not_recorded"])}</td>'
+                        f'<td>{esc(f["_screens"] or t["not_recorded"])}</td></tr>'
                         for f in group) + "</tbody></table>",
               t["features_slide"] + (f" ({t['continued']})" if n else ""), t["col_feature"])
 
@@ -372,8 +380,9 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
                  t["bugs_lead"])
 
     unsure = sum(1 for c in data["claims"] if c.get("grade") in ("implemented", "inferred"))
-    more = "".join(f'<p class="more-note">{esc(t[key].format(n=n))}</p>'
+    more = "".join(f'<p class="more-note">{esc(t.get(key + "_one" if n == 1 else key, t[key]).format(n=n))}</p>'
                    for key, n in (("deck_more", unsure), ("deck_team", len(team))) if n)
+    more = f'<p>{esc(t["review_numbers"] if client else t["no_client_points"])}</p>' + more
     slide(f'<p class="lead">{esc(t["closing_text"])}</p>{more}<p class="legend-note">{esc(t["chip_legend"])}</p>',
           t["closing"], title)
 

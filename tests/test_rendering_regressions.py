@@ -101,6 +101,16 @@ print(json.dumps([report.to_html(s, ctx) for s in
 
 
 class SlideRegression(unittest.TestCase):
+    def test_a_backed_feature_keeps_its_open_question_and_public_label(self):
+        data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
+        feature = data["features"][0]
+        feature.update(label="Ordering", tags=["C-001", "G-001"])
+        page = self.deck(data)
+        row = page.split('<table class="items features">')[1].split("</table>")[0]
+        self.assertIn('<span class="lbl">Ordering</span>', row)
+        self.assertIn('href="#point-1"', row)
+        self.assertNotIn(feature["id"], row)
+
     def test_contents_and_adjacent_links_follow_the_actual_paginated_deck(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         data["screens"][0]["items"] *= 32
@@ -197,7 +207,10 @@ class SlideRegression(unittest.TestCase):
         data["features"] += [{**data["features"][0], "id": f"F-1{n}", "name": f"Feature {n}"} for n in range(5)]
         rendered = self.deck(data)
         self.assertEqual(rendered.count('<table class="items features">'), 1)
-        self.assertEqual(rendered.count("<tr><td><span class=\"lbl\">"), len(data["features"]))
+        feature_table = rendered.split('<table class="items features">')[1].split("</table>")[0]
+        self.assertEqual(feature_table.count("<tr><td>"), len(data["features"]))
+        for feature in data["features"]:
+            self.assertNotIn(feature["id"], feature_table)
         self.assertNotIn('class="card"', rendered)
 
     def test_the_flow_drawings_replace_the_whole_diagram_and_never_grow_past_their_size(self):
@@ -249,7 +262,7 @@ class SlideRegression(unittest.TestCase):
         self.assertNotIn(data["gaps"][0]["question"], rendered)
         self.assertNotIn("CDN", rendered)
         self.assertNotIn("backend", rendered)
-        self.assertIn("1 points for the development team to settle are listed in the specification.", rendered)
+        self.assertIn("One point in the specification is for the development team to settle.", rendered)
 
     def test_an_element_differing_only_in_a_team_point_carries_no_unnumbered_label(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
@@ -258,7 +271,7 @@ class SlideRegression(unittest.TestCase):
         data["features"][0]["tags"].append("D-001")
         rendered = self.deck(data)
         self.assertNotIn('chip conflict', rendered)
-        self.assertIn("<td><span class=\"lbl\">", rendered)
+        self.assertIn("<td>Place an order</td>", rendered)
 
     def test_the_title_replaces_the_scope_on_every_slide(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))

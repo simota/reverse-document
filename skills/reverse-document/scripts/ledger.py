@@ -909,7 +909,7 @@ def render(out):
     (out / "print.html").write_text(report.page(data, docs, svgs, t, titles, page_stamp, GRADES, edition="print",
                                                 **extra), encoding="utf-8")
     flow = generated.screen_pages(data, claims, t, slides.FLOW_BOX)
-    (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo, flow),
+    (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo, flow, docs),
                                      encoding="utf-8")
     write_manifest(out, data, detected_brand)
     print(f"rendered {out / 'report.html'}, {out / 'index.md'}, {out / 'evidence.md'}, "

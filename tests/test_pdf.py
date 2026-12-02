@@ -247,7 +247,7 @@ class Slides(unittest.TestCase):
         for text in ("<h1>the shop</h1>", "<dd>Example Client</dd>", "<h2>What the system is for</h2>",
                      "<li>The shop takes orders within a credit limit.</li>", 'aria-label="Context diagram"',
                      "<td>Place an order", "<h2>How the screens connect</h2>", "<h2>Order form</h2>",
-                     "<td>Place order</td>", "<h2>Business rules</h2>"):
+                     "<td>Place order</td>", "<h2>Business rules: Credit limit</h2>"):
             self.assertIn(text, deck)
         self.assertIn('<span class="chip unrecorded">observed in the code</span>', deck)
         self.assertNotRegex(deck, r"\[?[CDG]-\d{3}\??\]?")
@@ -257,7 +257,8 @@ class Slides(unittest.TestCase):
 
     def test_business_rules_are_readable_without_opening_the_specification(self):
         deck = (self.out / "slides.html").read_text()
-        rules = deck.split("<h2>Business rules</h2>")[1].split("</section>")[0]
+        # the rules slide is titled by the section of the rules document that holds them
+        rules = deck.split("<h2>Business rules: Credit limit</h2>")[1].split("</section>")[0]
         self.assertIn("An order above the credit limit is refused.", rules)
         self.assertIn('The limit defaults to 500 and is set by CREDIT_LIMIT.'
                       '<span class="chip unrecorded">observed in the code</span>', rules)

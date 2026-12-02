@@ -16,7 +16,7 @@ import math
 import re
 
 from labels import TITLES, revision_rows
-from report import CSS as BASE_CSS, COVER_ART, brand_css, brand_name, logo_html
+from report import CSS as BASE_CSS, COVER_ART, brand_css, brand_name, logo_html, tags_in
 
 PURPOSE_HEIGHT = 480
 FIGURE_WIDTH = 1136
@@ -30,6 +30,7 @@ SCREENS_HEIGHT = 470
 DELTA_DOCS = ("requirements", "rules", "history", "screens", "non-functional", "decisions")
 SHORT_REVISION = 12
 HEADING_LINE = 30  # full-width characters a slide heading holds on one line
+POINT_LINE = 52
 
 SLIDE_CSS = """@page{size:338.67mm 190.5mm;margin:0}
 body.deck{background:var(--bg);margin:0;padding:24px 0}
@@ -186,8 +187,7 @@ def fill(entries, height, budget):
 
 def item_height(item, label=""):
     """A row of a screen's item table; label is the text of the chip after its rule, if it has one."""
-    room = "　" * (round(len(label) * 0.8) + 2) if label else ""
-    return 18 + 22.5 * max(lines(item.get("name"), 11), lines(f'{item.get("spec") or ""}{room}', 26))
+    return 18 + 22.5 * max(lines(item.get("name"), 11), lines(f'{item.get("spec") or ""}{chip_room(label)}', 26))
 
 
 def figure_height(svg):
@@ -197,8 +197,15 @@ def figure_height(svg):
     return h * min(1, FIGURE_WIDTH / w) * FIGURE_SCALE
 
 
-def purpose_height(claim):
-    return 42 + 32 * lines(claim["statement"], 54)
+def chip_room(label):
+    """The full-width characters a chip after a text takes, its padding and margin included."""
+    return "　" * (round(len(label) * 0.8) + 2) if label else ""
+
+
+def purpose_height(claim, label=""):
+    """A point on a slide; label is the text of the chip after it, if it has one. A line holds 54.6 full-width
+    characters; POINT_LINE leaves room for line-breaking rules that move a character to the next line."""
+    return 42 + 32 * lines(claim["statement"] + chip_room(label), POINT_LINE)
 
 
 def feature_height(f, label=""):
@@ -214,8 +221,23 @@ def screen_height(v, nxt, row=item_height):
     return 40 + max(left, table) + 16
 
 
-def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
-    """flow: the screen transition diagram split to fit FLOW_BOX, shown instead of screens.svg when given."""
+def placement(docs):
+    """{document: {claim id: (the section heading it is first tagged under, its order in the document)}}."""
+    out = {}
+    for name, markdown in docs:
+        heading, seen = "", out.setdefault(name, {})
+        for line in markdown.splitlines():
+            if line.startswith("## "):
+                heading = line[3:].strip()
+                continue
+            for tag, _ in tags_in(line):
+                seen.setdefault(tag, (heading, len(seen)))
+    return out
+
+
+def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), docs=()):
+    """flow: the screen transition diagram split to fit FLOW_BOX, shown instead of screens.svg when given.
+    docs: the hand-written documents as (name, Markdown), whose section headings divide the business slides."""
     # the deck shows no ids and has no evidence section: a box in a diagram drops its link and its tag tooltip
     def unlink(svg):
         return re.sub(r'<a href="#[\w-]+"><title>[^<]*</title>|</a>', "", svg)
@@ -243,6 +265,9 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     def claim_chip(c):
         return mark([c["id"]])
 
+    def point_height(c):
+        return purpose_height(c, re.sub(r"<[^>]+>", "", claim_chip(c)))
+
     slides = []
 
     def slide(body, title, kicker):
@@ -252,9 +277,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
             (t["version"], doc.get("version")), (t["issued"] if meta.get("issued") else t["generated_on"], meta.get("issued") or issued),
             (t["classification"], doc.get("classification"))]
-    if meta.get("base_revision"):
-        # the cover names the versions; the full commit IDs are in the specification
-        rows.extend((k, v[:SHORT_REVISION]) for k, v in revision_rows(meta, t))
+    # the cover names the version it describes; the full commit IDs are in the specification
+    rows.extend((k, v[:SHORT_REVISION]) for k, v in revision_rows(meta, t))
     slides.append(("cover", title, COVER_ART + logo_html(logo, brand_name(meta), "brandmark") + f'<h1>{esc(title)}</h1>'
                             f'<p class="sub">{esc(t["deck"])}</p><dl class="cover-meta">'
                             + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v) + "</dl>"))
@@ -265,11 +289,12 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     purpose = [c for c in every if c.get("doc") == "overview" and not c.get("before")]
     if purpose:
         picture = f'<div class="fig">{svgs["context.svg"]}</div>' if "context.svg" in svgs else ""
-        together = bool(picture) and sum(map(purpose_height, purpose)) + figure_height(svgs["context.svg"]) <= PURPOSE_HEIGHT
-        for n, group in enumerate(fill(purpose, purpose_height, PURPOSE_HEIGHT)):
+        together = bool(picture) and sum(map(point_height, purpose)) + figure_height(svgs["context.svg"]) <= PURPOSE_HEIGHT
+        for n, group in enumerate(fill(purpose, point_height, PURPOSE_HEIGHT)):
             slide('<ul class="points">' + "".join(f"<li>{prose(c['statement'])}{claim_chip(c)}</li>" for c in group)
                   + "</ul>" + (picture if together else ""),
-                  t["change_purpose" if is_change else "purpose"] + (f" ({t['continued']})" if n else ""), title)
+                  t[{"change": "change_purpose", "feature": "feature_purpose"}.get(meta["mode"], "purpose")]
+                  + (f" ({t['continued']})" if n else ""), title)
         if picture and not together:
             slide(picture, t["context"], title)
     elif "context.svg" in svgs:
@@ -320,12 +345,20 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
         # Narrow technical restorations can have no overview, model or business rules.
         # Use their actual statements so the deck still describes the documented system.
         sections = list(dict.fromkeys(c["doc"] for c in current))
+    place = placement(docs)
     for name in sections:
         entries = [c for c in current if c.get("doc") == name]
-        if entries:
-            for n, group in enumerate(fill(entries, purpose_height, PURPOSE_HEIGHT)):
+        where = place.get(name, {})
+        # the claims follow the document: its section headings divide the slides and its order is theirs
+        entries.sort(key=lambda c: where.get(c["id"], ("", math.inf))[1])
+        parts = {}
+        for c in entries:
+            parts.setdefault(where.get(c["id"], ("", 0))[0], []).append(c)
+        for heading, part in parts.items():
+            name_title = TITLES[meta["lang"]][name] + (f": {heading}" if heading else "")
+            for n, group in enumerate(fill(part, point_height, PURPOSE_HEIGHT)):
                 slide('<ul class="points">' + "".join(f"<li>{prose(c['statement'])}{claim_chip(c)}</li>" for c in group)
-                      + "</ul>", TITLES[meta["lang"]][name] + (f" ({t['continued']})" if n else ""), title)
+                      + "</ul>", name_title + (f" ({t['continued']})" if n else ""), title)
 
     # What the evidence leaves open is stated as an observation: a conflict by its summary, a gap by its statement.
     # Its question and any note written for the team stay in the specification.
@@ -334,7 +367,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=()):
     findings = ([(d["summary"], "conflict", t["chip_conflict"]) for d in data.get("conflicts", [])
                  if d.get("summary") and shown(d)]
                 + [(g["statement"], "gap", t["chip_gap"]) for g in data.get("gaps", []) if g.get("statement") and shown(g)])
-    for n, group in enumerate(fill(findings, lambda f: purpose_height({"statement": f[0] + f[2]}), PURPOSE_HEIGHT)):
+    for n, group in enumerate(fill(findings, lambda f: purpose_height({"statement": f[0]}, f[2]), PURPOSE_HEIGHT)):
         if not group:
             break
         slide('<ul class="points">' + "".join(f'<li>{prose(text)}<span class="chip {cls}">{esc(label)}</span></li>'

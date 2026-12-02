@@ -527,6 +527,9 @@ def machine(m, status, t, stamp):
 ROW_H, HEAD_H = 24, 50
 
 
+ER_ROW = 1100
+
+
 def er(entities, relations, status, t, stamp):
     nodes = []
     for e in entities:
@@ -534,7 +537,18 @@ def er(entities, relations, status, t, stamp):
         w = max([width(e["label"]) + 36, width(e["name"], 12) + 36, 180]
                 + [48 + width(c["name"], 13) + 24 + width(c["type"], 12) + 18 for c in cols])
         nodes.append({"id": e["id"], "w": w, "h": HEAD_H + ROW_H * len(cols) + 10, "e": e})
-    pos, w, h, rank = layered(nodes, [(r["to"], r["from"]) for r in relations])
+    # Tables no relation joins stand side by side in rows up to ER_ROW wide, not in one tall column that
+    # prints across pages: within a row each follows the one before it, for the layout only.
+    linked = {r["from"] for r in relations} | {r["to"] for r in relations}
+    rows, used = [[]], 0
+    for n in (n for n in nodes if n["id"] not in linked):
+        if rows[-1] and used + GAP + n["w"] > ER_ROW:
+            rows.append([])
+            used = 0
+        used += (GAP if rows[-1] else 0) + n["w"]
+        rows[-1].append(n["id"])
+    beside = [(a, b) for row in rows for a, b in zip(row, row[1:])]
+    pos, w, h, rank = layered(nodes, [(r["to"], r["from"]) for r in relations] + beside)
     box = {n["id"]: (*pos[n["id"]], n["w"], n["h"]) for n in nodes}
     body = []
     for n in nodes:

@@ -90,7 +90,7 @@ its evidence entry or documented limitation. This lets a paper reader find
 the source of a specific rule or change in a long appendix.
 `slides.html` is the summary deck for the client's business side (16:9, one
 slide per page when printed): a cover titled with `meta.title` (else
-`meta.scope`) that names each version by a short commit ID, the purpose with the context diagram, the features as a table, the
+`meta.scope`) that names the documented version (and in change mode the base) by a short commit ID, the purpose with the context diagram, in system and feature mode the requirements and business rules divided by the section headings of their documents and in the documents' order, the features as a table, the
 screen transition diagram (each group of connected screens on its own slide
 when the stack would print too small), one slide per screen (route when it has one, purpose, image if any,
 items, where it leads; items that would run off the slide continue on the
@@ -120,6 +120,16 @@ Write the hand-written documents knowing a client may read them: no internal
 jokes, names of colleagues or guesses about who caused a defect, and no talk of
 the documents being restored or reverse-engineered; they are the specification,
 and the evidence says where each statement comes from.
+
+In `system` and `feature` mode the documents state what the system does at the
+revision, not how it came to: no "added", "changed", "existing", "before" or
+"now", in claims, model text (an endpoint's summary, an event's description, a
+table's label) or hand-written prose. A requirement or a rule says what the
+system does; whether a test covers it is not a requirement. A behaviour no
+test covers, where that matters to the reader, is a gap with that statement.
+When an endpoint is shared with other features, list every parameter its
+handler reads (cite each) and say in its summary which part is out of scope,
+rather than listing only the parameters the feature adds.
 
 In `change` mode, write the sections the change adds or alters, as they
 should read after it, and add a `history` entry for the change. Untouched

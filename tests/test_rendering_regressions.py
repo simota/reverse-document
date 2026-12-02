@@ -181,6 +181,12 @@ class SlideRegression(unittest.TestCase):
         self.assertEqual(slides.item_height(item), 18 + 22.5)
         self.assertEqual(slides.item_height(item, "要確認"), 18 + 22.5 * 2)
 
+    def test_a_point_with_a_chip_is_given_room_for_the_chip(self):
+        # oracle: 50 full-width characters fit one 52-character line, but the chip after them takes 5 more
+        point = {"statement": "あ" * 50}
+        self.assertEqual(slides.purpose_height(point), 42 + 32)
+        self.assertEqual(slides.purpose_height(point, "記録なし"), 42 + 32 * 2)
+
     def test_a_short_purpose_shares_its_slide_with_the_context_diagram(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         data["claims"] += [{"id": "C-100", "doc": "overview", "grade": "stated", "statement": "Shop marker."}]
@@ -331,6 +337,30 @@ class SlideRegression(unittest.TestCase):
         for hidden in ("Which currency?", "Old gap?", "Team-only marker."):
             self.assertNotIn(hidden, page)
 
+    def test_business_slides_follow_the_sections_and_order_of_their_document(self):
+        data = fixture.ledger(Path("unused"), "a" * 40)
+        data["meta"]["mode"] = "feature"
+        data["claims"] = [{"id": f"C-00{n}", "doc": "rules", "grade": "stated", "statement": f"Rule {n}."}
+                          for n in range(1, 5)]
+        rules = ("# Business rules\n\n## Limits\n\nRule 3 [C-003]. Rule 1 [C-001].\n\n"
+                 "## Refunds\n\nRule 2 [C-002].\n\nRule 4 again [C-004] and Rule 1 [C-001].\n")
+        page = slides.deck(data, {}, {}, labels.TEXT["en"], "", "2026-11-28", docs=[("rules", rules)])
+        self.assertEqual(re.findall(r"<h2>(Business rules[^<]*)</h2>", page),
+                         ["Business rules: Limits", "Business rules: Refunds"])
+        limits = page.split("<h2>Business rules: Limits</h2>")[1].split("</section>")[0]
+        self.assertLess(limits.index("Rule 3."), limits.index("Rule 1."))
+        self.assertEqual(page.count("Rule 1."), 1)
+        self.assertIn("<h2>What this feature is for</h2>",
+                      slides.deck({**data, "claims": data["claims"] + [{"id": "C-009", "doc": "overview", "grade": "stated",
+                                                                       "statement": "Why."}]},
+                                  {}, {}, labels.TEXT["en"], "", "2026-11-28"))
+
+    def test_the_cover_names_the_revision_it_describes_in_every_mode(self):
+        data = fixture.ledger(Path("unused"), "b" * 40)
+        page = self.deck(data)
+        cover = page.split('<section class="slide ')[1]
+        self.assertIn("<dt>Revision</dt><dd>bbbbbbbbbbbb</dd>", cover)
+
     def test_the_deck_shows_no_screen_ids_and_no_empty_route(self):
         data = fixture.with_more(fixture.ledger(Path("unused"), "a" * 40))
         data["screens"][0]["route"] = None
@@ -415,6 +445,18 @@ class DiagramRegression(unittest.TestCase):
         ET.fromstring(rendered)
         self.assertNotIn("<script>", rendered)
         self.assertIn("&lt;script&gt;", rendered)
+
+    def test_tables_no_relation_joins_stand_side_by_side_instead_of_one_tall_column(self):
+        tables = [{"id": f"E-00{n}", "name": f"t{n}", "label": f"Table {n}", "tags": [],
+                   "columns": [{"name": f"c{k}", "type": "int"} for k in range(8)]} for n in range(1, 4)]
+        svg = diagrams.er(tables, [], lambda tags: "stated", labels.TEXT["en"], "")
+        boxes = [tuple(map(int, b)) for b in re.findall(r'<rect class="box" x="(\d+)" y="(\d+)"', svg)]
+        self.assertEqual(len({y for _, y in boxes}), 1)
+        self.assertEqual(len({x for x, _ in boxes}), 3)
+        # a row past ER_ROW starts another row rather than widening the drawing without end
+        many = [{**tables[0], "id": f"E-1{n:02d}"} for n in range(8)]
+        svg = diagrams.er(many, [], lambda tags: "stated", labels.TEXT["en"], "")
+        self.assertLessEqual(int(re.search(r'width="(\d+)"', svg).group(1)), diagrams.ER_ROW + 2 * diagrams.PAD + 60)
 
     def test_a_return_line_never_drops_through_a_box_stacked_below_where_it_starts_or_ends(self):
         screens = [{"id": i, "name": f"Screen {i}"} for i in ("A", "B", "C", "D", "E")]

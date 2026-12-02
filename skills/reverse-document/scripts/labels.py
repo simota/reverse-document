@@ -222,7 +222,8 @@ SLIDE_TEXT = {
         "flow_slide": "How the screens connect", "screen_slide": "Screen", "continued": "continued",
         "chip_conflict": "differs from intent", "chip_gap": "not recorded",
         "goes_to": "Goes to", "screens_of": "Screens", "col_does": "What it does", "no_screen": "No related screen",
-        "change_purpose": "What this change is for", "delta_of": "Changes: {doc}",
+        "change_purpose": "What this change is for", "feature_purpose": "What this feature is for",
+        "delta_of": "Changes: {doc}",
         "screens_group": "{n} screens",
     },
     "ja": {
@@ -233,7 +234,8 @@ SLIDE_TEXT = {
         "flow_slide": "画面のつながり", "screen_slide": "画面", "continued": "続き",
         "chip_conflict": "意図と相違", "chip_gap": "記録なし",
         "goes_to": "遷移先", "screens_of": "関連する画面", "col_does": "内容", "no_screen": "関連する画面なし",
-        "change_purpose": "この変更の目的", "delta_of": "変更点: {doc}",
+        "change_purpose": "この変更の目的", "feature_purpose": "この機能の目的",
+        "delta_of": "変更点: {doc}",
         "screens_group": "{n} 画面",
     },
 }

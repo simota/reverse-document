@@ -26,6 +26,10 @@ FEATURES_HEIGHT = 440
 ITEMS_HEIGHT = 430
 SHOT_LINE = 40
 NEXT_LINE = 22
+SHOT_HEIGHT = 440
+FLOW_LIST_HEIGHT = 470
+FLOW_LIST_FIGURE = 210
+COLUMN_WEIGHT = 30
 AGENDA_ROWS = 7
 SCREENS_HEIGHT = 470
 # The documents whose change claims a business reader acts on, in the order the deck shows them.
@@ -101,6 +105,8 @@ border:1px solid #e3e6eb;border-radius:calc(var(--u)*14);box-shadow:0 calc(var(-
 .items th{background:var(--accent-soft);color:var(--ink);font-size:calc(var(--u)*12.5);text-align:left;padding:calc(var(--u)*8) calc(var(--u)*12)}
 .items td{padding:calc(var(--u)*8) calc(var(--u)*12);border-bottom:1px solid #e3e6eb;vertical-align:top}
 .items td:first-child{font-weight:600}
+.items.compact{font-size:calc(var(--u)*14);line-height:1.4}.items.compact td{padding:calc(var(--u)*6) calc(var(--u)*10)}
+.items.compact th{padding:calc(var(--u)*6) calc(var(--u)*10)}
 .kind{display:inline-block;white-space:nowrap;font-size:calc(var(--u)*12);color:#3d4451;background:#f1f3f6;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*8)}
 .next{margin-top:calc(var(--u)*16);font-size:calc(var(--u)*15);color:#3d4451}.next b{color:#16191f}
 .facts .next .to{display:block}
@@ -126,6 +132,10 @@ box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(22,25,31,.12)}
 .told .beside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--u)*44);align-items:start}
 .told .beside .shots{flex:none}
 .told th .chip{margin-left:calc(var(--u)*6)}
+.screen-list{margin-top:calc(var(--u)*24)}
+.told.roomy ul{list-style:none;padding:0;gap:calc(var(--u)*14)}
+.told.roomy ul li{padding:calc(var(--u)*14) calc(var(--u)*22);background:var(--accent-soft);border-left:calc(var(--u)*4) solid var(--brand);
+border-radius:calc(var(--u)*10)}
 .told.roomy li,.told.roomy p,.told.roomy blockquote{font-size:calc(var(--u)*26)}.told.roomy ul,.told.roomy ol{gap:calc(var(--u)*16)}
 .told .table{margin:0;border:0;border-radius:0;overflow:visible}
 .told table{width:100%;border-collapse:collapse;font-size:calc(var(--u)*18);line-height:1.45}
@@ -225,6 +235,11 @@ def fill(entries, height, budget):
             sums.add(used)
     even = next((s for s in sorted(sums) if len(_pack(heights, s)) == count), budget)
     return [[entries[i] for i in page] for page in _pack(heights, even)]
+
+
+def compact_height(item, label=""):
+    """A row of the compact item table set beside a screen capture."""
+    return 12 + 19.6 * max(lines(item.get("name"), 12), lines(f'{item.get("spec") or ""}{chip_room(label)}', 28))
 
 
 def item_height(item, label=""):
@@ -423,7 +438,20 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                         r[c] = r[c][:-len(end)]
             return ("<thead><tr>" + "".join(f"<th>{h}</th>" for h in heads) + "</tr></thead><tbody>"
                     + "".join("<tr>" + "".join(f"<td>{d}</td>" for d in r) + "</tr>" for r in rows) + "</tbody>")
-        return re.sub(r"<thead>(.*?)</thead><tbody>(.*?)</tbody>", table, fragment, flags=re.S)
+        return widths(re.sub(r"<thead>(.*?)</thead><tbody>(.*?)</tbody>", table, fragment, flags=re.S))
+
+    def widths(fragment):
+        """Each column of a script table is as wide as the longest text it holds, within bounds, so a column of
+        short values does not take the room a column of sentences needs."""
+        def sized(m):
+            cells = [re.findall(r"<t[hd]>(.*?)</t[hd]>", r, flags=re.S) for r in re.findall(r"<tr>(.*?)</tr>", m[0], flags=re.S)]
+            if not cells or any(len(r) != len(cells[0]) for r in cells):
+                return m[0]
+            text = [[re.sub(r'<span class="chip[^>]*>[^<]*</span>|<[^>]+>', "", c) for c in r] for r in cells]
+            weight = [min(max(max(lines(r[c], 1) for r in text) + 2, 4), COLUMN_WEIGHT) for c in range(len(cells[0]))]
+            cols = "".join(f'<col style="width:{100 * w / sum(weight):.1f}%">' for w in weight)
+            return m[0].replace("<table>", f'<table style="table-layout:fixed"><colgroup>{cols}</colgroup>', 1)
+        return re.sub(r"<table>.*?</table>", sized, fragment, flags=re.S)
 
     def agenda(start):
         """Before the script's slides, the story they tell and what each mark on them means, so a reader meets
@@ -568,9 +596,25 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
     else:
         narrative()
 
+    def listed(v):
+        return 12 + 19.6 * max(lines(v["name"], 12), lines(f'{v.get("purpose") or ""}{chip_room(t["deck_implemented"])}', 54))
+
     for n, svg in enumerate(flow if appendix_flow else ()):
         w, h = re.search(r'width="([\d.]+)" height="([\d.]+)"', svg).groups()
-        slide(f'<div class="fig" style="max-width:calc(var(--u)*{w});max-height:calc(var(--u)*{h});margin:0 auto">{svg}</div>', t["flow_slide"] + (f" ({t['continued']})" if n else ""), t["deck_appendix"] if script else t["col_screen"])
+        drawn = min(float(h) * min(1, FIGURE_WIDTH / float(w)), FLOW_LIST_FIGURE)
+        listing = data.get("screens", []) if len(flow) == 1 else []
+        if listing and drawn + 24 + 32 + sum(map(listed, listing)) > FLOW_LIST_HEIGHT:
+            listing = []
+        else:
+            h = f"{min(float(h), FLOW_LIST_FIGURE):g}" if listing else h
+        rows = "".join(f'<tr><td>{esc(v["name"])}</td><td>{prose(v.get("purpose"))}{mark(v.get("tags"))}</td></tr>'
+                       for v in listing)
+        slide(f'<div class="fig" style="max-width:calc(var(--u)*{w});max-height:calc(var(--u)*{h});margin:0 auto'
+              f'{";flex:none" if listing else ""}">{svg}</div>'
+              + (f'<table class="items compact screen-list"><colgroup><col class="c-name"><col></colgroup><thead><tr>'
+                 f'<th>{esc(t["col_screen"])}</th><th>{esc(t["col_purpose"])}</th></tr></thead><tbody>{rows}</tbody></table>'
+                 if listing else ""),
+              t["flow_slide"] + (f" ({t['continued']})" if n else ""), t["deck_appendix"] if script else t["col_screen"])
 
     transitions = [tr for tr in data.get("transitions", []) if tr.get("to") in screens]
 
@@ -583,6 +627,9 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
     def row(item):
         return item_height(item, re.sub(r"<[^>]+>", "", mark(item.get("tags"))))
 
+    def compact_row(item):
+        return compact_height(item, re.sub(r"<[^>]+>", "", mark(item.get("tags"))))
+
     def facts(v):
         route = (f'<dt>{esc(t["col_route"])}</dt><dd><code class="route">{esc(v["route"])}</code></dd>'
                  if v.get("route") else "")
@@ -591,10 +638,10 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                 f'<dt>{esc(t["col_purpose"])}</dt><dd>{prose(v.get("purpose"))}{mark(v.get("tags"))}</dd>'
                 + (f'<dt>{esc(t["goes_to"])}</dt><dd class="next">{nxt}</dd>' if nxt else "") + "</dl>")
 
-    def table(items):
+    def table(items, compact=False):
         if not items:
             return ""
-        return (f'<table class="items"><colgroup><col class="c-name"><col class="c-kind"><col></colgroup><thead><tr><th>{esc(t["col_item"])}</th><th>{esc(t["col_item_kind"])}</th>'
+        return (f'<table class="items{" compact" if compact else ""}"><colgroup><col class="c-name"><col class="c-kind"><col></colgroup><thead><tr><th>{esc(t["col_item"])}</th><th>{esc(t["col_item_kind"])}</th>'
                 f'<th>{esc(t["col_spec"])}</th></tr></thead><tbody>'
                 + "".join(f'<tr><td>{esc(i["name"])}</td><td><span class="kind">{esc(t["item_kinds"].get(i.get("kind"), i.get("kind")))}</span></td>'
                           f'<td>{prose(i.get("spec"))}{mark(i.get("tags"))}</td></tr>' for i in items)
@@ -609,13 +656,14 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         kicker = t["deck_appendix"] if script else t["screen_slide"]
         above = (6 + 25.6 * lines(v.get("purpose"), SHOT_LINE) + (26 if v.get("route") else 0)
                  + (16 + 24 * next_lines(text) if text else 0))
-        pages = fill(v.get("items", []), row, ITEMS_HEIGHT - above if shot else ITEMS_HEIGHT)
+        pages = (fill(v.get("items", []), compact_row, SHOT_HEIGHT - above) if shot
+                 else fill(v.get("items", []), row, ITEMS_HEIGHT))
         for n, items in enumerate(pages):
             if n:
                 slide(table(items), f"{v['name']} ({t['continued']})", kicker)
             elif shot:
                 slide(f'<div class="shotted"><img class="phone" src="{esc(shot)}" alt="{esc(v["name"])}">'
-                      f'<div>{facts(v)}{table(items)}</div></div>', v["name"], kicker)
+                      f'<div>{facts(v)}{table(items, compact=True)}</div></div>', v["name"], kicker)
             else:
                 slide(f'<div class="split"><div>{facts(v)}</div><div>{table(items)}</div></div>', v["name"], kicker)
 

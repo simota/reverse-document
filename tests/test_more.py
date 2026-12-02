@@ -183,6 +183,35 @@ class More(unittest.TestCase):
         form = deck[deck.index("<h2>Form</h2>"):]
         self.assertRegex(form, r'<div class="told roomy"><div class="beside"><ul>.*?</ul>\s*<div class="shots">')
 
+    def test_a_script_table_sizes_its_columns_by_what_they_hold(self):
+        (self.out / ledger.DECK).write_text(
+            "# Deck\n\n## Rules\n\nThe rules [C-001].\n\n| No | Rule |\n| --- | --- |\n"
+            "| 1 | An order above the credit limit is refused before it is saved [C-001] |\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        widths = re.search(r'<table style="table-layout:fixed"><colgroup><col style="width:([\d.]+)%">'
+                           r'<col style="width:([\d.]+)%"></colgroup>', deck)
+        self.assertIsNotNone(widths)
+        self.assertLess(float(widths[1]), float(widths[2]))
+
+    def test_the_appendix_lists_the_screens_under_a_short_transition_diagram(self):
+        (self.out / ledger.DECK).write_text("# Deck\n\n## Slide\n\nA point [C-001].\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        flow = deck[deck.index("<h2>How the screens connect</h2>"):]
+        flow = flow[:flow.index("</section>")]
+        self.assertRegex(flow, r'<table class="items compact screen-list">.*<td>Order form</td><td>Place an order')
+
+    def test_a_captured_screen_sets_its_items_in_the_compact_table(self):
+        data = self.data()
+        data["screens"][0]["image"] = "screens/order.png"
+        self.save(data)
+        (self.out / "screens").mkdir()
+        (self.out / "screens" / "order.png").write_bytes(PNG)
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        self.assertRegex(deck, r'<div class="shotted">.*?<table class="items compact">')
+
     def test_the_agenda_fills_two_columns_evenly(self):
         (self.out / ledger.DECK).write_text("# Deck\n\n" + "".join(f"## Slide {n}\n\nA point [C-001].\n\n"
                                                                   for n in range(12)), encoding="utf-8")

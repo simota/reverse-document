@@ -76,6 +76,30 @@ class More(unittest.TestCase):
         (self.out / ledger.DECK).write_text("# Deck\n\n## Changed\n\nA new message [C-001].\n", encoding="utf-8")
         self.assertTrue(any("stale" in p for p in ledger.check(self.out)[0]))
 
+    def test_a_deck_script_slide_of_little_text_is_set_larger_and_a_table_slide_is_not(self):
+        (self.out / ledger.DECK).write_text(
+            "# Deck\n\n## Short\n\nThe shop refuses an order above the credit limit [C-001].\n\n"
+            "- The limit is 500 [C-003?]\n- Its currency is open [G-001]\n\n"
+            "## Long\n\nEvery point of the rule [C-001].\n\n"
+            + "".join(f"- {'An order above the credit limit is refused before it is saved ' * 2}{n} [C-001]\n"
+                      for n in range(5))
+            + "\n## Table\n\nThe rule [C-001].\n\n| Case | Result |\n| --- | --- |\n| Above the limit | Refused [C-001] |\n",
+            encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        told = re.findall(r'<div class="(told[^"]*)">', deck)
+        self.assertEqual(told, ["told roomy", "told", "told"])
+
+    def test_a_screen_keeps_each_transition_whole_with_its_chip(self):
+        data = self.data()
+        data["transitions"].append({"id": "T-002", "from": "V-001", "to": "V-001", "trigger": "Reload",
+                                    "tags": ["C-003"]})
+        self.save(data)
+        quiet(ledger.render, self.out)
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        self.assertRegex(deck, r'<p class="next"><b>[^<]+</b>　<span class="to">Reload → Order form'
+                               r'<span class="chip unrecorded">[^<]+</span></span></p>')
+
     def test_a_deck_script_is_held_to_the_same_tracing_as_the_documents(self):
         (self.out / ledger.DECK).write_text("# Deck\n\n## Slide\n\nAn untraced message.\n\n- A claim [C-999]\n"
                                             "- The limit [C-003]\n- The parseOrder() call [C-001]\n", encoding="utf-8")

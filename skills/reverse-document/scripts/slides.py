@@ -31,6 +31,8 @@ DELTA_DOCS = ("requirements", "rules", "history", "screens", "non-functional", "
 SHORT_REVISION = 12
 HEADING_LINE = 30  # full-width characters a slide heading holds on one line
 POINT_LINE = 52
+ROOMY_LINE = 40
+ROOMY_LINES = 8
 # Documents whose slides show their own written passages: a requirement cites rules kept in other documents,
 # so the requirement's own claims alone leave its main flow out.
 PROSE_DOCS = ("requirements",)
@@ -96,12 +98,14 @@ margin-left:calc(var(--u)*8);vertical-align:calc(var(--u)*2);line-height:1.7;whi
 .items td:first-child{font-weight:600}
 .kind{display:inline-block;white-space:nowrap;font-size:calc(var(--u)*12);color:#3d4451;background:#f1f3f6;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*8)}
 .next{margin-top:calc(var(--u)*16);font-size:calc(var(--u)*15);color:#3d4451}.next b{color:#16191f}
+.next .to{display:inline-block}
 .slide .lead{font-size:calc(var(--u)*27);font-weight:700;line-height:1.45;margin:calc(var(--u)*6) 0 calc(var(--u)*20);
 color:#16191f;max-width:none;text-wrap:pretty}
 .told{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*18);font-size:calc(var(--u)*22)}
 .told li,.told p,.told blockquote{font-size:calc(var(--u)*22);line-height:1.55}
 .told p{margin:0;max-width:none}.told ul,.told ol{margin:0;padding-left:1.2em;display:grid;gap:calc(var(--u)*8)}
 .told li{max-width:none;margin:0}.told strong{color:var(--accent)}
+.told.roomy li,.told.roomy p,.told.roomy blockquote{font-size:calc(var(--u)*26)}.told.roomy ul,.told.roomy ol{gap:calc(var(--u)*16)}
 .told .table{margin:0;border:0;border-radius:0;overflow:visible}
 .told table{width:100%;border-collapse:collapse;font-size:calc(var(--u)*18);line-height:1.45}
 .told th{background:var(--accent-soft);color:var(--ink);text-align:left;font-size:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*12)}
@@ -232,8 +236,17 @@ def feature_height(f, label=""):
                     22.5 * lines(f.get("description"), 31), 22.5 * lines(f.get("_screens"), 18))
 
 
+def next_lines(nxt):
+    """Lines of a screen's transitions, given as its label, a tab, then one transition a line: each transition is
+    kept whole, so one that does not fit beside the label starts the line after it."""
+    label, _, rest = nxt.partition("\t")
+    first, *others = rest.split("\n")
+    beside = lines(f"{label}　{first}", 30) == 1
+    return (0 if beside else 1) + sum(lines(to, 30) for to in [first, *others])
+
+
 def screen_height(v, nxt, row=item_height):
-    left = (26 if v.get("route") else 0) + 6 + 25.6 * lines(v.get("purpose"), 26) + (16 + 24 * lines(nxt, 30) if nxt else 0)
+    left = (26 if v.get("route") else 0) + 6 + 25.6 * lines(v.get("purpose"), 26) + (16 + 24 * next_lines(nxt) if nxt else 0)
     table = 35 + sum(map(row, v.get("items", []))) if v.get("items") else 0
     return 40 + max(left, table) + 16
 
@@ -345,16 +358,21 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
             return re.sub(r'(<span class="chip [^"]+">[^<]*</span>)(?=.*?\1)', "", fragment)
         for part in re.split(r"(?m)^## ", markdown)[1:]:
             heading, _, rest = part.partition("\n")
-            lines = rest.strip("\n").split("\n")
+            rows = rest.strip("\n").split("\n")
             lead, i = [], 0
-            while i < len(lines) and not lines[i].strip():
+            while i < len(rows) and not rows[i].strip():
                 i += 1
-            while (i < len(lines) and lines[i].strip()
-                   and not lines[i].lstrip().startswith(("|", "- ", "* ", "!", ">", "<!--"))):
-                lead.append(lines[i].strip())
+            while (i < len(rows) and rows[i].strip()
+                   and not rows[i].lstrip().startswith(("|", "- ", "* ", "!", ">", "<!--"))):
+                lead.append(rows[i].strip())
                 i += 1
             message = f'<p class="lead">{once(inline(" ".join(lead), ctx))}</p>' if lead else ""
-            slide(message + f'<div class="told">{to_html(chr(10).join(lines[i:]), ctx)}</div>', heading.strip(), title)
+            body = [line for line in rows[i:] if line.strip() and not line.lstrip().startswith("<!--")]
+            only_text = not any(line.lstrip().startswith(("|", "!")) for line in body)
+            short = sum(lines(TAG_TEXT.sub("", line), ROOMY_LINE) for line in body) <= ROOMY_LINES
+            room = " roomy" if body and only_text and short else ""
+            slide(message + f'<div class="told{room}">{to_html(chr(10).join(rows[i:]), ctx)}</div>', heading.strip(),
+                  title)
 
     def narrative():
         """The deck built from the ledger alone: purpose, changes or requirements and rules, findings, features."""
@@ -484,10 +502,11 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
 
     def goes_to(v):
         outgoing = [tr for tr in transitions if tr.get("from") == v["id"]]
-        return ("　/　".join(f"{tr['trigger']} → {screens[tr['to']]['name']}" for tr in outgoing),
+        return ((t["goes_to"] + "\t" + "\n".join(f"{tr['trigger']} → {screens[tr['to']]['name']}" for tr in outgoing)
+                 if outgoing else ""),
                 ("<p class=\"next\"><b>" + esc(t["goes_to"]) + "</b>　"
-                 + "　/　".join(f"{prose(tr['trigger'])} → {esc(screens[tr['to']]['name'])}{mark(tr.get('tags'))}"
-                               for tr in outgoing) + "</p>") if outgoing else "")
+                 + "　/　".join(f'<span class="to">{prose(tr["trigger"])} → {esc(screens[tr["to"]]["name"])}'
+                               f'{mark(tr.get("tags"))}</span>' for tr in outgoing) + "</p>") if outgoing else "")
 
     def row(item):
         return item_height(item, re.sub(r"<[^>]+>", "", mark(item.get("tags"))))

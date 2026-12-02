@@ -302,22 +302,41 @@ def _label_lines(x, y, lines):
             + "</text>")
 
 
+def _trace(path):
+    """Points along an SVG path of M, L, C and Q commands, close enough together to tell what the line passes."""
+    points, at = [], None
+    for op, args in re.findall(r"([MLCQ])([^MLCQ]*)", path):
+        xy = [tuple(map(float, pair)) for pair in re.findall(r"(-?[\d.]+),(-?[\d.]+)", args)]
+        if op != "M":
+            ctrl = [at] + xy
+            for n in range(1, 21):
+                u = n / 20
+                if op == "L":
+                    points.append((at[0] + (xy[0][0] - at[0]) * u, at[1] + (xy[0][1] - at[1]) * u))
+                else:
+                    while len(ctrl) > 1:
+                        ctrl = [(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u) for a, b in zip(ctrl, ctrl[1:])]
+                    points.append(ctrl[0])
+                    ctrl = [at] + xy
+        at = xy[-1]
+        points.append(at)
+    return points
+
+
 def _place_labels(labels, boxes, right):
-    """Each label kept between 0 and right and moved up or down to the nearest spot clear of the boxes
-    and the labels placed before it."""
+    """Each label kept between 0 and right and moved up or down to the nearest spot clear of the boxes and the
+    labels placed before it, and where there is one, of its own line too, which a label across it would hide."""
     placed, out = [], []
-    for x, y, text in labels:
+    for x, y, text, line in labels:
         if not text:
             continue
         lines = wrap(text, FLOW_LABEL)
         w, h = _label_width(text), 17 + LINE_H * (len(lines) - 1)
         x = min(max(x, w / 2), right - w / 2)
-        for dy in (0, -14, 14, -28, 28, -42, 42, -56, 56):
-            rect = (x - w / 2, y + dy - 13, w, h)
-            if not any(_overlaps(rect, o) for o in boxes + placed):
-                break
-        else:
-            dy, rect = 0, (x - w / 2, y - 13, w, h)
+        spots = [(dy, (x - w / 2, y + dy - 13, w, h)) for dy in (0, -14, 14, -28, 28, -42, 42, -56, 56)]
+        clear = [(dy, rect) for dy, rect in spots if not any(_overlaps(rect, o) for o in boxes + placed)]
+        off = [(dy, rect) for dy, rect in clear if not any(_overlaps(rect, (px, py, 0, 0)) for px, py in line)]
+        dy, rect = (off or clear or spots)[0]
         placed.append(rect)
         out.append((_label_lines(x, y + dy, lines), rect))
     return out
@@ -403,7 +422,7 @@ def _band(nodes, edges, prefix, draw_node):
             else:
                 bottom = max(bottom, extent)
         body.append(f'<g class="edge {e["cls"]}"><path d="{path}" marker-end="url(#{esc(prefix)}-arrow-{e["cls"]})"/></g>')
-        labels.append((lx, ly, e.get("label")))
+        labels.append((lx, ly, e.get("label"), _trace(path)))
     heads = [(float(x) - 12, float(y) - 12, 24, 24) for x, y in (re.findall(r"(-?[\d.]+),(-?[\d.]+)", g)[-1] for g in body)]
     placed = _place_labels(labels, [box[n["id"]] for n in nodes if not n.get("dot")] + heads, w)
     for _, (_, ly, _, lh) in placed:

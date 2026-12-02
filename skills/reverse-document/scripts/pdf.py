@@ -53,7 +53,7 @@ DECK_JARGON = ledger.CODE_LIKE + [
     re.compile(r"(?<![A-Za-z0-9-])X(?:-[A-Z][A-Za-z]+)+(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])(?:Content|Set|User|Cache|Access)"
                r"(?:-[A-Z][A-Za-z]+)+(?![A-Za-z0-9-])"),
     re.compile(r"バックエンド|フロントエンド|エンドポイント|マニフェスト|エスケープ|キュー|セッション|マイグレーション|デプロイ|リポジトリ|ペイロード"
-               r"|環境変数|テーブル|キャッシュ"),
+               r"|環境変数|テーブル|キャッシュ|ドロワー|モーダル"),
     re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"),
     re.compile(r"[\w./-]+\.(?:c|cs|css|go|html|java|js|json|jsx|kt|md|php|py|rb|rs|scss|sql|swift|toml|ts|tsx|vue|yaml|yml)\b"),
     # a commit ID

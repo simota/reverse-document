@@ -452,6 +452,11 @@ class SlideRegression(unittest.TestCase):
         self.assertNotIn("ineligible", pdf.jargon(english))
 
 
+    def test_a_japanese_deck_names_the_words_for_how_a_screen_is_built(self):
+        page = '<html lang="ja"><body><p>ドロワーを非モーダルにして、モーダルの外を押せる。</p></body></html>'
+        self.assertEqual(pdf.jargon(page), ["ドロワー", "モーダル"])
+
+
 class DiagramRegression(unittest.TestCase):
     def test_model_ids_cannot_create_svg_elements_or_attributes(self):
         unsafe_id = 'M-001\"><script>unexpected</script><marker id="'
@@ -604,6 +609,11 @@ class DiagramRegression(unittest.TestCase):
         boxes, words = self.screen_geometry(" from the header of the page that lists every inquiry")
         self.assertLessEqual(max(word[2] for word in words), diagrams.FLOW_LABEL + 8)
         self.assertGreater(max(word[3] for word in words), 17)
+
+    def test_a_label_moved_off_a_box_never_lands_on_its_own_line(self):
+        placed = diagrams._place_labels([(100, 100, "Go", [(x, 106) for x in range(60, 141)])], [(80, 60, 40, 42)], 400)
+        (_, (_, top, _, height)), = placed
+        self.assertFalse(top <= 106 <= top + height, placed)
 
     def test_wrapping_keeps_words_and_opens_a_line_with_its_bracket(self):
         self.assertEqual(diagrams.wrap("管理画面サイドメニュー「海洋葬の申込」をクリック", 180),

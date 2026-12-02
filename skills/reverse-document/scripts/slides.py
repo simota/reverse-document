@@ -373,7 +373,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
     slides = []
 
     def slide(body, title, kicker):
-        head = f'<p class="kick">{esc(kicker)}</p><h2>{esc(title)}</h2>'
+        head = (f'<p class="kick">{esc(kicker)}</p>' if kicker else "") + f'<h2>{esc(title)}</h2>'
         slides.append(("", title, head + f'<div class="body">{body}</div>'))
 
     rows = [(t["prepared_for"], meta.get("prepared_for")), (t["prepared_by"], meta.get("prepared_by")),
@@ -426,7 +426,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                               r'(?:</p>)?', captures, to_html(chr(10).join(rows[i:]), ctx), flags=re.S)
             supports = re.sub(r'^(<[uo]l>.*?</[uo]l>)\s*(<div class="shots">(?:(?!</figure>).)*</figure>\s*</div>)$',
                               r'<div class="beside">\1\2</div>', lift(supports), flags=re.S)
-            slide(message + f'<div class="told{room}">{supports}</div>', heading.strip(), title)
+            slide(message + f'<div class="told{room}">{supports}</div>', heading.strip(), "")
         agenda(start)
 
     def captures(m):
@@ -496,7 +496,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         body = (f'<ol class="agenda" style="grid-template-rows:repeat({rows},auto)">' + "".join(f"<li>{esc(step)}</li>" for step in steps) + "</ol>"
                 + (f'<div class="marks"><p>{esc(t["deck_marks"])}</p><dl>{marks}</dl><p>{esc(t["deck_plain"])}</p></div>'
                    if marks else ""))
-        slide(body, t["deck_agenda"], title)
+        slide(body, t["deck_agenda"], "")
         slides.insert(start, slides.pop())
 
     def narrative():

@@ -218,6 +218,14 @@ class More(unittest.TestCase):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         self.assertRegex(deck, r'<div class="shotted">.*?<table class="items compact">')
 
+    def test_a_script_slide_carries_no_kicker_repeating_the_deck_title(self):
+        (self.out / ledger.DECK).write_text("# Deck\n\n## Slide\n\nA point [C-001].\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+        deck = (self.out / "slides.html").read_text(encoding="utf-8")
+        self.assertIn('<div class="in"><h2>Slide</h2>', deck)
+        self.assertIn('<div class="in"><h2>What this deck covers</h2>', deck)
+        self.assertIn('<p class="kick">Appendix</p>', deck)
+
     def test_the_agenda_fills_two_columns_evenly(self):
         (self.out / ledger.DECK).write_text("# Deck\n\n" + "".join(f"## Slide {n}\n\nA point [C-001].\n\n"
                                                                   for n in range(12)), encoding="utf-8")

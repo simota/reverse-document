@@ -18,6 +18,9 @@ class MdxInventory(unittest.TestCase):
                 "src/app/page.mdx": "# Home\n",
                 "src/app/(public)/guide/page.mdx": "# Guide\n",
                 "src/app/index/page.mdx": "# Index route\n",
+                "src/app/@analytics/views/page.mdx": "# Analytics slot\n",
+                "src/app/_private/page.mdx": "# Private\n",
+                "src/app/@analytics/_private/deep/page.mdx": "# Nested private\n",
                 "src/app/docs/page.mdx": "# Docs screen\n",
                 "src/app/account/page.tsx": "export default function Page() {}\n",
                 "src/app/help/teampage.mdx": "# Not a route\n",
@@ -44,6 +47,7 @@ class MdxInventory(unittest.TestCase):
                 {"/": "src/app/page.mdx:1",
                  "/guide": "src/app/(public)/guide/page.mdx:1",
                  "/index": "src/app/index/page.mdx:1",
+                 "/views": "src/app/@analytics/views/page.mdx:1",
                  "/docs": "src/app/docs/page.mdx:1",
                  "/account": "src/app/account/page.tsx:1"},
             )

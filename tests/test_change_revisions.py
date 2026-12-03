@@ -61,6 +61,7 @@ class ChangeRevisions(unittest.TestCase):
         fixture.write(self.out / "ledger.json", data)
         rendered = self.cli("render")
         self.assertEqual(rendered.returncode, 0, rendered.stderr)
+        fixture.deliver(self.out)
         return self.cli("check")
 
     def test_deleted_renamed_and_changed_lines_resolve_at_the_declared_commits(self):

@@ -168,6 +168,38 @@ def tmpdir():
     return tempfile.TemporaryDirectory()
 
 
+class PrintingBrowser:
+    small_slides = []
+
+    def __init__(self, timeout):
+        self.version = "FixtureChrome/1"
+
+    def print_pdf(self, url):
+        return b"%PDF-1.4\n%%EOF\n"
+
+    def close(self):
+        pass
+
+
+def deliver(out):
+    """Write a one-slide deck script and print both PDFs, as every finished restoration does."""
+    import contextlib
+    import io
+
+    import ledger
+    import pdf
+
+    out = Path(out)
+    claim = sorted(c["id"] for c in json.loads((out / "ledger.json").read_text(encoding="utf-8"))["claims"])[0]
+    (out / ledger.DECK).write_text(f"# Summary\n\n## Summary\n\nWhat the change does. [{claim}]\n", encoding="utf-8")
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        ledger.render(out)
+        if ledger.check(out)[0]:
+            return
+        for target in ledger.PRINTED:
+            pdf.make_pdf(out, browser=PrintingBrowser, target=target)
+
+
 def with_more(data):
     """with_model plus a feature, a permission, a sequence, an endpoint, an event, a job and document control."""
     data = with_model(data)

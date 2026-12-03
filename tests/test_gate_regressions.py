@@ -31,6 +31,33 @@ class GateRegression(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             ledger.render(self.out)
 
+    def gate(self):
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = ledger.main(["check", str(self.out)])
+        return code, err.getvalue()
+
+    def test_the_command_gate_requires_the_deck_script_and_both_pdfs(self):
+        self.assertEqual(ledger.check(self.out)[0], [])
+        code, err = self.gate()
+        self.assertEqual(code, 1)
+        self.assertIn("MISS deck.md is missing", err)
+        self.assertIn("MISS specification.pdf is missing; run pdf.py", err)
+        self.assertIn("MISS slides.pdf is missing; run pdf.py --slides", err)
+
+        fixture.deliver(self.out)
+        self.assertEqual(self.gate(), (0, ""))
+
+        for name in ("deck.md", "slides.pdf", "specification.pdf"):
+            with self.subTest(removed=name):
+                path = self.out / name
+                kept = path.read_bytes()
+                path.unlink()
+                code, err = self.gate()
+                self.assertEqual(code, 1)
+                self.assertIn(f"MISS {name} is missing", err)
+                path.write_bytes(kept)
+
     def test_generated_body_edits_are_rejected_even_with_the_original_digest(self):
         self.assertEqual(ledger.check(self.out)[0], [])
         for rel in ("spec/database.md", "evidence.md", "diagrams/er.svg", "report.html", "print.html", "slides.html"):

@@ -495,6 +495,15 @@ def tags_in(text):
     yield from report.tags_in(text)
 
 
+def missing_deliverables(out):
+    out = Path(out)
+    problems = [] if (out / DECK).exists() else [f"{DECK} is missing; write the deck script (reference/documents.md)"]
+    for name in PRINTED:
+        if not (out / name).exists():
+            problems.append(f"{name} is missing; run pdf.py{' --slides' if name == 'slides.pdf' else ''}")
+    return problems
+
+
 def check(out, repo_root=None):
     try:
         return _check(out, repo_root)
@@ -966,6 +975,7 @@ def _main(argv=None):
         render(args.out)
         return 0
     problems, counts = check(args.out, args.repo)
+    problems += missing_deliverables(args.out)
     for p in problems:
         print(f"MISS {p}", file=sys.stderr)
     if problems:

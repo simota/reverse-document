@@ -111,8 +111,8 @@ within the slide. Use Contents to jump to a slide and Previous and Next to
 step through the HTML deck.
 
 A deck generated from the ledger alone lists statements; it informs but does
-not explain. For a deck a business reader will act on, write the deck script
-`<out>/deck.md`: one `## ` heading per slide, the heading naming its topic and
+not explain, so every restoration writes the deck script
+`<out>/deck.md` (the gate refuses an output without it): one `## ` heading per slide, the heading naming its topic and
 the first paragraph stating the slide's conclusion in one or two sentences,
 then what supports it: one table, one figure drawn from the model
 (`![](diagrams/<name>.svg)`) or at most five short list items. Order the
@@ -137,7 +137,8 @@ statement on its line. On its appendix slide
 a captured screen stands beside its purpose, transitions (one a line) and its
 items in a compact table; a continuation slide shows only the remaining items.
 A transition diagram short enough to leave room has the list of screens and
-their purposes under it. Without a script it falls back to the generated deck below.
+their purposes under it. The deck generated without a script, described above, is
+what `slides.html` shows while the script is still being written.
 Keep each slide within the page: `scripts/pdf.py --slides` refuses a slide
 whose content overflows.
 

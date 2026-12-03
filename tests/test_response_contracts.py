@@ -68,6 +68,7 @@ class ResponseContracts(unittest.TestCase):
         fixture.write(fragment_path, fragment)
         self.cli("ledger.py", "merge", out / "ledger.json", fragment_path)
         self.cli("ledger.py", "render", out)
+        fixture.deliver(out)
         self.cli("ledger.py", "check", out)
         model = json.loads((out / "ledger.json").read_text(encoding="utf-8"))
         return out, {entry["path"]: entry for entry in model["endpoints"]}, result.stderr

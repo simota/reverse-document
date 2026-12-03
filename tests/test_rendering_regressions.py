@@ -55,14 +55,15 @@ print(json.dumps([report.to_html(s, ctx) for s in
         ctx = self.context(claims={"C-001": {"grade": "stated", "statement": statement}})
         rendered = report.inline("Confirmed [C-001].", ctx)
         anchors = [attrs for tag, attrs in Elements(rendered).tags if tag == "a"]
-        self.assertEqual(anchors, [{"class": "tag stated", "href": "#C-001", "title": statement}])
+        self.assertEqual(anchors, [{"class": "tag stated", "href": "#C-001", "title": statement,
+                                   "aria-label": "C-001: stated"}])
         self.assertNotIn("<strong>", rendered)
 
     def test_inline_svg_text_is_not_parsed_as_markdown(self):
         svg = '<svg><text>**literal** [C-001] [label](https://example.invalid/)</text></svg>'
         ctx = self.context(svgs={"er.svg": svg})
         rendered = report.inline("![ER](../diagrams/er.svg)", ctx)
-        self.assertEqual(rendered, f"<figure>{svg}<figcaption>ER</figcaption></figure>")
+        self.assertEqual(rendered, f'<figure tabindex="0" role="region" aria-label="ER · Diagram">{svg}<figcaption>ER</figcaption></figure>')
 
     def test_bold_content_still_formats_tags_but_code_stays_literal(self):
         ctx = self.context(claims={"C-001": {"grade": "stated", "statement": "ok"}})
@@ -127,7 +128,8 @@ class SlideRegression(unittest.TestCase):
         data["screens"][0]["items"] *= 32
         page = self.deck(data)
         parts = page.split('<div class="deck-page"')
-        index = [attrs["href"] for tag, attrs in Elements(parts[0]).tags if tag == "a"]
+        index_markup = parts[0].split('<nav class="deck-index"', 1)[1].split('</nav>', 1)[0]
+        index = [attrs["href"] for tag, attrs in Elements(index_markup).tags if tag == "a"]
         count = len(parts) - 1
         self.assertEqual(index, [f"#slide-{i}" for i in range(1, count + 1)])
         for i, part in enumerate(parts[1:], 1):

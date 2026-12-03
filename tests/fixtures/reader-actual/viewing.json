@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {"id":"S-016","kind":"code","ref":"skills/reverse-document/scripts/report.py:458-479","quote":"return (f'<details class=\"chapter-outline\"><summary id=\"{contents_id}\">{esc(label)}' f'<small>({len(links)})</small></summary><ul>{\"\".join(links)}</ul></details>{\"\".join(parts)}')"},
+    {"id":"S-017","kind":"doc","ref":"README.md:113-115","quote":"Scripts are standard library only (Python 3.10+) and need `git`. Fetching pull requests and issues needs the GitHub CLI (`gh`) signed in; without it the skill works from commits, tests and code, and says so."},
+    {"id":"S-018","kind":"doc","ref":"AGENTS.md:15","quote":"report.html, no script, nothing loaded from the network"},
+    {"id":"S-019","kind":"doc","ref":"README.md:196-201","quote":"If a slide still overflows, `pdf.py --slides` refuses to print and names the slides to split; it does not silently cut their content."},
+    {"id":"S-020","kind":"code","ref":"skills/reverse-document/scripts/slides.py:729-736","quote":"prev = f'<a href=\"#slide-{i - 1}\">{esc(t[\"deck_prev\"])}</a>' if i > 1 else \"\" nxt = (f'<a href=\"#slide-{i + 1}\">{esc(t[\"deck_next\"])}</a>' if i < total else f'<a href=\"report.html#evidence\">{esc(t[\"evidence\"])}</a>')"},
+    {"id":"S-021","kind":"ui","ref":"skills/reverse-document/scripts/report.py:696-707","quote":"f'<div class=\"layout\"><nav id=\"report-index\" tabindex=\"-1\" aria-label=\"{esc(t[\"contents\"])}\">'"},
+    {"id":"S-022","kind":"ui","ref":"skills/reverse-document/scripts/report.py:756-759","quote":"def print_page(meta, sections, t, titles, stamp, issued, pal=None, logo=None, context_figure=\"\"):"},
+    {"id":"S-023","kind":"ui","ref":"skills/reverse-document/scripts/slides.py:729-736","quote":"f'<a href=\"#deck-contents\">{esc(t[\"contents\"])}</a>'"}
+  ],
+  "claims": [
+    {"id":"C-011","doc":"interfaces","statement":"複数の節を持つ章は、開閉できる章内目次と各節へのリンクを表示する。","grade":"implemented","sources":["S-016"],"covers":[]},
+    {"id":"C-012","doc":"non-functional","statement":"生成スクリプトはPython 3.10以降の標準ライブラリとGitを使い、プルリクエストやIssueを収集する場合は認証済みのGitHub CLIを必要とする。","grade":"stated","sources":["S-017"],"covers":[]},
+    {"id":"C-013","doc":"non-functional","statement":"統合レポートはスクリプトを実行せず、ネットワークから資産を読み込まない。","grade":"stated","sources":["S-018"],"covers":[]},
+    {"id":"C-014","doc":"non-functional","statement":"概要版のPDF印刷はスライドの内容が枠外へはみ出す場合に停止し、分割が必要なスライドを示す。","grade":"stated","sources":["S-019"],"covers":[]},
+    {"id":"C-015","doc":"screens","statement":"概要版は目次と前後のスライドへのリンクで移動でき、最後のスライドから統合レポートの証拠一覧へ進める。","grade":"implemented","sources":["S-020"],"covers":[]}
+  ],
+  "actors": [
+    {"id":"A-001","name":"新しく参加する人・次の保守担当者","kind":"person","interaction":"振る舞いと理由を読む","direction":"out","tags":["C-002"]},
+    {"id":"A-002","name":"レビュアー","kind":"person","interaction":"記述と証拠を照合する","direction":"out","tags":["C-002","C-010"]}
+  ],
+  "screens": [
+    {"id":"V-001","name":"統合レポート","route":"report.html","purpose":"文書・図・証拠を1ページで読み、記述から根拠をたどる。","sources":["S-021"],"tags":["C-008","C-010"],"covers":["I-004"],"items":[
+      {"name":"文書と図","kind":"display","spec":"文書をまとめて表示し、図を本文中に表示する。","tags":["C-008"]},
+      {"name":"証拠タグ","kind":"action","spec":"対応する証拠項目へ移動する。","tags":["C-010"]},
+      {"name":"引用箇所へのリンク","kind":"action","spec":"証拠項目から各引用箇所へ戻る。","tags":["C-010"]},
+      {"name":"章内目次","kind":"action","spec":"複数の節がある章で開閉し、目的の節へ移動する。","tags":["C-011"]}
+    ]},
+    {"id":"V-002","name":"概要スライド","route":"slides.html","purpose":"システムの振る舞いや記録された変更の要点を16:9の概要として読む。","sources":["S-023"],"tags":["C-008","C-015"],"covers":["I-006"],"items":[
+      {"name":"目次","kind":"action","spec":"目的のスライドへ移動する。","tags":["C-015"]},
+      {"name":"前へ・次へ","kind":"action","spec":"前後のスライドへ移動する。最後のスライドの次は統合レポートの証拠一覧を開く。","tags":["C-015"]}
+    ]},
+    {"id":"V-003","name":"提出用の印刷版","route":"print.html","purpose":"表紙・目次・ページ番号を備えたA4版の仕様書を使う。","sources":["S-022"],"tags":["C-008"],"covers":["I-005"],"items":[
+      {"name":"表紙と目次","kind":"display","spec":"A4の提出用文書に表紙と目次を設ける。","tags":["C-008"]},
+      {"name":"PDF出力","kind":"display","spec":"提出用PDFには見出しのしおりを含める。","tags":["C-008"]}
+    ]}
+  ],
+  "transitions": [
+    {"id":"T-001","from":"V-002","to":"V-001","trigger":"最終スライドの証拠リンクを選ぶ","condition":"最終スライドを表示中","tags":["C-015"]}
+  ]
+}

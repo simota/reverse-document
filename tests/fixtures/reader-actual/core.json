@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "lang": "ja",
+    "mode": "feature",
+    "title": "reverse-document — 仕様を根拠から読む",
+    "scope": "仕様の生成・閲覧・根拠追跡・提出用出力",
+    "readers": "新しく参加する人、レビュアー、次の保守担当者",
+    "assessor": "ChatGPT",
+    "documents": ["overview", "rules", "screens", "interfaces", "non-functional"],
+    "not_applicable": {
+      "glossary": "この範囲で必要な証拠の強さの用語は規則の章に定義する。",
+      "requirements": "この資料は生成・閲覧機能に範囲を限定し、概要・規則・画面・インターフェースで記述する。対象システムの全要求は復元しない。",
+      "features": "全機能のCRUD・権限・トレーサビリティ一覧は今回の閲覧機能の資料の範囲外。",
+      "flows": "抽出・収集処理全体のシーケンスは範囲外。閲覧の移動先は画面仕様で記述する。",
+      "data-model": "内部台帳の詳細設計は範囲外。入出力のファイルと利用目的はインターフェースの章で示す。",
+      "database": "この範囲では永続データベースのテーブルを対象としていない。台帳のファイル出力を対象とする。",
+      "api": "この範囲はローカル生成コマンドと生成HTMLを対象とし、外部API契約は対象外。",
+      "events": "この範囲ではイベント送受信契約を対象としていない。",
+      "jobs": "定期バッチやジョブスケジュールはこの生成・閲覧資料の対象外。",
+      "decisions": "選択したファイルは現仕様の説明であり、採用しなかった案や意思決定経緯を推測しない。",
+      "history": "この検証用資料は固定版のファイルを対象とする。過去の意図の変遷は対象範囲に含めず、スナップショットから推測しない。"
+    },
+    "limitations": [
+      "引用対象は固定したリビジョンのREADME、SKILL、AGENTS、および生成器の実コード。PR・Issueの会話や上流Git履歴を本台帳には取り込んでいない。",
+      "これは実リポジトリの機能説明を使うUI検証用の限定的な仕様。全抽出器、全CLIオプション、全言語対応の網羅を主張しない。",
+      "画面操作・印刷の検証結果は別のUI検証記録に置く。この台帳の主張はその実施や成功を意味しない。"
+    ]
+  },
+  "inventory": [
+    {"id":"I-001","kind":"command","name":"ledger.py merge","where":"skills/reverse-document/scripts/ledger.py:945","out_of_scope":null},
+    {"id":"I-002","kind":"command","name":"ledger.py render","where":"skills/reverse-document/scripts/ledger.py:948","out_of_scope":null},
+    {"id":"I-003","kind":"command","name":"ledger.py check","where":"skills/reverse-document/scripts/ledger.py:950","out_of_scope":null},
+    {"id":"I-004","kind":"screen","name":"report.html","where":"skills/reverse-document/scripts/report.py:531","out_of_scope":null},
+    {"id":"I-005","kind":"screen","name":"print.html","where":"skills/reverse-document/scripts/report.py:756","out_of_scope":null},
+    {"id":"I-006","kind":"screen","name":"slides.html","where":"skills/reverse-document/scripts/slides.py:729","out_of_scope":null}
+  ],
+  "sources": [
+    {"id":"S-001","kind":"doc","ref":"README.md:3-8","quote":"An agent skill that reconstructs a system's specification at a Git revision: its purpose, requirements, business rules, data model, interfaces, non-functional constraints, design decisions and the history of its intent. It works from what survives: code, tests, schema, commit messages, pull requests and their review threads, issues, diffs and whatever documents are left."},
+    {"id":"S-002","kind":"doc","ref":"skills/reverse-document/SKILL.md:20-22","quote":"The reader it serves is a newcomer, a reviewer or the next maintainer who needs to know what the system is supposed to do, why, and where it currently departs from that."},
+    {"id":"S-003","kind":"doc","ref":"README.md:25-26","quote":"`system` (the whole application), `feature` (one capability), or `change` (the spec delta a pull request, branch or range should have come with)"},
+    {"id":"S-004","kind":"doc","ref":"README.md:35-38","quote":"`stated` (a person wrote the intent down), `pinned` (a test asserts it), `implemented` (only the code shows it) or `inferred` (concluded from several sources, with the reasoning)"},
+    {"id":"S-005","kind":"doc","ref":"README.md:39-42","quote":"compares each recorded intent with what the code does and records every disagreement as a conflict read as `bug`, `spec-change` or `unknown`; what a complete specification needs and nobody recorded becomes a gap in the evidence"},
+    {"id":"S-006","kind":"doc","ref":"README.md:60-66","quote":"each file quote is found at its location in the designated revision, every grade is backed by a source of the right kind and tagged in the form it requires, no paragraph is untraced, every document is written or declared not applicable"},
+    {"id":"S-007","kind":"doc","ref":"README.md:183-189","quote":"It cannot prove that each sentence means what its source means, that a grade is honest, or that a document is at the level of intent; that is the cold read."},
+    {"id":"S-008","kind":"doc","ref":"skills/reverse-document/SKILL.md:45-46","quote":"It does not change the repository, review the code for defects, or decide what the system should do next. Conflicts it finds are reported, not fixed."},
+    {"id":"S-009","kind":"doc","ref":"README.md:117-122","quote":"Write restorations and fragments outside the documented checkout. Output trees must use ordinary files and directories: existing symbolic links, multiply linked files and special files are rejected before writing."},
+    {"id":"S-010","kind":"doc","ref":"README.md:72-84","quote":"report.html             start here: everything on one page, diagrams inline, every tag linked"},
+    {"id":"S-011","kind":"doc","ref":"README.md:73-84","quote":"print.html              the A4 client edition: cover, contents, page numbers specification.pdf       print.html as a PDF to submit, with bookmarks (scripts/pdf.py) slides.html, slides.pdf the 16:9 business summary of system behaviour and documented changes"},
+    {"id":"S-012","kind":"doc","ref":"README.md:136-141","quote":"python3 $S/ledger.py merge /tmp/rd/ledger.json /tmp/rd-inventory.json /tmp/rd-schema.json /tmp/rd-api.json python3 $S/ledger.py render /tmp/rd python3 $S/ledger.py check /tmp/rd"},
+    {"id":"S-013","kind":"doc","ref":"skills/reverse-document/SKILL.md:80","quote":"Write it only through fragments: write a JSON fragment with the host's file-write tool into scratch, then `scripts/ledger.py merge <out>/ledger.json <fragment>…`."},
+    {"id":"S-014","kind":"code","ref":"skills/reverse-document/scripts/report.py:312-335","quote":"return f'<a class=\"tag {cls}\" href=\"#{esc(tid)}\" title=\"{esc(title)}\"{location}>{label}</a>'"},
+    {"id":"S-015","kind":"code","ref":"skills/reverse-document/scripts/report.py:612-623","quote":"for number in range(1, count + 1): anchor = citation_id(name, tid, number)"}
+  ],
+  "claims": [
+    {"id":"C-001","doc":"overview","statement":"指定したGitリビジョンのコード・テスト・履歴・残存文書から、目的、要求、規則、データ、インターフェースなどの仕様を復元する。","grade":"stated","sources":["S-001"],"covers":[]},
+    {"id":"C-002","doc":"overview","statement":"新しく参加する人、レビュアー、次の保守担当者が、システムの振る舞いと理由、記録との相違を理解するための資料を提供する。","grade":"stated","sources":["S-002"],"covers":[]},
+    {"id":"C-003","doc":"overview","statement":"対象範囲は、アプリケーション全体、1つの機能、プルリクエストやブランチなどの変更差分の3種類から選ぶ。","grade":"stated","sources":["S-003"],"covers":[]},
+    {"id":"C-004","doc":"rules","statement":"各主張は、意図の記録、テストによる固定、実装のみ、複数資料からの推論の4段階で根拠の強さを区別する。","grade":"stated","sources":["S-004"],"covers":[]},
+    {"id":"C-005","doc":"rules","statement":"記録された意図と実装の相違は不一致として扱い、必要な情報が記録されていない場合は証拠の不足として残す。","grade":"stated","sources":["S-005"],"covers":[]},
+    {"id":"C-006","doc":"rules","statement":"検証は指定版の引用位置、根拠の種類、タグ、文書の宣言を照合するが、記述と引用の意味が一致することまでは証明しない。","grade":"stated","sources":["S-006","S-007"],"covers":[]},
+    {"id":"C-007","doc":"rules","statement":"仕様の復元は対象リポジトリを変更せず、成果物は対象外の通常ファイルとディレクトリへ出力し、不一致を発見しても対象コードは修正しない。","grade":"stated","sources":["S-008","S-009"],"covers":[]},
+    {"id":"C-008","doc":"interfaces","statement":"統合レポートは文書・図・証拠を1ページにまとめ、提出用にはA4版、要点の説明用には16:9の概要版を提供する。","grade":"stated","sources":["S-010","S-011"],"covers":["I-004","I-005","I-006"]},
+    {"id":"C-009","doc":"interfaces","statement":"台帳への断片の統合、成果物の生成、整合性検証は、それぞれ独立したコマンドとして実行する。","grade":"stated","sources":["S-012","S-013"],"covers":["I-001","I-002","I-003"]},
+    {"id":"C-010","doc":"interfaces","statement":"本文の証拠タグから証拠項目へ移動でき、証拠項目には各引用箇所へ戻るリンクがある。","grade":"implemented","sources":["S-014","S-015"],"covers":[]}
+  ],
+  "conflicts": [],
+  "gaps": []
+}

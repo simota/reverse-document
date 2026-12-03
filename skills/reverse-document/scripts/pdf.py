@@ -324,7 +324,8 @@ def numbered_specification(page_html, marks, destinations, lang):
 def small_text(page_html):
     """Captions of diagrams too wide to print their smallest text at 8pt or more."""
     return [html.unescape(m.group(1)) for m in
-            re.finditer(r'<figure class="wide">.*?<figcaption>(.*?)</figcaption>', page_html, re.S)]
+            re.finditer(r'<figure\b[^>]*\bclass="(?:[^"\s]+\s+)*wide(?:\s+[^"\s]+)*"[^>]*>.*?<figcaption>(.*?)</figcaption>',
+                        page_html, re.S)]
 
 
 def jargon(page_html):

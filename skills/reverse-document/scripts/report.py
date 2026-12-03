@@ -139,8 +139,22 @@ READER_CSS = """
 margin:10px 0 0}.changes dl div{min-width:0;padding:8px 12px;border-inline-start:3px solid var(--line-2)}
 .changes dl div:last-child{border-color:var(--accent);background:var(--accent-soft)}
 .changes dt{font-size:13px;font-weight:700;color:var(--ink-2)}.changes dd{margin:2px 0 0}
-.shortcuts,.skip{display:none}
+.shortcuts,.skip,.reader-start{display:none}
 @media screen{
+.masthead .identity{padding:clamp(24px,3vw,36px)}
+header h1{font-size:clamp(28px,3.2vw,42px)}
+.reader-start{display:block;margin-top:20px}
+.reader-start>p{margin:6px 0 16px;color:var(--ink-2);font-size:14px}
+.reader-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.reader-actions a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;
+border:1px solid var(--line-2);border-radius:8px;font-size:14px;font-weight:650;text-decoration:none;line-height:1.5}
+.reader-actions a.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.reader-actions a:hover{text-decoration:underline;text-underline-offset:4px}
+.reading-key{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0;margin:12px 0;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.reading-key li{display:flex;align-items:center;gap:4px;max-width:none;margin:0}
+.reading-key .tag{margin:0}.reader-help{font-size:13px;color:var(--ink-2)}
+.reader-help summary{cursor:pointer;min-height:36px;padding:6px 0;color:var(--accent);font-weight:650}
+.reader-help p{margin:4px 0 10px}.reader-help a{display:inline-block;padding:6px 0}
 .skip:focus{display:block;position:fixed;inset:8px auto auto 8px;z-index:5;padding:8px 14px;background:var(--panel)}
 .skip{display:block;position:absolute;inset:auto auto 100% 0}
 #report-index{overflow-wrap:anywhere}
@@ -168,8 +182,16 @@ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));c
 .masthead dl{display:grid;grid-template-columns:fit-content(35%) minmax(0,1fr);gap:2px 16px;margin:12px 0 0;font-size:13px}
 .masthead dt{color:var(--muted)}.masthead dd{margin:0}
 .empty{color:var(--muted);padding:.65em 1em;border-inline-start:3px solid var(--line-2);background:var(--zebra)}
+.unavailable{background:var(--zebra);color:var(--ink-2);border-style:dashed}
+.unavailable p{font-size:14px;margin:8px 0}.unavailable strong{display:block}
+main section[id]{scroll-margin-top:24px}
+.table[tabindex],figure[tabindex]{overscroll-behavior-inline:contain}
+.table[tabindex]:focus-visible,figure[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 }
 @media screen and (max-width:860px){
+.masthead .identity{padding:20px 16px}
+.reader-actions a{flex:1 1 12rem}
+main section[id]{scroll-margin-top:5rem}
 .shortcuts{position:sticky;top:0;z-index:2;display:flex;align-items:stretch;justify-content:space-evenly;gap:4px;
 padding:4px 8px;background:var(--panel);border-block:1px solid var(--line-2)}
 .shortcuts a{display:grid;align-items:center;text-align:center;padding:4px 8px;min-height:40px;border-radius:6px;
@@ -184,6 +206,32 @@ border:1px solid var(--line);border-radius:12px;background:var(--panel);scroll-m
 #report-index:target{display:block}
 #report-index a{padding:10px;min-height:44px;border-bottom:1px solid var(--line);border-radius:0}
 #report-index a:hover,.shortcuts a:hover{background:var(--accent-soft)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+"""
+
+# Shared screen-only controls also travel with slides.html and print.html.
+CSS += """
+.edition-switch,.print-help,.record-limits-link{display:none}
+@media screen{
+.record-limits-link{display:block;font-size:13px;margin:8px 0;color:var(--ink-2)}
+.deck>.record-limits-link{width:min(1280px,calc(100% - 32px));margin:0 auto 12px}
+.record-limits{scroll-margin-top:5rem}
+.edition-switch{display:block;position:static;max-height:none;overflow:visible;padding:0;
+background:var(--panel);border-bottom:1px solid var(--line)}
+.edition-inner{max-width:1320px;margin:auto;padding:10px 40px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.edition-switch .edition-label{margin-inline-end:auto;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.edition-switch a{min-height:44px;display:flex;align-items:center;padding:8px 14px;border:1px solid transparent;
+color:var(--ink-2);font-size:14px;line-height:1.4;white-space:normal}
+.edition-switch a[aria-current="page"]{background:var(--accent-soft);border-color:var(--line-2);color:var(--accent);font-weight:750}
+.edition-switch a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:underline}
+.print .edition-switch a{color:var(--ink-2)}
+.print .edition-switch a[aria-current="page"]{color:var(--accent)}
+.print-help{display:block;max-width:1280px;margin:16px auto 0;padding:0 24px;font-size:13px;color:var(--muted)}
+}
+@media screen and (max-width:860px){
+.edition-inner{padding:8px 16px;gap:4px}.edition-switch .edition-label{flex-basis:100%;margin:0 0 2px}
+.edition-switch a{flex:1;justify-content:center;padding:8px;font-size:13px}
 }
 """
 
@@ -246,6 +294,37 @@ body.print{background:#fff;color:#16191f;font-size:9.8pt;line-height:1.8;-webkit
 @media screen{
 .print main{max-width:1280px;margin:auto;padding:clamp(12px,2vw,32px)}
 .print .table,.print figure{overflow-x:auto}
+body.print{background:var(--bg);font-size:15px}
+.print .cover,.print .control,.print .toc,.print section.doc{min-width:0;min-height:0;padding:clamp(20px,3vw,40px);
+margin:0 0 24px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 1px 2px #1018280a}
+.print .cover{border-top:4px solid var(--brand)}
+.print .cover-top{min-height:0;gap:16px;flex-wrap:wrap}
+.print .cover-title{min-height:200px;margin:24px 0}
+.print .cover dl{grid-template-columns:minmax(100px,25%) minmax(0,1fr);font-size:14px;margin:0}
+.print .cover dd{overflow-wrap:anywhere}
+.print .cover h1{font-size:clamp(28px,3.5vw,42px)}
+.print h2,.print section.doc>h2{font-size:26px;margin:0 0 20px;padding-bottom:14px}
+.print h3{font-size:19px;margin:24px 0 12px}.print h4{font-size:16px}
+.print table{font-size:13.5px}.print th{font-size:12px}
+.print code{font-size:13px}.print .tag{font-size:12px}
+.print .entry{padding:16px 20px;margin:12px 0}.print .entry ul,.print ul.legend{font-size:14px}
+.print .toc a{display:inline-block;min-height:36px;padding-block:5px}
+.print main a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.print main .tag{text-decoration:none}
+.print .table{border:1px solid var(--line);border-radius:8px}
+.print .unavailable{background:var(--zebra);border:1px dashed var(--line-2)}
+}
+@media screen and (max-width:650px){
+.print main{padding:16px}
+.print .cover,.print .control,.print .toc,.print section.doc{padding:18px 16px}
+.print .cover-title{grid-template-columns:minmax(0,1fr);min-height:0}
+.print .cover-copy{padding:20px}.print .cover-art{height:100px}
+.print .cover dl{grid-template-columns:minmax(0,1fr);gap:0}
+.print .cover dt{border:0;padding:8px 0 0;font-size:12px}.print .cover dd{padding:0 0 8px;border-bottom:1px solid var(--line)}
+.print .toc ol,.print table.attrs ul{columns:1}
+.print .toc .l3{padding-inline-start:12px}
+.print table.attrs{min-width:0;width:100%}.print table.attrs th{width:30%}
+.print .entry{padding:12px}
 }"""
 WIDE = 1140  # wider than this, a diagram's 12px text prints below 8pt on the A4 landscape page (1017px wide)
 
@@ -259,6 +338,35 @@ def legend(t):
         kind = {"C": "unrecorded" if m[2] else "stated", "D": "conflict", "G": "gap"}[m[1]]
         rows.append(f'<li><span class="tag {kind}">{m[1]}-001{m[2] or ""}</span> {esc(m[3])}</li>')
     return '<ul class="legend">' + "".join(rows) + "</ul>"
+
+
+def edition_nav(t, current):
+    """The same local, offline links in every edition; omitted from printed pages."""
+    editions = (("report", "report.html", t["report"]), ("slides", "slides.html", t["deck"]),
+                ("print", "print.html", t["print_edition"]))
+    links = "".join(f'<a href="{path}"' + (' aria-current="page"' if name == current else '')
+                    + f'>{esc(label)}</a>' for name, path, label in editions)
+    return (f'<nav class="edition-switch" aria-label="{esc(t["edition"])}"><div class="edition-inner">'
+            f'<span class="edition-label">{esc(t["edition"])}</span>{links}</div></nav>')
+
+
+def collection_limits(meta):
+    recorded = meta.get("limitations") or []
+    return [recorded] if isinstance(recorded, str) else recorded
+
+
+def limitations_link(meta, t, target="#record-limits"):
+    recorded = collection_limits(meta)
+    return (f'<p class="record-limits-link"><a href="{esc(target)}">{esc(t["collection_limits"])} '
+            f'({len(recorded)})</a></p>') if recorded else ""
+
+
+def limitations_section(meta, t):
+    recorded = collection_limits(meta)
+    if not recorded:
+        return ""
+    return (f'<div class="record-limits" id="record-limits"><h3>{esc(t["collection_limits"])}</h3><ul>'
+            + "".join(f'<li>{esc(item)}</li>' for item in recorded) + '</ul></div>')
 
 
 SAFE_FONT = re.compile(r"^[\w\s\"',.\-]+$")
@@ -328,7 +436,10 @@ class Context:
         if not linked:
             return f'<span class="tag {cls}">{label}</span>'
         location = f' id="{esc(anchor)}"' if anchor else ""
-        return f'<a class="tag {cls}" href="#{esc(tid)}" title="{esc(title)}"{location}>{label}</a>'
+        meaning = self.t.get(f"legend_{cls}", cls)
+        accessible = f'{tid}{"?" if unsure else ""}: {meaning}'
+        return (f'<a class="tag {cls}" href="#{esc(tid)}" title="{esc(title)}" '
+                f'aria-label="{esc(accessible)}"{location}>{label}</a>')
 
 
 def citation_id(document, tid, number):
@@ -368,10 +479,15 @@ def figure(alt, target, ctx):
         return f'<figure class="shot"><img src="{esc(ctx.images[shot])}" alt="{alt}"><figcaption>{alt}</figcaption></figure>'
     svg = ctx.svgs.get(name)
     if svg is None:
-        return alt
+        if not ctx.t.get("missing_figure"):
+            return alt
+        return (f'<figure class="unavailable"><strong>{esc(ctx.t["missing_figure"])}</strong>'
+                f'<p>{esc(ctx.t["missing_figure_help"])}</p><figcaption>{alt}</figcaption></figure>')
     m = re.search(r'width="(\d+)"', svg)
     wide = ' class="wide"' if m and int(m.group(1)) > WIDE else ""
-    return f'<figure{wide}>{svg}<figcaption>{alt}</figcaption></figure>'
+    label = f'{alt} · {esc(ctx.t.get("diagram_region", "Diagram"))}' if alt else esc(ctx.t.get("diagram_region", "Diagram"))
+    return (f'<figure{wide} tabindex="0" role="region" aria-label="{label}">'
+            f'{svg}<figcaption>{alt}</figcaption></figure>')
 
 
 def link(text, target, ctx):
@@ -502,9 +618,10 @@ def cells(row):
 def table(rows, ctx):
     head = cells(rows[0]) if len(rows) > 1 and SEPARATOR.match(rows[1]) else None
     body = rows[2:] if head else rows
-    out = ['<div class="table"><table>']
+    label = esc(ctx.t.get("table_region", "Table"))
+    out = [f'<div class="table" tabindex="0" role="region" aria-label="{label}"><table>']
     if head:
-        out.append("<thead><tr>" + "".join(f"<th>{inline(c, ctx)}</th>" for c in head) + "</tr></thead>")
+        out.append("<thead><tr>" + "".join(f'<th scope="col">{inline(c, ctx)}</th>' for c in head) + "</tr></thead>")
     out.append("<tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c, ctx)}</td>" for c in cells(r)) + "</tr>"
                                    for r in body) + "</tbody></table></div>")
     return "".join(out)
@@ -600,6 +717,7 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
                    f'<h3>{esc(t["record_status"])}</h3><div class="counts">'
                    + "".join(f'<div class="stat {cls}"><b>{n}</b> {esc(label)}</div>' for cls, label, n in tally)
                    + "</div>", f"<h3>{esc(t['legend'])}</h3>{legend(t)}"]
+        summary.append(limitations_section(meta, t))
         if excluded := meta.get("not_applicable"):
             summary.append(f"<h3>{esc(t['not_applicable'])}</h3><ul>"
                            + "".join(f"<li>{esc(titles.get(n, n))}: {esc(r)}</li>" for n, r in excluded.items()) + "</ul>")
@@ -631,11 +749,11 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
     oq += [entry_head(d) + f'{esc(d["summary"])}</div><ul><li>{esc(t["reading"])}: {esc(t["readings"].get(d["reading"], d["reading"]))}</li>'
            + "".join(cite(s).replace("<li>", f"<li>{esc(t['intent'])}: ", 1) for s in d.get("intent", []))
            + "".join(cite(s).replace("<li>", f"<li>{esc(t['actual'])}: ", 1) for s in d.get("actual", []))
-           + cited_li(d["id"]) + "</ul></div>" for d in conflicts.values()] or [f"<p>{esc(t['none'])}</p>"]
+           + cited_li(d["id"]) + "</ul></div>" for d in conflicts.values()] or [f'<p class="empty">{esc(t["no_conflicts"])}</p>']
     oq.append(f"<h3>{esc(t['gaps'])}</h3>")
     oq += [entry_head(g) + f'{esc(g.get("statement") or t["gap_limit"])}</div><ul><li>{esc(t["why"])}: {esc(g["why"])}</li>'
            + cited_li(g["id"]) + "</ul></div>"
-           for g in gaps.values()] or [f"<p>{esc(t['none'])}</p>"]
+           for g in gaps.values()] or [f'<p class="empty">{esc(t["no_gaps"])}</p>']
     oq.append("</section>")
     nav.append(f'<a href="#open-questions">{esc(t["questions"])}</a>')
     sections.append("".join(oq))
@@ -691,17 +809,30 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
         start, start_label = f"doc-{first}", t["document_start"]
     else:
         start, start_label = "summary", t["notation"]
+    reading_key = "".join(f'<li><span class="tag {kind}">{tag}</span>{esc(t["legend_" + kind])}</li>'
+                          for kind, tag in (("stated", "C-001"), ("unrecorded", "C-001?"),
+                                            ("conflict", "D-001"), ("gap", "G-001")))
+    starter = ('<div class="reader-start">'
+               + (f'<p class="empty">{esc(t["no_documents"])}</p>' if not docs else '')
+               + '<div class="reader-actions">'
+               f'<a class="primary" href="#{esc(start)}">{esc(t["start_reading"] if docs else t["scope_notation"])}</a>'
+               f'<a href="#open-questions">{esc(t["review_action"])} ({len(conflicts) + len(gaps)})</a></div>'
+               + limitations_link(meta, t) +
+               f'<details class="reader-help"><summary>{esc(t["reading_help"])}</summary><p>{esc(t["reader_intro"])}</p>'
+               f'<ul class="reading-key" aria-label="{esc(t["legend"])}">{reading_key}</ul>'
+               f'<p>{esc(t["find_in_page"])}</p><a href="#summary">{esc(t["scope_notation"])}</a></details></div>')
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<title>{esc(title)} {esc(t['title'])}</title>\n{stamp}\n<style>{CSS}{READER_CSS}{current}{brand_css(pal)}</style>\n</head>\n<body>\n"
             f'<a class="skip" href="#{esc(start)}">{esc(t["skip_content"])}</a>'
+            + edition_nav(t, "report") +
             f'<header><div class="inner"><div class="masthead"><div class="identity">{logo_html(logo, brand_name(meta))}'
             f'<p class="kicker">{esc(t["title"])}</p><h1>{esc(title)}</h1>'
             + (f"<dl>{details}</dl>" if details else "") +
-            f'{revisions}'
+            f'{revisions}{starter}'
             f'</div>{COVER_ART}</div></div></header>\n'
             f'<div class="shortcuts" role="navigation" aria-label="{esc(t["report"])}"><a href="#report-index">{esc(t["contents"])}</a>'
-            f'<a href="#{esc(start)}">{esc(start_label)}</a><a href="#evidence">{esc(t["evidence"])}</a></div>'
+            f'<a href="#{esc(start)}">{esc(start_label)}</a><a href="#open-questions">{esc(t["review_short"])}</a><a href="#evidence">{esc(t["evidence"])}</a></div>'
             f'<div class="layout"><nav id="report-index" tabindex="-1" aria-label="{esc(t["contents"])}">'
             f'<h2>{esc(t["contents"])}</h2>{"".join(nav)}</nav>\n<main>\n'
             + "\n".join(sections) + "\n</main></div>\n</body>\n</html>\n")
@@ -788,7 +919,7 @@ def print_page(meta, sections, t, titles, stamp, issued, pal=None, logo=None, co
              f'<h3>{esc(t["doc_purpose"])}</h3><p>{esc(t["about_change"] if meta.get("base_revision") else t["about"])}</p>'
              f'<h3>{esc(t["applicability"])}</h3><div class="table"><table class="attrs"><tbody>'
              + "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in scope_rows)
-             + f"</tbody></table></div>{context_figure}</section>")
+             + f"</tbody></table></div>{limitations_section(meta, t)}{context_figure}</section>")
     body, lines = number_sections([intro] + sections, t)
     toc = (f'<section class="toc"><h2>{esc(t["contents"])}</h2><ol>'
            + "".join(f'<li class="{lvl}"><a href="#{hid}">{esc(text)}</a></li>' for lvl, hid, text in lines)
@@ -802,5 +933,6 @@ def print_page(meta, sections, t, titles, stamp, issued, pal=None, logo=None, co
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<title>{esc(title)} {esc(t['title'])}</title>\n{stamp}\n"
             f"<style>{CSS}\n{PRINT_CSS.replace('%(running)s', running).replace('%(marking)s', marking)}{brand_css(pal)}</style>\n"
-            f"</head>\n<body class=\"print\">\n"
+            f"</head>\n<body class=\"print\">\n" + edition_nav(t, "print") +
+            f'<p class="print-help">{esc(t["print_help"])}</p>'
             f"<main>\n{cover}\n{control}\n{toc}\n" + "\n".join(body) + "\n</main>\n</body>\n</html>\n")

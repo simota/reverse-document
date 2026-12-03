@@ -180,7 +180,7 @@ class More(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         limits = deck[deck.index("<h2>Limits</h2>"):deck.index("<h2>Form</h2>")]
-        self.assertRegex(limits, r'<th( class="nowrap")?>Result<span class="chip unrecorded">[^<]+</span></th>')
+        self.assertRegex(limits, r'<th scope="col"( class="nowrap")?>Result<span class="chip unrecorded">[^<]+</span></th>')
         self.assertRegex(limits, r'<td( class="nowrap")?>Placed</td>')
         self.assertEqual(limits.count('class="chip unrecorded"'), 1)
         form = deck[deck.index("<h2>Form</h2>"):]
@@ -192,7 +192,7 @@ class More(unittest.TestCase):
             "| First | An order above the credit limit is refused before it is saved [C-001] |\n", encoding="utf-8")
         self.assertEqual(self.problems(), [])
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
-        self.assertIn('<th class="nowrap">Rank</th><th>Rule</th>', deck)
+        self.assertIn('<th scope="col" class="nowrap">Rank</th><th scope="col">Rule</th>', deck)
         self.assertIn('<td class="nowrap">First</td><td>An order above', deck)
 
     def test_a_chip_holds_the_last_characters_of_its_statement_on_its_line(self):

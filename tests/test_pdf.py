@@ -54,7 +54,10 @@ class Print(unittest.TestCase):
         self.assertIn("<dt>Prepared for</dt><dd>Example Client</dd>", page)
         self.assertIn("<dt>Issued</dt><dd>2026-12-01</dd>", page)
         self.assertIn("@page{size:A4", page)
-        self.assertNotIn("<nav", page)
+        self.assertEqual(page.count('<nav'), 1)
+        self.assertIn('<nav class="edition-switch"', page)
+        self.assertIn('<a href="print.html" aria-current="page">', page)
+        self.assertNotIn('id="report-index"', page)
         self.assertNotIn("<script", page)
         self.assertIn('<a href="#doc-database">', page)
         self.assertIn("<h2>1. Introduction</h2>", page)
@@ -110,8 +113,16 @@ class Print(unittest.TestCase):
     def test_wide_diagram_goes_to_a_landscape_page(self):
         import report
         ctx = report.Context({}, {}, {}, {"a.svg": '<svg width="1600">', "b.svg": '<svg width="700">'}, set(), {})
-        self.assertIn('<figure class="wide">', report.figure("A", "../diagrams/a.svg", ctx))
-        self.assertIn("<figure>", report.figure("B", "../diagrams/b.svg", ctx))
+        self.assertIn('<figure class="wide" tabindex="0" role="region" aria-label="A · Diagram">', report.figure("A", "../diagrams/a.svg", ctx))
+        self.assertIn('<figure tabindex="0" role="region" aria-label="B · Diagram">', report.figure("B", "../diagrams/b.svg", ctx))
+
+    def test_wide_diagram_warning_survives_accessible_reader_attributes(self):
+        import report
+        ctx = report.Context({}, {}, {}, {"wide.svg": '<svg width="1600"></svg>',
+                                          "small.svg": '<svg width="700"></svg>'}, set(), {})
+        markup = report.figure("Wide &amp; detailed", "diagrams/wide.svg", ctx)
+        markup += report.figure("Small", "diagrams/small.svg", ctx)
+        self.assertEqual(pdf.small_text(markup), ["Wide & detailed"])
 
     def test_local_path_in_a_document_is_refused(self):
         path = self.out / "spec" / "rules.md"

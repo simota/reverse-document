@@ -25,6 +25,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          # The UI corpus cites a fixed historical revision. PR comparisons
+          # also regenerate the same inputs with the base branch's generator.
+          fetch-depth: 0
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: ${{ matrix.python }}
@@ -32,4 +35,14 @@ jobs:
         env:
           REVERSE_DOCUMENT_LIVE_CHROME: ${{ matrix.python == '3.14' && '1' || '0' }}
           CHROME: google-chrome
+          RD_UI_ARTIFACT_DIR: ${{ runner.temp }}/ui-reader-artifacts
+          RD_UI_BASE_REVISION: ${{ github.event.pull_request.base.sha }}
         run: make check
+      - name: Preserve browser screenshots and printed editions
+        if: always() && matrix.python == '3.14'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reader-ui-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/ui-reader-artifacts
+          if-no-files-found: warn
+          retention-days: 14

@@ -16,7 +16,7 @@ import math
 import re
 
 from labels import TITLES, revision_rows
-from report import CSS as BASE_CSS, COVER_ART, Context, brand_css, brand_name, inline, logo_html, tags_in, to_html
+from report import CSS as BASE_CSS, COVER_ART, Context, brand_css, brand_name, edition_nav, inline, limitations_link, logo_html, tags_in, to_html
 
 PURPOSE_HEIGHT = 480
 FIGURE_WIDTH = 1136
@@ -153,6 +153,7 @@ background:var(--accent-soft);border-left:calc(var(--u)*4) solid var(--brand);bo
 .told figure{margin:0;padding:0;border:0;background:none;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .told figure svg{width:100%;height:100%;max-height:calc(var(--u)*400)}.told figcaption{display:none}
 .told blockquote{margin:0;padding:calc(var(--u)*12) calc(var(--u)*18);background:var(--accent-soft);border-left:calc(var(--u)*4) solid var(--brand);border-radius:calc(var(--u)*8)}
+.slide-table{display:contents}
 @media screen{
 .change-source{display:inline-flex;align-items:center;min-height:32px;color:var(--accent);font-size:14px}
 body.deck{padding-top:0}.deck main{padding:0}
@@ -172,6 +173,12 @@ border:1px solid transparent;background:transparent;color:var(--accent);font-wei
 .deck-index a{gap:14px}.deck-index .pg{min-width:2ch;font:600 13px var(--mono);color:var(--muted)}
 .deck-page:focus-visible,.deck-index:focus-visible{outline-offset:-2px}
 .deck-page .chip{white-space:normal}
+.slide-table{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.told .table{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.told td:first-child{white-space:normal}
+.told figure.unavailable{display:block}
+.slide-table:focus-visible,.fig:focus-visible,.told .table:focus-visible,.told figure:focus-visible{outline-offset:-3px}
+.deck .edition-switch{width:min(1280px,calc(100% - 32px));margin:16px auto}
 }
 @media screen and (min-width:1221px){
 .deck-page .slide{aspect-ratio:auto}.deck-page .slide .in{position:relative;min-height:calc(var(--u)*720);
@@ -191,13 +198,33 @@ body.deck{padding:12px}.slide{width:100%;aspect-ratio:auto;margin:0 0 12px}
 .items th,.items td{padding:8px 6px}.items th,.kind,.chip{white-space:normal}.items .c-kind{width:22%}
 .chip{margin:2px 0 2px 4px}.fig{display:block;width:100%;overflow:auto}.fig svg{display:block;width:auto;height:auto;margin:0 auto}
 .slide footer{position:static;flex-wrap:wrap;margin-top:24px;gap:4px 12px}.slide footer .pg{white-space:nowrap}
+.deck .edition-switch{width:100%;margin:0 0 12px}
+.slide .body,.split>div,.shotted>div,.told,.told .beside>*{min-width:0}
+.told .shots{flex-wrap:wrap;gap:20px;min-width:0;align-items:start}
+.told .shots figure{min-width:0;max-width:100%;flex:0 1 auto}
+.told .shots img{width:auto;height:auto;max-width:100%;max-height:420px;object-fit:contain}
+.told .shots figcaption{max-width:100%;overflow-wrap:anywhere}
+.told .beside{grid-template-columns:minmax(0,1fr);gap:20px}
+.told table{min-width:32rem;table-layout:auto}
+.told td:first-child,.told .nowrap,.glue{white-space:normal}
+.told td,.told th,.slide code{overflow-wrap:anywhere}
+.told figure:not(.shot){display:block;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.told figure:not(.shot) svg{display:block;width:auto;height:auto;max-width:none;max-height:none;flex:none}
+.told figure:not(.shot) figcaption{display:block;margin-top:12px;font-size:14px}
+.slide .marks dl{grid-template-columns:minmax(0,1fr);gap:4px}
+.slide .marks dd{margin-bottom:8px}
 }
 @media screen and (min-width:650px) and (max-width:1220px){
 .deck .slide .in{padding:32px}.deck .slide.cover .in{padding-right:42%;min-height:300px}
 .slide.cover .cover-art{position:absolute;inset:0 0 0 64%;margin:0;height:auto}
 .slide .split{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px}}
 @media screen and (max-width:650px){
-.changes dl{grid-template-columns:minmax(0,1fr);gap:10px}.changes dd{font-size:16px}.change-source{min-height:44px}}
+.changes dl{grid-template-columns:minmax(0,1fr);gap:10px}.changes dd{font-size:16px}.change-source{min-height:44px}
+.agenda{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none!important;gap:12px;font-size:17px}
+.told,.told li,.told p,.told blockquote,.told.roomy li,.told.roomy p,.told.roomy blockquote{font-size:17px}
+.slide .lead{font-size:21px}.told .shots{display:grid;grid-template-columns:minmax(0,1fr)}
+.told .shots figure{width:100%}.told ul li,.told ol li{padding:12px 14px}
+.slide-table>.items{min-width:26rem}}
 @media print{body.deck{background:#fff;padding:0}.deck main{padding:0}.deck-page{display:contents}
 .deck-tools,.deck-index{display:none}.slide{width:100vw;margin:0;box-shadow:none;border-radius:0;break-after:page}}"""
 
@@ -337,6 +364,18 @@ def placement(docs):
     return out
 
 
+def reader_regions(fragment, heading, t):
+    """Give overflow containers a keyboard stop and a name; print keeps the original table layout."""
+    table_name = esc(f'{heading} · {t["table_region"]}')
+    diagram_name = esc(f'{heading} · {t["diagram_region"]}')
+    fragment = re.sub(r'<div class="fig"(?=[ >])',
+                      lambda _: f'<div class="fig" tabindex="0" role="region" aria-label="{diagram_name}"', fragment)
+    fragment = re.sub(r'<table class="items(?: [^"]*)?"[^>]*>.*?</table>',
+                      lambda match: f'<div class="slide-table" tabindex="0" role="region" '
+                                    f'aria-label="{table_name}">{match[0]}</div>', fragment, flags=re.S)
+    return fragment
+
+
 def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), docs=(), script=None):
     """flow: the screen transition diagram split to fit FLOW_BOX, shown instead of screens.svg when given.
     docs: the hand-written documents as (name, Markdown), whose section headings divide the business slides.
@@ -444,7 +483,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         def table(m):
             head, body = m[1], m[2]
             rows = [re.findall(r"<td>(.*?)</td>", r, flags=re.S) for r in re.findall(r"<tr>(.*?)</tr>", body, flags=re.S)]
-            heads = re.findall(r"<th>(.*?)</th>", head, flags=re.S)
+            headers = re.findall(r"<th([^>]*)>(.*?)</th>", head, flags=re.S)
+            heads = [content for _, content in headers]
             if len(rows) < 2 or any(len(r) != len(heads) for r in rows):
                 return m[0]
             for c in range(len(heads)):
@@ -453,7 +493,8 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
                     heads[c] += end
                     for r in rows:
                         r[c] = r[c][:-len(end)]
-            return ("<thead><tr>" + "".join(f"<th>{h}</th>" for h in heads) + "</tr></thead><tbody>"
+            return ("<thead><tr>" + "".join(f"<th{attrs}>{h}</th>" for (attrs, _), h in zip(headers, heads))
+                    + "</tr></thead><tbody>"
                     + "".join("<tr>" + "".join(f"<td>{d}</td>" for d in r) + "</tr>" for r in rows) + "</tbody>")
         return widths(re.sub(r"<thead>(.*?)</thead><tbody>(.*?)</tbody>", table, fragment, flags=re.S))
 
@@ -462,17 +503,17 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         rest of the width among the columns of sentences by what they hold."""
         def sized(m):
             rows = re.findall(r"<tr>(.*?)</tr>", m[0], flags=re.S)
-            cells = [re.findall(r"<(t[hd])>(.*?)</t[hd]>", r, flags=re.S) for r in rows]
+            cells = [re.findall(r"<(t[hd])([^>]*)>(.*?)</\1>", r, flags=re.S) for r in rows]
             if not cells or any(len(r) != len(cells[0]) for r in cells):
                 return m[0]
             short = {c for c in range(len(cells[0]))
-                     if max(lines(re.sub(r'<span class="chip[^>]*>[^<]*</span>|<[^>]+>', "", r[c][1]), 1)
+                     if max(lines(re.sub(r'<span class="chip[^>]*>[^<]*</span>|<[^>]+>', "", r[c][2]), 1)
                             for r in cells) <= SHORT_COLUMN}
             table = m[0]
             for row, cell in zip(rows, cells):
                 table = table.replace(f"<tr>{row}</tr>", "<tr>" + "".join(
-                    f'<{tag} class="nowrap">{body}</{tag}>' if c in short else f"<{tag}>{body}</{tag}>"
-                    for c, (tag, body) in enumerate(cell)) + "</tr>", 1)
+                    f'<{tag}{attrs} class="nowrap">{body}</{tag}>' if c in short else f"<{tag}{attrs}>{body}</{tag}>"
+                    for c, (tag, attrs, body) in enumerate(cell)) + "</tr>", 1)
             return table
         return re.sub(r"<table>.*?</table>", sized, fragment, flags=re.S)
 
@@ -730,6 +771,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
     footer = f'<span>{esc(title)} — {esc(t["deck"])}</span>' + (f'<span class="mark">{marking}</span>' if marking else "")
     pages, contents = [], []
     for i, (cls, heading, inner) in enumerate(slides, 1):
+        inner = reader_regions(inner, heading, t)
         contents.append(f'<li><a href="#slide-{i}"><span class="pg">{i:02}</span>{esc(heading)}</a></li>')
         prev = f'<a href="#slide-{i - 1}">{esc(t["deck_prev"])}</a>' if i > 1 else ""
         nxt = (f'<a href="#slide-{i + 1}">{esc(t["deck_next"])}</a>' if i < total else
@@ -745,4 +787,5 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
     return (f'<!doctype html>\n<html lang="{esc(meta["lang"])}" data-theme="light">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<title>{esc(title)} {esc(t['deck'])}</title>\n{stamp}\n<style>{BASE_CSS}\n{SLIDE_CSS}{brand_css(pal)}</style>\n</head>\n"
-            f'<body class="deck">\n{index}<main>{"".join(pages)}</main></body>\n</html>\n')
+            f'<body class="deck">\n{edition_nav(t, "slides")}{limitations_link(meta, t, "report.html#record-limits")}'
+            f'{index}<main>{"".join(pages)}</main></body>\n</html>\n')

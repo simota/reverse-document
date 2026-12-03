@@ -28,7 +28,7 @@ SHOT_LINE = 40
 NEXT_LINE = 22
 SHOT_HEIGHT = 440
 FLOW_LIST_HEIGHT = 470
-FLOW_LIST_FIGURE = 210
+FLOW_LIST_SHRINK = 0.8
 SHORT_COLUMN = 10
 CARD_LINES = 1.8
 AGENDA_ROWS = 7
@@ -629,8 +629,11 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
     for n, svg in enumerate(flow if appendix_flow else ()):
         w, h = re.search(r'width="([\d.]+)" height="([\d.]+)"', svg).groups()
         drawn = float(h) * min(1, FIGURE_WIDTH / float(w))
-        listing = data.get("screens", []) if len(flow) == 1 and drawn <= FLOW_LIST_FIGURE else []
-        if listing and drawn + 24 + 32 + sum(map(listed, listing)) > FLOW_LIST_HEIGHT:
+        listing = data.get("screens", []) if len(flow) == 1 else []
+        room = FLOW_LIST_HEIGHT - 24 - 32 - sum(map(listed, listing))
+        if listing and room >= drawn * FLOW_LIST_SHRINK:
+            h = f"{min(float(h), room):g}"
+        else:
             listing = []
         rows = "".join(f'<tr><td>{esc(v["name"])}</td><td>{glued(v.get("purpose"), mark(v.get("tags")))}</td></tr>'
                        for v in listing)

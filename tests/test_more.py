@@ -223,8 +223,8 @@ class More(unittest.TestCase):
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         flow = deck[deck.index("<h2>How the screens connect</h2>"):]
         flow = flow[:flow.index("</section>")]
-        height = float(re.search(r'max-height:calc\(var\(--u\)\*([\d.]+)\)', flow)[1])
-        self.assertGreater(height, slides.FLOW_LIST_FIGURE)
+        height = re.search(r'max-height:calc\(var\(--u\)\*([\d.]+)\)', flow)[1]
+        self.assertIn(f'height="{height}"', flow)
         self.assertNotIn("screen-list", flow)
 
     def test_a_captured_screen_sets_its_items_in_the_compact_table(self):

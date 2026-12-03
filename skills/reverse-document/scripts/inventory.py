@@ -85,7 +85,8 @@ SCREEN_RULES = [
     (re.compile(r"\brender_template\(\s*['\"]([\w/.-]+)"), {".py"}, False),
 ]
 ROUTER_FILE = re.compile(r"(?i)rout(er|es|ing)[^/]*$")
-NEXT_PAGE = re.compile(r"(?:^|/)app/(?!api/)(.*?)/?page\.(?:tsx|jsx|ts|js|mdx)$")
+NEXT_PAGE = re.compile(r"(?:^|/)app/(?!api/)(.*?)/?page\.(?:tsx|jsx|ts|js)$")
+NEXT_MDX_PAGE = re.compile(r"(?:^|/)app/(?!api/)((?:[^/]+/)*)page\.mdx$")
 PAGES_DIR = re.compile(r"(?:^|/)pages/(?!api/|_app|_document|_error)(.+?)\.(?:tsx|jsx|ts|js|vue)$")
 VIEW_FILE = re.compile(r"(?:^|/)app/views/(?!layouts/)([\w/]+?)/([a-z]\w*)\.html\.\w+$")
 NEXT_ROUTE = re.compile(r"(?:^|/)app/(.*?)/?route\.(?:ts|js|tsx|jsx|mjs)$")
@@ -100,7 +101,14 @@ def scan(repo, prefixes=()):
              if not SKIP_DIR.search(p) and (not prefixes or p.startswith(tuple(prefixes)))]
     code = []
     for p in paths:
-        if DOC_PATH.search(p):
+        mdx_page = NEXT_MDX_PAGE.search(p)
+        # A tracked App Router page is a screen candidate, even under app/docs.
+        # Do not scan prose for code constructs or claim MDX is enabled at runtime.
+        if mdx_page and not TEST_PATH.search(p):
+            route = "/".join(part for part in mdx_page[1].split("/")
+                             if part and not (part.startswith("(") and part.endswith(")")))
+            add(items, seen, "screen", f"/{route}", f"{p}:1")
+        elif DOC_PATH.search(p):
             docs.append(p)
         elif TEST_PATH.search(p):
             tests += 1

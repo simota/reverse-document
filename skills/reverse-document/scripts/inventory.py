@@ -105,8 +105,12 @@ def scan(repo, prefixes=()):
         # A tracked App Router page is a screen candidate, even under app/docs.
         # Do not scan prose for code constructs or claim MDX is enabled at runtime.
         if mdx_page and not TEST_PATH.search(p):
-            route = "/".join(part for part in mdx_page[1].split("/")
-                             if part and not (part.startswith("(") and part.endswith(")")))
+            parts = mdx_page[1].strip("/").split("/")
+            if any(part.startswith("_") for part in parts):
+                continue
+            route = "/".join(part for part in parts
+                             if part and not part.startswith("@")
+                             and not (part.startswith("(") and part.endswith(")")))
             add(items, seen, "screen", f"/{route}", f"{p}:1")
         elif DOC_PATH.search(p):
             docs.append(p)

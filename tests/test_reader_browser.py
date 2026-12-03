@@ -27,6 +27,7 @@ import ledger
 import pdf
 from gitio import Repo
 from reader_actual import BASE_REVISION, make_actual
+from reader_changes import make_changes
 
 
 def quiet(fn, *args, **kwargs):
@@ -188,6 +189,12 @@ class ReaderBrowser(unittest.TestCase):
         if problems:
             raise AssertionError(f"actual repository fixture: {problems}")
         cls.outputs["actual"] = actual
+        changes = make_changes(base / "change" / "out", base / "change-source")
+        quiet(ledger.render, changes)
+        problems, _ = ledger.check(changes)
+        if problems:
+            raise AssertionError(f"change fixture: {problems}")
+        cls.outputs["change"] = changes
         cls.before = {}
         reference = os.environ.get("RD_UI_BASE_REVISION")
         if reference:
@@ -239,6 +246,8 @@ class ReaderBrowser(unittest.TestCase):
                 fixture.write(self.destination / "startup-error.json", {"error": str(exc), "live_browser_started": False})
             raise
         self.addCleanup(self.browser.close)
+        self.browser.call("DOM.enable", {}, session=True)
+        self.browser.call("CSS.enable", {}, session=True)
         self.viewport(1440)
 
     def tearDown(self):
@@ -252,6 +261,12 @@ class ReaderBrowser(unittest.TestCase):
 
     def ready(self):
         self.evaluate("document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))))")
+
+    def rendered_fonts(self, selector):
+        root = self.browser.call("DOM.getDocument", {}, session=True)["root"]["nodeId"]
+        node = self.browser.call("DOM.querySelector", {"nodeId": root, "selector": selector}, session=True)["nodeId"]
+        self.assertTrue(node, selector)
+        return self.browser.call("CSS.getPlatformFontsForNode", {"nodeId": node}, session=True)["fonts"]
 
     def viewport(self, width, height=900):
         self.width = width
@@ -379,7 +394,7 @@ class ReaderBrowser(unittest.TestCase):
 
     def test_edition_links_work_at_small_medium_and_large_widths(self):
         for language in ("en", "ja"):
-            for width in (390, 768, 1024, 1440):
+            for width in (320, 390, 540, 541, 768, 860, 861, 1024, 1440):
                 with self.subTest(language=language, width=width):
                     self.viewport(width)
                     self.open(language)
@@ -409,7 +424,21 @@ class ReaderBrowser(unittest.TestCase):
         self.viewport(390)
         self.open("en", fragment="#doc-database")
         region = self.evaluate("""(() => {
-            const e=[...document.querySelectorAll('#doc-database [role="region"]')].find(e=>e.scrollWidth>e.clientWidth+2);
+            const e=[...document.querySelectorAll('#doc-database figure[role="region"]')].find(e=>e.scrollWidth>e.clientWidth+2);
+            if(!e)return null;e.scrollIntoView({block:'center'});e.focus();
+            return {label:e.getAttribute('aria-label'),tabIndex:e.tabIndex,left:e.scrollLeft};
+        })()""")
+        self.assertIsNotNone(region)
+        self.assertTrue(region["label"])
+        self.assertEqual(region["tabIndex"], 0)
+        for _ in range(8):
+            self.key("ArrowRight")
+        left = self.evaluate("document.activeElement.scrollLeft")
+        self.capture("keyboard-diagram-scroll", {"before": region["left"], "after": left})
+        self.assertGreater(left, region["left"])
+        self.open("script-en", "slides.html")
+        region = self.evaluate("""(() => {
+            const e=[...document.querySelectorAll('.told .table[role="region"]')].find(e=>e.scrollWidth>e.clientWidth+20);
             if(!e)return null;e.scrollIntoView({block:'center'});e.focus();
             return {label:e.getAttribute('aria-label'),tabIndex:e.tabIndex,left:e.scrollLeft};
         })()""")
@@ -420,7 +449,7 @@ class ReaderBrowser(unittest.TestCase):
             self.key("ArrowRight")
         left = self.evaluate("document.activeElement.scrollLeft")
         self.capture("keyboard-table-scroll", {"before": region["left"], "after": left})
-        self.assertGreater(left, region["left"])
+        self.assertGreater(left, region["left"] + 20)
 
     def test_scripted_slides_keep_text_and_images_at_every_reader_width(self):
         for language in ("en", "ja"):
@@ -428,6 +457,7 @@ class ReaderBrowser(unittest.TestCase):
                 with self.subTest(language=language, width=width):
                     self.viewport(width)
                     self.open(f"script-{language}", "slides.html")
+                    self.evaluate("document.querySelector('.agenda').closest('.deck-page').scrollIntoView({block:'start'})")
                     result = self.layout(f"{language}-{width}-script-agenda", no_clip=True)
                     self.assertGreaterEqual(len(result["images"]), 4)
                     for img in result["images"]:
@@ -454,45 +484,103 @@ class ReaderBrowser(unittest.TestCase):
         self.assertIn(labels.TEXT["en"]["missing_figure"], text)
         self.assertIn(labels.TEXT["en"]["missing_figure_help"], text)
         self.assertIn("Place order", text)
+        self.evaluate("document.querySelector('#doc-screens .unavailable').scrollIntoView({block:'center'})")
         self.layout("missing-image")
 
-    def test_dark_and_reduced_motion_keep_labels_and_keyboard_focus_visible(self):
-        self.browser.call("Emulation.setEmulatedMedia", {"media": "screen", "features": [
-            {"name": "prefers-color-scheme", "value": "dark"},
-            {"name": "prefers-reduced-motion", "value": "reduce"}]}, session=True)
-        for language in ("en", "ja"):
-            self.viewport(390)
-            self.open(language)
-            self.assertTrue(self.evaluate("matchMedia('(prefers-color-scheme:dark)').matches && matchMedia('(prefers-reduced-motion:reduce)').matches"))
-            self.key("Tab")
-            focus = self.evaluate("""(() => {const e=document.activeElement,r=e.getBoundingClientRect(),s=getComputedStyle(e);
-                return {visible:e.matches(':focus-visible'),top:r.top,bottom:r.bottom,width:r.width,
-                color:s.color,background:s.backgroundColor,outline:s.outlineStyle,animations:document.getAnimations().length};})()""")
-            self.capture(f"{language}-dark-keyboard", focus)
-            self.assertTrue(focus["visible"])
-            self.assertGreater(focus["width"], 0)
-            self.assertGreaterEqual(focus["top"], 0)
-            self.assertEqual(focus["animations"], 0)
-            contrast = self.evaluate(r"""(() => {
-                const rgba = text => {const c=(text.match(/[\d.]+/g)||[]).map(Number);return c.length===3?[...c,1]:c;};
-                const over = (a,b) => a.slice(0,3).map((v,i)=>v*a[3]+b[i]*(1-a[3]));
-                const light = c => c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;})
-                    .reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
-                return [...document.querySelectorAll('h1, .edition-switch a, .entry p, .entry .quote, .reading-key li')]
-                    .filter(e=>e.getClientRects().length).map(e=>{
-                        const css=getComputedStyle(e), colors=[];
-                        for(let p=e;p;p=p.parentElement)colors.push(rgba(getComputedStyle(p).backgroundColor));
-                        const background=colors.reverse().reduce((b,a)=>over(a,b),[255,255,255]);
-                        const foreground=over(rgba(css.color),background), a=light(foreground), b=light(background);
-                        const large=parseFloat(css.fontSize)>=24 || parseFloat(css.fontSize)>=18.66 && parseFloat(css.fontWeight)>=700;
-                        return {text:e.textContent.trim().slice(0,100),ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),
-                            required:large?3:4.5,foreground,background};
-                    });
-            })()""")
-            self.capture(f"{language}-dark-contrast", contrast)
-            self.assertTrue(contrast)
-            self.assertEqual([c for c in contrast if c["ratio"] + .01 < c["required"]], [])
-            self.layout(f"{language}-dark")
+    def test_reading_help_and_review_links_work_with_the_keyboard(self):
+        self.viewport(390)
+        self.open("ja")
+        self.tab_to('.reader-help summary')
+        self.key("Enter")
+        self.assertTrue(self.evaluate("document.querySelector('.reader-help').open"))
+        self.assertEqual(self.evaluate("document.querySelectorAll('.reading-key li').length"), 4)
+        self.capture("ja-reading-guide")
+        self.key("Enter")
+        self.assertFalse(self.evaluate("document.querySelector('.reader-help').open"))
+        self.key("Enter")
+        self.tab_to('.reader-help a[href="#summary"]')
+        self.key("Enter")
+        self.assertEqual(self.evaluate("location.hash"), "#summary")
+        self.layout("ja-notation")
+        self.click('.reader-actions a[href="#open-questions"]')
+        self.assertEqual(self.evaluate("location.hash"), "#open-questions")
+        self.capture("ja-review")
+        self.click('#G-001 .cited a[href="#cite-rules-G-001-1"]')
+        self.assertEqual(self.evaluate("location.hash"), "#cite-rules-G-001-1")
+        self.key("Enter")
+        self.assertEqual(self.evaluate("location.hash"), "#G-001")
+        self.capture("ja-gap-return")
+
+    def test_change_report_opens_changes_and_preserves_the_return_on_reload(self):
+        self.viewport(390)
+        self.open("change")
+        self.key("Tab")
+        self.assertTrue(self.evaluate("document.activeElement.matches('a.skip')"))
+        self.key("Enter")
+        self.assertEqual(self.evaluate("location.hash"), "#delta")
+        self.open("change")
+        self.click('.reader-actions a.primary')
+        self.assertEqual(self.evaluate("location.hash"), "#delta")
+        text = self.evaluate("document.querySelector('#delta').innerText")
+        self.assertIn("500", text)
+        self.assertIn("1000", text)
+        self.assertIn(labels.TEXT["ja"]["before"], text)
+        self.assertIn(labels.TEXT["ja"]["this_version"], text)
+        self.layout("ja-changes")
+        self.click('#delta a.tag[href="#C-003"]')
+        self.assertEqual(self.evaluate("location.hash"), "#C-003")
+        self.capture("ja-change-evidence")
+        self.click('#C-003 .cited a[href="#cite-delta-C-003-1"]')
+        self.assertEqual(self.evaluate("location.hash"), "#cite-delta-C-003-1")
+        self.browser.events.clear()
+        self.browser.call("Page.reload", {}, session=True)
+        self.browser.wait_event("Page.loadEventFired")
+        self.ready()
+        position = self.evaluate("""(() => {const e=document.querySelector(':target'),r=e.getBoundingClientRect();
+            return {hash:location.hash,top:r.top,bottom:r.bottom,height:innerHeight};})()""")
+        self.capture("ja-change-reloaded", position)
+        self.assertEqual(position["hash"], "#cite-delta-C-003-1")
+        self.assertGreaterEqual(position["top"], 0)
+        self.assertLessEqual(position["bottom"], position["height"])
+
+    def test_colors_and_reduced_motion_keep_labels_and_keyboard_focus_visible(self):
+        for theme in ("light", "dark"):
+            self.browser.call("Emulation.setEmulatedMedia", {"media": "screen", "features": [
+                {"name": "prefers-color-scheme", "value": theme},
+                {"name": "prefers-reduced-motion", "value": "reduce"}]}, session=True)
+            for language in ("en", "ja"):
+                self.viewport(390)
+                self.open(language)
+                self.assertTrue(self.evaluate(f"matchMedia('(prefers-color-scheme:{theme})').matches && matchMedia('(prefers-reduced-motion:reduce)').matches"))
+                self.key("Tab")
+                focus = self.evaluate("""(() => {const e=document.activeElement,r=e.getBoundingClientRect(),s=getComputedStyle(e);
+                    return {visible:e.matches(':focus-visible'),top:r.top,bottom:r.bottom,width:r.width,
+                    color:s.color,background:s.backgroundColor,outline:s.outlineStyle,animations:document.getAnimations().length};})()""")
+                self.capture(f"{language}-{theme}-keyboard", focus)
+                self.assertTrue(focus["visible"])
+                self.assertGreater(focus["width"], 0)
+                self.assertGreaterEqual(focus["top"], 0)
+                self.assertEqual(focus["animations"], 0)
+                contrast = self.evaluate(r"""(() => {
+                    const rgba = text => {const c=(text.match(/[\d.]+/g)||[]).map(Number);return c.length===3?[...c,1]:c;};
+                    const over = (a,b) => a.slice(0,3).map((v,i)=>v*a[3]+b[i]*(1-a[3]));
+                    const light = c => c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;})
+                        .reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+                    return [...document.querySelectorAll('h1, .edition-switch a, .reader-actions a, .reader-help summary, .tag, .entry p, .entry .quote, .reading-key li')]
+                        .filter(e=>e.getClientRects().length).map(e=>{
+                            const css=getComputedStyle(e), colors=[];
+                            for(let p=e;p;p=p.parentElement)colors.push(rgba(getComputedStyle(p).backgroundColor));
+                            const background=colors.reverse().reduce((b,a)=>over(a,b),[255,255,255]);
+                            const foreground=over(rgba(css.color),background), a=light(foreground), b=light(background);
+                            const large=parseFloat(css.fontSize)>=24 || parseFloat(css.fontSize)>=18.66 && parseFloat(css.fontWeight)>=700;
+                            return {text:e.textContent.trim().slice(0,100),ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),
+                                required:large?3:4.5,foreground,background};
+                        });
+                })()""")
+                self.capture(f"{language}-{theme}-contrast", contrast)
+                self.assertTrue(contrast)
+                self.assertEqual([c for c in contrast if c["ratio"] + .01 < c["required"]], [])
+                self.layout(f"{language}-{theme}")
         for filename in ("print.html", "slides.html"):
             self.open("en", filename)
             self.assertEqual(self.evaluate("document.documentElement.dataset.theme"), "light")
@@ -517,6 +605,15 @@ class ReaderBrowser(unittest.TestCase):
                 self.viewport(width)
                 self.open("actual")
                 self.layout(f"actual-{width}-report")
+                fonts = self.rendered_fonts('.masthead h1')
+                self.capture(f"actual-{width}-fonts", fonts)
+                self.assertTrue(fonts)
+                if required := os.environ.get("RD_UI_JAPANESE_FONT"):
+                    self.assertTrue(any(f["familyName"] == required and f["glyphCount"] > 0 for f in fonts), fonts)
+                self.click('.record-limits-link a')
+                self.assertEqual(self.evaluate("location.hash"), "#record-limits")
+                self.assertEqual(self.evaluate("document.querySelectorAll('#record-limits li').length"), 3)
+                self.layout(f"actual-{width}-limits")
                 self.click('.reader-actions a.primary')
                 self.assertEqual(self.evaluate("location.hash"), "#doc-overview")
                 self.click('#doc-overview a.tag[href="#C-001"]')
@@ -547,11 +644,12 @@ class ReaderBrowser(unittest.TestCase):
                  ("ja", "report.html", 1440, "", None),
                  ("ja", "report.html", 390, "", None),
                  ("ja", "print.html", 390, "", None),
+                 ("en", "report.html", 390, "#C-001", None),
                  ("stress", "report.html", 390, "#doc-rules", None),
                  ("script-en", "slides.html", 390, "", "Two artificial images"),
                  ("script-en", "slides.html", 390, "", "Conditions with long descriptions"))
         for name, filename, width, fragment, heading in cases:
-            suffix = (heading or "start").lower().replace(" ", "-")
+            suffix = (heading or fragment.lstrip("#") or "start").lower().replace(" ", "-")
             for edition, outputs in (("before", self.before), ("after", self.outputs)):
                 with self.subTest(edition=edition, page=name, width=width, heading=heading):
                     self.viewport(width)

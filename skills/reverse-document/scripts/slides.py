@@ -117,9 +117,9 @@ color:#16191f;max-width:none;text-wrap:pretty}
 .told li,.told p,.told blockquote{font-size:calc(var(--u)*22);line-height:1.55}
 .told p{margin:0;max-width:none}.told ul,.told ol{margin:0;padding-left:1.2em;display:grid;gap:calc(var(--u)*8)}
 .told li{max-width:none;margin:0}.told strong{color:var(--accent)}
-.agenda{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;grid-auto-flow:column;gap:calc(var(--u)*10) calc(var(--u)*40);font-size:calc(var(--u)*20)}
-.agenda li{counter-increment:step;margin:0;max-width:none;display:flex;gap:calc(var(--u)*12);align-items:baseline}
-.agenda li::before{content:counter(step,decimal-leading-zero);color:var(--accent);font-weight:800;font-size:calc(var(--u)*16)}
+.agenda{margin:0;padding:0;list-style:none;display:grid;grid-auto-flow:column;gap:calc(var(--u)*10) calc(var(--u)*40);font-size:calc(var(--u)*20)}
+.agenda li{margin:0;max-width:none;display:flex;gap:calc(var(--u)*12);align-items:baseline}
+.agenda li::before{content:attr(data-page);min-width:1.4em;color:var(--accent);font-weight:800;font-size:calc(var(--u)*16)}
 .marks{margin-top:calc(var(--u)*28);padding:calc(var(--u)*14) calc(var(--u)*18);background:#f6f7f9;border-radius:calc(var(--u)*8);
 font-size:calc(var(--u)*15);color:#3d4451}
 .marks p{margin:0;max-width:none}.marks p:first-child{font-weight:700;color:#16191f;margin-bottom:calc(var(--u)*8)}
@@ -494,7 +494,9 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
         marks = "".join(f'<dt><span class="chip {esc(cls)}">{esc(label)}</span></dt><dd>{esc(t[notes[label]])}</dd>'
                         for cls, label in sorted(shown, key=lambda m: list(notes).index(m[1])))
         rows = math.ceil(len(steps) / (2 if len(steps) <= AGENDA_ROWS * 2 else 3))
-        body = (f'<ol class="agenda" style="grid-template-rows:repeat({rows},auto)">' + "".join(f"<li>{esc(step)}</li>" for step in steps) + "</ol>"
+        first_page = start + 2
+        body = (f'<ol class="agenda" style="grid-template-rows:repeat({rows},auto)">'
+                + "".join(f'<li data-page="{first_page + n:02}">{esc(step)}</li>' for n, step in enumerate(steps)) + "</ol>"
                 + (f'<div class="marks"><p>{esc(t["deck_marks"])}</p><dl>{marks}</dl><p>{esc(t["deck_plain"])}</p></div>'
                    if marks else ""))
         slide(body, t["deck_agenda"], "")

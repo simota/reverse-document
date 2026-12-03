@@ -85,8 +85,10 @@ class More(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         deck = (self.out / "slides.html").read_text(encoding="utf-8")
         agenda = deck[deck.index("<h2>What this deck covers</h2>"):deck.index("<h2>In one sentence</h2>")]
-        self.assertEqual(re.findall(r"<li>([^<]+)</li>", agenda),
-                         ["In one sentence", "The rule", "Appendix: How the screens connect, and each screen"])
+        self.assertEqual(re.findall(r'<li data-page="(\d+)">([^<]+)</li>', agenda),
+                         [("03", "In one sentence"), ("04", "The rule"),
+                          ("05", "Appendix: How the screens connect, and each screen")])
+        self.assertIn('<p class="kick">Appendix</p><h2>How the screens connect</h2>', deck.split('id="slide-5"')[1])
         self.assertIn("No record or test; confirmed in the code", agenda)
         self.assertIn("Not recorded, so not decided", agenda)
         self.assertNotIn("The written record and the code differ", agenda)
@@ -106,7 +108,7 @@ class More(unittest.TestCase):
         self.assertIn(">Receipt</text>", flow)
         self.assertNotIn("V-009", flow)
         self.assertNotIn("<h2>How the screens connect</h2>", deck)
-        self.assertIn("<li>Appendix: Screen</li>", deck)
+        self.assertIn('<li data-page="04">Appendix: Screen</li>', deck)
 
     def test_a_captured_screen_stands_beside_its_facts_and_a_script_can_show_captures_side_by_side(self):
         data = self.data()

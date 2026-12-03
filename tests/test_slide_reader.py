@@ -107,6 +107,17 @@ class SlideReader(unittest.TestCase):
                 self.assertFalse(any(parent == "p" for parent, _ in parents), f"{tag} nested inside a paragraph")
         self.assertNotIn("<script", page)
 
+    def test_script_keeps_sentence_punctuation_with_its_unchanged_qualification(self):
+        for language, statement, punctuation in (("en", "The currency has not been recorded", "."),
+                                                  ("ja", "通貨は記録されていない", "。")):
+            with self.subTest(language=language):
+                script = ("# Deck\n\n## Limits\n\n| Condition | Recorded result |\n| --- | --- |\n"
+                          f"| Currency | {statement} [G-001]{punctuation} |\n")
+                page = self.deck(self.data(language), script=script)
+                label = TEXT[language]["chip_gap"]
+                self.assertIn(f'{statement}<span class="chip-ending"><span class="chip gap">'
+                              f'{label}</span>{punctuation}</span></td>', page)
+
 
 if __name__ == "__main__":
     unittest.main()

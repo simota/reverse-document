@@ -91,6 +91,7 @@ th,td{padding:9px 14px;text-align:left;vertical-align:top;border-bottom:1px soli
 th{background:var(--accent-soft);color:var(--ink-2);font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 tbody tr:nth-child(even){background:var(--zebra)}tbody tr:last-child td{border-bottom:none}
 td:first-child{font-weight:600;color:var(--ink)}
+.identifier{white-space:nowrap}
 figure{margin:18px 0 22px;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px}
 figure svg{display:block;max-width:100%;height:auto;margin:0 auto}
 figure.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 1px 4px rgba(16,24,40,.12)}
@@ -178,7 +179,12 @@ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));c
 .tag{line-height:1.85}
 .entry .quote{display:block;white-space:pre-wrap;color:var(--ink-2);padding:.35em .8em;margin:.4em 0 .7em;border-inline-start:2px solid var(--line-2)}
 .entry .cited{margin-block-start:10px}
-.entry .cited a{display:inline-block;max-width:100%;padding-block:.2em}
+.entry .cited ul{list-style:none;margin:6px 0 0;padding:0;border:0;display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:6px}
+.entry .cited li{margin:0;max-width:none}
+.entry .cited a{display:block;max-width:100%;min-height:44px;padding:9px 10px;border:1px solid var(--line);
+border-radius:6px;line-height:1.6}
+.entry .cited a:hover{background:var(--accent-soft)}
 .masthead dl{display:grid;grid-template-columns:fit-content(35%) minmax(0,1fr);gap:2px 16px;margin:12px 0 0;font-size:13px}
 .masthead dt{color:var(--muted)}.masthead dd{margin:0}
 .empty{color:var(--muted);padding:.65em 1em;border-inline-start:3px solid var(--line-2);background:var(--zebra)}
@@ -206,6 +212,10 @@ border:1px solid var(--line);border-radius:12px;background:var(--panel);scroll-m
 #report-index:target{display:block}
 #report-index a{padding:10px;min-height:44px;border-bottom:1px solid var(--line);border-radius:0}
 #report-index a:hover,.shortcuts a:hover{background:var(--accent-soft)}
+}
+@media screen and (max-width:540px){
+.masthead{grid-template-columns:minmax(0,1fr);border-block-start:4px solid var(--brand)}
+.masthead>.cover-art{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
@@ -622,7 +632,16 @@ def table(rows, ctx):
     out = [f'<div class="table" tabindex="0" role="region" aria-label="{label}"><table>']
     if head:
         out.append("<thead><tr>" + "".join(f'<th scope="col">{inline(c, ctx)}</th>' for c in head) + "</tr></thead>")
-    out.append("<tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c, ctx)}</td>" for c in cells(r)) + "</tr>"
+
+    def cell(value):
+        rendered = inline(value, ctx)
+        # Keep short ledger identifiers usable for matching across a wide
+        # table, without preventing ordinary descriptions from wrapping.
+        if re.fullmatch(r"[A-Z]-\d{3,}", value):
+            rendered = f'<span class="identifier">{rendered}</span>'
+        return f"<td>{rendered}</td>"
+
+    out.append("<tbody>" + "".join("<tr>" + "".join(cell(c) for c in cells(r)) + "</tr>"
                                    for r in body) + "</tbody></table></div>")
     return "".join(out)
 
@@ -735,7 +754,7 @@ def page(data, docs, svgs, t, titles, stamp, grade_order, edition="screen", issu
                     place = f"{title} · {esc(citation_sections[anchor])}" if anchor in citation_sections else title
                     label = f"{place} ({number})" if count > 1 else title
                     items.append(f'<a href="#{esc(anchor)}">{label}</a>')
-            links = ", ".join(items)
+            links = '<ul class="citation-links">' + "".join(f"<li>{item}</li>" for item in items) + '</ul>'
         else:
             links = where_links(tid)
         return f'<li class="cited">{esc(t["cited_in"])}: {links}</li>'

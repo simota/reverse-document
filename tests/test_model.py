@@ -122,7 +122,7 @@ class Model(unittest.TestCase):
     def test_report_contents_carry_grade_mix_and_open_count_and_entries_link_back(self):
         page = self.page()
         self.assertIn('<a class="docl" href="#doc-rules"><span>Business rules</span><span class="open g"', page)
-        self.assertIn('<li class="cited">Cited in: <a href="#cite-rules-C-001-1">Business rules</a>', page)
+        self.assertIn('<li class="cited">Cited in: <ul class="citation-links"><li><a href="#cite-rules-C-001-1">Business rules</a>', page)
 
     def test_report_goes_stale_when_a_document_changes(self):
         self.assertEqual(self.problems(), [])

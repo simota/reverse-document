@@ -25,18 +25,34 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-          # The UI corpus cites a fixed historical revision. PR comparisons
-          # also regenerate the same inputs with the base branch's generator.
+          # The UI corpus and before/after screenshots cite fixed historical
+          # revisions, so they stay comparable after staged UI changes merge.
           fetch-depth: 0
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: ${{ matrix.python }}
+      - name: Install and verify Japanese fonts for browser evidence
+        if: matrix.python == '3.14'
+        env:
+          RD_UI_ARTIFACT_DIR: ${{ runner.temp }}/ui-reader-artifacts
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends fonts-noto-cjk fontconfig
+          fc-cache --force
+          case "$(fc-match --format='%{family}' 'Noto Sans CJK JP:lang=ja')" in
+            *'Noto Sans CJK JP'*) ;;
+            *) echo 'Noto Sans CJK JP is unavailable; Japanese screenshots would be unreliable.' >&2; exit 1 ;;
+          esac
+          mkdir -p "$RD_UI_ARTIFACT_DIR"
+          fc-match --format='%{family}\n%{file}\n' 'sans-serif:lang=ja' > "$RD_UI_ARTIFACT_DIR/font-environment.txt"
+          dpkg-query --show --showformat='${Package} ${Version}\n' fonts-noto-cjk fontconfig >> "$RD_UI_ARTIFACT_DIR/font-environment.txt"
       - name: Test and check consistency
         env:
           REVERSE_DOCUMENT_LIVE_CHROME: ${{ matrix.python == '3.14' && '1' || '0' }}
           CHROME: google-chrome
+          RD_UI_JAPANESE_FONT: Noto Sans CJK JP
           RD_UI_ARTIFACT_DIR: ${{ runner.temp }}/ui-reader-artifacts
-          RD_UI_BASE_REVISION: ${{ github.event.pull_request.base.sha }}
+          RD_UI_BASE_REVISION: 7932e4ed47e615e9ffa5ba7805d99300a188b961
         run: make check
       - name: Preserve browser screenshots and printed editions
         if: always() && matrix.python == '3.14'

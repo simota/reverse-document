@@ -153,7 +153,7 @@ background:var(--accent-soft);border-left:calc(var(--u)*4) solid var(--brand);bo
 .told figure{margin:0;padding:0;border:0;background:none;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .told figure svg{width:100%;height:100%;max-height:calc(var(--u)*400)}.told figcaption{display:none}
 .told blockquote{margin:0;padding:calc(var(--u)*12) calc(var(--u)*18);background:var(--accent-soft);border-left:calc(var(--u)*4) solid var(--brand);border-radius:calc(var(--u)*8)}
-.slide-table{display:contents}
+.slide-table,.chip-ending{display:contents}
 @media screen{
 .change-source{display:inline-flex;align-items:center;min-height:32px;color:var(--accent);font-size:14px}
 body.deck{padding-top:0}.deck main{padding:0}
@@ -173,6 +173,7 @@ border:1px solid transparent;background:transparent;color:var(--accent);font-wei
 .deck-index a{gap:14px}.deck-index .pg{min-width:2ch;font:600 13px var(--mono);color:var(--muted)}
 .deck-page:focus-visible,.deck-index:focus-visible{outline-offset:-2px}
 .deck-page .chip{white-space:normal}
+.chip-ending{display:inline;white-space:nowrap}
 .slide-table{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 .told .table{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 .told td:first-child{white-space:normal}
@@ -374,6 +375,16 @@ def reader_regions(fragment, heading, t):
                       lambda match: f'<div class="slide-table" tabindex="0" role="region" '
                                     f'aria-label="{table_name}">{match[0]}</div>', fragment, flags=re.S)
     return fragment
+
+
+def chip_punctuation(fragment):
+    """Keep a qualification and its following punctuation together in the on-screen layout.
+
+    The wrapper has no print box, so the original printed line breaking is retained.
+    Apply after table lifting so this does not change how qualifications are grouped.
+    """
+    return re.sub(r'(<span class="chip [^"]+">[^<]*</span>)([.,;:!?、。，．？！：；]+)',
+                  r'<span class="chip-ending">\1\2</span>', fragment)
 
 
 def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), docs=(), script=None):
@@ -771,7 +782,7 @@ def deck(data, svgs, images, t, stamp, issued, pal=None, logo=None, flow=(), doc
     footer = f'<span>{esc(title)} — {esc(t["deck"])}</span>' + (f'<span class="mark">{marking}</span>' if marking else "")
     pages, contents = [], []
     for i, (cls, heading, inner) in enumerate(slides, 1):
-        inner = reader_regions(inner, heading, t)
+        inner = chip_punctuation(reader_regions(inner, heading, t))
         contents.append(f'<li><a href="#slide-{i}"><span class="pg">{i:02}</span>{esc(heading)}</a></li>')
         prev = f'<a href="#slide-{i - 1}">{esc(t["deck_prev"])}</a>' if i > 1 else ""
         nxt = (f'<a href="#slide-{i + 1}">{esc(t["deck_next"])}</a>' if i < total else

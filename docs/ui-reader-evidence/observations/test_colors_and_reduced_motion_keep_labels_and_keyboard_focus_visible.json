@@ -1,0 +1,4778 @@
+[
+  {
+    "name": "en-light-keyboard",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">Skip to specification</a>"
+    },
+    "observations": {
+      "visible": true,
+      "top": 8,
+      "bottom": 51.75,
+      "width": 172.171875,
+      "color": "rgb(81, 70, 170)",
+      "background": "rgb(255, 255, 255)",
+      "outline": "solid",
+      "animations": 0
+    }
+  },
+  {
+    "name": "en-light-contrast",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">Skip to specification</a>"
+    },
+    "observations": [
+      {
+        "text": "Integrated report",
+        "ratio": 6.530775586117457,
+        "required": 4.5,
+        "foreground": [
+          81,
+          70,
+          170
+        ],
+        "background": [
+          240,
+          238,
+          251
+        ]
+      },
+      {
+        "text": "Summary",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "Print edition",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "Synthetic reader fixture",
+        "ratio": 15.893578678190876,
+        "required": 3,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "Start reading",
+        "ratio": 7.482934780998327,
+        "required": 4.5,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          81,
+          70,
+          170
+        ]
+      },
+      {
+        "text": "Review discrepancies and limits (1)",
+        "ratio": 7.482934780998327,
+        "required": 4.5,
+        "foreground": [
+          81,
+          70,
+          170
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "Tag guide and search",
+        "ratio": 7.482934780998327,
+        "required": 4.5,
+        "foreground": [
+          81,
+          70,
+          170
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-001stated or pinned",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-001?implemented only or inferred",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-001?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "D-001conflicts with intent",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "D-001",
+        "ratio": 5.748687270229619,
+        "required": 4.5,
+        "foreground": [
+          180,
+          35,
+          24
+        ],
+        "background": [
+          253,
+          236,
+          234
+        ]
+      },
+      {
+        "text": "G-001not recorded",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-003?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-001?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "D-001",
+        "ratio": 5.748687270229619,
+        "required": 4.5,
+        "foreground": [
+          180,
+          35,
+          24
+        ],
+        "background": [
+          253,
+          236,
+          234
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "An order above the credit limit is refused.",
+        "ratio": 15.893578678190876,
+        "required": 4.5,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“Orders above the credit limit must be refused”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“rejects orders over the credit limit”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“Orders above the customer's credit limit are refused.”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-003?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "The limit defaults to 500 and is set by CREDIT_LIMIT.",
+        "ratio": 15.893578678190876,
+        "required": 4.5,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“process.env.CREDIT_LIMIT || 500”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "The order form places an order.",
+        "ratio": 15.893578678190876,
+        "required": 4.5,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“<button>Place order</button>”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "An order records its total.",
+        "ratio": 15.893578678190876,
+        "required": 4.5,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“total INTEGER NOT NULL”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "POST /orders answers 422 over_limit when refused.",
+        "ratio": 15.893578678190876,
+        "required": 4.5,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“res.status(422).json({ error: 'over_limit' })”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      }
+    ]
+  },
+  {
+    "name": "en-light",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">Skip to specification</a>"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 328
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 405
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 427
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 370
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 339
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 650
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 411
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 490
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 557
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-light-keyboard",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a>"
+    },
+    "observations": {
+      "visible": true,
+      "top": 8,
+      "bottom": 51.75,
+      "width": 134.28125,
+      "color": "rgb(81, 70, 170)",
+      "background": "rgb(255, 255, 255)",
+      "outline": "solid",
+      "animations": 0
+    }
+  },
+  {
+    "name": "ja-light-contrast",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a>"
+    },
+    "observations": [
+      {
+        "text": "統合レポート",
+        "ratio": 6.530775586117457,
+        "required": 4.5,
+        "foreground": [
+          81,
+          70,
+          170
+        ],
+        "background": [
+          240,
+          238,
+          251
+        ]
+      },
+      {
+        "text": "要点サマリー",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "印刷版",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "合成テストデータ：仕様と根拠の確認",
+        "ratio": 15.893578678190876,
+        "required": 3,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "本文を読み始める",
+        "ratio": 7.482934780998327,
+        "required": 4.5,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          81,
+          70,
+          170
+        ]
+      },
+      {
+        "text": "差異・未記録の事項を確認 (1)",
+        "ratio": 7.482934780998327,
+        "required": 4.5,
+        "foreground": [
+          81,
+          70,
+          170
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "タグの読み方・検索",
+        "ratio": 7.482934780998327,
+        "required": 4.5,
+        "foreground": [
+          81,
+          70,
+          170
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-001記録・テストあり",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-001?実装から確認・推定",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-001?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "D-001意図と食い違い",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "D-001",
+        "ratio": 5.748687270229619,
+        "required": 4.5,
+        "foreground": [
+          180,
+          35,
+          24
+        ],
+        "background": [
+          253,
+          236,
+          234
+        ]
+      },
+      {
+        "text": "G-001記録なし",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-003?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "C-001?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "D-001",
+        "ratio": 5.748687270229619,
+        "required": 4.5,
+        "foreground": [
+          180,
+          35,
+          24
+        ],
+        "background": [
+          253,
+          236,
+          234
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 6.746700857180038,
+        "required": 4.5,
+        "foreground": [
+          75,
+          85,
+          99
+        ],
+        "background": [
+          241,
+          242,
+          244
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 5.2712231565594,
+        "required": 4.5,
+        "foreground": [
+          47,
+          91,
+          211
+        ],
+        "background": [
+          238,
+          242,
+          253
+        ]
+      },
+      {
+        "text": "An order above the credit limit is refused.",
+        "ratio": 15.893578678190876,
+        "required": 4.5,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“Orders above the credit limit must be refused”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“rejects orders over the credit limit”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“Orders above the customer's credit limit are refused.”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-003?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "The limit defaults to 500 and is set by CREDIT_LIMIT.",
+        "ratio": 15.893578678190876,
+        "required": 4.5,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“process.env.CREDIT_LIMIT || 500”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "The order form places an order.",
+        "ratio": 15.893578678190876,
+        "required": 4.5,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“<button>Place order</button>”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "An order records its total.",
+        "ratio": 15.893578678190876,
+        "required": 4.5,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“total INTEGER NOT NULL”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 6.241692052282236,
+        "required": 4.5,
+        "foreground": [
+          138,
+          75,
+          0
+        ],
+        "background": [
+          255,
+          244,
+          224
+        ]
+      },
+      {
+        "text": "POST /orders answers 422 over_limit when refused.",
+        "ratio": 15.893578678190876,
+        "required": 4.5,
+        "foreground": [
+          32,
+          32,
+          54
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "text": "“res.status(422).json({ error: 'over_limit' })”",
+        "ratio": 9.773988198264831,
+        "required": 4.5,
+        "foreground": [
+          66,
+          66,
+          87
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ja-light",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a>"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 376
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 381
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 320
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 373
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 334
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-dark-keyboard",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">Skip to specification</a>"
+    },
+    "observations": {
+      "visible": true,
+      "top": 8,
+      "bottom": 51.75,
+      "width": 172.171875,
+      "color": "rgb(143, 176, 255)",
+      "background": "rgb(25, 28, 33)",
+      "outline": "solid",
+      "animations": 0
+    }
+  },
+  {
+    "name": "en-dark-contrast",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">Skip to specification</a>"
+    },
+    "observations": [
+      {
+        "text": "Integrated report",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "Summary",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "Print edition",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "Synthetic reader fixture",
+        "ratio": 14.70521299164719,
+        "required": 3,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "Start reading",
+        "ratio": 7.9893308818667865,
+        "required": 4.5,
+        "foreground": [
+          25,
+          28,
+          33
+        ],
+        "background": [
+          143,
+          176,
+          255
+        ]
+      },
+      {
+        "text": "Review discrepancies and limits (1)",
+        "ratio": 7.9893308818667865,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "Tag guide and search",
+        "ratio": 7.9893308818667865,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-001stated or pinned",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-001?implemented only or inferred",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-001?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "D-001conflicts with intent",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "D-001",
+        "ratio": 6.759437722675983,
+        "required": 4.5,
+        "foreground": [
+          255,
+          138,
+          128
+        ],
+        "background": [
+          58,
+          28,
+          26
+        ]
+      },
+      {
+        "text": "G-001not recorded",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-003?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-001?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "D-001",
+        "ratio": 6.759437722675983,
+        "required": 4.5,
+        "foreground": [
+          255,
+          138,
+          128
+        ],
+        "background": [
+          58,
+          28,
+          26
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "An order above the credit limit is refused.",
+        "ratio": 14.70521299164719,
+        "required": 4.5,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“Orders above the credit limit must be refused”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“rejects orders over the credit limit”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“Orders above the customer's credit limit are refused.”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-003?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "The limit defaults to 500 and is set by CREDIT_LIMIT.",
+        "ratio": 14.70521299164719,
+        "required": 4.5,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“process.env.CREDIT_LIMIT || 500”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "The order form places an order.",
+        "ratio": 14.70521299164719,
+        "required": 4.5,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“<button>Place order</button>”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "An order records its total.",
+        "ratio": 14.70521299164719,
+        "required": 4.5,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“total INTEGER NOT NULL”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "POST /orders answers 422 over_limit when refused.",
+        "ratio": 14.70521299164719,
+        "required": 4.5,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“res.status(422).json({ error: 'over_limit' })”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      }
+    ]
+  },
+  {
+    "name": "en-dark",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">Skip to specification</a>"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 328
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 405
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 427
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 370
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 339
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 650
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 411
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 490
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 557
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-dark-keyboard",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a>"
+    },
+    "observations": {
+      "visible": true,
+      "top": 8,
+      "bottom": 51.75,
+      "width": 134.28125,
+      "color": "rgb(143, 176, 255)",
+      "background": "rgb(25, 28, 33)",
+      "outline": "solid",
+      "animations": 0
+    }
+  },
+  {
+    "name": "ja-dark-contrast",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a>"
+    },
+    "observations": [
+      {
+        "text": "統合レポート",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "要点サマリー",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "印刷版",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "合成テストデータ：仕様と根拠の確認",
+        "ratio": 14.70521299164719,
+        "required": 3,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "本文を読み始める",
+        "ratio": 7.9893308818667865,
+        "required": 4.5,
+        "foreground": [
+          25,
+          28,
+          33
+        ],
+        "background": [
+          143,
+          176,
+          255
+        ]
+      },
+      {
+        "text": "差異・未記録の事項を確認 (1)",
+        "ratio": 7.9893308818667865,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "タグの読み方・検索",
+        "ratio": 7.9893308818667865,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-001記録・テストあり",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-001?実装から確認・推定",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-001?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "D-001意図と食い違い",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "D-001",
+        "ratio": 6.759437722675983,
+        "required": 4.5,
+        "foreground": [
+          255,
+          138,
+          128
+        ],
+        "background": [
+          58,
+          28,
+          26
+        ]
+      },
+      {
+        "text": "G-001記録なし",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-003?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "C-001?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "D-001",
+        "ratio": 6.759437722675983,
+        "required": 4.5,
+        "foreground": [
+          255,
+          138,
+          128
+        ],
+        "background": [
+          58,
+          28,
+          26
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "G-001",
+        "ratio": 7.381136617902219,
+        "required": 4.5,
+        "foreground": [
+          180,
+          186,
+          196
+        ],
+        "background": [
+          38,
+          42,
+          49
+        ]
+      },
+      {
+        "text": "C-001",
+        "ratio": 6.93411962343384,
+        "required": 4.5,
+        "foreground": [
+          143,
+          176,
+          255
+        ],
+        "background": [
+          29,
+          39,
+          64
+        ]
+      },
+      {
+        "text": "An order above the credit limit is refused.",
+        "ratio": 14.70521299164719,
+        "required": 4.5,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“Orders above the credit limit must be refused”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“rejects orders over the credit limit”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“Orders above the customer's credit limit are refused.”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-003?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "The limit defaults to 500 and is set by CREDIT_LIMIT.",
+        "ratio": 14.70521299164719,
+        "required": 4.5,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“process.env.CREDIT_LIMIT || 500”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-005?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "The order form places an order.",
+        "ratio": 14.70521299164719,
+        "required": 4.5,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“<button>Place order</button>”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-004?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "An order records its total.",
+        "ratio": 14.70521299164719,
+        "required": 4.5,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“total INTEGER NOT NULL”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "C-002?",
+        "ratio": 7.935313001237392,
+        "required": 4.5,
+        "foreground": [
+          240,
+          180,
+          98
+        ],
+        "background": [
+          51,
+          39,
+          15
+        ]
+      },
+      {
+        "text": "POST /orders answers 422 over_limit when refused.",
+        "ratio": 14.70521299164719,
+        "required": 4.5,
+        "foreground": [
+          236,
+          238,
+          242
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "text": "“res.status(422).json({ error: 'over_limit' })”",
+        "ratio": 10.804507532716858,
+        "required": 4.5,
+        "foreground": [
+          201,
+          206,
+          214
+        ],
+        "background": [
+          25,
+          28,
+          33
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ja-dark",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a>"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 376
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 381
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 320
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 373
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 334
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "dark-preference-print-html",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/print.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\">Summary</a><a href=\"print.html\" aria-current=\"page\">Print edition</a></div></nav><"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 544
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 335
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 347
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 587
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 405
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        }
+      ]
+    }
+  },
+  {
+    "name": "dark-preference-slides-html",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 525
+        },
+        {
+          "label": "What it does · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "How the screens connect · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "How the screens connect · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "final",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    }
+  }
+]

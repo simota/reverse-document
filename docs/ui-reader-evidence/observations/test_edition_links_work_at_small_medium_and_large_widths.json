@@ -1,0 +1,6656 @@
+[
+  {
+    "name": "en-320-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 320,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    },
+    "observations": {
+      "viewport": 320,
+      "pageWidth": 320,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 328
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 248
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 248
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 405
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 348
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 427
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 317
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 360
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 370
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 339
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 650
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 600
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 268
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 248
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 411
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 248
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 490
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 557
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-320-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 320,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 320,
+      "pageWidth": 320,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 264,
+          "scrollWidth": 525
+        },
+        {
+          "label": "What it does · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 264,
+          "scrollWidth": 416
+        },
+        {
+          "label": "How the screens connect · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 264,
+          "scrollWidth": 316
+        },
+        {
+          "label": "How the screens connect · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 264,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 264,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-320-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/print.html",
+      "hash": "",
+      "width": 320,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\">Summary</a><a href=\"print.html\" aria-current=\"page\">Print edition</a></div></nav><"
+    },
+    "observations": {
+      "viewport": 320,
+      "pageWidth": 320,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 544
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 335
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 310
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 347
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 309
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 587
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 253
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 280
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 405
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 279
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-390-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 328
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 405
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 427
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 370
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 339
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 650
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 411
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 490
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 557
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-390-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 525
+        },
+        {
+          "label": "What it does · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "How the screens connect · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "How the screens connect · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-390-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/print.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\">Summary</a><a href=\"print.html\" aria-current=\"page\">Print edition</a></div></nav><"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 544
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 335
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 347
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 587
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 405
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-540-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 540,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    },
+    "observations": {
+      "viewport": 540,
+      "pageWidth": 525,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 650
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 600
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 490
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 557
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-540-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 540,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 540,
+      "pageWidth": 525,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 469,
+          "scrollWidth": 525
+        },
+        {
+          "label": "What it does · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 469,
+          "scrollWidth": 469
+        },
+        {
+          "label": "How the screens connect · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "How the screens connect · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 469,
+          "scrollWidth": 469
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 469,
+          "scrollWidth": 469
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-540-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/print.html",
+      "hash": "",
+      "width": 540,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\">Summary</a><a href=\"print.html\" aria-current=\"page\">Print edition</a></div></nav><"
+    },
+    "observations": {
+      "viewport": 540,
+      "pageWidth": 525,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 544
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 587
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-541-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 541,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    },
+    "observations": {
+      "viewport": 541,
+      "pageWidth": 526,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 650
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 600
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 490
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 557
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-541-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 541,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 541,
+      "pageWidth": 526,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 470,
+          "scrollWidth": 525
+        },
+        {
+          "label": "What it does · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 470,
+          "scrollWidth": 470
+        },
+        {
+          "label": "How the screens connect · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "How the screens connect · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 470,
+          "scrollWidth": 470
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 470,
+          "scrollWidth": 470
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-541-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/print.html",
+      "hash": "",
+      "width": 541,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\">Summary</a><a href=\"print.html\" aria-current=\"page\">Print edition</a></div></nav><"
+    },
+    "observations": {
+      "viewport": 541,
+      "pageWidth": 526,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 544
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 587
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-768-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 768,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-768-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 768,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "What it does · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "How the screens connect · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "How the screens connect · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 404,
+          "scrollWidth": 404
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-768-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/print.html",
+      "hash": "",
+      "width": 768,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\">Summary</a><a href=\"print.html\" aria-current=\"page\">Print edition</a></div></nav><"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-860-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 860,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    },
+    "observations": {
+      "viewport": 860,
+      "pageWidth": 845,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-860-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 860,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 860,
+      "pageWidth": 845,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 757,
+          "scrollWidth": 757
+        },
+        {
+          "label": "What it does · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 757,
+          "scrollWidth": 757
+        },
+        {
+          "label": "How the screens connect · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "How the screens connect · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 757,
+          "scrollWidth": 757
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 462,
+          "scrollWidth": 462
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-860-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/print.html",
+      "hash": "",
+      "width": 860,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\">Summary</a><a href=\"print.html\" aria-current=\"page\">Print edition</a></div></nav><"
+    },
+    "observations": {
+      "viewport": 860,
+      "pageWidth": 845,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-861-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 861,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    },
+    "observations": {
+      "viewport": 861,
+      "pageWidth": 846,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 650
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 490
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-861-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 861,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 861,
+      "pageWidth": 846,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 758,
+          "scrollWidth": 758
+        },
+        {
+          "label": "What it does · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 758,
+          "scrollWidth": 758
+        },
+        {
+          "label": "How the screens connect · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "How the screens connect · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 758,
+          "scrollWidth": 758
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 462,
+          "scrollWidth": 462
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-861-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/print.html",
+      "hash": "",
+      "width": 861,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\">Summary</a><a href=\"print.html\" aria-current=\"page\">Print edition</a></div></nav><"
+    },
+    "observations": {
+      "viewport": 861,
+      "pageWidth": 846,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1024-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 1024,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 650
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1024-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 1024,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "What it does · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "How the screens connect · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "How the screens connect · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 565,
+          "scrollWidth": 565
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1024-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/print.html",
+      "hash": "",
+      "width": 1024,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\">Summary</a><a href=\"print.html\" aria-current=\"page\">Print edition</a></div></nav><"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1440-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1440-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/slides.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "What it does · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "How the screens connect · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "How the screens connect · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 695,
+          "scrollWidth": 695
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1440-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/print.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\">Summary</a><a href=\"print.html\" aria-current=\"page\">Print edition</a></div></nav><"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-320-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 320,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 320,
+      "pageWidth": 320,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 256
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 248
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 248
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 376
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 348
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 381
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 250
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 360
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 397
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 320
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 279
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 248
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 300
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 248
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 373
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 334
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 248
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 397
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 248,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-320-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/slides.html",
+      "hash": "",
+      "width": 320,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\" aria-current=\"page\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><nav class=\"deck-index\" id=\"deck-contents\" t"
+    },
+    "observations": {
+      "viewport": 320,
+      "pageWidth": 320,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 264,
+          "scrollWidth": 604
+        },
+        {
+          "label": "できること · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 264,
+          "scrollWidth": 416
+        },
+        {
+          "label": "画面のつながり · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 264,
+          "scrollWidth": 316
+        },
+        {
+          "label": "画面のつながり · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 264,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 264,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-320-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/print.html",
+      "hash": "",
+      "width": 320,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 320,
+      "pageWidth": 320,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 623
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 335
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 313
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 347
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 307
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 418
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 587
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 257
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 282
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 252
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 410
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 252,
+          "scrollWidth": 282
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-390-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 376
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 381
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 320
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 373
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 334
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-390-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\" aria-current=\"page\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><nav class=\"deck-index\" id=\"deck-contents\" t"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 604
+        },
+        {
+          "label": "できること · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "画面のつながり · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "画面のつながり · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-390-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/print.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 623
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 335
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 347
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 418
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 587
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 410
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-540-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 540,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 540,
+      "pageWidth": 525,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 453
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 453,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-540-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/slides.html",
+      "hash": "",
+      "width": 540,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\" aria-current=\"page\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><nav class=\"deck-index\" id=\"deck-contents\" t"
+    },
+    "observations": {
+      "viewport": 540,
+      "pageWidth": 525,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 469,
+          "scrollWidth": 604
+        },
+        {
+          "label": "できること · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 469,
+          "scrollWidth": 469
+        },
+        {
+          "label": "画面のつながり · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "画面のつながり · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 469,
+          "scrollWidth": 469
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 469,
+          "scrollWidth": 469
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-540-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/print.html",
+      "hash": "",
+      "width": 540,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 540,
+      "pageWidth": 525,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 623
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 587
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 457,
+          "scrollWidth": 457
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-541-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 541,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 541,
+      "pageWidth": 526,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 454
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 454,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-541-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/slides.html",
+      "hash": "",
+      "width": 541,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\" aria-current=\"page\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><nav class=\"deck-index\" id=\"deck-contents\" t"
+    },
+    "observations": {
+      "viewport": 541,
+      "pageWidth": 526,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 470,
+          "scrollWidth": 604
+        },
+        {
+          "label": "できること · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 470,
+          "scrollWidth": 470
+        },
+        {
+          "label": "画面のつながり · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "画面のつながり · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 470,
+          "scrollWidth": 470
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 470,
+          "scrollWidth": 470
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-541-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/print.html",
+      "hash": "",
+      "width": 541,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 541,
+      "pageWidth": 526,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 623
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 587
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 458,
+          "scrollWidth": 458
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-768-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 768,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-768-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/slides.html",
+      "hash": "",
+      "width": 768,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\" aria-current=\"page\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><nav class=\"deck-index\" id=\"deck-contents\" t"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "できること · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "画面のつながり · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "画面のつながり · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 404,
+          "scrollWidth": 404
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-768-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/print.html",
+      "hash": "",
+      "width": 768,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 672,
+          "scrollWidth": 672
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-860-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 860,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 860,
+      "pageWidth": 845,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 773,
+          "scrollWidth": 773
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-860-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/slides.html",
+      "hash": "",
+      "width": 860,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\" aria-current=\"page\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><nav class=\"deck-index\" id=\"deck-contents\" t"
+    },
+    "observations": {
+      "viewport": 860,
+      "pageWidth": 845,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 757,
+          "scrollWidth": 757
+        },
+        {
+          "label": "できること · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 757,
+          "scrollWidth": 757
+        },
+        {
+          "label": "画面のつながり · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "画面のつながり · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 757,
+          "scrollWidth": 757
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 462,
+          "scrollWidth": 462
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-860-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/print.html",
+      "hash": "",
+      "width": 860,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 860,
+      "pageWidth": 845,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 755,
+          "scrollWidth": 755
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-861-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 861,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 861,
+      "pageWidth": 846,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 428,
+          "scrollWidth": 428
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-861-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/slides.html",
+      "hash": "",
+      "width": 861,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\" aria-current=\"page\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><nav class=\"deck-index\" id=\"deck-contents\" t"
+    },
+    "observations": {
+      "viewport": 861,
+      "pageWidth": 846,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 758,
+          "scrollWidth": 758
+        },
+        {
+          "label": "できること · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 758,
+          "scrollWidth": 758
+        },
+        {
+          "label": "画面のつながり · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "画面のつながり · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 758,
+          "scrollWidth": 758
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 462,
+          "scrollWidth": 462
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-861-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/print.html",
+      "hash": "",
+      "width": 861,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 861,
+      "pageWidth": 846,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 756,
+          "scrollWidth": 756
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1024-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 1024,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1024-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/slides.html",
+      "hash": "",
+      "width": 1024,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\" aria-current=\"page\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><nav class=\"deck-index\" id=\"deck-contents\" t"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "できること · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "画面のつながり · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "画面のつながり · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 565,
+          "scrollWidth": 565
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1024-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/print.html",
+      "hash": "",
+      "width": 1024,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 903,
+          "scrollWidth": 903
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1440-report",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1440-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/slides.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\" aria-current=\"page\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><nav class=\"deck-index\" id=\"deck-contents\" t"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "できること · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "画面のつながり · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 316,
+          "scrollWidth": 316
+        },
+        {
+          "label": "画面のつながり · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 695,
+          "scrollWidth": 695
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1440-print",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/print.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1138,
+          "scrollWidth": 1138
+        }
+      ]
+    }
+  },
+  {
+    "name": "final",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    }
+  }
+]

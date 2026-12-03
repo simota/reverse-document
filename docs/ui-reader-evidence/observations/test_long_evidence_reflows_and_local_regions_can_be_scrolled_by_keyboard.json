@@ -1,0 +1,1616 @@
+[
+  {
+    "name": "stress-390-rules",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#doc-rules",
+      "width": 390,
+      "height": 800,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#doc-rules",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 376
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 381
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 320
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 373
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 334
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "stress-390-chapter",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#section-rules-2",
+      "width": 390,
+      "height": 800,
+      "focus": "<h3 id=\"section-rules-2\" tabindex=\"-1\">Synthetic statements</h3>"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#section-rules-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 376
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 381
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 320
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 373
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 334
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "stress-768-rules",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#doc-rules",
+      "width": 768,
+      "height": 800,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "#doc-rules",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        }
+      ]
+    }
+  },
+  {
+    "name": "stress-768-chapter",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#section-rules-2",
+      "width": 768,
+      "height": 800,
+      "focus": "<h3 id=\"section-rules-2\" tabindex=\"-1\">Synthetic statements</h3>"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "#section-rules-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 681,
+          "scrollWidth": 681
+        }
+      ]
+    }
+  },
+  {
+    "name": "stress-1024-rules",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#section-rules-2",
+      "width": 1024,
+      "height": 800,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "#section-rules-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        }
+      ]
+    }
+  },
+  {
+    "name": "stress-1024-chapter",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#section-rules-2",
+      "width": 1024,
+      "height": 800,
+      "focus": "<h3 id=\"section-rules-2\" tabindex=\"-1\">Synthetic statements</h3>"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "#section-rules-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 591,
+          "scrollWidth": 591
+        }
+      ]
+    }
+  },
+  {
+    "name": "stress-1440-rules",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#section-rules-2",
+      "width": 1440,
+      "height": 800,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "#section-rules-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        }
+      ]
+    }
+  },
+  {
+    "name": "stress-1440-chapter",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#section-rules-2",
+      "width": 1440,
+      "height": 800,
+      "focus": "<h3 id=\"section-rules-2\" tabindex=\"-1\">Synthetic statements</h3>"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "#section-rules-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        }
+      ]
+    }
+  },
+  {
+    "name": "stress-640-rules",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#section-rules-2",
+      "width": 640,
+      "height": 400,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 640,
+      "pageWidth": 625,
+      "lang": "ja",
+      "hash": "#section-rules-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "stress-640-chapter",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#section-rules-2",
+      "width": 640,
+      "height": 400,
+      "focus": "<h3 id=\"section-rules-2\" tabindex=\"-1\">Synthetic statements</h3>"
+    },
+    "observations": {
+      "viewport": 640,
+      "pageWidth": 625,
+      "lang": "ja",
+      "hash": "#section-rules-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 553
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 553,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "keyboard-diagram-scroll",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "#doc-database",
+      "width": 390,
+      "height": 900,
+      "focus": "<figure tabindex=\"0\" role=\"region\" aria-label=\"Entity-relationship diagram · Diagram; scroll horizontally if needed\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"rd\" width=\"290\" height=\"182\" viewBox=\"0 0 290 182\" role=\"img\" aria-label=\"Entity-relationship diagram\">\n<title>Entity-relationship diagr"
+    },
+    "observations": {
+      "before": 0,
+      "after": 4
+    }
+  },
+  {
+    "name": "keyboard-table-scroll",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table; scroll horizontally if needed\"><table><thead><tr><th scope=\"col\">Condition when the customer submits an order</th><th scope=\"col\">Recorded result and limitations</th></tr></thead><tbody><tr><td>The total is above the configured custome"
+    },
+    "observations": {
+      "before": 0,
+      "after": 220
+    }
+  },
+  {
+    "name": "final",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table; scroll horizontally if needed\"><table><thead><tr><th scope=\"col\">Condition when the customer submits an order</th><th scope=\"col\">Recorded result and limitations</th></tr></thead><tbody><tr><td>The total is above the configured custome"
+    }
+  }
+]

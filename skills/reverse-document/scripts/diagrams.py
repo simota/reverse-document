@@ -53,7 +53,7 @@ def style(ACCENT, ACCENT_SOFT):
 
 
 STYLE = style(ACCENT, ACCENT_SOFT)
-PAD, GAP, VGAP, LEGEND_H = 24, 120, 36, 36
+PAD, GAP, VGAP, LEGEND_H = 24, 120, 36, 22
 
 
 def esc(value):

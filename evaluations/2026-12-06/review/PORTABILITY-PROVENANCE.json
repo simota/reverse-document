@@ -1,0 +1,36 @@
+{
+  "format": "portable-assets-v1",
+  "baseline_default": "923fbb91a3e681fa3ae8c6cebea29c22ed63181d",
+  "candidate_checkout_is_explicit": true,
+  "original_scripts_sha256": {
+    "review_cases.py": "157247337418c92e6e4b3cb589730854dc38cec64245bbfc00e50044d2ae1c60",
+    "related_cases.py": "541989672d91b776ba45f61e60399a3d07e309bb2979ee7ccbfc9e8a39ff2ea6",
+    "verify_fixed.py": "c5453d8247e2382117e91082cf2f5a58db79657a3b4d87d03af1c90dff4d796a",
+    "keywords/verify_keywords.py": "59234f26c98e17572238a9975e967df1b8fe77df33c99553e394937632f59548"
+  },
+  "portable_files_sha256": {
+    "portable/README.md": "ec839333c03c1a1f44445b306b803e51d8c292b1ad9868219dee2966f463ac25",
+    "portable/runtime.py": "eb00031b288e3dcb7366cb398c3066c315ec335b4bd1636b3caebcc50420edc6",
+    "portable/review_cases.py": "294af19e4ca10b4dc9196f26d7cd12dd6c3c51461bcde75208ca045da66471d2",
+    "portable/verify_keywords.py": "1627ce9e3218e262303b07d036923b9e873dbc72007625b0016118c0cbbf52c5",
+    "portable/inputs/review-cases.json": "ffb553831b10372c82af720a08f958cbf7a0d8981c880e768425c3b384da34c0",
+    "portable/inputs/keyword-cases.json": "a10e397d6399a6c593569e470634e3cd98ce89a57c30ec9680e00cf498c02de4"
+  },
+  "historical_results_sha256": {
+    "results.json": "9d0dcdd6020519cb343acada507f3ecba0195fb33f9bb2448dea7974e3e89cea",
+    "related/results.json": "16c950447f7575bd17b05e37897ea6183a7226027940a956ca4a822c6d47f6ea",
+    "fixed/results.json": "9c96972b3bde3089720fea52aad453dd96aa7e69f71726e08fdfd1a35045dbc9",
+    "before-after.json": "0ccb6e9d04222a105cb83dd8973ed888a7b7ffc6b9547e26cf9dcb0beb46e37f",
+    "keywords/results.json": "b7a11bee165fa1bd353cd2668eabaf436f6749e0aedc833ca97472f9894581cd"
+  },
+  "input_sql_and_order_identical_to_historical_results": true,
+  "portable_harness_executed": false,
+  "verification": "Asset integrity and Python AST parsing only; no target modules imported and no SQL cases rerun",
+  "changes": [
+    "Explicit repo, baseline ref and fresh output arguments",
+    "Baseline source fixed to a resolved Git commit, never implicit HEAD",
+    "Separate baseline and candidate worker processes",
+    "Original SQL inputs moved verbatim to portable JSON assets",
+    "New runs record candidate, baseline, input and harness fingerprints"
+  ]
+}

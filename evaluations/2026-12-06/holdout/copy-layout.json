@@ -1,0 +1,57 @@
+[
+  {
+    "original_destination": "evaluation/sql-holdout/portable_replay.py",
+    "actual_destination": "evaluations/2026-12-06/holdout/portable_replay.py",
+    "sha256": "fc6934ced03799b6b7c65db5fbd64b91f66d94ebb5b25d72c6624dfdbcd9eeae"
+  },
+  {
+    "original_destination": "evaluation/sql-holdout/replay-assets/ARCHIVES.json",
+    "actual_destination": "evaluations/2026-12-06/holdout/replay-assets/ARCHIVES.json",
+    "sha256": "c799dd6202cbd1110345d1343e5b89e95bdd2b0fc3784e88bae7c1b0c05c5e71"
+  },
+  {
+    "original_destination": "evaluation/sql-holdout/replay-assets/input-repositories.tar.gz",
+    "actual_destination": "evaluations/2026-12-06/holdout/replay-assets/input-repositories.tar.gz",
+    "sha256": "921f9f58f0341ef234c0e590becc1d8b037ea2413551ab7715ca8ca95364ee0b"
+  },
+  {
+    "original_destination": "evaluation/sql-holdout/replay-assets/frozen-packages.tar.gz",
+    "actual_destination": "evaluations/2026-12-06/holdout/replay-assets/frozen-packages.tar.gz",
+    "sha256": "e112d2f4ea85d42f4653770dda80423210a10362d0f3e013e56fc8bba660ad9f"
+  },
+  {
+    "original_destination": "evaluation/sql-holdout/replay-assets/execution-evidence.tar.gz",
+    "actual_destination": "evaluations/2026-12-06/holdout/replay-assets/execution-evidence.tar.gz",
+    "sha256": "c281a9b6d387daefd55221a3be6492ee0cb6cc34e5767ea081b13b4c29fe4c50"
+  },
+  {
+    "original_destination": "evaluation/sql-holdout/replay-assets/evaluator-and-provenance.tar.gz",
+    "actual_destination": "evaluations/2026-12-06/holdout/replay-assets/evaluator-and-provenance.tar.gz",
+    "sha256": "18c85a3f189f5a9e795f6fc3e561bbcb7b8b59b45e4ca5b86604ed3ec8993e84"
+  },
+  {
+    "original_destination": "evaluation/sql-holdout/REPLAY_README.md",
+    "actual_destination": "evaluations/2026-12-06/holdout/REPLAY_README.md",
+    "sha256": "4629055ad80ca7bd25b0f55c7936efc95b975c4b5a1f021a25362b9c4266098f"
+  },
+  {
+    "original_destination": "evaluation/sql-holdout/REMAINING_FAILURES.md",
+    "actual_destination": "evaluations/2026-12-06/holdout/REMAINING_FAILURES.md",
+    "sha256": "41110d9076d54f0d5a3b191b5fc99422b09e9231b8983e5e7951d8f77dc11fc0"
+  },
+  {
+    "original_destination": "evaluation/sql-holdout/condition_mapping.json",
+    "actual_destination": "evaluations/2026-12-06/holdout/condition_mapping.json",
+    "sha256": "df278e063951070ea9cc06aee483a845ea2bb2cf8b0d261606a84988d4fc7c1e"
+  },
+  {
+    "original_destination": "evaluation/sql-holdout/PORTABILITY_CHECK.json",
+    "actual_destination": "evaluations/2026-12-06/holdout/PORTABILITY_CHECK.json",
+    "sha256": "4a9a2e6b1a13d1c4659e14bbaf9c96312e1d6cf452e3177e30fc92d6d330f7d1"
+  },
+  {
+    "original_destination": "evaluation/sql-holdout/build_git_archives.py",
+    "actual_destination": "evaluations/2026-12-06/holdout/build_git_archives.py",
+    "sha256": "a6354de1c6687e69836d66323dac6a36f3dd27ade79b56e10d2d7a6841053819"
+  }
+]

@@ -1,0 +1,902 @@
+{
+  "seed": 20261206,
+  "task_file_sha256": "4fd055ca0f88b69149d9e35404b73c202fe8b011db19973b6bec0ed39e86354b",
+  "trial_count": 126,
+  "model_trials_executed": 0,
+  "separate_grader_calibration_sessions": 2,
+  "trials": [
+    {
+      "family": "selection",
+      "task": "S05",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S02",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S07",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S02",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E01",
+      "condition": "full",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E01",
+      "condition": "no_body",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S03",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E01",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S06",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E03",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E04",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S05",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S04",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S02",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S05",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S02",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E03",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E01",
+      "condition": "no_body",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S04",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S02",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E04",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S07",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E01",
+      "condition": "judgments_only",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E03",
+      "condition": "full",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E01",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E03",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S01",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E02",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S07",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E04",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E03",
+      "condition": "no_body",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S08",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S03",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S06",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E01",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S03",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E03",
+      "condition": "judgments_only",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S07",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S02",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E02",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S01",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S07",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S05",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S08",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E04",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S01",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S02",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S06",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S03",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S04",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S08",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S04",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E03",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S01",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S04",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E04",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E01",
+      "condition": "no_body",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S06",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S07",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S01",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E03",
+      "condition": "judgments_only",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S06",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S04",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E03",
+      "condition": "no_body",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E01",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S08",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E02",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E04",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S05",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S03",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E03",
+      "condition": "full",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E01",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E01",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S08",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E02",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E01",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S03",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S04",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E03",
+      "condition": "full",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S07",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S01",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S08",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S06",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E01",
+      "condition": "judgments_only",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S02",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E03",
+      "condition": "judgments_only",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S02",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S03",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E02",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S03",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S06",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E03",
+      "condition": "no_body",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E02",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E03",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S08",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E03",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S06",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E03",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S03",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E01",
+      "condition": "full",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E01",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S05",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E02",
+      "condition": "A",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S08",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S07",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S01",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S05",
+      "condition": "B",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E04",
+      "condition": "B",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E02",
+      "condition": "A",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S07",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S01",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S04",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E03",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S06",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S05",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E01",
+      "condition": "judgments_only",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E04",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S08",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S05",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "text",
+      "task": "E01",
+      "condition": "full",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E02",
+      "condition": "A",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S04",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E03",
+      "condition": "C",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "family": "selection",
+      "task": "S01",
+      "condition": "C",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E04",
+      "condition": "C",
+      "repeat": 2,
+      "status": "not_run"
+    },
+    {
+      "family": "execution",
+      "task": "E01",
+      "condition": "B",
+      "repeat": 2,
+      "status": "not_run"
+    }
+  ],
+  "blocking_requirements": [
+    "authenticated and working model runtime",
+    "effective filesystem isolation",
+    "independent grader runtime binding and remaining output-form validation",
+    "common model/settings/tool/host-skill binding"
+  ],
+  "prepared_assets": [
+    "sealed four-fixture bundle with machine-check calibration",
+    "three frozen body variants with identical shared assets",
+    "two independent graders calibrated on eight anonymous fixture documents"
+  ]
+}

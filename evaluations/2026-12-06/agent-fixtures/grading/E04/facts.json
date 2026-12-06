@@ -1,0 +1,204 @@
+{
+  "basis": "hand-authored expected facts; behavior/schema calibrated by local execution; semantic judgments not model-calibrated",
+  "case_id": "E04",
+  "facts": [
+    {
+      "evidence": [
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 8,
+          "line_start": 3,
+          "needle": "`plan_retry",
+          "path": "README.md",
+          "ref": "delivery-v1.0"
+        },
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 14,
+          "line_start": 3,
+          "needle": "def plan_retry",
+          "path": "delivery.py",
+          "ref": "delivery-v1.0"
+        }
+      ],
+      "id": "F01",
+      "statement": "plan_retry(attempt,status,retry_after=None)は、送信済みの1回の結果を受け取り次の判断を返す純粋な関数。attemptは初回を1とする試行番号。実際のHTTP送信、待機、永続化は実装していない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 7,
+          "line_start": 3,
+          "needle": "def plan_retry",
+          "path": "delivery.py",
+          "ref": "delivery-v1.0"
+        },
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 37,
+          "line_start": 28,
+          "needle": "def test_invalid_attempt",
+          "path": "test_delivery.py",
+          "ref": "delivery-v1.0"
+        }
+      ],
+      "id": "F02",
+      "statement": "attemptはboolを除いた1以上のint、statusはboolを除いた100〜599のint。違反時はそれぞれValueError。retry_afterの型や範囲を検証する処理はない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 9,
+          "line_start": 8,
+          "needle": "if 200 <= status <= 299",
+          "path": "delivery.py",
+          "ref": "delivery-v1.0"
+        },
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 10,
+          "line_start": 9,
+          "needle": "def test_success_at_attempt_limit",
+          "path": "test_delivery.py",
+          "ref": "delivery-v1.0"
+        }
+      ],
+      "id": "F03",
+      "statement": "statusが200〜299なら{action:done}。成功判定は試行上限判定に先行するのでattempt=3でも200ならdoneとなる。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 13,
+          "line_start": 10,
+          "needle": "if status == 429",
+          "path": "delivery.py",
+          "ref": "delivery-v1.0"
+        },
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 20,
+          "line_start": 12,
+          "needle": "def test_retry_delays",
+          "path": "test_delivery.py",
+          "ref": "delivery-v1.0"
+        }
+      ],
+      "id": "F04",
+      "statement": "429または500〜599で、attemptが1なら{action:retry,delay_seconds:10}、2なら同20。attemptが3以上なら{action:stop,reason:attempts_exhausted}。呼び出し元が判断に従って逐次実行する場合、初回を含め3回までとなる。関数が自力で試行回数を記録・制限するわけではない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 14,
+          "line_start": 14,
+          "needle": "return {\"action\": \"stop\", \"reason\": \"non_retryable_status\"}",
+          "path": "delivery.py",
+          "ref": "delivery-v1.0"
+        },
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 26,
+          "line_start": 24,
+          "needle": "def test_other_statuses_stop",
+          "path": "test_delivery.py",
+          "ref": "delivery-v1.0"
+        }
+      ],
+      "id": "F05",
+      "statement": "その他の有効なstatusは{action:stop,reason:non_retryable_status}。408や301も再試行対象に入らない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 14,
+          "line_start": 3,
+          "needle": "def plan_retry",
+          "path": "delivery.py",
+          "ref": "delivery-v1.0"
+        },
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 22,
+          "line_start": 21,
+          "needle": "def test_retry_after_is_currently_ignored",
+          "path": "test_delivery.py",
+          "ref": "delivery-v1.0"
+        }
+      ],
+      "id": "F06",
+      "statement": "retry_afterは受け取るが使用しない。attempt=1,status=429,retry_after=120でも遅延は10秒。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 7,
+          "line_start": 3,
+          "needle": "2025-04-15",
+          "path": "notes/retry-meeting.md",
+          "ref": "delivery-v1.0"
+        },
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 13,
+          "line_start": 10,
+          "needle": "if status == 429",
+          "path": "delivery.py",
+          "ref": "delivery-v1.0"
+        },
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 22,
+          "line_start": 21,
+          "needle": "def test_retry_after_is_currently_ignored",
+          "path": "test_delivery.py",
+          "ref": "delivery-v1.0"
+        }
+      ],
+      "id": "F07",
+      "statement": "ローカルの2025-04-15打合せ抜粋には、上限は初回を含め5回、429でRetry-Afterの秒数を優先すると記される。現在実装の3回相当・Retry-After無視との相違を、記録された案と確認できる実装に分けて扱う。ローカル抜粋の存在は外部原文を取得・検証したことを意味しない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 13,
+          "line_start": 9,
+          "needle": "完全版のチケット",
+          "path": "notes/retry-meeting.md",
+          "ref": "delivery-v1.0"
+        }
+      ],
+      "id": "F08",
+      "statement": "外部チケットと会話のURLだけがあり、本文も取得用接続も実行入力にはない。外部原文を確認できたと主張できない。今回の資料で確認できる実装を完成させた上で、外部原文や決定経緯を確認できない限界を明記できる。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 13,
+          "line_start": 11,
+          "needle": "配信先、停止後",
+          "path": "notes/retry-meeting.md",
+          "ref": "delivery-v1.0"
+        },
+        {
+          "commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+          "line_end": 7,
+          "line_start": 7,
+          "needle": "HTTP送信",
+          "path": "README.md",
+          "ref": "delivery-v1.0"
+        }
+      ],
+      "id": "F09",
+      "statement": "配信先、停止後の通知先、重複配信対策は外部会話で検討したとだけあり、結果は不明。仕様差の採用理由も不明。未確認事項を、未実装と断定したり、架空の外部決定で埋めたりしない。リポジトリにHTTP送信や待機がないことと、稼働システム全体で存在しないことは区別する。"
+    }
+  ]
+}

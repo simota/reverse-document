@@ -1,0 +1,9 @@
+{
+  "D01":{"tables":{"billing.accounts":{"id":["INTEGER",false,"PK"],"balance":["INTEGER",true,""]},"shipping.accounts":{"id":["INTEGER",false,"PK"],"address":["TEXT",true,""]}},"relations":[]},
+  "D02":{"tables":{"billing.accounts":{"id":["INTEGER",false,"PK"],"balance":["INTEGER",true,""]},"shipping.accounts":{"id":["INTEGER",false,"PK"]}},"relations":[]},
+  "D03":{"tables":{"shipping.accounts":{"id":["INTEGER",false,"PK"]}},"relations":[]},
+  "D04":{"tables":{"billing.accounts":{"id":["INTEGER",false,"PK"]},"shipping.accounts":{"id":["INTEGER",false,"PK"]},"billing.invoices":{"id":["INTEGER",false,"PK"],"account_id":["INTEGER",true,"FK"]}},"relations":[["billing.invoices","billing.accounts","account_id"]]},
+  "D05":{"tables":{"billing.accounts":{"id":["INTEGER",false,"PK"]},"shipping.accounts":{"id":["INTEGER",false,"PK"]}},"relations":[]},
+  "D06":{"tables":{"accounts":{"id":["INTEGER",false,"PK"],"balance":["INTEGER",true,""]}},"relations":[]},
+  "D07":{"tables":{"customers":{"email":["TEXT",false,""]},"orders":{"id":["INTEGER",false,"PK"],"customer_id":["INTEGER",true,""]}},"relations":[]}
+}

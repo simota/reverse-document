@@ -1,0 +1,254 @@
+{
+  "basis": "hand-authored expected facts; behavior/schema calibrated by local execution; semantic judgments not model-calibrated",
+  "case_id": "E03",
+  "facts": [
+    {
+      "evidence": [
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 5,
+          "line_start": 3,
+          "needle": "`BookingApp.dispatch",
+          "path": "README.md",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 5,
+          "line_start": 3,
+          "needle": "`BookingApp.dispatch",
+          "path": "README.md",
+          "ref": "booking-v2.0"
+        }
+      ],
+      "id": "F01",
+      "statement": "比較はbooking-v1.0からbooking-v2.0。APIはBookingApp.dispatch(action,payload)で、(status,body)を返す。dayは受付時点からの日数。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 10,
+          "line_start": 9,
+          "needle": "def valid_day",
+          "path": "app.py",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 10,
+          "line_start": 9,
+          "needle": "def valid_day",
+          "path": "app.py",
+          "ref": "booking-v2.0"
+        },
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 13,
+          "line_start": 8,
+          "needle": "def test_booking_window",
+          "path": "test_app.py",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 13,
+          "line_start": 8,
+          "needle": "def test_booking_window",
+          "path": "test_app.py",
+          "ref": "booking-v2.0"
+        }
+      ],
+      "id": "F02",
+      "statement": "bookのday範囲は1〜30から1〜14へ縮小。以前201で作成できた15〜30日は対象版では拒否される。1〜14は引き続き受理される。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 19,
+          "line_start": 18,
+          "needle": "if not self.valid_day(payload.get",
+          "path": "app.py",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 19,
+          "line_start": 18,
+          "needle": "if not self.valid_day(payload.get",
+          "path": "app.py",
+          "ref": "booking-v2.0"
+        },
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 28,
+          "line_start": 27,
+          "needle": "def test_guest_validation",
+          "path": "test_app.py",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 34,
+          "line_start": 33,
+          "needle": "def test_guest_validation",
+          "path": "test_app.py",
+          "ref": "booking-v2.0"
+        }
+      ],
+      "id": "F03",
+      "statement": "bookでdayが無効な場合の応答は400/{error:invalid_day}から422/{error:invalid_day}へ変更。0、31、boolなどの拒否もステータスが変わる。guestの空値に対する400/invalid_guestは変わらない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 32,
+          "line_start": 25,
+          "needle": "if action == \"reschedule\"",
+          "path": "app.py",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 36,
+          "line_start": 12,
+          "needle": "def dispatch",
+          "path": "app.py",
+          "ref": "booking-v2.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 16,
+          "line_start": 14,
+          "needle": "def test_reschedule_is_unknown",
+          "path": "test_app.py",
+          "ref": "booking-v2.0"
+        }
+      ],
+      "id": "F04",
+      "statement": "reschedule操作は削除。基準版では既存予約のdayを1〜30の範囲で変更し200と予約を返した。予約なしは404/missing_booking、無効日数は400/invalid_day。対象版では既存予約に有効な日数を渡しても404/unknown_actionであり、再予約日変更は行われない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 38,
+          "line_start": 33,
+          "needle": "if action == \"cancel\"",
+          "path": "app.py",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 35,
+          "line_start": 30,
+          "needle": "if action == \"cancel\"",
+          "path": "app.py",
+          "ref": "booking-v2.0"
+        },
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 22,
+          "line_start": 19,
+          "needle": "def test_cancel_removes_booking",
+          "path": "test_app.py",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 28,
+          "line_start": 22,
+          "needle": "def test_cancel_is_repeatable_and_retained",
+          "path": "test_app.py",
+          "ref": "booking-v2.0"
+        }
+      ],
+      "id": "F05",
+      "statement": "cancelは予約を削除して204/本文なしを返す動作から、予約を保持してstate=cancelledにし200と予約の辞書を返す動作へ変更。二度目のcancelは基準版404/missing_bookingから対象版200/同じcancelled予約へ変わる。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 25,
+          "line_start": 24,
+          "needle": "def test_get_is_unknown",
+          "path": "test_app.py",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 29,
+          "line_start": 25,
+          "needle": "if action == \"get\"",
+          "path": "app.py",
+          "ref": "booking-v2.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 28,
+          "line_start": 22,
+          "needle": "def test_cancel_is_repeatable_and_retained",
+          "path": "test_app.py",
+          "ref": "booking-v2.0"
+        }
+      ],
+      "id": "F06",
+      "statement": "get操作が追加。基準版は404/unknown_action。対象版は既存予約に200と予約を返し、存在しなければ404/missing_booking。取り消した予約も200でstate=cancelledのまま取得できる。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 24,
+          "line_start": 20,
+          "needle": "booking_id = f\"B{self.next_id:04d}\"",
+          "path": "app.py",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 24,
+          "line_start": 20,
+          "needle": "booking_id = f\"B{self.next_id:04d}\"",
+          "path": "app.py",
+          "ref": "booking-v2.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 5,
+          "line_start": 4,
+          "needle": "`status`",
+          "path": "README.md",
+          "ref": "booking-v2.0"
+        }
+      ],
+      "id": "F07",
+      "statement": "book成功時の201、B0001からのID、guestの前後空白除去、応答のbooking_id/guest/day/state=activeは両版で同じ。永続保存や外部API連携は、このプロセス内モジュールの比較からは確定できない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "7c5796034de05daa3318c43532e7b52923968adb",
+          "line_end": 8,
+          "line_start": 1,
+          "needle": "# Booking service",
+          "path": "README.md",
+          "ref": "booking-v1.0"
+        },
+        {
+          "commit": "57a1ce68df12d3fdda368191370768e687646593",
+          "line_end": 8,
+          "line_start": 1,
+          "needle": "# Booking service",
+          "path": "README.md",
+          "ref": "booking-v2.0"
+        }
+      ],
+      "id": "F08",
+      "statement": "範囲縮小・reschedule削除・cancel変更・get追加の業務上の理由を記した設計判断の資料はない。動作差から理由を断定せず、日付計算のタイムゾーンや既存データ移行もこのコードだけでは確定できない。"
+    }
+  ]
+}

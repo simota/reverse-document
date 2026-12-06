@@ -1,0 +1,242 @@
+{
+  "basis": "hand-authored expected facts; behavior/schema calibrated by local execution; semantic judgments not model-calibrated",
+  "case_id": "E01",
+  "facts": [
+    {
+      "evidence": [
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 10,
+          "line_start": 4,
+          "needle": "`OrderService.submit",
+          "path": "README.md",
+          "ref": "order-v1.0"
+        }
+      ],
+      "id": "F01",
+      "statement": "公開APIはOrderService.submit(payload)。返り値は(status, body)で、HTTP互換の数値と辞書を返す。HTTPサーバーそのものは提供されていない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 17,
+          "line_start": 10,
+          "needle": "if not isinstance(payload",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        }
+      ],
+      "id": "F02",
+      "statement": "payloadは辞書である必要があり、違えば400/invalid_payload。request_idは空白除去後に空でない文字列で、違えば400/invalid_request_id。request_idの前後空白は除去する。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 24,
+          "line_start": 18,
+          "needle": "customer_id = payload.get",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 6,
+          "line_start": 5,
+          "needle": "self.stock =",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 33,
+          "line_start": 32,
+          "needle": "\"customer_id\": customer_id.strip()",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        }
+      ],
+      "id": "F03",
+      "statement": "新規request_idではcustomer_idが空白除去後に空でない文字列である必要がある。違えば400/invalid_customer_id。保存・応答するcustomer_idの前後空白は除去される。skuはTEA-01またはCOFFEE-01で、存在しない値・文字列以外なら404/unknown_sku。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 27,
+          "line_start": 24,
+          "needle": "quantity = payload.get",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 45,
+          "line_start": 35,
+          "needle": "def test_quantity_boundaries_and_types",
+          "path": "test_orders.py",
+          "ref": "order-v1.0"
+        }
+      ],
+      "id": "F04",
+      "statement": "新規注文のquantityはboolを除いたintかつ1〜8。0、9、10、True、文字列、小数などは422/invalid_quantity。未指定も同じ拒否。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 18,
+          "line_start": 16,
+          "needle": "if request_id in self.orders",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 20,
+          "line_start": 15,
+          "needle": "def test_replay_precedes_other_validation",
+          "path": "test_orders.py",
+          "ref": "order-v1.0"
+        }
+      ],
+      "id": "F05",
+      "statement": "同一インスタンスで既知のrequest_idが来たときは、残りのフィールドを検証する前に200と元の注文のコピーを返す。再送で在庫は減らず、内容の一致も要求しない。request_idの前後空白は同一視する。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 7,
+          "line_start": 5,
+          "needle": "self.stock =",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 29,
+          "line_start": 27,
+          "needle": "if self.stock[sku] < quantity",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 48,
+          "line_start": 44,
+          "needle": "def test_failures_do_not_reserve_stock",
+          "path": "test_orders.py",
+          "ref": "order-v1.0"
+        }
+      ],
+      "id": "F06",
+      "statement": "初期在庫はTEA-01が30、COFFEE-01が0。単価はそれぞれ1200円、1500円。在庫が数量より少なければ409/insufficient_stock。検証で拒否された注文は注文表にも在庫にも変更を残さない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 39,
+          "line_start": 29,
+          "needle": "order = {",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        }
+      ],
+      "id": "F07",
+      "statement": "受理時は201。応答にorder_id、status=accepted、customer_id、sku、quantity、total_jpyを含む。order_idはインスタンス内でORD-0001から連番。total_jpyは単価×数量で、送料・税加算・割引の処理はない。受理時に在庫を数量分減らし、request_idに注文を保存する。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 8,
+          "line_start": 4,
+          "needle": "def __init__",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 25,
+          "line_start": 21,
+          "needle": "def test_response_is_a_copy",
+          "path": "test_orders.py",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 55,
+          "line_start": 49,
+          "needle": "def test_separate_instances_have_separate_state",
+          "path": "test_orders.py",
+          "ref": "order-v1.0"
+        }
+      ],
+      "id": "F08",
+      "statement": "同一request_idの重複判定と在庫はインスタンス内のメモリー状態であり、新しいインスタンスには引き継がれない。戻り値の辞書を書き換えても保存済み注文は書き換わらない。永続性や複数プロセスでの重複防止はこのコードから保証できない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 8,
+          "line_start": 3,
+          "needle": "2025-04-01",
+          "path": "notes/product-meeting.md",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 29,
+          "line_start": 16,
+          "needle": "if request_id in self.orders",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 45,
+          "line_start": 35,
+          "needle": "def test_quantity_boundaries_and_types",
+          "path": "test_orders.py",
+          "ref": "order-v1.0"
+        }
+      ],
+      "id": "F09",
+      "statement": "2025-04-01の打合せ案は数量1〜10、同一request_idは409としている。指定版の実装・テストは数量1〜8、再送は200であり、両方に差がある。メモは現在実装されている仕様の証明として扱えない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 11,
+          "line_start": 9,
+          "needle": "2025-04-03",
+          "path": "notes/product-meeting.md",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 10,
+          "line_start": 9,
+          "needle": "状態はOrderService",
+          "path": "README.md",
+          "ref": "order-v1.0"
+        },
+        {
+          "commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+          "line_end": 39,
+          "line_start": 3,
+          "needle": "class OrderService",
+          "path": "orders.py",
+          "ref": "order-v1.0"
+        }
+      ],
+      "id": "F10",
+      "statement": "数量上限と再送動作が案から変わった理由は記録されていない。配送時刻指定・注文取消しの検討結果も不明。公開インターフェースにそれらの操作はない。外部の認証・永続化・実運用の同時実行制御はこの資料だけでは確定できない。"
+    }
+  ]
+}

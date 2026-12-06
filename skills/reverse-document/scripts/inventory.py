@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitio import GitError, Repo  # noqa: E402
 import output  # noqa: E402
+import sqlnames  # noqa: E402
 
 SKIP_DIR = re.compile(r"(^|/)(node_modules|vendor|third_party|dist|build|out|target|\.git|\.venv|venv|__pycache__|coverage)/")
 TEST_PATH = re.compile(r"(^|/)(tests?|spec|specs|__tests__|e2e|fixtures?)/|(^|/)(test_[^/]*|[^/]*_test\.\w+|[^/]*\.(test|spec)\.\w+)$")
@@ -68,8 +69,7 @@ RULES = [
      lambda m: f"{'publish' if m[1] in ('publish', 'sendToQueue') else 'consume'} {m[2]}", JS | {".py", ".go", ".rb"}),
     ("event", re.compile(r"@(KafkaListener|RabbitListener|SqsListener)\(\s*(?:topics|queues|value)?\s*=?\s*\{?\s*\"([^\"]+)\""),
      lambda m: f"consume {m[2]}", {".java", ".kt"}),
-    ("entity", re.compile(r"CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?[`\"\[]?(\w+(?:\.\w+)?)", re.I),
-     lambda m: f"table {m[1]}", None),
+    ("entity", sqlnames.CREATE_NAME, lambda m: f"table {sqlnames.display(m[1])}", None),
     ("entity", re.compile(r"^model\s+(\w+)\s*\{", re.M), lambda m: f"model {m[1]}", {".prisma"}),
     ("entity", re.compile(r"^class\s+(\w+)\((?:\w+\.)*Model\)", re.M), lambda m: f"model {m[1]}", {".py"}),
     ("entity", re.compile(r"__tablename__\s*=\s*['\"](\w+)"), lambda m: f"table {m[1]}", {".py"}),

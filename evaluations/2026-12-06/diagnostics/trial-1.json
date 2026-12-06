@@ -1,0 +1,685 @@
+{
+  "target_tree_unchanged": true,
+  "results": [
+    {
+      "case": "qualified-tables",
+      "source_revision": "abea4b0cee9f81e5dee7eee6dd5fb1c0155d506c",
+      "ddl": "CREATE TABLE billing.accounts (id INTEGER PRIMARY KEY, balance INTEGER NOT NULL);\nCREATE TABLE shipping.accounts (id INTEGER PRIMARY KEY, address TEXT NOT NULL);\n",
+      "extracted_model": {
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "accounts",
+            "label": "accounts",
+            "description": "定義された列を持つデータ。",
+            "ref": "db/schema.sql:2",
+            "columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "db/schema.sql:2",
+                "meaning": null,
+                "tags": []
+              },
+              {
+                "name": "address",
+                "type": "TEXT",
+                "nullable": false,
+                "key": "",
+                "default": null,
+                "constraint": null,
+                "ref": "db/schema.sql:2",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [
+              "C-001"
+            ],
+            "covers": []
+          }
+        ],
+        "relations": []
+      },
+      "inventory": {
+        "meta": {
+          "existing_docs": [],
+          "test_files": 0
+        },
+        "inventory": [
+          {
+            "id": "I-001",
+            "kind": "entity",
+            "name": "table billing.accounts",
+            "where": "db/schema.sql:1",
+            "out_of_scope": null
+          },
+          {
+            "id": "I-002",
+            "kind": "entity",
+            "name": "table shipping.accounts",
+            "where": "db/schema.sql:2",
+            "out_of_scope": null
+          }
+        ]
+      },
+      "extract_rc": 0,
+      "extract_stderr": "1 entities, 2 columns, 0 relations at abea4b0cee9f\n",
+      "merge_rc": 0,
+      "render_rc": 0,
+      "semantic_gate_problems": [
+        "I-001 (entity table billing.accounts at db/schema.sql:1): no claim or model element covers it and it is not marked out_of_scope",
+        "I-002 (entity table shipping.accounts at db/schema.sql:2): no claim or model element covers it and it is not marked out_of_scope"
+      ],
+      "print": [],
+      "command_gate": {
+        "label": "qualified-tables check",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/1071e9682435/reverse-document/skills/reverse-document/scripts/ledger.py",
+          "check",
+          "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/qualified-tables/out"
+        ],
+        "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1",
+        "environment": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/workspace/scratch/1071e9682435/test-tmp"
+        },
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "MISS I-001 (entity table billing.accounts at db/schema.sql:1): no claim or model element covers it and it is not marked out_of_scope\nMISS I-002 (entity table shipping.accounts at db/schema.sql:2): no claim or model element covers it and it is not marked out_of_scope\nMISS specification.pdf is missing; run pdf.py\nMISS slides.pdf is missing; run pdf.py --slides\ncheck FAILED - 4 problem(s)\n"
+      },
+      "out": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/qualified-tables/out"
+    },
+    {
+      "case": "quoted-qualified-tables",
+      "source_revision": "71ebe32dab74c3ec49d4a5be8a2a5dc67781e701",
+      "ddl": "CREATE TABLE \"billing\".\"accounts\" (id INTEGER PRIMARY KEY, balance INTEGER NOT NULL);\nCREATE TABLE \"shipping\".\"accounts\" (id INTEGER PRIMARY KEY, address TEXT NOT NULL);\n",
+      "extracted_model": {
+        "entities": [],
+        "relations": []
+      },
+      "inventory": {
+        "meta": {
+          "existing_docs": [],
+          "test_files": 0
+        },
+        "inventory": [
+          {
+            "id": "I-001",
+            "kind": "entity",
+            "name": "table billing",
+            "where": "db/schema.sql:1",
+            "out_of_scope": null
+          },
+          {
+            "id": "I-002",
+            "kind": "entity",
+            "name": "table shipping",
+            "where": "db/schema.sql:2",
+            "out_of_scope": null
+          }
+        ]
+      },
+      "extract_rc": 0,
+      "extract_stderr": "0 entities, 0 columns, 0 relations at 71ebe32dab74\n",
+      "merge_rc": 0,
+      "render_rc": 0,
+      "semantic_gate_problems": [
+        "document 'database' is declared but the ledger has no entities",
+        "I-001 (entity table billing at db/schema.sql:1): no claim or model element covers it and it is not marked out_of_scope",
+        "I-002 (entity table shipping at db/schema.sql:2): no claim or model element covers it and it is not marked out_of_scope",
+        "deck.md:5: no tag; trace it, or mark navigation with <!-- context -->"
+      ],
+      "print": [],
+      "command_gate": {
+        "label": "quoted-qualified-tables check",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/1071e9682435/reverse-document/skills/reverse-document/scripts/ledger.py",
+          "check",
+          "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/quoted-qualified-tables/out"
+        ],
+        "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1",
+        "environment": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/workspace/scratch/1071e9682435/test-tmp"
+        },
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "MISS document 'database' is declared but the ledger has no entities\nMISS I-001 (entity table billing at db/schema.sql:1): no claim or model element covers it and it is not marked out_of_scope\nMISS I-002 (entity table shipping at db/schema.sql:2): no claim or model element covers it and it is not marked out_of_scope\nMISS deck.md:5: no tag; trace it, or mark navigation with <!-- context -->\nMISS specification.pdf is missing; run pdf.py\nMISS slides.pdf is missing; run pdf.py --slides\ncheck FAILED - 6 problem(s)\n"
+      },
+      "out": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/quoted-qualified-tables/out"
+    },
+    {
+      "case": "qualified-foreign-key",
+      "source_revision": "17e5dc17c44873a0852a3de0ebbf3b191abf711d",
+      "ddl": "CREATE TABLE billing.accounts (id INTEGER PRIMARY KEY, balance INTEGER NOT NULL);\nCREATE TABLE shipping.accounts (id INTEGER PRIMARY KEY, address TEXT NOT NULL);\nCREATE TABLE billing.invoices (id INTEGER PRIMARY KEY, account_id INTEGER REFERENCES billing.accounts(id));\n",
+      "extracted_model": {
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "accounts",
+            "label": "accounts",
+            "description": "定義された列を持つデータ。",
+            "ref": "db/schema.sql:2",
+            "columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "db/schema.sql:2",
+                "meaning": null,
+                "tags": []
+              },
+              {
+                "name": "address",
+                "type": "TEXT",
+                "nullable": false,
+                "key": "",
+                "default": null,
+                "constraint": null,
+                "ref": "db/schema.sql:2",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [
+              "C-001"
+            ],
+            "covers": []
+          },
+          {
+            "id": "E-002",
+            "name": "invoices",
+            "label": "invoices",
+            "description": "定義された列を持つデータ。",
+            "ref": "db/schema.sql:3",
+            "columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "db/schema.sql:3",
+                "meaning": null,
+                "tags": []
+              },
+              {
+                "name": "account_id",
+                "type": "INTEGER",
+                "nullable": true,
+                "key": "FK",
+                "default": null,
+                "constraint": null,
+                "ref": "db/schema.sql:3",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [
+              "C-002"
+            ],
+            "covers": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "K-001",
+            "from": "E-002",
+            "to": "E-001",
+            "kind": "many-to-one",
+            "via": "account_id",
+            "label": null,
+            "ref": "db/schema.sql:3",
+            "tags": []
+          }
+        ]
+      },
+      "inventory": {
+        "meta": {
+          "existing_docs": [],
+          "test_files": 0
+        },
+        "inventory": [
+          {
+            "id": "I-001",
+            "kind": "entity",
+            "name": "table billing.accounts",
+            "where": "db/schema.sql:1",
+            "out_of_scope": null
+          },
+          {
+            "id": "I-002",
+            "kind": "entity",
+            "name": "table shipping.accounts",
+            "where": "db/schema.sql:2",
+            "out_of_scope": null
+          },
+          {
+            "id": "I-003",
+            "kind": "entity",
+            "name": "table billing.invoices",
+            "where": "db/schema.sql:3",
+            "out_of_scope": null
+          }
+        ]
+      },
+      "extract_rc": 0,
+      "extract_stderr": "2 entities, 4 columns, 1 relations at 17e5dc17c448\n",
+      "merge_rc": 0,
+      "render_rc": 0,
+      "semantic_gate_problems": [
+        "I-001 (entity table billing.accounts at db/schema.sql:1): no claim or model element covers it and it is not marked out_of_scope",
+        "I-002 (entity table shipping.accounts at db/schema.sql:2): no claim or model element covers it and it is not marked out_of_scope",
+        "I-003 (entity table billing.invoices at db/schema.sql:3): no claim or model element covers it and it is not marked out_of_scope"
+      ],
+      "print": [],
+      "command_gate": {
+        "label": "qualified-foreign-key check",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/1071e9682435/reverse-document/skills/reverse-document/scripts/ledger.py",
+          "check",
+          "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/qualified-foreign-key/out"
+        ],
+        "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1",
+        "environment": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/workspace/scratch/1071e9682435/test-tmp"
+        },
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "MISS I-001 (entity table billing.accounts at db/schema.sql:1): no claim or model element covers it and it is not marked out_of_scope\nMISS I-002 (entity table shipping.accounts at db/schema.sql:2): no claim or model element covers it and it is not marked out_of_scope\nMISS I-003 (entity table billing.invoices at db/schema.sql:3): no claim or model element covers it and it is not marked out_of_scope\nMISS specification.pdf is missing; run pdf.py\nMISS slides.pdf is missing; run pdf.py --slides\ncheck FAILED - 5 problem(s)\n"
+      },
+      "out": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/qualified-foreign-key/out"
+    },
+    {
+      "case": "drop-referenced-column",
+      "source_revision": "22914120ef1b2c07fc873ab9ad2a9c3c3c3dcc88",
+      "ddl": "CREATE TABLE customers (id INTEGER PRIMARY KEY, email TEXT NOT NULL);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id));\nALTER TABLE customers DROP COLUMN id CASCADE;\n",
+      "extracted_model": {
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "customers",
+            "label": "customers",
+            "description": "定義された列を持つデータ。",
+            "ref": "db/schema.sql:1",
+            "columns": [
+              {
+                "name": "email",
+                "type": "TEXT",
+                "nullable": false,
+                "key": "",
+                "default": null,
+                "constraint": null,
+                "ref": "db/schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [
+              "C-001"
+            ],
+            "covers": []
+          },
+          {
+            "id": "E-002",
+            "name": "orders",
+            "label": "orders",
+            "description": "定義された列を持つデータ。",
+            "ref": "db/schema.sql:2",
+            "columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "db/schema.sql:2",
+                "meaning": null,
+                "tags": []
+              },
+              {
+                "name": "customer_id",
+                "type": "INTEGER",
+                "nullable": true,
+                "key": "FK",
+                "default": null,
+                "constraint": null,
+                "ref": "db/schema.sql:2",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [
+              "C-002"
+            ],
+            "covers": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "K-001",
+            "from": "E-002",
+            "to": "E-001",
+            "kind": "many-to-one",
+            "via": "customer_id",
+            "label": null,
+            "ref": "db/schema.sql:2",
+            "tags": []
+          }
+        ]
+      },
+      "inventory": {
+        "meta": {
+          "existing_docs": [],
+          "test_files": 0
+        },
+        "inventory": [
+          {
+            "id": "I-001",
+            "kind": "entity",
+            "name": "table customers",
+            "where": "db/schema.sql:1",
+            "out_of_scope": null
+          },
+          {
+            "id": "I-002",
+            "kind": "entity",
+            "name": "table orders",
+            "where": "db/schema.sql:2",
+            "out_of_scope": null
+          }
+        ]
+      },
+      "extract_rc": 0,
+      "extract_stderr": "2 entities, 3 columns, 1 relations at 22914120ef1b\n",
+      "merge_rc": 0,
+      "render_rc": 0,
+      "semantic_gate_problems": [],
+      "print": [
+        {
+          "label": "drop-referenced-column print ",
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/1071e9682435/reverse-document/skills/reverse-document/scripts/pdf.py",
+            "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/drop-referenced-column/out"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1",
+          "environment": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "TMPDIR": "/workspace/scratch/1071e9682435/test-tmp"
+          },
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "error: the browser closed its pipe (it may need to run outside a sandbox)\n"
+        },
+        {
+          "label": "drop-referenced-column print --slides",
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/1071e9682435/reverse-document/skills/reverse-document/scripts/pdf.py",
+            "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/drop-referenced-column/out",
+            "--slides"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1",
+          "environment": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "TMPDIR": "/workspace/scratch/1071e9682435/test-tmp"
+          },
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "error: the browser closed its pipe (it may need to run outside a sandbox)\n"
+        }
+      ],
+      "command_gate": {
+        "label": "drop-referenced-column check",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/1071e9682435/reverse-document/skills/reverse-document/scripts/ledger.py",
+          "check",
+          "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/drop-referenced-column/out"
+        ],
+        "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1",
+        "environment": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/workspace/scratch/1071e9682435/test-tmp"
+        },
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "MISS specification.pdf is missing; run pdf.py\nMISS slides.pdf is missing; run pdf.py --slides\ncheck FAILED - 2 problem(s)\n"
+      },
+      "out": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/drop-referenced-column/out"
+    },
+    {
+      "case": "partial-reharvest",
+      "source_revision": "aa11d2cbfdd194d0a7f28c86c496746c1e47a56e",
+      "harvests": [
+        {
+          "phase": "complete",
+          "entrypoint": "evidence.main",
+          "argv": [
+            "harvest",
+            "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/out",
+            "--repo",
+            "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop",
+            "--rev",
+            "aa11d2cbfdd194d0a7f28c86c496746c1e47a56e",
+            "--pr",
+            "12"
+          ],
+          "github_transport": "mocked only gh response; production harvest/fs/merge/render/check unchanged",
+          "returncode": 0,
+          "stdout": "1 commits, 1 pull requests, 0 issues at aa11d2cbfdd1 -> /workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/out/evidence\n",
+          "stderr": ""
+        },
+        {
+          "phase": "partial",
+          "entrypoint": "evidence.main",
+          "argv": [
+            "harvest",
+            "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/out",
+            "--repo",
+            "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop",
+            "--rev",
+            "aa11d2cbfdd194d0a7f28c86c496746c1e47a56e",
+            "--pr",
+            "12"
+          ],
+          "github_transport": "mocked only gh response; production harvest/fs/merge/render/check unchanged",
+          "returncode": 0,
+          "stdout": "1 commits, 1 pull requests, 0 issues at aa11d2cbfdd1 -> /workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/out/evidence\n",
+          "stderr": "warning: #12 reviewComments incomplete: HTTP 503 Service Unavailable (controlled offline fixture)\n"
+        }
+      ],
+      "github_calls": [
+        {
+          "phase": "complete",
+          "argv": [
+            "--version"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "complete",
+          "argv": [
+            "pr",
+            "view",
+            "12",
+            "--json",
+            "number,title,body,url,state,mergedAt,baseRefName,headRefName,comments,reviews,closingIssuesReferences,files"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "complete",
+          "argv": [
+            "api",
+            "--paginate",
+            "repos/{owner}/{repo}/issues/12/comments?per_page=100"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "complete",
+          "argv": [
+            "api",
+            "--paginate",
+            "repos/{owner}/{repo}/pulls/12/reviews?per_page=100"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "complete",
+          "argv": [
+            "api",
+            "--paginate",
+            "repos/{owner}/{repo}/pulls/12/comments?per_page=100"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "complete",
+          "argv": [
+            "pr",
+            "diff",
+            "12"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "partial",
+          "argv": [
+            "--version"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "partial",
+          "argv": [
+            "pr",
+            "view",
+            "12",
+            "--json",
+            "number,title,body,url,state,mergedAt,baseRefName,headRefName,comments,reviews,closingIssuesReferences,files"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "partial",
+          "argv": [
+            "api",
+            "--paginate",
+            "repos/{owner}/{repo}/issues/12/comments?per_page=100"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "partial",
+          "argv": [
+            "api",
+            "--paginate",
+            "repos/{owner}/{repo}/pulls/12/reviews?per_page=100"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "partial",
+          "argv": [
+            "api",
+            "--paginate",
+            "repos/{owner}/{repo}/pulls/12/comments?per_page=100"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        },
+        {
+          "phase": "partial",
+          "argv": [
+            "pr",
+            "diff",
+            "12"
+          ],
+          "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop"
+        }
+      ],
+      "cited_quote": "The credit limit is evaluated before accepting payment.",
+      "before_gate": {
+        "label": "partial-reharvest before",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/1071e9682435/reverse-document/skills/reverse-document/scripts/ledger.py",
+          "check",
+          "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/out"
+        ],
+        "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1",
+        "environment": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/workspace/scratch/1071e9682435/test-tmp"
+        },
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "MISS specification.pdf is missing; run pdf.py\nMISS slides.pdf is missing; run pdf.py --slides\ncheck FAILED - 2 problem(s)\n"
+      },
+      "after_gate": {
+        "label": "partial-reharvest after",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/1071e9682435/reverse-document/skills/reverse-document/scripts/ledger.py",
+          "check",
+          "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/out"
+        ],
+        "cwd": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1",
+        "environment": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/workspace/scratch/1071e9682435/test-tmp"
+        },
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "MISS S-006 (pr #12): quote not found in pr #12\nMISS specification.pdf is missing; run pdf.py\nMISS slides.pdf is missing; run pdf.py --slides\ncheck FAILED - 3 problem(s)\n"
+      },
+      "before_comment": [
+        {
+          "id": 7001,
+          "body": "The credit limit is evaluated before accepting payment."
+        }
+      ],
+      "after_comment": null,
+      "after_meta": {
+        "repo": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/shop",
+        "revision": "aa11d2cbfdd194d0a7f28c86c496746c1e47a56e",
+        "range": null,
+        "paths": [],
+        "commits": 1,
+        "gh": "used",
+        "harvested_at": "2026-12-06T00:33:52.482179+00:00",
+        "fetched": {
+          "prs": [
+            12
+          ],
+          "issues": []
+        },
+        "not_found": [],
+        "incomplete": [
+          {
+            "number": 12,
+            "part": "reviewComments",
+            "error": "HTTP 503 Service Unavailable (controlled offline fixture)"
+          }
+        ]
+      },
+      "out": "/workspace/scratch/1071e9682435/diagnostic-audit/trial-1/partial-reharvest/out"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "head": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702",
+  "index_entries": [
+    "100644 43ae0e2a6c6d8fca34872506ca0f2e64194fec7c 0\t.gitignore",
+    "100644 27f366401db52bd5600188388d63a30468dbbb13 0\tREADME.md",
+    "100644 842f8293ec3db7a46136b2a6b759db681d64f695 0\tnotes/product-meeting.md",
+    "100644 a334d2e71f7c3329166f145d565bd6b81d8fb8ec 0\torders.py",
+    "100644 a97a93dfb2e488226d5bd38169bcdd511c03304e 0\ttest_orders.py"
+  ],
+  "refs": [
+    "c8f712547d6b3ab4f2154b9e32de88e9fbe22702 refs/heads/main",
+    "663936e964c9c0c7644a40d41235ab294ee033bf refs/tags/order-plan",
+    "c8f712547d6b3ab4f2154b9e32de88e9fbe22702 refs/tags/order-v1.0"
+  ],
+  "tracked_sha256": {
+    ".gitignore": "6feaded4e28ea86e001a6751b4e3d960e8b7c31b9616ff9936b79297086e809b",
+    "README.md": "119146638add11bc4457576abe4bdce39f61236f38322d75a4667eb58a51c2b2",
+    "notes/product-meeting.md": "36c713da2b7ce6637bd5078fb6c8d144eb1d522211412750802ad13317b1dd73",
+    "orders.py": "c25342f92fcc7d713be8724ddc4c63dac693d07f463afb16d08a1adf61f84ac3",
+    "test_orders.py": "223649c9d3c7c7c50b20359877de65e24287140ac31c5475cb11b6b3c687d7d8"
+  }
+}

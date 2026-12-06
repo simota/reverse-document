@@ -1,0 +1,236 @@
+[
+  {
+    "case": "D01",
+    "returncode": 0,
+    "stderr": "",
+    "grading": {
+      "score": 100,
+      "problems": [],
+      "actual": {
+        "tables": {
+          "billing.accounts": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ],
+            "balance": [
+              "INTEGER",
+              true,
+              ""
+            ]
+          },
+          "shipping.accounts": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ],
+            "address": [
+              "TEXT",
+              true,
+              ""
+            ]
+          }
+        },
+        "relations": []
+      }
+    },
+    "structural_gate_problems": []
+  },
+  {
+    "case": "D02",
+    "returncode": 0,
+    "stderr": "",
+    "grading": {
+      "score": 100,
+      "problems": [],
+      "actual": {
+        "tables": {
+          "billing.accounts": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ],
+            "balance": [
+              "INTEGER",
+              true,
+              ""
+            ]
+          },
+          "shipping.accounts": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ]
+          }
+        },
+        "relations": []
+      }
+    },
+    "structural_gate_problems": []
+  },
+  {
+    "case": "D03",
+    "returncode": 0,
+    "stderr": "",
+    "grading": {
+      "score": 100,
+      "problems": [],
+      "actual": {
+        "tables": {
+          "shipping.accounts": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ]
+          }
+        },
+        "relations": []
+      }
+    },
+    "structural_gate_problems": [
+      "I-001 (entity table billing.accounts at db/schema.sql:1): no claim or model element covers it and it is not marked out_of_scope"
+    ]
+  },
+  {
+    "case": "D04",
+    "returncode": 0,
+    "stderr": "",
+    "grading": {
+      "score": 100,
+      "problems": [],
+      "actual": {
+        "tables": {
+          "billing.accounts": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ]
+          },
+          "shipping.accounts": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ]
+          },
+          "billing.invoices": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ],
+            "account_id": [
+              "INTEGER",
+              true,
+              "FK"
+            ]
+          }
+        },
+        "relations": [
+          [
+            "billing.invoices",
+            "billing.accounts",
+            "account_id"
+          ]
+        ]
+      }
+    },
+    "structural_gate_problems": []
+  },
+  {
+    "case": "D05",
+    "returncode": 0,
+    "stderr": "",
+    "grading": {
+      "score": 100,
+      "problems": [],
+      "actual": {
+        "tables": {
+          "billing.accounts": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ]
+          },
+          "shipping.accounts": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ]
+          }
+        },
+        "relations": []
+      }
+    },
+    "structural_gate_problems": []
+  },
+  {
+    "case": "D06",
+    "returncode": 0,
+    "stderr": "",
+    "grading": {
+      "score": 100,
+      "problems": [],
+      "actual": {
+        "tables": {
+          "accounts": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ],
+            "balance": [
+              "INTEGER",
+              true,
+              ""
+            ]
+          }
+        },
+        "relations": []
+      }
+    },
+    "structural_gate_problems": []
+  },
+  {
+    "case": "D07",
+    "returncode": 0,
+    "stderr": "",
+    "grading": {
+      "score": 100,
+      "problems": [],
+      "actual": {
+        "tables": {
+          "customers": {
+            "email": [
+              "TEXT",
+              false,
+              ""
+            ]
+          },
+          "orders": {
+            "id": [
+              "INTEGER",
+              false,
+              "PK"
+            ],
+            "customer_id": [
+              "INTEGER",
+              true,
+              ""
+            ]
+          }
+        },
+        "relations": []
+      }
+    },
+    "structural_gate_problems": []
+  }
+]

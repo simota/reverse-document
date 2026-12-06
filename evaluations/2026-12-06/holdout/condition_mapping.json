@@ -1,0 +1,16 @@
+{
+  "disclosed_after": "v2 scores frozen and reported",
+  "disclosure_source": "Parent agent task message",
+  "mapping": {
+    "P17": {
+      "condition": "B",
+      "role": "fixed_candidate"
+    },
+    "P42": {
+      "condition": "A",
+      "role": "baseline"
+    }
+  },
+  "v2_summary_sha256": "7aec27218e456c98d7b90cd3cdf99c24d6fedeb860b67d4d9977ebdde9f25588",
+  "scores_changed_after_disclosure": false
+}

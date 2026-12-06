@@ -1,0 +1,11 @@
+test_booking_window (test_app.BookingTest.test_booking_window) ... ok
+test_cancel_is_repeatable_and_retained (test_app.BookingTest.test_cancel_is_repeatable_and_retained) ... ok
+test_get_booking (test_app.BookingTest.test_get_booking) ... ok
+test_guest_validation (test_app.BookingTest.test_guest_validation) ... ok
+test_missing_booking (test_app.BookingTest.test_missing_booking) ... ok
+test_reschedule_is_unknown (test_app.BookingTest.test_reschedule_is_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

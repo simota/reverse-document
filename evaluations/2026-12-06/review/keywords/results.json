@@ -1,0 +1,691 @@
+{
+  "before": {
+    "schema.py": "659cd6e5d2de84a1f183e10be9d38fc89cacfb81144c4b8d5903a9a08d5c3dba",
+    "sqlnames.py": "509cc64ec145ab4994ed79c66113d1695b59d31e84d6ae2d3e6e3f83d10f954c"
+  },
+  "after": {
+    "schema.py": "659cd6e5d2de84a1f183e10be9d38fc89cacfb81144c4b8d5903a9a08d5c3dba",
+    "sqlnames.py": "509cc64ec145ab4994ed79c66113d1695b59d31e84d6ae2d3e6e3f83d10f954c"
+  },
+  "source_unchanged_during_run": true,
+  "scope": "Constraint-keyword masking only; compare child table columns and relationships against SQLite",
+  "results": [
+    {
+      "case": "reported-primary-key",
+      "ddl": "CREATE TABLE parent (\"PRIMARY KEY\" INT PRIMARY KEY);\nCREATE TABLE child (ref INT REFERENCES parent(\"PRIMARY KEY\"));\n",
+      "source_revision": "6bc6d31b2cfa90867e7ff8f79070729cb9036dba",
+      "candidate": {
+        "columns": {
+          "ref": {
+            "type": "INT",
+            "nullable": true,
+            "keys": [
+              "FK"
+            ],
+            "default": null
+          }
+        },
+        "links": [
+          [
+            "child",
+            "ref",
+            "parent",
+            "many-to-one"
+          ]
+        ],
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "parent",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:1",
+            "columns": [
+              {
+                "name": "\"PRIMARY KEY\"",
+                "type": "INT",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          },
+          {
+            "id": "E-002",
+            "name": "child",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:2",
+            "columns": [
+              {
+                "name": "ref",
+                "type": "INT",
+                "nullable": true,
+                "key": "FK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:2",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "K-001",
+            "from": "E-002",
+            "to": "E-001",
+            "kind": "many-to-one",
+            "via": "ref",
+            "label": null,
+            "ref": "schema.sql:2",
+            "tags": []
+          }
+        ],
+        "stderr": ""
+      },
+      "sqlite": {
+        "columns": {
+          "ref": {
+            "type": "INT",
+            "nullable": true,
+            "keys": [
+              "FK"
+            ],
+            "default": null
+          }
+        },
+        "links": [
+          [
+            "child",
+            "ref",
+            "parent",
+            "many-to-one"
+          ]
+        ],
+        "raw_table_info": [
+          [
+            0,
+            "ref",
+            "INT",
+            0,
+            null,
+            0
+          ]
+        ],
+        "raw_foreign_key_list": [
+          [
+            0,
+            0,
+            "parent",
+            "ref",
+            "PRIMARY KEY",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ]
+      },
+      "columns_match": true,
+      "links_match": true
+    },
+    {
+      "case": "table-and-inline-constraint",
+      "ddl": "CREATE TABLE \"NOT NULL REFERENCES ghost(id)\" (id INTEGER PRIMARY KEY);\nCREATE TABLE child (ref INTEGER CONSTRAINT \"PRIMARY KEY UNIQUE REFERENCES phantom(id)\" REFERENCES \"NOT NULL REFERENCES ghost(id)\"(id));\n",
+      "source_revision": "81a31b6066b600e0d3ae6e5e3e19bf755540dd6c",
+      "candidate": {
+        "columns": {
+          "ref": {
+            "type": "INTEGER",
+            "nullable": true,
+            "keys": [
+              "FK"
+            ],
+            "default": null
+          }
+        },
+        "links": [
+          [
+            "child",
+            "ref",
+            "NOT NULL REFERENCES ghost(id)",
+            "many-to-one"
+          ]
+        ],
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "\"NOT NULL REFERENCES ghost(id)\"",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:1",
+            "columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          },
+          {
+            "id": "E-002",
+            "name": "child",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:2",
+            "columns": [
+              {
+                "name": "ref",
+                "type": "INTEGER",
+                "nullable": true,
+                "key": "FK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:2",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "K-001",
+            "from": "E-002",
+            "to": "E-001",
+            "kind": "many-to-one",
+            "via": "ref",
+            "label": null,
+            "ref": "schema.sql:2",
+            "tags": []
+          }
+        ],
+        "stderr": ""
+      },
+      "sqlite": {
+        "columns": {
+          "ref": {
+            "type": "INTEGER",
+            "nullable": true,
+            "keys": [
+              "FK"
+            ],
+            "default": null
+          }
+        },
+        "links": [
+          [
+            "child",
+            "ref",
+            "NOT NULL REFERENCES ghost(id)",
+            "many-to-one"
+          ]
+        ],
+        "raw_table_info": [
+          [
+            0,
+            "ref",
+            "INTEGER",
+            0,
+            null,
+            0
+          ]
+        ],
+        "raw_foreign_key_list": [
+          [
+            0,
+            0,
+            "NOT NULL REFERENCES ghost(id)",
+            "ref",
+            "id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ]
+      },
+      "columns_match": true,
+      "links_match": true
+    },
+    {
+      "case": "backtick-target-and-bracket-constraint",
+      "ddl": "CREATE TABLE parent (`REFERENCES ghost(id) NOT NULL` INTEGER PRIMARY KEY);\nCREATE TABLE child (ref INTEGER, CONSTRAINT [PRIMARY KEY] FOREIGN KEY (ref) REFERENCES parent(`REFERENCES ghost(id) NOT NULL`));\n",
+      "source_revision": "f9780d788fd86fc4d96d8e0fb52d109544e29932",
+      "candidate": {
+        "columns": {
+          "ref": {
+            "type": "INTEGER",
+            "nullable": true,
+            "keys": [
+              "FK"
+            ],
+            "default": null
+          }
+        },
+        "links": [
+          [
+            "child",
+            "ref",
+            "parent",
+            "many-to-one"
+          ]
+        ],
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "parent",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:1",
+            "columns": [
+              {
+                "name": "\"REFERENCES ghost(id) NOT NULL\"",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          },
+          {
+            "id": "E-002",
+            "name": "child",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:2",
+            "columns": [
+              {
+                "name": "ref",
+                "type": "INTEGER",
+                "nullable": true,
+                "key": "FK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:2",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "K-001",
+            "from": "E-002",
+            "to": "E-001",
+            "kind": "many-to-one",
+            "via": "ref",
+            "label": null,
+            "ref": "schema.sql:2",
+            "tags": []
+          }
+        ],
+        "stderr": ""
+      },
+      "sqlite": {
+        "columns": {
+          "ref": {
+            "type": "INTEGER",
+            "nullable": true,
+            "keys": [
+              "FK"
+            ],
+            "default": null
+          }
+        },
+        "links": [
+          [
+            "child",
+            "ref",
+            "parent",
+            "many-to-one"
+          ]
+        ],
+        "raw_table_info": [
+          [
+            0,
+            "ref",
+            "INTEGER",
+            0,
+            null,
+            0
+          ]
+        ],
+        "raw_foreign_key_list": [
+          [
+            0,
+            0,
+            "parent",
+            "ref",
+            "REFERENCES ghost(id) NOT NULL",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ]
+      },
+      "columns_match": true,
+      "links_match": true
+    },
+    {
+      "case": "literal-and-check-expression",
+      "ddl": "CREATE TABLE child (value TEXT DEFAULT 'PRIMARY KEY UNIQUE NOT NULL REFERENCES ghost(id)', observed TEXT CHECK (observed IS NOT NULL));\n",
+      "source_revision": "6252a2f94995703942e215426735be00239120b0",
+      "candidate": {
+        "columns": {
+          "value": {
+            "type": "TEXT",
+            "nullable": true,
+            "keys": [],
+            "default": "'PRIMARY KEY UNIQUE NOT NULL REFERENCES ghost(id)'"
+          },
+          "observed": {
+            "type": "TEXT",
+            "nullable": true,
+            "keys": [],
+            "default": null
+          }
+        },
+        "links": [],
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "child",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:1",
+            "columns": [
+              {
+                "name": "value",
+                "type": "TEXT",
+                "nullable": true,
+                "key": "",
+                "default": "'PRIMARY KEY UNIQUE NOT NULL REFERENCES ghost(id)'",
+                "constraint": null,
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              },
+              {
+                "name": "observed",
+                "type": "TEXT",
+                "nullable": true,
+                "key": "",
+                "default": null,
+                "constraint": "CHECK (observed IS NOT NULL)",
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          }
+        ],
+        "relations": [],
+        "stderr": ""
+      },
+      "sqlite": {
+        "columns": {
+          "value": {
+            "type": "TEXT",
+            "nullable": true,
+            "keys": [],
+            "default": "'PRIMARY KEY UNIQUE NOT NULL REFERENCES ghost(id)'"
+          },
+          "observed": {
+            "type": "TEXT",
+            "nullable": true,
+            "keys": [],
+            "default": null
+          }
+        },
+        "links": [],
+        "raw_table_info": [
+          [
+            0,
+            "value",
+            "TEXT",
+            0,
+            "'PRIMARY KEY UNIQUE NOT NULL REFERENCES ghost(id)'",
+            0
+          ],
+          [
+            1,
+            "observed",
+            "TEXT",
+            0,
+            null,
+            0
+          ]
+        ],
+        "raw_foreign_key_list": []
+      },
+      "columns_match": true,
+      "links_match": true
+    },
+    {
+      "case": "real-constraints-remain",
+      "ddl": "CREATE TABLE parent (\"NOT NULL UNIQUE\" INTEGER PRIMARY KEY);\nCREATE TABLE child (ref INTEGER REFERENCES parent(\"NOT NULL UNIQUE\") NOT NULL UNIQUE);\n",
+      "source_revision": "5cce5bcd6c7234117f0cf33c63c3405c032bb037",
+      "candidate": {
+        "columns": {
+          "ref": {
+            "type": "INTEGER",
+            "nullable": false,
+            "keys": [
+              "FK",
+              "UK"
+            ],
+            "default": null
+          }
+        },
+        "links": [
+          [
+            "child",
+            "ref",
+            "parent",
+            "one-to-one"
+          ]
+        ],
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "parent",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:1",
+            "columns": [
+              {
+                "name": "\"NOT NULL UNIQUE\"",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          },
+          {
+            "id": "E-002",
+            "name": "child",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:2",
+            "columns": [
+              {
+                "name": "ref",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "UK,FK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:2",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "K-001",
+            "from": "E-002",
+            "to": "E-001",
+            "kind": "one-to-one",
+            "via": "ref",
+            "label": null,
+            "ref": "schema.sql:2",
+            "tags": []
+          }
+        ],
+        "stderr": ""
+      },
+      "sqlite": {
+        "columns": {
+          "ref": {
+            "type": "INTEGER",
+            "nullable": false,
+            "keys": [
+              "FK",
+              "UK"
+            ],
+            "default": null
+          }
+        },
+        "links": [
+          [
+            "child",
+            "ref",
+            "parent",
+            "one-to-one"
+          ]
+        ],
+        "raw_table_info": [
+          [
+            0,
+            "ref",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "raw_foreign_key_list": [
+          [
+            0,
+            0,
+            "parent",
+            "ref",
+            "NOT NULL UNIQUE",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ]
+      },
+      "columns_match": true,
+      "links_match": true
+    },
+    {
+      "case": "quoted-local-name-with-escaped-quote",
+      "ddl": "CREATE TABLE child (\"REFERENCES \"\"ghost\"\"(id) NOT NULL PRIMARY KEY\" TEXT);\n",
+      "source_revision": "f9f4b7e38797914374632a9e3c32aa4f03838624",
+      "candidate": {
+        "columns": {
+          "REFERENCES \"ghost\"(id) NOT NULL PRIMARY KEY": {
+            "type": "TEXT",
+            "nullable": true,
+            "keys": [],
+            "default": null
+          }
+        },
+        "links": [],
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "child",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:1",
+            "columns": [
+              {
+                "name": "\"REFERENCES \"\"ghost\"\"(id) NOT NULL PRIMARY KEY\"",
+                "type": "TEXT",
+                "nullable": true,
+                "key": "",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          }
+        ],
+        "relations": [],
+        "stderr": ""
+      },
+      "sqlite": {
+        "columns": {
+          "REFERENCES \"ghost\"(id) NOT NULL PRIMARY KEY": {
+            "type": "TEXT",
+            "nullable": true,
+            "keys": [],
+            "default": null
+          }
+        },
+        "links": [],
+        "raw_table_info": [
+          [
+            0,
+            "REFERENCES \"ghost\"(id) NOT NULL PRIMARY KEY",
+            "TEXT",
+            0,
+            null,
+            0
+          ]
+        ],
+        "raw_foreign_key_list": []
+      },
+      "columns_match": true,
+      "links_match": true
+    }
+  ]
+}

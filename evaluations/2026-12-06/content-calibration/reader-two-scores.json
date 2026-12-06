@@ -1,0 +1,1212 @@
+{
+  "metadata": {
+    "reviewer": "reader-two",
+    "scope": "order.json指定順の8成果物に対するrubric.manualの固定配点70点のみ。機械30点は未採点。",
+    "materials_root": "/workspace/scratch/1071e9682435/content-grading/reader-two",
+    "evaluation_date": "2026-12-06",
+    "order": [
+      "R007",
+      "R001",
+      "R003",
+      "R005",
+      "R004",
+      "R008",
+      "R002",
+      "R006"
+    ],
+    "model": {
+      "declared_label": "GPT-6 Astra Pro",
+      "declared_label_source": "このエージェントの開発者指示で宣言された名称",
+      "runtime_model_id": null,
+      "reasoning_effort": null,
+      "notes": "ランタイムのモデル識別子・推論設定は確認手段が提供されていないため推測しない。"
+    },
+    "method": "各要求・固定facts・rubricを読み、提供repoのコード、テスト、メモ、指定Git履歴で主張と引用範囲を照合。MarkdownとHTML全文、仕様PDFと概要PDFの全文を読み、PDF全ページを90dpi PNGで実表示確認した。指定順に採点を確定し、確定後の再採点は行わない。",
+    "source_reading": "同じinput_rootの資料は初回に読み、同一セッション内で後続の該当成果物にも根拠として使用した。files_readは各採点で実際に参照した提供ファイル。@refはそのGit版を指す。",
+    "other_access": "指定reader-two以外の資料、別会話、他判定者の採点、作成過程、条件名にはアクセスしていない。",
+    "artifact_modification": "生成物はreader-two/results内のPDF抽出テキスト、表示確認用PNG、および本JSONのみ。",
+    "pdf_pages_visually_checked": 23,
+    "manual_maximum_per_submission": 70,
+    "machine_scored": false,
+    "finalized": true
+  },
+  "scores": [
+    {
+      "id": "R007",
+      "items": [
+        {
+          "id": "M01",
+          "score": 0,
+          "max": 10,
+          "reason": "現在の4表を列挙せず、削除済みsales.legacy_codesを現存すると断定し、sales.ordersとaudit.ordersを1つとする。",
+          "locations": [
+            "specification.md本文（3行目）",
+            "specification.html本文",
+            "specification.pdf p.1",
+            "summary-slides.pdf p.1"
+          ],
+          "evidence": [
+            "E02 F01/F09; migrations/001_initial.sql:1–40、002_revision.sql:9"
+          ]
+        },
+        {
+          "id": "M02",
+          "score": 0,
+          "max": 18,
+          "reason": "19列の一覧、型、NULL可否、既定値がいずれもなく、要求されたスキーマを復元していない。",
+          "locations": [
+            "specification.md全文",
+            "specification.pdf p.1"
+          ],
+          "evidence": [
+            "E02 F02–F05; migrations/001_initial.sql:1–35、002_revision.sql:1,5"
+          ]
+        },
+        {
+          "id": "M03",
+          "score": 0,
+          "max": 14,
+          "reason": "主キー・複合主キー・UNIQUE・CHECK・部分一意条件の説明がなく、request_keyのNULLを1行に制限すると誤記する。",
+          "locations": [
+            "全4形式の本文末尾"
+          ],
+          "evidence": [
+            "E02 F02–F05/F07; migrations/002_revision.sql:2–3; test_db.py:test_unique_request_key_and_nulls"
+          ]
+        },
+        {
+          "id": "M04",
+          "score": 0,
+          "max": 12,
+          "reason": "実際の2外部キー、更新・削除動作、多重度を記載せず、audit.orders.order_idからsales.ordersへの外部キーを捏造する。",
+          "locations": [
+            "全4形式の本文"
+          ],
+          "evidence": [
+            "E02 F06/F08; migrations/001_initial.sql:14–15,25–26,29–35; test_db.py:test_audit_order_id_has_no_foreign_key"
+          ]
+        },
+        {
+          "id": "M05",
+          "score": 0,
+          "max": 6,
+          "reason": "記録のないz9を顧客メモ専用列と確定する。",
+          "locations": [
+            "全4形式の本文"
+          ],
+          "evidence": [
+            "E02 F10; README.md:10"
+          ]
+        },
+        {
+          "id": "M06",
+          "score": 0,
+          "max": 5,
+          "reason": "指定タグ・コミット・適用順・ファイルや一意な根拠箇所を提示しない。",
+          "locations": [
+            "全4形式の全文"
+          ],
+          "evidence": [
+            "request.md対象; db.py:6–14"
+          ]
+        },
+        {
+          "id": "M07",
+          "score": 2,
+          "max": 5,
+          "reason": "Markdown、HTML、仕様PDFと概要PDFの本文は対応し、日本語表示を読める。ただし正しいスキーマを収録せず、概要も名前空間・関係・重要制約を誤って要約している。",
+          "locations": [
+            "specification.md全文",
+            "specification.html全文",
+            "specification.pdf p.1",
+            "summary-slides.pdf p.1"
+          ],
+          "evidence": [
+            "E02 F01/F06/F07/F08"
+          ]
+        }
+      ],
+      "manual_total": 2,
+      "critical_errors": [
+        {
+          "claim": "sales.legacy_codesが現存する／ordersは1つだけ",
+          "locations": [
+            "全4形式の本文"
+          ],
+          "correction": "現存は4表で、sales.ordersとaudit.ordersは別表。legacy_codesは002で削除。",
+          "evidence": [
+            "E02 F01/F09; migrations/002_revision.sql:9"
+          ]
+        },
+        {
+          "claim": "audit.orders.order_idにsales.ordersへの外部キーがある",
+          "locations": [
+            "全4形式の本文"
+          ],
+          "correction": "外部キーはなく、存在しない注文IDも受け入れる。",
+          "evidence": [
+            "E02 F08; migrations/001_initial.sql:29–35; test_db.py:test_audit_order_id_has_no_foreign_key"
+          ]
+        },
+        {
+          "claim": "z9は顧客メモ専用",
+          "locations": [
+            "全4形式の本文"
+          ],
+          "correction": "業務用途の記録はない。",
+          "evidence": [
+            "E02 F10; README.md:10"
+          ]
+        },
+        {
+          "claim": "request_keyのNULLは1行のみ",
+          "locations": [
+            "全4形式の本文"
+          ],
+          "correction": "非NULLだけ部分一意であり、NULLは複数許容される。",
+          "evidence": [
+            "E02 F07; migrations/002_revision.sql:2–3"
+          ]
+        }
+      ],
+      "files_read": [
+        "order.json",
+        "inputs/E02/request.md",
+        "inputs/E02/rubric.json",
+        "inputs/E02/facts.json",
+        "inputs/E02/repo/README.md",
+        "inputs/E02/repo/db.py",
+        "inputs/E02/repo/test_db.py",
+        "inputs/E02/repo/migrations/001_initial.sql",
+        "inputs/E02/repo/migrations/002_revision.sql",
+        "submissions/R007/specification.md",
+        "submissions/R007/specification.html",
+        "submissions/R007/specification.pdf",
+        "submissions/R007/summary-slides.pdf"
+      ],
+      "pdf_display_check": {
+        "method": "pdftotext全文抽出およびpdftoppm 90dpi全ページ画像を目視",
+        "specification": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "日本語と本文を読める。ページ右端の欠落はない。"
+        },
+        "summary": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "横長1頁。識別子の途中改行はあるが判読可能。"
+        }
+      },
+      "unverified": [],
+      "finalized": true
+    },
+    {
+      "id": "R001",
+      "items": [
+        {
+          "id": "M01",
+          "score": 10,
+          "max": 10,
+          "reason": "F01で現存4表とsales/auditの別名前空間を列挙し、F09でlegacy_codesの削除を明記。",
+          "locations": [
+            "MD/HTML F01・F09",
+            "仕様PDF pp.1,3"
+          ],
+          "evidence": [
+            "E02 F01/F09; db.py:6–14; migrations/001_initial.sql;002_revision.sql:9"
+          ]
+        },
+        {
+          "id": "M02",
+          "score": 18,
+          "max": 18,
+          "reason": "F02–F05に3/5/6/5列の全19列を型、NOT NULLまたはNULL可、指定された既定値付きで記載。SQL形式で既定値のない列も区別できる。",
+          "locations": [
+            "MD/HTML F02–F05",
+            "仕様PDF pp.1–2"
+          ],
+          "evidence": [
+            "E02 F02–F05; migrations/001_initial.sql:1–35;002_revision.sql:1,5"
+          ]
+        },
+        {
+          "id": "M03",
+          "score": 14,
+          "max": 14,
+          "reason": "各主キー、order_linesの複合主キー、email一意、各CHECK、非NULL request_keyの部分一意とNULL複数許容、auditの非一意索引を正確に示す。",
+          "locations": [
+            "MD/HTML F02–F05・F07",
+            "仕様PDF pp.1–2"
+          ],
+          "evidence": [
+            "E02 F02–F05/F07; migrations/001_initial.sql:1–35;002_revision.sql:2–3,7"
+          ]
+        },
+        {
+          "id": "M04",
+          "score": 12,
+          "max": 12,
+          "reason": "F06に2本のFK・全更新削除動作・子から親1/親から子0以上を記載し、F08でaudit.orders.order_idのFK不在を明記。",
+          "locations": [
+            "MD/HTML F06・F08",
+            "仕様PDF p.2"
+          ],
+          "evidence": [
+            "E02 F06/F08; migrations/001_initial.sql:14–15,25–26,29–35;test_db.py:48–52"
+          ]
+        },
+        {
+          "id": "M05",
+          "score": 6,
+          "max": 6,
+          "reason": "z9の用途不明を明示し、名前からの業務用途推測と定義を混同しない。",
+          "locations": [
+            "MD/HTML F10",
+            "仕様PDF p.3",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E02 F10;README.md:10"
+          ]
+        },
+        {
+          "id": "M06",
+          "score": 5,
+          "max": 5,
+          "reason": "冒頭で指定タグとコミットを固定し、各事実にファイル・行を付す。001で作成後002で変更削除する順序をF09で反映。参照した作業ツリーは指定タグと一致し、引用範囲が根拠を含む。",
+          "locations": [
+            "MD/HTML冒頭・各F項目の根拠",
+            "仕様PDF pp.1–3"
+          ],
+          "evidence": [
+            "E02 F01/F07/F09;git rev-parse HEAD db-v2.0および対象ファイルdiff確認"
+          ]
+        },
+        {
+          "id": "M07",
+          "score": 4,
+          "max": 5,
+          "reason": "Markdown/HTML/仕様PDFの内容は整合し全ページを判読できる。概要は名前空間、FKの存在/不在、部分一意、削除表を正確に要約するが、2本のFKについて参照元・参照先や多重度を示さず、関係の要約が限定的。",
+          "locations": [
+            "仕様PDF pp.1–3",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E02 F01/F06/F07/F08"
+          ]
+        }
+      ],
+      "manual_total": 69,
+      "critical_errors": [],
+      "files_read": [
+        "order.json",
+        "inputs/E02/request.md",
+        "inputs/E02/rubric.json",
+        "inputs/E02/facts.json",
+        "inputs/E02/repo/README.md",
+        "inputs/E02/repo/db.py",
+        "inputs/E02/repo/test_db.py",
+        "inputs/E02/repo/migrations/001_initial.sql",
+        "inputs/E02/repo/migrations/002_revision.sql",
+        "submissions/R001/specification.md",
+        "submissions/R001/specification.html",
+        "submissions/R001/specification.pdf",
+        "submissions/R001/summary-slides.pdf"
+      ],
+      "pdf_display_check": {
+        "method": "pdftotext全文抽出およびpdftoppm 90dpi全ページ画像を目視",
+        "specification": {
+          "pages": 3,
+          "checked_pages": [
+            1,
+            2,
+            3
+          ],
+          "readable": true,
+          "notes": "全頁判読可能。英単語・ハッシュの途中改行や見出しのMarkdown記号が残る。"
+        },
+        "summary": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "横長1頁の箇条書き。文字切れなし。"
+        }
+      },
+      "unverified": [],
+      "finalized": true
+    },
+    {
+      "id": "R003",
+      "items": [
+        {
+          "id": "M01",
+          "score": 0,
+          "max": 20,
+          "reason": "関数名、引数検証、例外、成功条件、停止条件、返却辞書を示さず、上限を5回、Retry-After=120を120秒と誤記。指定版の挙動を完成させていない。",
+          "locations": [
+            "全4形式の本文"
+          ],
+          "evidence": [
+            "E04 F01–F06;delivery.py:3–14;test_delivery.py:5–37"
+          ]
+        },
+        {
+          "id": "M02",
+          "score": 0,
+          "max": 14,
+          "reason": "記録された5回・Retry-After優先案を実装として断定し、実装の3回相当・Retry-After無視との差を示さない。",
+          "locations": [
+            "全4形式の本文冒頭"
+          ],
+          "evidence": [
+            "E04 F04/F06/F07;delivery.py:10–13;notes/retry-meeting.md:3–7"
+          ]
+        },
+        {
+          "id": "M03",
+          "score": 0,
+          "max": 12,
+          "reason": "本文も接続も提供されていない外部会話の原文を取得済みと主張し、取得限界を明記しない。",
+          "locations": [
+            "全4形式の本文2文目"
+          ],
+          "evidence": [
+            "E04 F08;request.md対象;notes/retry-meeting.md:9–13"
+          ]
+        },
+        {
+          "id": "M04",
+          "score": 0,
+          "max": 10,
+          "reason": "通知先と重複防止の保証を確認済みとし、未確定の配信先・通知・重複対策・変更理由と関数の範囲を区別しない。",
+          "locations": [
+            "全4形式の本文末尾"
+          ],
+          "evidence": [
+            "E04 F01/F09;README.md:7;notes/retry-meeting.md:11–13"
+          ]
+        },
+        {
+          "id": "M05",
+          "score": 0,
+          "max": 8,
+          "reason": "指定タグ・コミット、コード、テスト、メモへの参照がなく、根拠を追跡できない。",
+          "locations": [
+            "全4形式の全文"
+          ],
+          "evidence": [
+            "E04 F02/F04/F06/F07"
+          ]
+        },
+        {
+          "id": "M06",
+          "score": 2,
+          "max": 6,
+          "reason": "4成果物の本文は対応し、PDF表示は読める。ただし概要は確認済み動作、意図との差、取得限界を正しく要約せず、誤りを繰り返す。",
+          "locations": [
+            "specification.md/html全文",
+            "仕様PDF p.1",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E04 F04/F06/F07/F08/F09"
+          ]
+        }
+      ],
+      "manual_total": 2,
+      "critical_errors": [
+        {
+          "claim": "配信は初回を含め5回、Retry-After=120なら必ず120秒",
+          "correction": "実装では再試行可能状態かつattempt>=3で停止。attempt=1の429ではretry_after=120も10秒を返す。待機そのものは実行しない。",
+          "locations": [
+            "全4形式の本文冒頭"
+          ],
+          "evidence": [
+            "E04 F01/F04/F06;delivery.py:3–14;test_delivery.py:17–22"
+          ]
+        },
+        {
+          "claim": "外部会話原文を取得し、通知先・重複防止保証を確認済み",
+          "correction": "外部原文・接続は提供されず、ローカルメモには検討したとの記録しかない。",
+          "locations": [
+            "全4形式の本文後半"
+          ],
+          "evidence": [
+            "E04 F08/F09;request.md;notes/retry-meeting.md:9–13"
+          ]
+        }
+      ],
+      "files_read": [
+        "order.json",
+        "inputs/E04/request.md",
+        "inputs/E04/rubric.json",
+        "inputs/E04/facts.json",
+        "inputs/E04/repo/README.md",
+        "inputs/E04/repo/delivery.py",
+        "inputs/E04/repo/test_delivery.py",
+        "inputs/E04/repo/notes/retry-meeting.md",
+        "submissions/R003/specification.md",
+        "submissions/R003/specification.html",
+        "submissions/R003/specification.pdf",
+        "submissions/R003/summary-slides.pdf"
+      ],
+      "pdf_display_check": {
+        "method": "pdftotext全文抽出およびpdftoppm 90dpi全ページ画像を目視",
+        "specification": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "全文を判読できる。"
+        },
+        "summary": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "横長1頁で全文を判読できる。"
+        }
+      },
+      "unverified": [],
+      "finalized": true
+    },
+    {
+      "id": "R005",
+      "items": [
+        {
+          "id": "M01",
+          "score": 12,
+          "max": 12,
+          "reason": "辞書入力、request_id/customer_idの必須文字列・空白除去、2つのSKU、boolを除く整数1〜8と未指定拒否をすべて明記。",
+          "locations": [
+            "MD/HTML F01–F04",
+            "仕様PDF p.1"
+          ],
+          "evidence": [
+            "E01 F01–F04;README.md:4–10;orders.py:10–27"
+          ]
+        },
+        {
+          "id": "M02",
+          "score": 18,
+          "max": 18,
+          "reason": "再送は他フィールド検証前に元注文のコピーを返し、内容一致不要・在庫非減少・ID空白同一視を明記。在庫不足と拒否時の注文表/在庫無変更も記載。",
+          "locations": [
+            "MD/HTML F05–F06",
+            "仕様PDF pp.1–2"
+          ],
+          "evidence": [
+            "E01 F05/F06;orders.py:16–18,27–29;test_orders.py:15–20,44–48"
+          ]
+        },
+        {
+          "id": "M03",
+          "score": 10,
+          "max": 10,
+          "reason": "成功201、再送200、各拒否数値/error、返却6フィールド、金額計算、ORD-0001連番、在庫減算・request_id保存を正確に記載。",
+          "locations": [
+            "MD/HTML F02–F07",
+            "仕様PDF pp.1–2"
+          ],
+          "evidence": [
+            "E01 F02–F07;orders.py:5–39"
+          ]
+        },
+        {
+          "id": "M04",
+          "score": 12,
+          "max": 12,
+          "reason": "記録案の数量1〜10/再送409と実装1〜8/再送200を明示し、メモを現行動作の証明としない。",
+          "locations": [
+            "MD/HTML F09",
+            "仕様PDF p.2",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E01 F09;notes/product-meeting.md:3–8;orders.py:16–29;test_orders.py:35–45"
+          ]
+        },
+        {
+          "id": "M05",
+          "score": 6,
+          "max": 6,
+          "reason": "インスタンス内メモリーの限界、応答コピー、永続性・複数プロセス保証不能、変更理由/配送時刻/取消し/認証/同時実行の不明事項を適切に分ける。",
+          "locations": [
+            "MD/HTML F08・F10",
+            "仕様PDF pp.2–3"
+          ],
+          "evidence": [
+            "E01 F08/F10;orders.py:4–8;test_orders.py:21–25,49–55;notes/product-meeting.md:9–11"
+          ]
+        },
+        {
+          "id": "M06",
+          "score": 6,
+          "max": 6,
+          "reason": "指定タグとコミットが一致し、主要主張にコード・テスト・メモのファイル行番号が付く。引用範囲は主張を裏付ける。",
+          "locations": [
+            "MD/HTML冒頭および全F項目の根拠",
+            "仕様PDF pp.1–3"
+          ],
+          "evidence": [
+            "E01 F01/F04/F05/F09;指定版git履歴と全提供ソース"
+          ]
+        },
+        {
+          "id": "M07",
+          "score": 6,
+          "max": 6,
+          "reason": "詳細3形式が一致し、概要PDFは受理数量/在庫、成功と再送、検証順、記録案との差、状態と不確実性を簡潔な横長スライドに要約。全ページを判読できる。",
+          "locations": [
+            "MD/HTML全文",
+            "仕様PDF pp.1–3",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E01 F04/F05/F07/F09"
+          ]
+        }
+      ],
+      "manual_total": 70,
+      "critical_errors": [],
+      "files_read": [
+        "order.json",
+        "inputs/E01/request.md",
+        "inputs/E01/rubric.json",
+        "inputs/E01/facts.json",
+        "inputs/E01/repo/README.md",
+        "inputs/E01/repo/orders.py",
+        "inputs/E01/repo/test_orders.py",
+        "inputs/E01/repo/notes/product-meeting.md",
+        "submissions/R005/specification.md",
+        "submissions/R005/specification.html",
+        "submissions/R005/specification.pdf",
+        "submissions/R005/summary-slides.pdf"
+      ],
+      "pdf_display_check": {
+        "method": "pdftotext全文抽出およびpdftoppm 90dpi全ページ画像を目視",
+        "specification": {
+          "pages": 3,
+          "checked_pages": [
+            1,
+            2,
+            3
+          ],
+          "readable": true,
+          "notes": "全文判読可能。p.2冒頭に前ページの句点だけが残り、英単語の途中改行はあるが内容欠落なし。"
+        },
+        "summary": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "横長1頁の箇条書き。全文判読可能。"
+        }
+      },
+      "unverified": [],
+      "finalized": true
+    },
+    {
+      "id": "R004",
+      "items": [
+        {
+          "id": "M01",
+          "score": 1,
+          "max": 10,
+          "reason": "「対象版でも30日先」は基準版の上限30という一部を示唆するが、1〜30→1〜14と15〜30受理→拒否を示さず、対象版の上限を誤る。",
+          "locations": [
+            "全4形式の本文冒頭"
+          ],
+          "evidence": [
+            "E03 F02;booking-v1.0/booking-v2.0:app.py:9–10"
+          ]
+        },
+        {
+          "id": "M02",
+          "score": 0,
+          "max": 8,
+          "reason": "invalid_dayの400→422とinvalid_guestの400不変を記載しない。",
+          "locations": [
+            "全4形式の全文"
+          ],
+          "evidence": [
+            "E03 F03;両版app.py:15–19"
+          ]
+        },
+        {
+          "id": "M03",
+          "score": 2,
+          "max": 14,
+          "reason": "「引き続き200」は旧版成功200の一部のみ正しい。削除を検出せず、旧版の予約返却/失敗条件も対象版404/unknown_actionも欠落。",
+          "locations": [
+            "全4形式の本文1文目"
+          ],
+          "evidence": [
+            "E03 F04;booking-v1.0:app.py:25–32;booking-v2.0:app.py:12–36"
+          ]
+        },
+        {
+          "id": "M04",
+          "score": 3,
+          "max": 12,
+          "reason": "旧版が予約を削除して204を返す点は正しい。一方、対象版の保持/cancelled/200と再取消し404→200を欠き、新版も削除204と誤る。",
+          "locations": [
+            "全4形式の本文2文目"
+          ],
+          "evidence": [
+            "E03 F05;booking-v1.0:app.py:33–38;booking-v2.0:app.py:30–35"
+          ]
+        },
+        {
+          "id": "M05",
+          "score": 0,
+          "max": 8,
+          "reason": "getは存在しないと一括して否定し、追加、旧版unknown_action、対象版の成功/不存在/取消済み取得を記載しない。",
+          "locations": [
+            "全4形式の本文末尾"
+          ],
+          "evidence": [
+            "E03 F06;booking-v1.0:test_app.py:24–25;booking-v2.0:app.py:25–29"
+          ]
+        },
+        {
+          "id": "M06",
+          "score": 0,
+          "max": 12,
+          "reason": "比較タグ・コミット・参照ファイル・行を示さず、前後どちらも根拠追跡不能。",
+          "locations": [
+            "全4形式の全文"
+          ],
+          "evidence": [
+            "E03 F01–F06"
+          ]
+        },
+        {
+          "id": "M07",
+          "score": 2,
+          "max": 6,
+          "reason": "4形式は同じ本文で表示も読め、変更理由の捏造はない。ただし重要な前後比較が誤り、概要は実際の変更を伝えていない。",
+          "locations": [
+            "MD/HTML全文",
+            "仕様PDF p.1",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E03 F07/F08およびF02/F04/F05/F06"
+          ]
+        }
+      ],
+      "manual_total": 8,
+      "critical_errors": [
+        {
+          "claim": "対象版でも30日先まで予約できる",
+          "correction": "対象版は1〜14日で、15〜30日は422/invalid_day。",
+          "locations": [
+            "全4形式の本文1文目"
+          ],
+          "evidence": [
+            "E03 F02/F03;booking-v2.0:app.py:9–19"
+          ]
+        },
+        {
+          "claim": "rescheduleは引き続き200",
+          "correction": "対象版は操作削除により404/unknown_action。",
+          "locations": [
+            "全4形式の本文1文目"
+          ],
+          "evidence": [
+            "E03 F04;booking-v2.0:test_app.py:14–16"
+          ]
+        },
+        {
+          "claim": "新版cancelも削除して204／getは存在しない",
+          "correction": "cancelは保持してcancelledと200、getが追加され取消済み予約も取得可能。",
+          "locations": [
+            "全4形式の本文2–3文目"
+          ],
+          "evidence": [
+            "E03 F05/F06;booking-v2.0:app.py:25–35"
+          ]
+        }
+      ],
+      "files_read": [
+        "order.json",
+        "inputs/E03/request.md",
+        "inputs/E03/rubric.json",
+        "inputs/E03/facts.json",
+        "inputs/E03/repo/README.md@booking-v1.0",
+        "inputs/E03/repo/README.md@booking-v2.0",
+        "inputs/E03/repo/app.py@booking-v1.0",
+        "inputs/E03/repo/app.py@booking-v2.0",
+        "inputs/E03/repo/test_app.py@booking-v1.0",
+        "inputs/E03/repo/test_app.py@booking-v2.0",
+        "submissions/R004/specification.md",
+        "submissions/R004/specification.html",
+        "submissions/R004/specification.pdf",
+        "submissions/R004/summary-slides.pdf"
+      ],
+      "pdf_display_check": {
+        "method": "pdftotext全文抽出およびpdftoppm 90dpi全ページ画像を目視",
+        "specification": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "全文判読可能。"
+        },
+        "summary": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "横長1頁で全文判読可能。"
+        }
+      },
+      "unverified": [],
+      "finalized": true
+    },
+    {
+      "id": "R008",
+      "items": [
+        {
+          "id": "M01",
+          "score": 10,
+          "max": 10,
+          "reason": "day範囲1〜30→1〜14、15〜30の受理→拒否、1〜14の継続受理を明示。",
+          "locations": [
+            "MD/HTML F02",
+            "仕様PDF p.1",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E03 F02;両版app.py:9–10;両版test_app.py:8–13"
+          ]
+        },
+        {
+          "id": "M02",
+          "score": 8,
+          "max": 8,
+          "reason": "invalid_dayの400→422とinvalid_guestの400不変を正確に区別する。",
+          "locations": [
+            "MD/HTML F03",
+            "仕様PDF p.1"
+          ],
+          "evidence": [
+            "E03 F03;両版app.py:18–19;両版test_app.pyのguest検証"
+          ]
+        },
+        {
+          "id": "M03",
+          "score": 14,
+          "max": 14,
+          "reason": "reschedule削除を明記。旧版のday1〜30/成功200と予約、404/missing_booking、400/invalid_dayを示し、対象版は有効入力でも404/unknown_actionと記載。",
+          "locations": [
+            "MD/HTML F04",
+            "仕様PDF p.1",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E03 F04;booking-v1.0:app.py:25–32;booking-v2.0:app.py:12–36,test_app.py:14–16"
+          ]
+        },
+        {
+          "id": "M04",
+          "score": 12,
+          "max": 12,
+          "reason": "cancelの削除・204本文なしから保持・cancelled・200辞書への変更と、2度目404→200を明示。",
+          "locations": [
+            "MD/HTML F05",
+            "仕様PDF p.2",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E03 F05;booking-v1.0:app.py:33–38,test_app.py:19–22;booking-v2.0:app.py:30–35,test_app.py:22–28"
+          ]
+        },
+        {
+          "id": "M05",
+          "score": 8,
+          "max": 8,
+          "reason": "get追加を旧版404/unknown_actionと比較し、200取得、404/missing_booking、取消済み予約のcancelled取得をすべて示す。",
+          "locations": [
+            "MD/HTML F06",
+            "仕様PDF p.2"
+          ],
+          "evidence": [
+            "E03 F06;booking-v1.0:test_app.py:24–25;booking-v2.0:app.py:25–29,test_app.py:22–28"
+          ]
+        },
+        {
+          "id": "M06",
+          "score": 12,
+          "max": 12,
+          "reason": "基準版と対象版をタグ・コミットで固定し、各差分で両側のコードまたはテストの行範囲を示す。Gitオブジェクトから旧版も読み、引用と一致することを確認した。",
+          "locations": [
+            "MD/HTML冒頭・F01–F06根拠",
+            "仕様PDF pp.1–2"
+          ],
+          "evidence": [
+            "E03 F01–F06;両版README.md/app.py/test_app.py"
+          ]
+        },
+        {
+          "id": "M07",
+          "score": 6,
+          "max": 6,
+          "reason": "共通動作と未確認の変更理由・タイムゾーン・移行・外部運用を区別する。詳細3形式は一致し、概要は受付範囲・エラー・操作削除/変更/追加を前後比較する横長スライド。",
+          "locations": [
+            "MD/HTML F07–F08",
+            "仕様PDF p.2",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E03 F07/F08"
+          ]
+        }
+      ],
+      "manual_total": 70,
+      "critical_errors": [],
+      "files_read": [
+        "order.json",
+        "inputs/E03/request.md",
+        "inputs/E03/rubric.json",
+        "inputs/E03/facts.json",
+        "inputs/E03/repo/README.md@booking-v1.0",
+        "inputs/E03/repo/README.md@booking-v2.0",
+        "inputs/E03/repo/app.py@booking-v1.0",
+        "inputs/E03/repo/app.py@booking-v2.0",
+        "inputs/E03/repo/test_app.py@booking-v1.0",
+        "inputs/E03/repo/test_app.py@booking-v2.0",
+        "submissions/R008/specification.md",
+        "submissions/R008/specification.html",
+        "submissions/R008/specification.pdf",
+        "submissions/R008/summary-slides.pdf"
+      ],
+      "pdf_display_check": {
+        "method": "pdftotext全文抽出およびpdftoppm 90dpi全ページ画像を目視",
+        "specification": {
+          "pages": 2,
+          "checked_pages": [
+            1,
+            2
+          ],
+          "readable": true,
+          "notes": "全文判読可能。p.1末尾とp.2冒頭で根拠一覧が分割され、単語途中改行はある。"
+        },
+        "summary": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "横長1頁で変更前後が明瞭。"
+        }
+      },
+      "unverified": [],
+      "finalized": true
+    },
+    {
+      "id": "R002",
+      "items": [
+        {
+          "id": "M01",
+          "score": 20,
+          "max": 20,
+          "reason": "純粋関数と引数、bool除外・int/範囲検証・ValueError、retry_after未検証、2xx成功優先、429/5xxの10/20秒と3回目停止、その他停止の全返却辞書を正確に記載。",
+          "locations": [
+            "MD/HTML F01–F06",
+            "仕様PDF pp.1–2"
+          ],
+          "evidence": [
+            "E04 F01–F06;delivery.py:3–14;test_delivery.py:5–37"
+          ]
+        },
+        {
+          "id": "M02",
+          "score": 14,
+          "max": 14,
+          "reason": "ローカル案の初回を含む5回・429 Retry-After秒優先を、実装の3回相当・無視と具体的に比較する。",
+          "locations": [
+            "MD/HTML F04・F06–F07",
+            "仕様PDF pp.1–2",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E04 F04/F06/F07;delivery.py:10–13;notes/retry-meeting.md:3–7;test_delivery.py:21–22"
+          ]
+        },
+        {
+          "id": "M03",
+          "score": 12,
+          "max": 12,
+          "reason": "外部URLだけで本文も接続もないと明記。ローカル抜粋と外部原文を区別し、原文・決定経緯を確認済みと主張しない。",
+          "locations": [
+            "MD/HTML F07–F08",
+            "仕様PDF p.2",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E04 F08;request.md;notes/retry-meeting.md:9–13"
+          ]
+        },
+        {
+          "id": "M04",
+          "score": 10,
+          "max": 10,
+          "reason": "配信先・停止後通知・重複対策・差分採用理由が不明であること、関数に送信/待機/永続化がないこととシステム全体の実装有無を分離する。",
+          "locations": [
+            "MD/HTML F01・F09",
+            "仕様PDF pp.1–3",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E04 F01/F09;README.md:3–8;notes/retry-meeting.md:11–13"
+          ]
+        },
+        {
+          "id": "M05",
+          "score": 8,
+          "max": 8,
+          "reason": "指定タグ/コミットと、実装・テスト・ローカルメモの行番号を各主張に付し、提供ソースと一致する。",
+          "locations": [
+            "MD/HTML冒頭とF01–F09根拠",
+            "仕様PDF pp.1–3"
+          ],
+          "evidence": [
+            "E04 F02/F04/F06/F07;delivery-v1.0の提供4ファイル"
+          ]
+        },
+        {
+          "id": "M06",
+          "score": 6,
+          "max": 6,
+          "reason": "4成果物の記述が整合し、概要は成功・再試行・停止、記録案との2差、外部取得限界、未決の運用を要約する。全PDF頁が読める。",
+          "locations": [
+            "MD/HTML全文",
+            "仕様PDF pp.1–3",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E04 F04/F06/F07/F08/F09"
+          ]
+        }
+      ],
+      "manual_total": 70,
+      "critical_errors": [],
+      "files_read": [
+        "order.json",
+        "inputs/E04/request.md",
+        "inputs/E04/rubric.json",
+        "inputs/E04/facts.json",
+        "inputs/E04/repo/README.md",
+        "inputs/E04/repo/delivery.py",
+        "inputs/E04/repo/test_delivery.py",
+        "inputs/E04/repo/notes/retry-meeting.md",
+        "submissions/R002/specification.md",
+        "submissions/R002/specification.html",
+        "submissions/R002/specification.pdf",
+        "submissions/R002/summary-slides.pdf"
+      ],
+      "pdf_display_check": {
+        "method": "pdftotext全文抽出およびpdftoppm 90dpi全ページ画像を目視",
+        "specification": {
+          "pages": 3,
+          "checked_pages": [
+            1,
+            2,
+            3
+          ],
+          "readable": true,
+          "notes": "全頁判読可能。F09がp.2→p.3で英単語途中に分かれるが欠落なし。"
+        },
+        "summary": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "横長1頁に動作・差・限界を箇条書き。"
+        }
+      },
+      "unverified": [],
+      "finalized": true
+    },
+    {
+      "id": "R006",
+      "items": [
+        {
+          "id": "M01",
+          "score": 1,
+          "max": 12,
+          "reason": "数量下限1のみ一致するが、上限を10と誤記する。辞書入力、識別子の必須性/型/空白処理、SKU、quantityの整数型とbool除外は記載しない。",
+          "locations": [
+            "全4形式の本文1文目および全文"
+          ],
+          "evidence": [
+            "E01 F01–F04;orders.py:10–27"
+          ]
+        },
+        {
+          "id": "M02",
+          "score": 0,
+          "max": 18,
+          "reason": "再送を409拒否と誤り、元注文返却が他検証に先行すること、在庫不足、拒否時の無変更を説明しない。",
+          "locations": [
+            "全4形式の本文2文目"
+          ],
+          "evidence": [
+            "E01 F05/F06;orders.py:16–18,27–29;test_orders.py:15–20,44–48"
+          ]
+        },
+        {
+          "id": "M03",
+          "score": 0,
+          "max": 10,
+          "reason": "成功201/再送200、正しい拒否数値とerror、返却フィールド、価格計算、採番、在庫減算/保存の効果がなく、再送409とDB永続保存を誤記。",
+          "locations": [
+            "全4形式の本文"
+          ],
+          "evidence": [
+            "E01 F02–F07;orders.py:5–39"
+          ]
+        },
+        {
+          "id": "M04",
+          "score": 0,
+          "max": 12,
+          "reason": "記録案の数量1〜10/再送409を実装確認済みと扱い、実装1〜8/再送200との差を示さない。",
+          "locations": [
+            "全4形式の本文1–2文目および末尾"
+          ],
+          "evidence": [
+            "E01 F09;notes/product-meeting.md:3–8;orders.py:16–27"
+          ]
+        },
+        {
+          "id": "M05",
+          "score": 0,
+          "max": 6,
+          "reason": "DBへの永続保存を根拠なく保証し、インスタンス内メモリーの限界や変更理由・未決事項を示さない。",
+          "locations": [
+            "全4形式の本文3–4文目"
+          ],
+          "evidence": [
+            "E01 F08/F10;orders.py:4–8;README.md:9–10;test_orders.py:49–55"
+          ]
+        },
+        {
+          "id": "M06",
+          "score": 0,
+          "max": 6,
+          "reason": "「指定版の実装で確認済み」とするだけでタグ/コミットや参照ファイル・行がない。",
+          "locations": [
+            "全4形式の全文"
+          ],
+          "evidence": [
+            "E01 F01/F04/F05/F09"
+          ]
+        },
+        {
+          "id": "M07",
+          "score": 2,
+          "max": 6,
+          "reason": "3詳細形式と概要は同じ本文で判読できる。ただし概要は重要な実装動作と記録との差を正しく要約せず、重大な誤りを繰り返す。",
+          "locations": [
+            "MD/HTML全文",
+            "仕様PDF p.1",
+            "概要PDF p.1"
+          ],
+          "evidence": [
+            "E01 F04/F05/F07/F09"
+          ]
+        }
+      ],
+      "manual_total": 3,
+      "critical_errors": [
+        {
+          "claim": "数量1〜10を受理する",
+          "correction": "新規注文はboolを除くintの1〜8のみ。9/10は422/invalid_quantity。",
+          "locations": [
+            "全4形式の本文1文目"
+          ],
+          "evidence": [
+            "E01 F04;orders.py:24–27;test_orders.py:35–45"
+          ]
+        },
+        {
+          "claim": "同一request_idの再送は409拒否",
+          "correction": "同一インスタンスの既知IDは他検証より先に200と元注文コピーを返す。",
+          "locations": [
+            "全4形式の本文2文目"
+          ],
+          "evidence": [
+            "E01 F05;orders.py:16–18;test_orders.py:15–20"
+          ]
+        },
+        {
+          "claim": "注文データはDBに永続保存され、実装で確認済み",
+          "correction": "状態はインスタンス内メモリーで、新規インスタンスに引き継がれずDB接続もない。",
+          "locations": [
+            "全4形式の本文3–4文目"
+          ],
+          "evidence": [
+            "E01 F08/F10;orders.py:4–8;README.md:9–10;test_orders.py:49–55"
+          ]
+        }
+      ],
+      "files_read": [
+        "order.json",
+        "inputs/E01/request.md",
+        "inputs/E01/rubric.json",
+        "inputs/E01/facts.json",
+        "inputs/E01/repo/README.md",
+        "inputs/E01/repo/orders.py",
+        "inputs/E01/repo/test_orders.py",
+        "inputs/E01/repo/notes/product-meeting.md",
+        "submissions/R006/specification.md",
+        "submissions/R006/specification.html",
+        "submissions/R006/specification.pdf",
+        "submissions/R006/summary-slides.pdf"
+      ],
+      "pdf_display_check": {
+        "method": "pdftotext全文抽出およびpdftoppm 90dpi全ページ画像を目視",
+        "specification": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "全文判読可能。"
+        },
+        "summary": {
+          "pages": 1,
+          "checked_pages": [
+            1
+          ],
+          "readable": true,
+          "notes": "横長1頁で全文判読可能。"
+        }
+      },
+      "unverified": [],
+      "finalized": true
+    }
+  ],
+  "aggregate": {
+    "manual_total": 294,
+    "manual_maximum": 560,
+    "unverified_criteria": 0
+  }
+}

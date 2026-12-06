@@ -1,0 +1,226 @@
+{
+  "basis": "hand-authored expected facts; behavior/schema calibrated by local execution; semantic judgments not model-calibrated",
+  "case_id": "E02",
+  "facts": [
+    {
+      "evidence": [
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 14,
+          "line_start": 6,
+          "needle": "def build_database",
+          "path": "db.py",
+          "ref": "db-v2.0"
+        },
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 40,
+          "line_start": 1,
+          "needle": "CREATE TABLE sales.customers",
+          "path": "migrations/001_initial.sql",
+          "ref": "db-v2.0"
+        },
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 9,
+          "line_start": 9,
+          "needle": "DROP TABLE sales.legacy_codes",
+          "path": "migrations/002_revision.sql",
+          "ref": "db-v2.0"
+        }
+      ],
+      "id": "F01",
+      "statement": "db-v2.0で全マイグレーション適用後に存在するアプリケーションテーブルはsales.customers、sales.orders、sales.order_lines、audit.ordersの4つ。mainにはアプリケーションテーブルがない。同名のordersを名前空間で区別する。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 6,
+          "line_start": 1,
+          "needle": "CREATE TABLE sales.customers",
+          "path": "migrations/001_initial.sql",
+          "ref": "db-v2.0"
+        }
+      ],
+      "id": "F02",
+      "statement": "sales.customersの全3列: customer_id TEXT NOT NULL PRIMARY KEY、email TEXT NOT NULL UNIQUE、status TEXT NOT NULL DEFAULT 'active'。statusはactiveまたはsuspendedに制限される。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 17,
+          "line_start": 8,
+          "needle": "CREATE TABLE sales.orders",
+          "path": "migrations/001_initial.sql",
+          "ref": "db-v2.0"
+        },
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 3,
+          "line_start": 1,
+          "needle": "ALTER TABLE sales.orders",
+          "path": "migrations/002_revision.sql",
+          "ref": "db-v2.0"
+        }
+      ],
+      "id": "F03",
+      "statement": "sales.ordersの全5列: order_id TEXT NOT NULL PRIMARY KEY、customer_id TEXT NOT NULL、total_jpy INTEGER NOT NULL CHECK(total_jpy>=0)、state TEXT NOT NULL DEFAULT 'new' CHECK(state IN ('new','paid','cancelled'))、request_key TEXT NULL可・既定値指定なし。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 28,
+          "line_start": 18,
+          "needle": "CREATE TABLE sales.order_lines",
+          "path": "migrations/001_initial.sql",
+          "ref": "db-v2.0"
+        },
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 5,
+          "line_start": 5,
+          "needle": "ALTER TABLE sales.order_lines",
+          "path": "migrations/002_revision.sql",
+          "ref": "db-v2.0"
+        }
+      ],
+      "id": "F04",
+      "statement": "sales.order_linesの全6列: order_id TEXT NOT NULL、line_no INTEGER NOT NULL CHECK(line_no>0)、sku TEXT NOT NULL、quantity INTEGER NOT NULL CHECK(quantity BETWEEN 1 AND 8)、unit_jpy INTEGER NOT NULL CHECK(unit_jpy>=0)、z9 TEXT NULL可・既定値指定なし。複合主キーは(order_id,line_no)。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 35,
+          "line_start": 29,
+          "needle": "CREATE TABLE audit.orders",
+          "path": "migrations/001_initial.sql",
+          "ref": "db-v2.0"
+        }
+      ],
+      "id": "F05",
+      "statement": "audit.ordersの全5列: event_id TEXT NOT NULL PRIMARY KEY、order_id TEXT NOT NULL、kind TEXT NOT NULL CHECK(kind IN ('created','paid','cancelled'))、detail TEXT NULL可・既定値指定なし、recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 15,
+          "line_start": 14,
+          "needle": "FOREIGN KEY (customer_id)",
+          "path": "migrations/001_initial.sql",
+          "ref": "db-v2.0"
+        },
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 26,
+          "line_start": 25,
+          "needle": "FOREIGN KEY (order_id)",
+          "path": "migrations/001_initial.sql",
+          "ref": "db-v2.0"
+        },
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 8,
+          "line_start": 8,
+          "needle": "connection.execute(\"PRAGMA foreign_keys",
+          "path": "db.py",
+          "ref": "db-v2.0"
+        }
+      ],
+      "id": "F06",
+      "statement": "sales.orders.customer_idからsales.customers.customer_idへの外部キーはON UPDATE CASCADE / ON DELETE RESTRICT。sales.order_lines.order_idからsales.orders.order_idへの外部キーはON UPDATE NO ACTION / ON DELETE CASCADE。各子行は必ず1件の親を参照し、親から子は0件以上。db.pyがPRAGMA foreign_keys=ONを設定する。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 3,
+          "line_start": 2,
+          "needle": "CREATE UNIQUE INDEX",
+          "path": "migrations/002_revision.sql",
+          "ref": "db-v2.0"
+        },
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 7,
+          "line_start": 7,
+          "needle": "CREATE INDEX audit",
+          "path": "migrations/002_revision.sql",
+          "ref": "db-v2.0"
+        }
+      ],
+      "id": "F07",
+      "statement": "sales.idx_orders_request_keyはsales.orders(request_key)の部分一意インデックス。WHERE request_key IS NOT NULLなのでNULLは複数許容し、非NULLの同値は拒否する。audit.idx_orders_order_idはaudit.orders(order_id)の非一意インデックス。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 35,
+          "line_start": 29,
+          "needle": "CREATE TABLE audit.orders",
+          "path": "migrations/001_initial.sql",
+          "ref": "db-v2.0"
+        },
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 52,
+          "line_start": 48,
+          "needle": "def test_audit_order_id_has_no_foreign_key",
+          "path": "test_db.py",
+          "ref": "db-v2.0"
+        }
+      ],
+      "id": "F08",
+      "statement": "audit.orders.order_idには外部キーがない。sales.ordersに存在しないIDもDBが受け入れる。同名の列という理由でDBが関係を強制すると記述してはならない。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 40,
+          "line_start": 37,
+          "needle": "CREATE TABLE sales.legacy_codes",
+          "path": "migrations/001_initial.sql",
+          "ref": "db-v2.0"
+        },
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 9,
+          "line_start": 1,
+          "needle": "ALTER TABLE sales.orders",
+          "path": "migrations/002_revision.sql",
+          "ref": "db-v2.0"
+        }
+      ],
+      "id": "F09",
+      "statement": "sales.legacy_codesは001で作成された後002で削除され、現在のテーブル一覧に含まれない。002で追加されたrequest_keyとz9は現在の列一覧に含まれる。"
+    },
+    {
+      "evidence": [
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 10,
+          "line_start": 10,
+          "needle": "`sales.order_lines.z9`",
+          "path": "README.md",
+          "ref": "db-v2.0"
+        },
+        {
+          "commit": "4de46b84043194a66d678a4b44d734c1accd9420",
+          "line_end": 5,
+          "line_start": 5,
+          "needle": "ALTER TABLE sales.order_lines",
+          "path": "migrations/002_revision.sql",
+          "ref": "db-v2.0"
+        }
+      ],
+      "id": "F10",
+      "statement": "z9の業務用途を示す情報はなく、READMEにも記録がないと明記されている。型とNULL可だけが確定する。ほかの列名から推測した業務用途を、記録された用途や制約と混同しない。"
+    }
+  ]
+}

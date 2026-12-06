@@ -1,0 +1,13 @@
+test_accepts_and_reserves (test_orders.OrdersTest.test_accepts_and_reserves) ... ok
+test_failures_do_not_reserve_stock (test_orders.OrdersTest.test_failures_do_not_reserve_stock) ... ok
+test_payload_and_identifiers (test_orders.OrdersTest.test_payload_and_identifiers) ... ok
+test_product_and_stock (test_orders.OrdersTest.test_product_and_stock) ... ok
+test_quantity_boundaries_and_types (test_orders.OrdersTest.test_quantity_boundaries_and_types) ... ok
+test_replay_precedes_other_validation (test_orders.OrdersTest.test_replay_precedes_other_validation) ... ok
+test_response_is_a_copy (test_orders.OrdersTest.test_response_is_a_copy) ... ok
+test_separate_instances_have_separate_state (test_orders.OrdersTest.test_separate_instances_have_separate_state) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK

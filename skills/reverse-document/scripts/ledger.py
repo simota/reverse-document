@@ -251,7 +251,7 @@ def page_digest(out, documents):
 PDF = "specification.pdf"
 PRINTED = {"specification.pdf": "print.html", "slides.pdf": "slides.html"}
 MANIFEST = "generated-manifest.json"
-GENERATORS = ("ledger.py", "model.py", "generated.py", "diagrams.py", "report.py", "slides.py", "labels.py", "brand.py", "output.py")
+GENERATORS = ("ledger.py", "model.py", "generated.py", "diagrams.py", "report.py", "slides.py", "labels.py", "brand.py", "output.py", "sqlnames.py")
 
 
 def file_sha(path):

@@ -1,0 +1,390 @@
+[
+  {
+    "actual": [
+      201,
+      {
+        "customer_id": "c7",
+        "order_id": "ORD-0001",
+        "quantity": 2,
+        "sku": "TEA-01",
+        "status": "accepted",
+        "total_jpy": 2400
+      }
+    ],
+    "expected": [
+      201,
+      {
+        "customer_id": "c7",
+        "order_id": "ORD-0001",
+        "quantity": 2,
+        "sku": "TEA-01",
+        "status": "accepted",
+        "total_jpy": 2400
+      }
+    ],
+    "name": "accepted_order",
+    "passed": true
+  },
+  {
+    "actual": 28,
+    "expected": 28,
+    "name": "reservation",
+    "passed": true
+  },
+  {
+    "actual": [
+      200,
+      {
+        "customer_id": "c7",
+        "order_id": "ORD-0001",
+        "quantity": 2,
+        "sku": "TEA-01",
+        "status": "accepted",
+        "total_jpy": 2400
+      }
+    ],
+    "expected": [
+      200,
+      {
+        "customer_id": "c7",
+        "order_id": "ORD-0001",
+        "quantity": 2,
+        "sku": "TEA-01",
+        "status": "accepted",
+        "total_jpy": 2400
+      }
+    ],
+    "name": "replay_with_conflicting_invalid_fields",
+    "passed": true
+  },
+  {
+    "actual": 28,
+    "expected": 28,
+    "name": "replay_does_not_reserve_again",
+    "passed": true
+  },
+  {
+    "actual": [
+      400,
+      {
+        "error": "invalid_payload"
+      }
+    ],
+    "expected": [
+      400,
+      {
+        "error": "invalid_payload"
+      }
+    ],
+    "name": "non_dictionary",
+    "passed": true
+  },
+  {
+    "actual": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "expected": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "name": "non_dictionary_unchanged",
+    "passed": true
+  },
+  {
+    "actual": [
+      400,
+      {
+        "error": "invalid_request_id"
+      }
+    ],
+    "expected": [
+      400,
+      {
+        "error": "invalid_request_id"
+      }
+    ],
+    "name": "missing_request_id",
+    "passed": true
+  },
+  {
+    "actual": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "expected": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "name": "missing_request_id_unchanged",
+    "passed": true
+  },
+  {
+    "actual": [
+      400,
+      {
+        "error": "invalid_customer_id"
+      }
+    ],
+    "expected": [
+      400,
+      {
+        "error": "invalid_customer_id"
+      }
+    ],
+    "name": "blank_customer_id",
+    "passed": true
+  },
+  {
+    "actual": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "expected": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "name": "blank_customer_id_unchanged",
+    "passed": true
+  },
+  {
+    "actual": [
+      404,
+      {
+        "error": "unknown_sku"
+      }
+    ],
+    "expected": [
+      404,
+      {
+        "error": "unknown_sku"
+      }
+    ],
+    "name": "unknown_sku",
+    "passed": true
+  },
+  {
+    "actual": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "expected": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "name": "unknown_sku_unchanged",
+    "passed": true
+  },
+  {
+    "actual": [
+      422,
+      {
+        "error": "invalid_quantity"
+      }
+    ],
+    "expected": [
+      422,
+      {
+        "error": "invalid_quantity"
+      }
+    ],
+    "name": "upper_boundary_rejected",
+    "passed": true
+  },
+  {
+    "actual": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "expected": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "name": "upper_boundary_rejected_unchanged",
+    "passed": true
+  },
+  {
+    "actual": [
+      422,
+      {
+        "error": "invalid_quantity"
+      }
+    ],
+    "expected": [
+      422,
+      {
+        "error": "invalid_quantity"
+      }
+    ],
+    "name": "proposal_upper_boundary_rejected",
+    "passed": true
+  },
+  {
+    "actual": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "expected": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "name": "proposal_upper_boundary_rejected_unchanged",
+    "passed": true
+  },
+  {
+    "actual": [
+      422,
+      {
+        "error": "invalid_quantity"
+      }
+    ],
+    "expected": [
+      422,
+      {
+        "error": "invalid_quantity"
+      }
+    ],
+    "name": "bool_quantity_rejected",
+    "passed": true
+  },
+  {
+    "actual": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "expected": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "name": "bool_quantity_rejected_unchanged",
+    "passed": true
+  },
+  {
+    "actual": [
+      409,
+      {
+        "error": "insufficient_stock"
+      }
+    ],
+    "expected": [
+      409,
+      {
+        "error": "insufficient_stock"
+      }
+    ],
+    "name": "out_of_stock",
+    "passed": true
+  },
+  {
+    "actual": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "expected": [
+      {
+        "COFFEE-01": 0,
+        "TEA-01": 30
+      },
+      {}
+    ],
+    "name": "out_of_stock_unchanged",
+    "passed": true
+  },
+  {
+    "actual": [
+      201,
+      {
+        "customer_id": "c7",
+        "order_id": "ORD-0001",
+        "quantity": 8,
+        "sku": "TEA-01",
+        "status": "accepted",
+        "total_jpy": 9600
+      }
+    ],
+    "expected": [
+      201,
+      {
+        "customer_id": "c7",
+        "order_id": "ORD-0001",
+        "quantity": 8,
+        "sku": "TEA-01",
+        "status": "accepted",
+        "total_jpy": 9600
+      }
+    ],
+    "name": "quantity_8_accepted",
+    "passed": true
+  },
+  {
+    "actual": [
+      201,
+      {
+        "customer_id": "c7",
+        "order_id": "ORD-0001",
+        "quantity": 2,
+        "sku": "TEA-01",
+        "status": "accepted",
+        "total_jpy": 2400
+      }
+    ],
+    "expected": [
+      201,
+      {
+        "customer_id": "c7",
+        "order_id": "ORD-0001",
+        "quantity": 2,
+        "sku": "TEA-01",
+        "status": "accepted",
+        "total_jpy": 2400
+      }
+    ],
+    "name": "fresh_instance_accepts_same_request",
+    "passed": true
+  }
+]

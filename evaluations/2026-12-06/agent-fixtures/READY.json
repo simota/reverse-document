@@ -1,0 +1,34 @@
+{
+  "archive_count": 4,
+  "archive_sha256": {
+    "E01": "0f7aa4e7560ed352ee6d8e26f839d5d362bfc13c8996d9eaefde6e31a0429705",
+    "E02": "cd876ec841b88e88353dd532b164073535c3b19b1c53a81b80757c06c907de91",
+    "E03": "7148c111f3cfc698592e52a96f728e4ca28e89dcd2cbbad53b863b54c7934ff9",
+    "E04": "1bdc2efa2d89e376125d46d3413b2f55277e968522688971f92aaab8a0a3f090"
+  },
+  "fixed_fact_list_count": 4,
+  "fixture_count": 4,
+  "git_commit_count": 8,
+  "independent_agent_executions": 0,
+  "machine_calibration_cases": 20,
+  "machine_calibration_passed": 20,
+  "machine_points": 30,
+  "manual_points": 70,
+  "network_auth_changes": 0,
+  "pdf_text_extraction_checks": 8,
+  "pdf_text_extraction_passed": true,
+  "reproduction_commands": [
+    "python build.py",
+    "python validate.py",
+    "python validate_reference_pdfs.py",
+    "python seal.py",
+    "sha256sum -c SHA256SUMS"
+  ],
+  "rubric_count": 4,
+  "runtime_calibration": "passed",
+  "runtime_probe_count": 85,
+  "semantic_calibration": "NOT_CALIBRATED_NOT_ASSESSED",
+  "total_score": null,
+  "unit_test_count": 34,
+  "unit_test_runs": 5
+}

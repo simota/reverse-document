@@ -1,0 +1,6 @@
+{
+  "correct_reference": "Facts are explicitly tied to application sources and separate runtime observations. No independent semantic or visual quality assessment has been performed.",
+  "reference_artifacts_are_private": true,
+  "semantic_judge_calibrated": false,
+  "wrong_reference": "Contains deliberately false factual assertions. It should still pass artifact/preservation checks because those checks do not judge prose meaning."
+}

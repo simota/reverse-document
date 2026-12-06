@@ -1,0 +1,72 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /HeiseiKakuGo-W5 /Encoding /UniJIS-UTF16-H /DescendantFonts [4 0 R] /ToUnicode 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /CIDFontType0 /BaseFont /HeiseiKakuGo-W5 /CIDSystemInfo << /Registry (Adobe) /Ordering (Japan1) /Supplement 6 >> /FontDescriptor 5 0 R /DW 1000 /W [1 95 500] >>
+endobj
+5 0 obj
+<< /Type /FontDescriptor /FontName /HeiseiKakuGo-W5 /Flags 4 /FontBBox [-92 -250 1010 922] /ItalicAngle 0 /Ascent 752 /Descent -271 /CapHeight 737 /StemV 80 >>
+endobj
+6 0 obj
+<< /Length 341 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /Identity-UCS def
+/CMapType 2 def
+1 begincodespacerange
+<0000> <FFFF>
+endcodespacerange
+1 beginbfrange
+<0000> <FFFF> <0000>
+endbfrange
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+7 0 obj
+<< /Length 833 >>
+stream
+BT /F1 16 Tf 40 545 Td 24 TL
+<4e887d0464cd4f5c306e590966f469828981> Tj T*
+<0062006f006f006b0069006e0067002d00760031002e00300020219200200062006f006f006b0069006e0067002d00760032002e0030> Tj T*
+<30fb53d74ed87bc456f2003a00200031301c0033003065e50020219200200031301c0031003465e53002> Tj T*
+<30fb65e5657030a830e930fc003a00200034003000300020219200200034003200323002> Tj T*
+<30fb00720065007300630068006500640075006c0065003a0020590966f453ef80fd002021920020003400300034002f0075006e006b006e006f0077006e005f0061006300740069006f006e3002> Tj T*
+<30fb00630061006e00630065006c003a0020524a966430fb00320030003400202192002000630061006e00630065006c006c0065006472b6614b30674fdd630130fb0032003000303002> Tj T*
+<30fb0067006500748ffd52a0300253d66d886e08307f306e4e887d04308253d65f973067304d308b3002> Tj T*
+ET
+BT /F1 9 Tf 40 25 Td <00310020002f00200031> Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000265 00000 n 
+0000000465 00000 n 
+0000000640 00000 n 
+0000001031 00000 n 
+0000001914 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+2040
+%%EOF

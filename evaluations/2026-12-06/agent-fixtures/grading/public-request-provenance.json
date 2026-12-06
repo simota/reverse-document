@@ -1,0 +1,14 @@
+{
+  "excluded_inputs": "selection/text tasks, fixture hints, candidate skill/code, previous holdout, improvement conversation, protocol.md",
+  "fields_used": [
+    "request"
+  ],
+  "public_requests_canonical_sha256": "20f62632d5eb750be930e959f6af80b5c03131e0165ea683fb742081207f9eb9",
+  "selected_ids": [
+    "E01",
+    "E02",
+    "E03",
+    "E04"
+  ],
+  "source": "/workspace/scratch/1071e9682435/reverse-document/benchmarks/skill_cycle/agent_tasks.json"
+}

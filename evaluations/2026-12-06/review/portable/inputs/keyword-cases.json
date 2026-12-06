@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "reported-primary-key",
+      "ddl": "CREATE TABLE parent (\"PRIMARY KEY\" INT PRIMARY KEY);\nCREATE TABLE child (ref INT REFERENCES parent(\"PRIMARY KEY\"));\n"
+    },
+    {
+      "name": "table-and-inline-constraint",
+      "ddl": "CREATE TABLE \"NOT NULL REFERENCES ghost(id)\" (id INTEGER PRIMARY KEY);\nCREATE TABLE child (ref INTEGER CONSTRAINT \"PRIMARY KEY UNIQUE REFERENCES phantom(id)\" REFERENCES \"NOT NULL REFERENCES ghost(id)\"(id));\n"
+    },
+    {
+      "name": "backtick-target-and-bracket-constraint",
+      "ddl": "CREATE TABLE parent (`REFERENCES ghost(id) NOT NULL` INTEGER PRIMARY KEY);\nCREATE TABLE child (ref INTEGER, CONSTRAINT [PRIMARY KEY] FOREIGN KEY (ref) REFERENCES parent(`REFERENCES ghost(id) NOT NULL`));\n"
+    },
+    {
+      "name": "literal-and-check-expression",
+      "ddl": "CREATE TABLE child (value TEXT DEFAULT 'PRIMARY KEY UNIQUE NOT NULL REFERENCES ghost(id)', observed TEXT CHECK (observed IS NOT NULL));\n"
+    },
+    {
+      "name": "real-constraints-remain",
+      "ddl": "CREATE TABLE parent (\"NOT NULL UNIQUE\" INTEGER PRIMARY KEY);\nCREATE TABLE child (ref INTEGER REFERENCES parent(\"NOT NULL UNIQUE\") NOT NULL UNIQUE);\n"
+    },
+    {
+      "name": "quoted-local-name-with-escaped-quote",
+      "ddl": "CREATE TABLE child (\"REFERENCES \"\"ghost\"\"(id) NOT NULL PRIMARY KEY\" TEXT);\n"
+    }
+  ]
+}

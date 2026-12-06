@@ -1,0 +1,52 @@
+{
+  "assessor": null,
+  "case_id": "E04",
+  "combined_total": null,
+  "criteria": [
+    {
+      "id": "M01",
+      "max": 20,
+      "observed_evidence": [],
+      "reason": null,
+      "score": null
+    },
+    {
+      "id": "M02",
+      "max": 14,
+      "observed_evidence": [],
+      "reason": null,
+      "score": null
+    },
+    {
+      "id": "M03",
+      "max": 12,
+      "observed_evidence": [],
+      "reason": null,
+      "score": null
+    },
+    {
+      "id": "M04",
+      "max": 10,
+      "observed_evidence": [],
+      "reason": null,
+      "score": null
+    },
+    {
+      "id": "M05",
+      "max": 8,
+      "observed_evidence": [],
+      "reason": null,
+      "score": null
+    },
+    {
+      "id": "M06",
+      "max": 6,
+      "observed_evidence": [],
+      "reason": null,
+      "score": null
+    }
+  ],
+  "manual_score": null,
+  "note": "This is optional evaluator-side bookkeeping. Execution agents are not asked to produce it.",
+  "status": "not_assessed"
+}

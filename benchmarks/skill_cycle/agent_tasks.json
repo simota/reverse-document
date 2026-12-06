@@ -16,5 +16,5 @@
     {"id":"E04","invocation":"natural","request":"指定版の機能の引継ぎ仕様を、利用できる根拠から完成させてください。外部の履歴や会話が取得できない場合は限界を明記し、確認できた実装と記録された意図を区別してください。MarkdownとHTML、仕様書PDF、概要スライドPDFを納品し、原本は変更しないでください。","fixture":"unavailable-history"}
   ],
   "text_ablation_tasks":["E01","E03"],
-  "notice":"Requests and fixture files are executor inputs. Scoring rules, variant names, other packages, parent conversation and this notice are not injected. Execution fixtures must be independently prepared, validated, and sealed before any resumed model trial. They are not claimed ready or executed here."
+  "notice":"Requests and fixture files are executor inputs. Scoring rules, variant names, other packages, parent conversation and this notice are not injected. Independently prepared execution archives and calibrated machine checks are sealed in evaluations/2026-12-06/agent-fixtures. Independent content/visual scoring and isolated model runtime binding remain required. No model trial has run."
 }

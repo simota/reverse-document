@@ -1,0 +1,101 @@
+{
+  "jobs": {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 145896800569,
+        "run_id": 47590908217,
+        "workflow_name": "CI",
+        "head_branch": "improve/reverse-document-evidence-20261206",
+        "run_url": "https://api.github.com/repos/simota/reverse-document/actions/runs/47590908217",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV_DJds8AAAAh-CCBOQ",
+        "head_sha": "27275f77b50f178b20778e993e677c32e24452fd",
+        "url": "https://api.github.com/repos/simota/reverse-document/actions/jobs/145896800569",
+        "html_url": "https://github.com/simota/reverse-document/actions/runs/47590908217/job/145896800569",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-06T01:01:40Z",
+        "started_at": "2026-12-06T01:01:40Z",
+        "completed_at": "2026-12-06T01:01:43Z",
+        "name": "Python 3.10",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/simota/reverse-document/check-runs/145896800569",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 145896800822,
+        "run_id": 47590908217,
+        "workflow_name": "CI",
+        "head_branch": "improve/reverse-document-evidence-20261206",
+        "run_url": "https://api.github.com/repos/simota/reverse-document/actions/runs/47590908217",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV_DJds8AAAAh-CCCNg",
+        "head_sha": "27275f77b50f178b20778e993e677c32e24452fd",
+        "url": "https://api.github.com/repos/simota/reverse-document/actions/jobs/145896800822",
+        "html_url": "https://github.com/simota/reverse-document/actions/runs/47590908217/job/145896800822",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-06T01:01:40Z",
+        "started_at": "2026-12-06T01:01:40Z",
+        "completed_at": "2026-12-06T01:01:43Z",
+        "name": "Python 3.14",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/simota/reverse-document/check-runs/145896800822",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      }
+    ]
+  },
+  "run": "{\"id\":47590908217,\"name\":\"CI\",\"node_id\":\"WFR_kwLOV_DJds8AAAALFKOhOQ\",\"head_branch\":\"improve/reverse-document-evidence-20261206\",\"head_sha\":\"27275f77b50f178b20778e993e677c32e24452fd\",\"path\":\".github/workflows/ci.yml\",\"display_title\":\"Preserve SQL identities and cascade state with reproducible evaluation\",\"run_number\":42,\"event\":\"pull_request\",\"status\":\"completed\",\"conclusion\":\"failure\",\"workflow_id\":433563442,\"check_suite_id\":128683506497,\"check_suite_node_id\":\"CS_kwDOV_DJds8AAAAd9iJ7QQ\",\"url\":\"https://api.github.com/repos/simota/reverse-document/actions/runs/47590908217\",\"html_url\":\"https://github.com/simota/reverse-document/actions/runs/47590908217\",\"pull_requests\":[{\"url\":\"https://api.github.com/repos/simota/reverse-document/pulls/7\",\"id\":5669867687,\"number\":7,\"head\":{\"ref\":\"improve/reverse-document-evidence-20261206\",\"sha\":\"27275f77b50f178b20778e993e677c32e24452fd\",\"repo\":{\"id\":1475398006,\"url\":\"https://api.github.com/repos/simota/reverse-document\",\"name\":\"reverse-document\"}},\"base\":{\"ref\":\"main\",\"sha\":\"923fbb91a3e681fa3ae8c6cebea29c22ed63181d\",\"repo\":{\"id\":1475398006,\"url\":\"https://api.github.com/repos/simota/reverse-document\",\"name\":\"reverse-document\"}}}],\"created_at\":\"2026-12-06T01:01:39Z\",\"updated_at\":\"2026-12-06T01:01:44Z\",\"actor\":{\"login\":\"simota\",\"id\":376835,\"node_id\":\"MDQ6VXNlcjM3NjgzNQ==\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/376835?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/simota\",\"html_url\":\"https://github.com/simota\",\"followers_url\":\"https://api.github.com/users/simota/followers\",\"following_url\":\"https://api.github.com/users/simota/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/simota/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/simota/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/simota/subscriptions\",\"organizations_url\":\"https://api.github.com/users/simota/orgs\",\"repos_url\":\"https://api.github.com/users/simota/repos\",\"events_url\":\"https://api.github.com/users/simota/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/simota/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"run_attempt\":1,\"referenced_workflows\":[],\"run_started_at\":\"2026-12-06T01:01:39Z\",\"triggering_actor\":{\"login\":\"simota\",\"id\":376835,\"node_id\":\"MDQ6VXNlcjM3NjgzNQ==\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/376835?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/simota\",\"html_url\":\"https://github.com/simota\",\"followers_url\":\"https://api.github.com/users/simota/followers\",\"following_url\":\"https://api.github.com/users/simota/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/simota/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/simota/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/simota/subscriptions\",\"organizations_url\":\"https://api.github.com/users/simota/orgs\",\"repos_url\":\"https://api.github.com/users/simota/repos\",\"events_url\":\"https://api.github.com/users/simota/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/simota/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"jobs_url\":\"https://api.github.com/repos/simota/reverse-document/actions/runs/47590908217/jobs\",\"logs_url\":\"https://api.github.com/repos/simota/reverse-document/actions/runs/47590908217/logs\",\"check_suite_url\":\"https://api.github.com/repos/simota/reverse-document/check-suites/128683506497\",\"artifacts_url\":\"https://api.github.com/repos/simota/reverse-document/actions/runs/47590908217/artifacts\",\"cancel_url\":\"https://api.github.com/repos/simota/reverse-document/actions/runs/47590908217/cancel\",\"rerun_url\":\"https://api.github.com/repos/simota/reverse-document/actions/runs/47590908217/rerun\",\"previous_attempt_url\":null,\"workflow_url\":\"https://api.github.com/repos/simota/reverse-document/actions/workflows/433563442\",\"head_commit\":{\"id\":\"27275f77b50f178b20778e993e677c32e24452fd\",\"tree_id\":\"c4d3c8485aac1f5118a00374cab71c2a5277891a\",\"message\":\"Fix SQL identity and foreign-key dependency extraction; retain evaluation evidence\\n\\nFreeze the runtime package tested locally at 4894c2daff59842d0127fb8743740e76e3f1386b. The 7-task deterministic helper comparison passes 21/21 candidate runs versus 3/21 baseline runs. Existing regression suite: 375 tests, 17 skipped locally.\\n\\nThis is an unadopted candidate: independent holdout scoring is pending, and model A/B/C, selection and body-ablation trials remain blocked by runtime isolation/authentication. No main merge or host installation is authorized by these helper results.\\n\\nThe local import baseline 8f04356 contains exactly the upstream 923fbb91a3e681fa3ae8c6cebea29c22ed63181d blobs; local evaluation history is separate from upstream history.\",\"timestamp\":\"2026-12-06T01:00:56Z\",\"author\":{\"name\":\"shingo imota\",\"email\":\"simota@me.com\"},\"committer\":{\"name\":\"shingo imota\",\"email\":\"simota@me.com\"}},\"repository\":{\"id\":1475398006,\"node_id\":\"R_kgDOV_DJdg\",\"name\":\"reverse-document\",\"full_name\":\"simota/reverse-document\",\"private\":true,\"owner\":{\"login\":\"simota\",\"id\":376835,\"node_id\":\"MDQ6VXNlcjM3NjgzNQ==\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/376835?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/simota\",\"html_url\":\"https://github.com/simota\",\"followers_url\":\"https://api.github.com/users/simota/followers\",\"following_url\":\"https://api.github.com/users/simota/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/simota/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/simota/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/simota/subscriptions\",\"organizations_url\":\"https://api.github.com/users/simota/orgs\",\"repos_url\":\"https://api.github.com/users/simota/repos\",\"events_url\":\"https://api.github.com/users/simota/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/simota/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"html_url\":\"https://github.com/simota/reverse-document\",\"description\":\"Agent skill that restores the specification a system should have had from its code, tests and history\",\"fork\":false,\"url\":\"https://api.github.com/repos/simota/reverse-document\",\"forks_url\":\"https://api.github.com/repos/simota/reverse-document/forks\",\"keys_url\":\"https://api.github.com/repos/simota/reverse-document/keys{/key_id}\",\"collaborators_url\":\"https://api.github.com/repos/simota/reverse-document/collaborators{/collaborator}\",\"teams_url\":\"https://api.github.com/repos/simota/reverse-document/teams\",\"hooks_url\":\"https://api.github.com/repos/simota/reverse-document/hooks\",\"issue_events_url\":\"https://api.github.com/repos/simota/reverse-document/issues/events{/number}\",\"events_url\":\"https://api.github.com/repos/simota/reverse-document/events\",\"assignees_url\":\"https://api.github.com/repos/simota/reverse-document/assignees{/user}\",\"branches_url\":\"https://api.github.com/repos/simota/reverse-document/branches{/branch}\",\"tags_url\":\"https://api.github.com/repos/simota/reverse-document/tags\",\"blobs_url\":\"https://api.github.com/repos/simota/reverse-document/git/blobs{/sha}\",\"git_tags_url\":\"https://api.github.com/repos/simota/reverse-document/git/tags{/sha}\",\"git_refs_url\":\"https://api.github.com/repos/simota/reverse-document/git/refs{/sha}\",\"trees_url\":\"https://api.github.com/repos/simota/reverse-document/git/trees{/sha}\",\"statuses_url\":\"https://api.github.com/repos/simota/reverse-document/statuses/{sha}\",\"languages_url\":\"https://api.github.com/repos/simota/reverse-document/languages\",\"stargazers_url\":\"https://api.github.com/repos/simota/reverse-document/stargazers\",\"contributors_url\":\"https://api.github.com/repos/simota/reverse-document/contributors\",\"subscribers_url\":\"https://api.github.com/repos/simota/reverse-document/subscribers\",\"subscription_url\":\"https://api.github.com/repos/simota/reverse-document/subscription\",\"commits_url\":\"https://api.github.com/repos/simota/reverse-document/commits{/sha}\",\"git_commits_url\":\"https://api.github.com/repos/simota/reverse-document/git/commits{/sha}\",\"comments_url\":\"https://api.github.com/repos/simota/reverse-document/comments{/number}\",\"issue_comment_url\":\"https://api.github.com/repos/simota/reverse-document/issues/comments{/number}\",\"contents_url\":\"https://api.github.com/repos/simota/reverse-document/contents/{+path}\",\"compare_url\":\"https://api.github.com/repos/simota/reverse-document/compare/{base}...{head}\",\"merges_url\":\"https://api.github.com/repos/simota/reverse-document/merges\",\"archive_url\":\"https://api.github.com/repos/simota/reverse-document/{archive_format}{/ref}\",\"downloads_url\":\"https://api.github.com/repos/simota/reverse-document/downloads\",\"issues_url\":\"https://api.github.com/repos/simota/reverse-document/issues{/number}\",\"pulls_url\":\"https://api.github.com/repos/simota/reverse-document/pulls{/number}\",\"milestones_url\":\"https://api.github.com/repos/simota/reverse-document/milestones{/number}\",\"notifications_url\":\"https://api.github.com/repos/simota/reverse-document/notifications{?since,all,participating}\",\"labels_url\":\"https://api.github.com/repos/simota/reverse-document/labels{/name}\",\"releases_url\":\"https://api.github.com/repos/simota/reverse-document/releases{/id}\",\"deployments_url\":\"https://api.github.com/repos/simota/reverse-document/deployments\"},\"head_repository\":{\"id\":1475398006,\"node_id\":\"R_kgDOV_DJdg\",\"name\":\"reverse-document\",\"full_name\":\"simota/reverse-document\",\"private\":true,\"owner\":{\"login\":\"simota\",\"id\":376835,\"node_id\":\"MDQ6VXNlcjM3NjgzNQ==\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/376835?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/simota\",\"html_url\":\"https://github.com/simota\",\"followers_url\":\"https://api.github.com/users/simota/followers\",\"following_url\":\"https://api.github.com/users/simota/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/simota/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/simota/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/simota/subscriptions\",\"organizations_url\":\"https://api.github.com/users/simota/orgs\",\"repos_url\":\"https://api.github.com/users/simota/repos\",\"events_url\":\"https://api.github.com/users/simota/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/simota/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"html_url\":\"https://github.com/simota/reverse-document\",\"description\":\"Agent skill that restores the specification a system should have had from its code, tests and history\",\"fork\":false,\"url\":\"https://api.github.com/repos/simota/reverse-document\",\"forks_url\":\"https://api.github.com/repos/simota/reverse-document/forks\",\"keys_url\":\"https://api.github.com/repos/simota/reverse-document/keys{/key_id}\",\"collaborators_url\":\"https://api.github.com/repos/simota/reverse-document/collaborators{/collaborator}\",\"teams_url\":\"https://api.github.com/repos/simota/reverse-document/teams\",\"hooks_url\":\"https://api.github.com/repos/simota/reverse-document/hooks\",\"issue_events_url\":\"https://api.github.com/repos/simota/reverse-document/issues/events{/number}\",\"events_url\":\"https://api.github.com/repos/simota/reverse-document/events\",\"assignees_url\":\"https://api.github.com/repos/simota/reverse-document/assignees{/user}\",\"branches_url\":\"https://api.github.com/repos/simota/reverse-document/branches{/branch}\",\"tags_url\":\"https://api.github.com/repos/simota/reverse-document/tags\",\"blobs_url\":\"https://api.github.com/repos/simota/reverse-document/git/blobs{/sha}\",\"git_tags_url\":\"https://api.github.com/repos/simota/reverse-document/git/tags{/sha}\",\"git_refs_url\":\"https://api.github.com/repos/simota/reverse-document/git/refs{/sha}\",\"trees_url\":\"https://api.github.com/repos/simota/reverse-document/git/trees{/sha}\",\"statuses_url\":\"https://api.github.com/repos/simota/reverse-document/statuses/{sha}\",\"languages_url\":\"https://api.github.com/repos/simota/reverse-document/languages\",\"stargazers_url\":\"https://api.github.com/repos/simota/reverse-document/stargazers\",\"contributors_url\":\"https://api.github.com/repos/simota/reverse-document/contributors\",\"subscribers_url\":\"https://api.github.com/repos/simota/reverse-document/subscribers\",\"subscription_url\":\"https://api.github.com/repos/simota/reverse-document/subscription\",\"commits_url\":\"https://api.github.com/repos/simota/reverse-document/commits{/sha}\",\"git_commits_url\":\"https://api.github.com/repos/simota/reverse-document/git/commits{/sha}\",\"comments_url\":\"https://api.github.com/repos/simota/reverse-document/comments{/number}\",\"issue_comment_url\":\"https://api.github.com/repos/simota/reverse-document/issues/comments{/number}\",\"contents_url\":\"https://api.github.com/repos/simota/reverse-document/contents/{+path}\",\"compare_url\":\"https://api.github.com/repos/simota/reverse-document/compare/{base}...{head}\",\"merges_url\":\"https://api.github.com/repos/simota/reverse-document/merges\",\"archive_url\":\"https://api.github.com/repos/simota/reverse-document/{archive_format}{/ref}\",\"downloads_url\":\"https://api.github.com/repos/simota/reverse-document/downloads\",\"issues_url\":\"https://api.github.com/repos/simota/reverse-document/issues{/number}\",\"pulls_url\":\"https://api.github.com/repos/simota/reverse-document/pulls{/number}\",\"milestones_url\":\"https://api.github.com/repos/simota/reverse-document/milestones{/number}\",\"notifications_url\":\"https://api.github.com/repos/simota/reverse-document/notifications{?since,all,participating}\",\"labels_url\":\"https://api.github.com/repos/simota/reverse-document/labels{/name}\",\"releases_url\":\"https://api.github.com/repos/simota/reverse-document/releases{/id}\",\"deployments_url\":\"https://api.github.com/repos/simota/reverse-document/deployments\"}}",
+  "logs_attempt": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:d69f4da6-401e-0015-431d-854dac000000\nTime:2026-12-06T01:03:02.6773881Z</Message></Error>"
+        }
+      ],
+      "structuredContent": {
+        "error": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:d69f4da6-401e-0015-431d-854dac000000\nTime:2026-12-06T01:03:02.6773881Z</Message></Error>",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "error_str": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:d69f4da6-401e-0015-431d-854dac000000\nTime:2026-12-06T01:03:02.6773881Z</Message></Error>"
+        }
+      },
+      "isError": true
+    }
+  },
+  "unsupported_detail": {
+    "content": [
+      {
+        "type": "text",
+        "text": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+      }
+    ],
+    "structuredContent": {
+      "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "remote_tree_check": {
+    "commit": "27275f77b50f178b20778e993e677c32e24452fd",
+    "tree": "c4d3c8485aac1f5118a00374cab71c2a5277891a",
+    "checked": 53,
+    "mismatches": [],
+    "truncated": false
+  }
+}

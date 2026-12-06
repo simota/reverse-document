@@ -1,0 +1,47 @@
+{
+  "portable_wrapper_sha256": "fc6934ced03799b6b7c65db5fbd64b91f66d94ebb5b25d72c6624dfdbcd9eeae",
+  "candidate_processes_started": 0,
+  "materialized_archive_count": 4,
+  "frozen_inputs_verified": 12,
+  "frozen_packages_verified": 2,
+  "original_v1_v2_hashes_verified": true,
+  "preserved_raw_evidence_counts": {
+    "raw_json": 72,
+    "stdout_raw": 72,
+    "stderr_raw": 72,
+    "observations": 72
+  },
+  "mtime_checks": {
+    "inputs": {
+      "files_checked": 396,
+      "all_mtime_ns_identical": true
+    },
+    "packages": {
+      "files_checked": 54,
+      "all_mtime_ns_identical": true
+    }
+  },
+  "calibration": {
+    "original_positive": 5,
+    "original_negative": 26,
+    "additional_suite_controls": 8,
+    "identifier_unit_checks": 3,
+    "all_passed": true
+  },
+  "saved_artifact_v2_scores": {
+    "P17": [
+      9,
+      9,
+      9
+    ],
+    "P42": [
+      5,
+      5,
+      5
+    ]
+  },
+  "not_executed": "portable run command: no additional candidate processes were permitted",
+  "original_runner_sha256": "61d3f01c6f57f68fd3056b750d2333c2b480d1c8f29aea60c937408e66c73cf2",
+  "v1_summary_sha256": "dcb64aa2d2ad323129790c41ddb80ef5d4e81f21ca43f386b0190f41ff5fba06",
+  "v2_summary_sha256": "7aec27218e456c98d7b90cd3cdf99c24d6fedeb860b67d4d9977ebdde9f25588"
+}

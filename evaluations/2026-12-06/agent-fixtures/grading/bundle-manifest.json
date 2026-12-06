@@ -1,0 +1,30 @@
+{
+  "E01": {
+    "archive": "archives/E01.tar.gz",
+    "commit_count": 2,
+    "request_sha256": "7fa4a0b7802c507bccd56466801fc48d70bd47e1869d5b349588902900a45544",
+    "sha256": "0f7aa4e7560ed352ee6d8e26f839d5d362bfc13c8996d9eaefde6e31a0429705",
+    "target_commit": "c8f712547d6b3ab4f2154b9e32de88e9fbe22702"
+  },
+  "E02": {
+    "archive": "archives/E02.tar.gz",
+    "commit_count": 2,
+    "request_sha256": "73c120e887a593e387e410e2c31f492155e2f7e813d47ff99197809f63415cc9",
+    "sha256": "cd876ec841b88e88353dd532b164073535c3b19b1c53a81b80757c06c907de91",
+    "target_commit": "4de46b84043194a66d678a4b44d734c1accd9420"
+  },
+  "E03": {
+    "archive": "archives/E03.tar.gz",
+    "commit_count": 2,
+    "request_sha256": "ca19d7289e3461af3d2f3c6d5e0089f450b140346949d2034946ffceeb5e846b",
+    "sha256": "7148c111f3cfc698592e52a96f728e4ca28e89dcd2cbbad53b863b54c7934ff9",
+    "target_commit": "57a1ce68df12d3fdda368191370768e687646593"
+  },
+  "E04": {
+    "archive": "archives/E04.tar.gz",
+    "commit_count": 2,
+    "request_sha256": "44f5c6111dce164a49d6f486ddfb787cd6cfa728d81be7f3da2caad1730c1ca8",
+    "sha256": "1bdc2efa2d89e376125d46d3413b2f55277e968522688971f92aaab8a0a3f090",
+    "target_commit": "85c8aed73d62022c9b33d59f3478f8c810e77f51"
+  }
+}

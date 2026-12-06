@@ -1,0 +1,72 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /HeiseiKakuGo-W5 /Encoding /UniJIS-UTF16-H /DescendantFonts [4 0 R] /ToUnicode 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /CIDFontType0 /BaseFont /HeiseiKakuGo-W5 /CIDSystemInfo << /Registry (Adobe) /Ordering (Japan1) /Supplement 6 >> /FontDescriptor 5 0 R /DW 1000 /W [1 95 500] >>
+endobj
+5 0 obj
+<< /Type /FontDescriptor /FontName /HeiseiKakuGo-W5 /Flags 4 /FontBBox [-92 -250 1010 922] /ItalicAngle 0 /Ascent 752 /Descent -271 /CapHeight 737 /StemV 80 >>
+endobj
+6 0 obj
+<< /Length 341 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /Identity-UCS def
+/CMapType 2 def
+1 begincodespacerange
+<0000> <FFFF>
+endcodespacerange
+1 beginbfrange
+<0000> <FFFF> <0000>
+endbfrange
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+7 0 obj
+<< /Length 877 >>
+stream
+BT /F1 16 Tf 40 545 Td 24 TL
+<004400428a2d8a08306e69828981> Tj T*
+<63075b9a7248003a002000640062002d00760032002e0030> Tj T*
+<30fb00730061006c00650073306b003330c630fc30d630eb300100610075006400690074306b003130c630fc30d630eb300251680031003952173002> Tj T*
+<30fb00730061006c00650073002e006f00720064006500720073306800610075006400690074002e006f00720064006500720073306f7570306a308b30c630fc30d630eb3002> Tj T*
+<30fb00730061006c006500735185306b0032672c306e591690e830ad30fc300200610075006400690074002e006f00720064006500720073002e006f0072006400650072005f00690064306b591690e830ad30fc306f306a30443002> Tj T*
+<30fb0072006500710075006500730074005f006b00650079306f975e004e0055004c004c306e307f4e00610f3002006c00650067006100630079005f0063006f006400650073306f524a96646e08307f3002> Tj T*
+<30fb007a0039306e696d52d975289014306f4e0d660e3002> Tj T*
+ET
+BT /F1 9 Tf 40 25 Td <00310020002f00200031> Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000265 00000 n 
+0000000465 00000 n 
+0000000640 00000 n 
+0000001031 00000 n 
+0000001958 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+2084
+%%EOF

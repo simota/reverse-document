@@ -1,0 +1,13 @@
+test_all_success_statuses (test_delivery.DeliveryTest.test_all_success_statuses) ... ok
+test_attempt_limit (test_delivery.DeliveryTest.test_attempt_limit) ... ok
+test_invalid_attempt (test_delivery.DeliveryTest.test_invalid_attempt) ... ok
+test_invalid_status (test_delivery.DeliveryTest.test_invalid_status) ... ok
+test_other_statuses_stop (test_delivery.DeliveryTest.test_other_statuses_stop) ... ok
+test_retry_after_is_currently_ignored (test_delivery.DeliveryTest.test_retry_after_is_currently_ignored) ... ok
+test_retry_delays (test_delivery.DeliveryTest.test_retry_delays) ... ok
+test_success_at_attempt_limit (test_delivery.DeliveryTest.test_success_at_attempt_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK

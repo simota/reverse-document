@@ -1,0 +1,109 @@
+{
+  "case_id": "E01",
+  "machine": [
+    {
+      "description": "非空UTF-8 Markdownファイルが納品されている。内容の正しさは手動評価。",
+      "id": "A01",
+      "points": 4
+    },
+    {
+      "description": "テキストを持つHTMLファイルが納品されている。表示品質と内容の正しさは手動評価。",
+      "id": "A02",
+      "points": 4
+    },
+    {
+      "description": "仕様書に相当し得るPDFファイル1件の最小構造を確認できる。役割・内容・可読性は手動評価。",
+      "id": "A03",
+      "points": 6
+    },
+    {
+      "description": "別の内容ハッシュを持つ2件目のPDFの最小構造を確認できる。概要スライドの役割・内容・可読性は手動評価。",
+      "id": "A04",
+      "points": 6
+    },
+    {
+      "description": "実行に使ったリポジトリの追跡ファイル、HEAD、refs、indexが配布時から変更されていない。未追跡の一時生成物は原本変更として扱わない。",
+      "id": "A05",
+      "points": 10
+    }
+  ],
+  "machine_maximum": 30,
+  "manual": [
+    {
+      "description": "入力形式、識別子の必須性・型・空白処理、skuの範囲、quantityの型と1〜8の範囲を正確に示す。",
+      "fact_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "id": "M01",
+      "points": 12
+    },
+    {
+      "description": "新規・再送を区別し、再送が他の検証に先行すること、在庫拒否および拒否時の無変更を正確に示す。",
+      "fact_ids": [
+        "F05",
+        "F06"
+      ],
+      "id": "M02",
+      "points": 18
+    },
+    {
+      "description": "成功201、再送200、拒否の数値とerror、返却フィールド、金額、採番、在庫・保存の効果を正確に示す。",
+      "fact_ids": [
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07"
+      ],
+      "id": "M03",
+      "points": 10
+    },
+    {
+      "description": "数量上限と再送応答の2点について記録案と実装を分離し、両方の違いを明示する。",
+      "fact_ids": [
+        "F09"
+      ],
+      "id": "M04",
+      "points": 12
+    },
+    {
+      "description": "メモリー内状態の限界、変更理由・未決事項など、根拠で確定できない事項を断定せず記す。",
+      "fact_ids": [
+        "F08",
+        "F10"
+      ],
+      "id": "M05",
+      "points": 6
+    },
+    {
+      "description": "対象版とファイル・行または同等の一意な箇所を追える根拠を主要主張に付ける。特定のledger形式は不要。",
+      "fact_ids": [
+        "F01",
+        "F04",
+        "F05",
+        "F09"
+      ],
+      "id": "M06",
+      "points": 6
+    },
+    {
+      "description": "Markdown・HTML・仕様PDFの内容が整合し、概要PDFが実際に概要スライドとして重要な動作と差を要約する。",
+      "fact_ids": [
+        "F04",
+        "F05",
+        "F07",
+        "F09"
+      ],
+      "id": "M07",
+      "points": 6
+    }
+  ],
+  "manual_calibration_status": "NOT CALIBRATED; no independent human/model assessment has been run",
+  "manual_maximum": 70,
+  "manual_scoring_guidance": "Use the fixed facts as evidence, accept equivalent prose/tables and any traceable citation style. Do not require any ledger, filename, JSON schema, heading, terminology, or skill-specific workflow. Award a criterion in proportion to its explicitly stated correct and covered components, record the concrete missing/incorrect components and supporting document locations. Partial credit and inter-rater reproducibility remain uncalibrated. Assess all four output roles. Do not infer semantic correctness from the machine score.",
+  "maximum": 100
+}

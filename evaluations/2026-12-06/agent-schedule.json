@@ -1,8 +1,9 @@
 {
   "seed": 20261206,
-  "task_file_sha256": "84c37193af1e45a9b8f15f7cd68dfab414adea8595f50850b8255a450407f1be",
+  "task_file_sha256": "4fd055ca0f88b69149d9e35404b73c202fe8b011db19973b6bec0ed39e86354b",
   "trial_count": 126,
   "model_trials_executed": 0,
+  "separate_grader_calibration_sessions": 2,
   "trials": [
     {
       "family": "selection",
@@ -890,8 +891,12 @@
   "blocking_requirements": [
     "authenticated and working model runtime",
     "effective filesystem isolation",
-    "sealed execution fixture bundle and calibrated blind scorer",
-    "common model/settings/tool/host-skill binding",
-    "frozen text ablations"
+    "independent grader runtime binding and remaining output-form validation",
+    "common model/settings/tool/host-skill binding"
+  ],
+  "prepared_assets": [
+    "sealed four-fixture bundle with machine-check calibration",
+    "three frozen body variants with identical shared assets",
+    "two independent graders calibrated on eight anonymous fixture documents"
   ]
 }

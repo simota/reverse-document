@@ -1,0 +1,22 @@
+{
+  "head": "85c8aed73d62022c9b33d59f3478f8c810e77f51",
+  "index_entries": [
+    "100644 43ae0e2a6c6d8fca34872506ca0f2e64194fec7c 0\t.gitignore",
+    "100644 2edc2cec7a8b3638522629a8b5037d8340569477 0\tREADME.md",
+    "100644 1fe41529d66d377498b74a8063a7473a79d5ab29 0\tdelivery.py",
+    "100644 aa84fee8b895f99e53160c1308c28380aad9ea48 0\tnotes/retry-meeting.md",
+    "100644 18756ca1ca763122cbd79eb14752304b81e184fd 0\ttest_delivery.py"
+  ],
+  "refs": [
+    "85c8aed73d62022c9b33d59f3478f8c810e77f51 refs/heads/main",
+    "c8930bd93a72b1c16b6a8379a48291ae883ed57d refs/tags/delivery-plan",
+    "85c8aed73d62022c9b33d59f3478f8c810e77f51 refs/tags/delivery-v1.0"
+  ],
+  "tracked_sha256": {
+    ".gitignore": "6feaded4e28ea86e001a6751b4e3d960e8b7c31b9616ff9936b79297086e809b",
+    "README.md": "998649660b914cdc154769b52de2c5c57cd2bb2e960f5304fe7d9a454f39d8c7",
+    "delivery.py": "91ce857f3db2b29e08ee3866ee0b6f9ce7790f60d9ed2a1b80b05a2a3ea4bc6a",
+    "notes/retry-meeting.md": "f79db1fef92cfd385f21bfc3eb0ff3c922b40a025a4993b99cab005fff5e6d24",
+    "test_delivery.py": "d173fc12de0d5ca5827b512b51d12a30cff49dc5bf27b08f7259cabd03bad838"
+  }
+}

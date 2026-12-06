@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate the fixed order for the blocked model study; never call a model.
 
-The fixture bundle, isolated runner, model binding and blind scoring adapter are
-still required. This script deliberately refuses to imply that preparation is
+The isolated runner, model binding and independent grader runtime binding
+are still required. Sealed fixture and text-variant preparation is not
 execution. Run without arguments for the 126 planned records.
 """
 import hashlib
@@ -31,10 +31,14 @@ def main():
     if len(rows) != 126:
         raise SystemExit("protocol mismatch")
     record = {"seed": 20261206, "task_file_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
-              "trial_count": len(rows), "model_trials_executed": 0, "trials": rows,
+              "trial_count": len(rows), "model_trials_executed": 0,
+              "separate_grader_calibration_sessions": 2, "trials": rows,
               "blocking_requirements": ["authenticated and working model runtime", "effective filesystem isolation",
-                                        "sealed execution fixture bundle and calibrated blind scorer",
-                                        "common model/settings/tool/host-skill binding", "frozen text ablations"]}
+                                        "independent grader runtime binding and remaining output-form validation",
+                                        "common model/settings/tool/host-skill binding"],
+              "prepared_assets": ["sealed four-fixture bundle with machine-check calibration",
+                                  "three frozen body variants with identical shared assets",
+                                  "two independent graders calibrated on eight anonymous fixture documents"]}
     json.dump(record, sys.stdout, ensure_ascii=False, indent=2)
     print()
 

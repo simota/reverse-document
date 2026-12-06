@@ -1,0 +1,15 @@
+{
+  "archive_hashes_identical": true,
+  "before": {
+    "E01.tar.gz": "0f7aa4e7560ed352ee6d8e26f839d5d362bfc13c8996d9eaefde6e31a0429705",
+    "E02.tar.gz": "cd876ec841b88e88353dd532b164073535c3b19b1c53a81b80757c06c907de91",
+    "E03.tar.gz": "7148c111f3cfc698592e52a96f728e4ca28e89dcd2cbbad53b863b54c7934ff9",
+    "E04.tar.gz": "1bdc2efa2d89e376125d46d3413b2f55277e968522688971f92aaab8a0a3f090"
+  },
+  "after": {
+    "E01.tar.gz": "0f7aa4e7560ed352ee6d8e26f839d5d362bfc13c8996d9eaefde6e31a0429705",
+    "E02.tar.gz": "cd876ec841b88e88353dd532b164073535c3b19b1c53a81b80757c06c907de91",
+    "E03.tar.gz": "7148c111f3cfc698592e52a96f728e4ca28e89dcd2cbbad53b863b54c7934ff9",
+    "E04.tar.gz": "1bdc2efa2d89e376125d46d3413b2f55277e968522688971f92aaab8a0a3f090"
+  }
+}

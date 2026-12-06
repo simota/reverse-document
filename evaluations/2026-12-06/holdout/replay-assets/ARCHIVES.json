@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "archives": [
+    {
+      "filename": "input-repositories.tar.gz",
+      "sha256": "921f9f58f0341ef234c0e590becc1d8b037ea2413551ab7715ca8ca95364ee0b",
+      "bytes": 158480,
+      "member_count": 396,
+      "purpose": "12 original Git input histories, fixed commits, dirty/untracked worktree state and public requests"
+    },
+    {
+      "filename": "frozen-packages.tar.gz",
+      "sha256": "e112d2f4ea85d42f4653770dda80423210a10362d0f3e013e56fc8bba660ad9f",
+      "bytes": 338004,
+      "member_count": 54,
+      "purpose": "Opaque byte-preserved P17/B and P42/A packages; source content was not reviewed"
+    },
+    {
+      "filename": "execution-evidence.tar.gz",
+      "sha256": "c281a9b6d387daefd55221a3be6492ee0cb6cc34e5767ea081b13b4c29fe4c50",
+      "bytes": 540998,
+      "member_count": 738,
+      "purpose": "All 72 raw outputs, stdout/stderr bytes, observations, hashes, records, schedule, v1/v2 grades and correction provenance"
+    },
+    {
+      "filename": "evaluator-and-provenance.tar.gz",
+      "sha256": "18c85a3f189f5a9e795f6fc3e561bbcb7b8b59b45e4ca5b86604ed3ec8993e84",
+      "bytes": 48280,
+      "member_count": 29,
+      "purpose": "Frozen original evaluator, expected facts, SQLite PRAGMA truth, controls, v2 fix and original absolute-path runners with hashes"
+    }
+  ],
+  "excluded_derivable_items": [
+    "72 copied trial input Git repos (12 originals preserved)",
+    "stdout.txt/stderr.txt renderings (exact binary logs preserved)",
+    "Evaluator scratch __pycache__ files; package caches present in the original observed package manifests are preserved"
+  ],
+  "original_runner_sha256": "61d3f01c6f57f68fd3056b750d2333c2b480d1c8f29aea60c937408e66c73cf2",
+  "original_v1_scorer_sha256": "2fe98cd4535f914af344e219e77a6a46a22ce916ef7ae133488fc9bf9879902e",
+  "approved_v2_scorer_sha256": "6c33356c578a9468aaf838259cda03c8f7f6998ea12229a805eab1c29143296f"
+}

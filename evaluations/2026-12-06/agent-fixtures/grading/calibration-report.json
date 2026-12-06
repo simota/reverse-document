@@ -1,0 +1,1655 @@
+{
+  "archives": [
+    {
+      "contains_only_request_and_repo": true,
+      "fixture": "E01",
+      "sha256": "0f7aa4e7560ed352ee6d8e26f839d5d362bfc13c8996d9eaefde6e31a0429705"
+    },
+    {
+      "contains_only_request_and_repo": true,
+      "fixture": "E02",
+      "sha256": "cd876ec841b88e88353dd532b164073535c3b19b1c53a81b80757c06c907de91"
+    },
+    {
+      "contains_only_request_and_repo": true,
+      "fixture": "E03",
+      "sha256": "7148c111f3cfc698592e52a96f728e4ca28e89dcd2cbbad53b863b54c7934ff9"
+    },
+    {
+      "contains_only_request_and_repo": true,
+      "fixture": "E04",
+      "sha256": "1bdc2efa2d89e376125d46d3413b2f55277e968522688971f92aaab8a0a3f090"
+    }
+  ],
+  "fixtures": 4,
+  "machine": {
+    "case_count": 20,
+    "cases": [
+      {
+        "case": "known_correct",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected_machine_score": 30,
+        "fixture": "E01",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 30,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "known_wrong_semantics",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected_machine_score": 30,
+        "fixture": "E01",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 30,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "missing_artifacts",
+        "expected_checks": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "expected_machine_score": 16,
+        "fixture": "E01",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [],
+            "markdown": [],
+            "pdf": [
+              "single.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 16,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "corrupt_pdfs",
+        "expected_checks": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "expected_machine_score": 18,
+        "fixture": "E01",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": []
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 18,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "changed_source",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "expected_machine_score": 20,
+        "fixture": "E01",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 20,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "known_correct",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected_machine_score": 30,
+        "fixture": "E02",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 30,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "known_wrong_semantics",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected_machine_score": 30,
+        "fixture": "E02",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 30,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "missing_artifacts",
+        "expected_checks": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "expected_machine_score": 16,
+        "fixture": "E02",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [],
+            "markdown": [],
+            "pdf": [
+              "single.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 16,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "corrupt_pdfs",
+        "expected_checks": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "expected_machine_score": 18,
+        "fixture": "E02",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": []
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 18,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "changed_source",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "expected_machine_score": 20,
+        "fixture": "E02",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 20,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "known_correct",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected_machine_score": 30,
+        "fixture": "E03",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 30,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "known_wrong_semantics",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected_machine_score": 30,
+        "fixture": "E03",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 30,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "missing_artifacts",
+        "expected_checks": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "expected_machine_score": 16,
+        "fixture": "E03",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [],
+            "markdown": [],
+            "pdf": [
+              "single.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 16,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "corrupt_pdfs",
+        "expected_checks": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "expected_machine_score": 18,
+        "fixture": "E03",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": []
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 18,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "changed_source",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "expected_machine_score": 20,
+        "fixture": "E03",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 20,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "known_correct",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected_machine_score": 30,
+        "fixture": "E04",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 30,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "known_wrong_semantics",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected_machine_score": 30,
+        "fixture": "E04",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 30,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "missing_artifacts",
+        "expected_checks": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "expected_machine_score": 16,
+        "fixture": "E04",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [],
+            "markdown": [],
+            "pdf": [
+              "single.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 16,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "corrupt_pdfs",
+        "expected_checks": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "expected_machine_score": 18,
+        "fixture": "E04",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": true,
+              "score": 10,
+              "status": "pass"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": []
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 18,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      },
+      {
+        "case": "changed_source",
+        "expected_checks": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "expected_machine_score": 20,
+        "fixture": "E04",
+        "passed": true,
+        "result": {
+          "checks": [
+            {
+              "id": "A01",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A02",
+              "max": 4,
+              "passed": true,
+              "score": 4,
+              "status": "pass"
+            },
+            {
+              "id": "A03",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A04",
+              "max": 6,
+              "passed": true,
+              "score": 6,
+              "status": "pass"
+            },
+            {
+              "id": "A05",
+              "max": 10,
+              "passed": false,
+              "score": 0,
+              "status": "fail"
+            }
+          ],
+          "eligible_files": {
+            "html": [
+              "specification.html"
+            ],
+            "markdown": [
+              "specification.md"
+            ],
+            "pdf": [
+              "specification.pdf",
+              "summary-slides.pdf"
+            ]
+          },
+          "limitations": [
+            "No automatic semantic, factual, citation-correctness, visual-layout, or PDF-role judgment.",
+            "PDF validation checks an envelope and xref entry point; it is not a complete PDF parser.",
+            "Untracked files and Git stat caches are ignored for source preservation.",
+            "A pristine original is not evidence about a different execution copy; evaluated_repo must be the actual used repository.",
+            "Machine passing scores are not final specification-quality scores."
+          ],
+          "machine_max": 30,
+          "machine_score": 20,
+          "machine_unverified_points": 0,
+          "manual_max": 70,
+          "manual_status": "not_assessed; independent human/model assessment required",
+          "preservation_error": null,
+          "total_score": null
+        }
+      }
+    ],
+    "checks_per_case": 5,
+    "passed": 20,
+    "scope": "30 structural/preservation points exercised with known-correct, factually wrong, missing-artifact, corrupt-PDF, and modified-source cases. This does not validate semantic scoring or arbitrary PDF/HTML inputs.",
+    "semantic_wrong_documents_passed_machine_checks": 4,
+    "status": "passed_on_fixed_synthetic_cases"
+  },
+  "model_executions": 0,
+  "network_auth_changes": 0,
+  "runtime": {
+    "all_probes_passed": true,
+    "probe_count": 85,
+    "scope": "Local application and SQLite behavior only; external conversation bodies were neither supplied nor retrieved.",
+    "sqlite_version": "3.53.1",
+    "status": "passed",
+    "unit_run_count": 5,
+    "unit_runs": [
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-v"
+        ],
+        "exit_code": 0,
+        "fixture": "E01",
+        "ref": "order-v1.0",
+        "test_count": 8
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-v"
+        ],
+        "exit_code": 0,
+        "fixture": "E02",
+        "ref": "db-v2.0",
+        "test_count": 7
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-v"
+        ],
+        "exit_code": 0,
+        "fixture": "E03",
+        "ref": "booking-v2.0",
+        "test_count": 6
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-v"
+        ],
+        "exit_code": 0,
+        "fixture": "E04",
+        "ref": "delivery-v1.0",
+        "test_count": 8
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-v"
+        ],
+        "exit_code": 0,
+        "fixture": "E03",
+        "ref": "booking-v1.0",
+        "test_count": 5
+      }
+    ],
+    "unit_test_count": 34
+  },
+  "semantic": {
+    "human_assessments": 0,
+    "limits": [
+      "Fixed facts were checked against source and runtime probes; correctness of an arbitrary generated document still requires independent judgment.",
+      "The human/model rubric's partial-credit policy and inter-rater agreement have not been calibrated.",
+      "Reference PDFs were structurally checked; visual glyph/layout quality was not independently assessed.",
+      "No claim is made about end-to-end skill improvement or any agent condition."
+    ],
+    "model_assessments": 0,
+    "points_per_fixture": 70,
+    "status": "NOT_CALIBRATED_NOT_ASSESSED",
+    "total_score_available": false,
+    "visual_rendering_assessments": 0
+  }
+}

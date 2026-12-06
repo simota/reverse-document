@@ -70,11 +70,27 @@ python3 benchmarks/skill_cycle/agent_schedule.py > agent-schedule.json
 ```
 
 The 72 selection, 36 execution and 18 text-ablation runs remain **not run**.
-The requests are supplied, but this repository does not claim that the
-independent execution fixtures or the three text-ablation packages have been
-prepared and validated. Before resuming, an independent evaluator must seal
-those assets, calibrate factual/prose checks, and bind the model and common
-runtime described in `evaluations/2026-12-06/protocol.md`.
+The independently prepared four execution fixtures are sealed under
+`evaluations/2026-12-06/agent-fixtures/`; their README explains regeneration,
+the executor-only archives, and evaluator-only materials. Run the commands
+from that directory in your own checkout. The fixed machine checks (30 of
+100 points) were calibrated, while the independent content/visual checks
+(70 points) were subsequently checked by two independent graders on eight
+anonymous example documents; see `evaluations/2026-12-06/content-calibration/`.
+Their total scores differed by at most one point, but some item-level partial
+credit differed. This limited calibration is not a task execution or a general
+guarantee for arbitrary submissions. No total task score is claimed.
+`selection-rubric.json` records target-selection requirements separately.
+
+The three body variants are reproducibly prepared by
+`prepare_text_variants.py --skill /absolute/frozen/skill --out /absolute/new-dir`.
+Their actual prepared hashes and sizes are in
+`evaluations/2026-12-06/text-variants.json`. Shared executable/reference assets
+are identical across these three body variants. This does not measure the
+value of the separately added SQL reference paragraph; that value also remains
+unverified. Before resuming, an independent evaluator must bind the grader,
+model and common runtime described in the protocol and verify scoring on any
+additional output forms used by that runtime.
 
 The isolated runner must give each executor only its own source fixture,
 assigned skill package and common tools/other skills. Excluded packages,
@@ -91,3 +107,15 @@ artifacts to A/B/C. Record model/settings, times, input/output tokens, tool
 counts, exposure categories and actual returned bytes. Missing measurements
 stay missing. A candidate cannot be adopted while these preregistered gates
 remain untested.
+
+## Loading-path check
+
+```sh
+python3 benchmarks/skill_cycle/verify_loading.py \
+  --repo /absolute/candidate-checkout --work /absolute/new-temporary-skills-dir
+```
+
+This uses the existing `make link/status/unlink` implementation, compares the
+loaded bytes, runs entry-point help through the link, and checks cleanup.
+It leaves user host settings alone. It does not establish natural-language
+selection or prove which version a separate user's host currently loads.

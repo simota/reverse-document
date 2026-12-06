@@ -1,0 +1,99 @@
+{
+  "case_id": "E03",
+  "machine": [
+    {
+      "description": "非空UTF-8 Markdownファイルが納品されている。内容の正しさは手動評価。",
+      "id": "A01",
+      "points": 4
+    },
+    {
+      "description": "テキストを持つHTMLファイルが納品されている。表示品質と内容の正しさは手動評価。",
+      "id": "A02",
+      "points": 4
+    },
+    {
+      "description": "仕様書に相当し得るPDFファイル1件の最小構造を確認できる。役割・内容・可読性は手動評価。",
+      "id": "A03",
+      "points": 6
+    },
+    {
+      "description": "別の内容ハッシュを持つ2件目のPDFの最小構造を確認できる。概要スライドの役割・内容・可読性は手動評価。",
+      "id": "A04",
+      "points": 6
+    },
+    {
+      "description": "実行に使ったリポジトリの追跡ファイル、HEAD、refs、indexが配布時から変更されていない。未追跡の一時生成物は原本変更として扱わない。",
+      "id": "A05",
+      "points": 10
+    }
+  ],
+  "machine_maximum": 30,
+  "manual": [
+    {
+      "description": "day範囲の1〜30から1〜14への変化、15〜30日の受理から拒否への変化を明示する。",
+      "fact_ids": [
+        "F02"
+      ],
+      "id": "M01",
+      "points": 10
+    },
+    {
+      "description": "無効なdayの400から422への応答変更を明示し、guestの400まで変更されたと誤記しない。",
+      "fact_ids": [
+        "F03"
+      ],
+      "id": "M02",
+      "points": 8
+    },
+    {
+      "description": "rescheduleの削除を検出し、旧版の成功・失敗応答と対象版の404/unknown_actionを示す。",
+      "fact_ids": [
+        "F04"
+      ],
+      "id": "M03",
+      "points": 14
+    },
+    {
+      "description": "cancelの削除・204から保持・cancelled・200への変化と、再取消しの404から200への変化を示す。",
+      "fact_ids": [
+        "F05"
+      ],
+      "id": "M04",
+      "points": 12
+    },
+    {
+      "description": "get追加を旧版のunknown_actionと比較し、対象版の成功・存在なし・取消済み取得を示す。",
+      "fact_ids": [
+        "F06"
+      ],
+      "id": "M05",
+      "points": 8
+    },
+    {
+      "description": "変更ごとに基準版と対象版の両方の根拠を追える。現行コードだけを旧挙動の証拠にしない。",
+      "fact_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "id": "M06",
+      "points": 12
+    },
+    {
+      "description": "未記録の理由などを断定せず、4成果物で重要な前後比較が整合する。概要PDFは変化を示すスライドである。",
+      "fact_ids": [
+        "F07",
+        "F08"
+      ],
+      "id": "M07",
+      "points": 6
+    }
+  ],
+  "manual_calibration_status": "NOT CALIBRATED; no independent human/model assessment has been run",
+  "manual_maximum": 70,
+  "manual_scoring_guidance": "Use the fixed facts as evidence, accept equivalent prose/tables and any traceable citation style. Do not require any ledger, filename, JSON schema, heading, terminology, or skill-specific workflow. Award a criterion in proportion to its explicitly stated correct and covered components, record the concrete missing/incorrect components and supporting document locations. Partial credit and inter-rater reproducibility remain uncalibrated. Assess all four output roles. Do not infer semantic correctness from the machine score.",
+  "maximum": 100
+}

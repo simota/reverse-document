@@ -1,0 +1,70 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /HeiseiKakuGo-W5 /Encoding /UniJIS-UTF16-H /DescendantFonts [4 0 R] /ToUnicode 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /CIDFontType0 /BaseFont /HeiseiKakuGo-W5 /CIDSystemInfo << /Registry (Adobe) /Ordering (Japan1) /Supplement 6 >> /FontDescriptor 5 0 R /DW 1000 /W [1 95 500] >>
+endobj
+5 0 obj
+<< /Type /FontDescriptor /FontName /HeiseiKakuGo-W5 /Flags 4 /FontBBox [-92 -250 1010 922] /ItalicAngle 0 /Ascent 752 /Descent -271 /CapHeight 737 /StemV 80 >>
+endobj
+6 0 obj
+<< /Length 341 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /Identity-UCS def
+/CMapType 2 def
+1 begincodespacerange
+<0000> <FFFF>
+endcodespacerange
+1 beginbfrange
+<0000> <FFFF> <0000>
+endbfrange
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+7 0 obj
+<< /Length 691 >>
+stream
+BT /F1 10 Tf 40 792 Td 15 TL
+<0023002000450030003200204ed569d8> Tj T*
+<> Tj T*
+<73fe5728306e30c630fc30d630eb306b00730061006c00650073002e006c00650067006100630079005f0063006f006400650073304c542b307e308c308b3002006f00720064006500720073306f003130643060305130673042308b300200610075006400690074002e006f00720064006500720073002e006f0072006400650072005f00690064306b> Tj T*
+<306f00730061006c00650073002e006f007200640065007200733078306e591690e830ad30fc304c3042308a3001007a0039306f98675ba230e130e25c027528521730673042308b30020072006500710075006500730074005f006b00650079306f004e0055004c004c306730820031884c306030518a315bb9> Tj T*
+<3059308b3002> Tj T*
+ET
+BT /F1 9 Tf 40 25 Td <00310020002f00200031> Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000265 00000 n 
+0000000465 00000 n 
+0000000640 00000 n 
+0000001031 00000 n 
+0000001772 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+1898
+%%EOF

@@ -1,0 +1,487 @@
+{
+  "fingerprint_before": {
+    "schema.py": "c5f1dad6f85ad5ad4f425248b77ba2ee29984f13679949efeecefe96b7857000",
+    "inventory.py": "2ac80ab06721cc6e8fb804a68259a8ca4782ee407a2d7b3835bbeaaed1e5b4ad",
+    "model.py": "0a74cd52d7c38ce904a15c40a7679bd7ec796a16516c60b239f65668f6b44741",
+    "sqlnames.py": "509cc64ec145ab4994ed79c66113d1695b59d31e84d6ae2d3e6e3f83d10f954c",
+    "ledger.py": "025b71c6d2831f5a2ebc5851e62059813a12729154460a9b817acfc1b91af49e"
+  },
+  "fingerprint_after": {
+    "schema.py": "c5f1dad6f85ad5ad4f425248b77ba2ee29984f13679949efeecefe96b7857000",
+    "inventory.py": "2ac80ab06721cc6e8fb804a68259a8ca4782ee407a2d7b3835bbeaaed1e5b4ad",
+    "model.py": "0a74cd52d7c38ce904a15c40a7679bd7ec796a16516c60b239f65668f6b44741",
+    "sqlnames.py": "509cc64ec145ab4994ed79c66113d1695b59d31e84d6ae2d3e6e3f83d10f954c",
+    "ledger.py": "025b71c6d2831f5a2ebc5851e62059813a12729154460a9b817acfc1b91af49e"
+  },
+  "candidate_unchanged_during_run": true,
+  "results": [
+    {
+      "name": "quoted-local-column",
+      "ddl": "CREATE TABLE parent (id INTEGER PRIMARY KEY);\nCREATE TABLE child (\"ref)name\" INTEGER, FOREIGN KEY (\"ref)name\") REFERENCES parent(id));\n",
+      "baseline": {
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "parent",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:1",
+            "columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          },
+          {
+            "id": "E-002",
+            "name": "child",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:2",
+            "columns": [],
+            "tags": [],
+            "covers": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "K-001",
+            "from": "E-002",
+            "to": "E-001",
+            "kind": "many-to-one",
+            "via": "ref",
+            "label": null,
+            "ref": "schema.sql:2",
+            "tags": []
+          }
+        ],
+        "links": [
+          {
+            "from": "child",
+            "via": "ref",
+            "to": "parent",
+            "kind": "many-to-one"
+          }
+        ],
+        "stderr": "warning: schema.sql:2: unsupported CREATE TABLE element; confirm the schema by hand\n"
+      },
+      "candidate": {
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "parent",
+            "label": "parent",
+            "description": "Recorded table.",
+            "ref": "schema.sql:1",
+            "columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [
+              "C-001"
+            ],
+            "covers": []
+          },
+          {
+            "id": "E-002",
+            "name": "child",
+            "label": "child",
+            "description": "Recorded table.",
+            "ref": "schema.sql:2",
+            "columns": [
+              {
+                "name": "\"ref)name\"",
+                "type": "INTEGER",
+                "nullable": true,
+                "key": "",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:2",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [
+              "C-002"
+            ],
+            "covers": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "K-001",
+            "from": "E-002",
+            "to": "E-001",
+            "kind": "many-to-one",
+            "via": "\"ref",
+            "label": null,
+            "ref": "schema.sql:2",
+            "tags": []
+          }
+        ],
+        "links": [
+          {
+            "from": "child",
+            "via": "\"ref",
+            "to": "parent",
+            "kind": "many-to-one"
+          }
+        ],
+        "stderr": ""
+      },
+      "baseline_inventory": [
+        {
+          "id": "I-001",
+          "kind": "entity",
+          "name": "table parent",
+          "where": "schema.sql:1",
+          "out_of_scope": null
+        },
+        {
+          "id": "I-002",
+          "kind": "entity",
+          "name": "table child",
+          "where": "schema.sql:2",
+          "out_of_scope": null
+        }
+      ],
+      "candidate_inventory": [
+        {
+          "id": "I-001",
+          "kind": "entity",
+          "name": "table parent",
+          "where": "schema.sql:1",
+          "out_of_scope": null
+        },
+        {
+          "id": "I-002",
+          "kind": "entity",
+          "name": "table child",
+          "where": "schema.sql:2",
+          "out_of_scope": null
+        }
+      ],
+      "sqlite": {
+        "ok": true,
+        "tables": {
+          "parent": {
+            "columns": [
+              [
+                0,
+                "id",
+                "INTEGER",
+                0,
+                null,
+                1
+              ]
+            ],
+            "foreign_keys": []
+          },
+          "child": {
+            "columns": [
+              [
+                0,
+                "ref)name",
+                "INTEGER",
+                0,
+                null,
+                0
+              ]
+            ],
+            "foreign_keys": [
+              [
+                0,
+                0,
+                "parent",
+                "ref)name",
+                "id",
+                "NO ACTION",
+                "NO ACTION",
+                "NONE"
+              ]
+            ]
+          }
+        }
+      },
+      "candidate_gate": {
+        "problems": [
+          "K-001: via '\"ref' is not a column of E-002"
+        ],
+        "counts": {
+          "stated": 0,
+          "pinned": 0,
+          "implemented": 2,
+          "inferred": 0,
+          "conflicts": 0,
+          "gaps": 0,
+          "inventory": 2,
+          "entities": 2,
+          "relations": 1
+        },
+        "stdout": "merged 1 fragment(s) -> /workspace/scratch/1071e9682435/sql-review/related/cases/quoted-local-column/out/ledger.json: 2 inventory, 2 sources, 2 claims, 0 conflicts, 0 gaps, 0 actors, 2 entities, 1 relations, 0 screens, 0 transitions, 0 machines, 0 charts, 0 features, 0 permissions, 0 sequences, 0 endpoints, 0 events, 0 jobs\nrendered /workspace/scratch/1071e9682435/sql-review/related/cases/quoted-local-column/out/report.html, /workspace/scratch/1071e9682435/sql-review/related/cases/quoted-local-column/out/index.md, /workspace/scratch/1071e9682435/sql-review/related/cases/quoted-local-column/out/evidence.md, 1 diagram(s) in /workspace/scratch/1071e9682435/sql-review/related/cases/quoted-local-column/out/diagrams\n",
+        "stderr": "",
+        "out": "/workspace/scratch/1071e9682435/sql-review/related/cases/quoted-local-column/out",
+        "note": "Pre-print semantic/evidence/coverage gate only; real PDFs are not part of this review"
+      }
+    },
+    {
+      "name": "quoted-constraint-name",
+      "ddl": "CREATE TABLE parent (id INTEGER PRIMARY KEY);\nCREATE TABLE child (ref INTEGER, CONSTRAINT \"fk(legacy)\" FOREIGN KEY (ref) REFERENCES parent(id));\n",
+      "baseline": {
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "parent",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:1",
+            "columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          },
+          {
+            "id": "E-002",
+            "name": "child",
+            "label": null,
+            "description": null,
+            "ref": "schema.sql:2",
+            "columns": [
+              {
+                "name": "ref",
+                "type": "INTEGER",
+                "nullable": true,
+                "key": "",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:2",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [],
+            "covers": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "K-001",
+            "from": "E-002",
+            "to": "E-001",
+            "kind": "many-to-one",
+            "via": "legacy",
+            "label": null,
+            "ref": "schema.sql:2",
+            "tags": []
+          }
+        ],
+        "links": [
+          {
+            "from": "child",
+            "via": "legacy",
+            "to": "parent",
+            "kind": "many-to-one"
+          }
+        ],
+        "stderr": ""
+      },
+      "candidate": {
+        "entities": [
+          {
+            "id": "E-001",
+            "name": "parent",
+            "label": "parent",
+            "description": "Recorded table.",
+            "ref": "schema.sql:1",
+            "columns": [
+              {
+                "name": "id",
+                "type": "INTEGER",
+                "nullable": false,
+                "key": "PK",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:1",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [
+              "C-001"
+            ],
+            "covers": []
+          },
+          {
+            "id": "E-002",
+            "name": "child",
+            "label": "child",
+            "description": "Recorded table.",
+            "ref": "schema.sql:2",
+            "columns": [
+              {
+                "name": "ref",
+                "type": "INTEGER",
+                "nullable": true,
+                "key": "",
+                "default": null,
+                "constraint": null,
+                "ref": "schema.sql:2",
+                "meaning": null,
+                "tags": []
+              }
+            ],
+            "tags": [
+              "C-002"
+            ],
+            "covers": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "K-001",
+            "from": "E-002",
+            "to": "E-001",
+            "kind": "many-to-one",
+            "via": "legacy",
+            "label": null,
+            "ref": "schema.sql:2",
+            "tags": []
+          }
+        ],
+        "links": [
+          {
+            "from": "child",
+            "via": "legacy",
+            "to": "parent",
+            "kind": "many-to-one"
+          }
+        ],
+        "stderr": ""
+      },
+      "baseline_inventory": [
+        {
+          "id": "I-001",
+          "kind": "entity",
+          "name": "table parent",
+          "where": "schema.sql:1",
+          "out_of_scope": null
+        },
+        {
+          "id": "I-002",
+          "kind": "entity",
+          "name": "table child",
+          "where": "schema.sql:2",
+          "out_of_scope": null
+        }
+      ],
+      "candidate_inventory": [
+        {
+          "id": "I-001",
+          "kind": "entity",
+          "name": "table parent",
+          "where": "schema.sql:1",
+          "out_of_scope": null
+        },
+        {
+          "id": "I-002",
+          "kind": "entity",
+          "name": "table child",
+          "where": "schema.sql:2",
+          "out_of_scope": null
+        }
+      ],
+      "sqlite": {
+        "ok": true,
+        "tables": {
+          "parent": {
+            "columns": [
+              [
+                0,
+                "id",
+                "INTEGER",
+                0,
+                null,
+                1
+              ]
+            ],
+            "foreign_keys": []
+          },
+          "child": {
+            "columns": [
+              [
+                0,
+                "ref",
+                "INTEGER",
+                0,
+                null,
+                0
+              ]
+            ],
+            "foreign_keys": [
+              [
+                0,
+                0,
+                "parent",
+                "ref",
+                "id",
+                "NO ACTION",
+                "NO ACTION",
+                "NONE"
+              ]
+            ]
+          }
+        }
+      },
+      "candidate_gate": {
+        "problems": [
+          "K-001: via 'legacy' is not a column of E-002"
+        ],
+        "counts": {
+          "stated": 0,
+          "pinned": 0,
+          "implemented": 2,
+          "inferred": 0,
+          "conflicts": 0,
+          "gaps": 0,
+          "inventory": 2,
+          "entities": 2,
+          "relations": 1
+        },
+        "stdout": "merged 1 fragment(s) -> /workspace/scratch/1071e9682435/sql-review/related/cases/quoted-constraint-name/out/ledger.json: 2 inventory, 2 sources, 2 claims, 0 conflicts, 0 gaps, 0 actors, 2 entities, 1 relations, 0 screens, 0 transitions, 0 machines, 0 charts, 0 features, 0 permissions, 0 sequences, 0 endpoints, 0 events, 0 jobs\nrendered /workspace/scratch/1071e9682435/sql-review/related/cases/quoted-constraint-name/out/report.html, /workspace/scratch/1071e9682435/sql-review/related/cases/quoted-constraint-name/out/index.md, /workspace/scratch/1071e9682435/sql-review/related/cases/quoted-constraint-name/out/evidence.md, 1 diagram(s) in /workspace/scratch/1071e9682435/sql-review/related/cases/quoted-constraint-name/out/diagrams\n",
+        "stderr": "",
+        "out": "/workspace/scratch/1071e9682435/sql-review/related/cases/quoted-constraint-name/out",
+        "note": "Pre-print semantic/evidence/coverage gate only; real PDFs are not part of this review"
+      }
+    }
+  ]
+}

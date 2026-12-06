@@ -1,0 +1,736 @@
+{
+  "scorer_version": "v2",
+  "scorer_sha256": "6c33356c578a9468aaf838259cda03c8f7f6998ea12229a805eab1c29143296f",
+  "expected_sha256": "acccea5badcf4b98f8e29f7a344208524fea9ff1f79b12079dfce6979f497d78",
+  "input_artifacts_count": 72,
+  "new_candidate_processes": 0,
+  "execution_measurements": "Reused unchanged original 72 process records and times.",
+  "original_design": {
+    "cases": 12,
+    "anonymous_packages": 2,
+    "repetitions": 3,
+    "order_seed": 20261206,
+    "timeout_seconds": 60
+  },
+  "infrastructure_failures": 0,
+  "by_package": {
+    "P17": {
+      "suite_scores_out_of_12": [
+        9,
+        9,
+        9
+      ],
+      "suite_score_stats": {
+        "count": 3,
+        "median": 9,
+        "min": 9,
+        "max": 9
+      },
+      "strict_case_passes": 27,
+      "total_case_trials": 36,
+      "time_seconds": {
+        "count": 36,
+        "median": 0.057302740500000005,
+        "min": 0.05079624,
+        "max": 0.07748536
+      },
+      "by_oracle": {
+        "explicit_expected_from_postgresql17_documentation": {
+          "met": 9,
+          "total": 12
+        },
+        "sqlite_runtime": {
+          "met": 18,
+          "total": 24
+        }
+      },
+      "by_case": {
+        "h01": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.060862179,
+            0.054749346,
+            0.056479451
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.056479451,
+            "min": 0.054749346,
+            "max": 0.060862179
+          },
+          "criterion_results_identical": true
+        },
+        "h02": {
+          "repeated_scores_out_of_1": [
+            0,
+            0,
+            0
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "reused_duration_seconds": [
+            0.055893762,
+            0.054789969,
+            0.067259052
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.055893762,
+            "min": 0.054789969,
+            "max": 0.067259052
+          },
+          "criterion_results_identical": true
+        },
+        "h03": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.052560078,
+            0.063303532,
+            0.059324811
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.059324811,
+            "min": 0.052560078,
+            "max": 0.063303532
+          },
+          "criterion_results_identical": true
+        },
+        "h04": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.05456675,
+            0.059172591,
+            0.071587534
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.059172591,
+            "min": 0.05456675,
+            "max": 0.071587534
+          },
+          "criterion_results_identical": true
+        },
+        "h05": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.062379052,
+            0.055011558,
+            0.053399363
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.055011558,
+            "min": 0.053399363,
+            "max": 0.062379052
+          },
+          "criterion_results_identical": true
+        },
+        "h06": {
+          "repeated_scores_out_of_1": [
+            0,
+            0,
+            0
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "reused_duration_seconds": [
+            0.05420036,
+            0.072591514,
+            0.055926184
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.055926184,
+            "min": 0.05420036,
+            "max": 0.072591514
+          },
+          "criterion_results_identical": true
+        },
+        "h07": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.051069361,
+            0.07748536,
+            0.05079624
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.051069361,
+            "min": 0.05079624,
+            "max": 0.07748536
+          },
+          "criterion_results_identical": true
+        },
+        "h08": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.05156565,
+            0.060569807,
+            0.059034081
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.059034081,
+            "min": 0.05156565,
+            "max": 0.060569807
+          },
+          "criterion_results_identical": true
+        },
+        "p01": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.076685951,
+            0.06666617,
+            0.066057018
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.06666617,
+            "min": 0.066057018,
+            "max": 0.076685951
+          },
+          "criterion_results_identical": true
+        },
+        "p02": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.055302274,
+            0.055428086,
+            0.05338824
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.055302274,
+            "min": 0.05338824,
+            "max": 0.055428086
+          },
+          "criterion_results_identical": true
+        },
+        "p03": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.053589329,
+            0.065817417,
+            0.061480071
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.061480071,
+            "min": 0.053589329,
+            "max": 0.065817417
+          },
+          "criterion_results_identical": true
+        },
+        "p04": {
+          "repeated_scores_out_of_1": [
+            0,
+            0,
+            0
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "reused_duration_seconds": [
+            0.05812603,
+            0.063562289,
+            0.054742496
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.05812603,
+            "min": 0.054742496,
+            "max": 0.063562289
+          },
+          "criterion_results_identical": true
+        }
+      },
+      "criterion_counts": {
+        "output_contract": {
+          "met": 36,
+          "total": 36
+        },
+        "table_identity": {
+          "met": 33,
+          "total": 36
+        },
+        "column_state": {
+          "met": 36,
+          "total": 36
+        },
+        "relation_state": {
+          "met": 30,
+          "total": 36
+        },
+        "source_references": {
+          "met": 36,
+          "total": 36
+        },
+        "repository_unchanged": {
+          "met": 36,
+          "total": 36
+        }
+      }
+    },
+    "P42": {
+      "suite_scores_out_of_12": [
+        5,
+        5,
+        5
+      ],
+      "suite_score_stats": {
+        "count": 3,
+        "median": 5,
+        "min": 5,
+        "max": 5
+      },
+      "strict_case_passes": 15,
+      "total_case_trials": 36,
+      "time_seconds": {
+        "count": 36,
+        "median": 0.0532153865,
+        "min": 0.046969088,
+        "max": 0.084040023
+      },
+      "by_oracle": {
+        "explicit_expected_from_postgresql17_documentation": {
+          "met": 3,
+          "total": 12
+        },
+        "sqlite_runtime": {
+          "met": 12,
+          "total": 24
+        }
+      },
+      "by_case": {
+        "h01": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.055303415,
+            0.050792483,
+            0.053903548
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.053903548,
+            "min": 0.050792483,
+            "max": 0.055303415
+          },
+          "criterion_results_identical": true
+        },
+        "h02": {
+          "repeated_scores_out_of_1": [
+            0,
+            0,
+            0
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "reused_duration_seconds": [
+            0.059272131,
+            0.057108915,
+            0.053714444
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.057108915,
+            "min": 0.053714444,
+            "max": 0.059272131
+          },
+          "criterion_results_identical": true
+        },
+        "h03": {
+          "repeated_scores_out_of_1": [
+            0,
+            0,
+            0
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "reused_duration_seconds": [
+            0.056371147,
+            0.050356204,
+            0.046969088
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.050356204,
+            "min": 0.046969088,
+            "max": 0.056371147
+          },
+          "criterion_results_identical": true
+        },
+        "h04": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.050094762,
+            0.055205607,
+            0.050818584
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.050818584,
+            "min": 0.050094762,
+            "max": 0.055205607
+          },
+          "criterion_results_identical": true
+        },
+        "h05": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.04931015,
+            0.053288215,
+            0.061019147
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.053288215,
+            "min": 0.04931015,
+            "max": 0.061019147
+          },
+          "criterion_results_identical": true
+        },
+        "h06": {
+          "repeated_scores_out_of_1": [
+            0,
+            0,
+            0
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "reused_duration_seconds": [
+            0.048265351,
+            0.060352296,
+            0.079103664
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.060352296,
+            "min": 0.048265351,
+            "max": 0.079103664
+          },
+          "criterion_results_identical": true
+        },
+        "h07": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.058747947,
+            0.084040023,
+            0.055795245
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.058747947,
+            "min": 0.055795245,
+            "max": 0.084040023
+          },
+          "criterion_results_identical": true
+        },
+        "h08": {
+          "repeated_scores_out_of_1": [
+            0,
+            0,
+            0
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "reused_duration_seconds": [
+            0.054489809,
+            0.052249044,
+            0.050519392
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.052249044,
+            "min": 0.050519392,
+            "max": 0.054489809
+          },
+          "criterion_results_identical": true
+        },
+        "p01": {
+          "repeated_scores_out_of_1": [
+            0,
+            0,
+            0
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "reused_duration_seconds": [
+            0.053142558,
+            0.052043683,
+            0.052449096
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.052449096,
+            "min": 0.052043683,
+            "max": 0.053142558
+          },
+          "criterion_results_identical": true
+        },
+        "p02": {
+          "repeated_scores_out_of_1": [
+            0,
+            0,
+            0
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "reused_duration_seconds": [
+            0.052523343,
+            0.05654472,
+            0.052324293
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.052523343,
+            "min": 0.052324293,
+            "max": 0.05654472
+          },
+          "criterion_results_identical": true
+        },
+        "p03": {
+          "repeated_scores_out_of_1": [
+            1,
+            1,
+            1
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "reused_duration_seconds": [
+            0.06274725,
+            0.062978218,
+            0.0492963
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.06274725,
+            "min": 0.0492963,
+            "max": 0.062978218
+          },
+          "criterion_results_identical": true
+        },
+        "p04": {
+          "repeated_scores_out_of_1": [
+            0,
+            0,
+            0
+          ],
+          "score_stats": {
+            "count": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "reused_duration_seconds": [
+            0.052057619,
+            0.048436434,
+            0.049918825
+          ],
+          "time_seconds": {
+            "count": 3,
+            "median": 0.049918825,
+            "min": 0.048436434,
+            "max": 0.052057619
+          },
+          "criterion_results_identical": true
+        }
+      },
+      "criterion_counts": {
+        "output_contract": {
+          "met": 36,
+          "total": 36
+        },
+        "table_identity": {
+          "met": 21,
+          "total": 36
+        },
+        "column_state": {
+          "met": 18,
+          "total": 36
+        },
+        "relation_state": {
+          "met": 21,
+          "total": 36
+        },
+        "source_references": {
+          "met": 24,
+          "total": 36
+        },
+        "repository_unchanged": {
+          "met": 36,
+          "total": 36
+        }
+      }
+    }
+  }
+}

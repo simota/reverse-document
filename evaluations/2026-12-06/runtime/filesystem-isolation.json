@@ -1,0 +1,32 @@
+{
+  "command": [
+    "bwrap",
+    "--ro-bind",
+    "/",
+    "/",
+    "--unshare-user",
+    "--unshare-pid",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/workspace",
+    "--tmpfs",
+    "/home",
+    "--tmpfs",
+    "/root",
+    "--bind",
+    "/workspace/scratch/1071e9682435/runtime-check/visible-task",
+    "/task",
+    "--chdir",
+    "/task",
+    "/usr/bin/python3",
+    "-c",
+    "from pathlib import Path; import json; print(json.dumps({'visible': Path('/task/visible.txt').exists(), 'withheld': Path('/workspace/scratch/1071e9682435/runtime-check/withheld.txt').exists(), 'root_skills': Path('/root/.codex/skills').exists(), 'agent_skills': Path('/home/agent/.codex/skills').exists()}))"
+  ],
+  "returncode": 1,
+  "seconds": 0.005,
+  "stdout": "",
+  "stderr": "bwrap: Failed to mount tmpfs: No such file or directory\n"
+}

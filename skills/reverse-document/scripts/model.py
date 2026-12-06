@@ -23,6 +23,7 @@ import re
 from pathlib import Path
 
 from gitio import file_lines
+import sqlnames
 
 MODEL = ("actors", "entities", "relations", "screens", "transitions", "machines", "charts",
          "features", "permissions", "sequences", "endpoints", "events", "jobs")
@@ -178,9 +179,17 @@ def located(repo, ref, name, *alternatives):
     n = int(m["line"])
     if not 1 <= n <= len(lines):
         return f"line {n} is outside {m['path']}"
-    line = lines[n - 1].lower()
-    if not any(re.search(r"(?<!\w)" + re.escape(str(x).lower()) + r"(?!\w)", line)
-               for x in (name, *alternatives) if x):
+    line = lines[n - 1]
+    def mentioned(value):
+        # A qualified or quoted SQL name must match as a whole. The lexical
+        # fallback remains for API paths, ORM attributes and other contracts.
+        parts = sqlnames.components(value) if Path(m["path"]).suffix.lower() == ".sql" else None
+        if parts is not None:
+            if sqlnames.mentions(line, value):
+                return True
+            return len(parts) > 1 and sqlnames.mentions("\n".join(lines[n - 1:]), value, first_line_only=True)
+        return re.search(r"(?<!\w)" + re.escape(str(value).lower()) + r"(?!\w)", line.lower())
+    if not any(mentioned(x) for x in (name, *alternatives) if x):
         return f"{ref} does not mention {name!r}"
     return None
 
@@ -255,7 +264,10 @@ def check(data, ids, repo, documents, out=None):
         why = located(repo, e.get("ref"), e.get("name"))
         if why:
             miss(f"{eid}: {why}")
-        names[str(e.get("name", "")).lower()] = eid
+        identity = sqlnames.key(e.get("name", ""))
+        if identity in names:
+            miss(f"{eid}: entity name {e.get('name')!r} appears twice")
+        names[identity] = eid
         seen = set()
         for c in e.get("columns", []):
             cname = c.get("name")
@@ -433,6 +445,6 @@ def check(data, ids, repo, documents, out=None):
 
     for iid, item in ids["inventory"].items():
         name = str(item.get("name", ""))
-        if item.get("kind") == "entity" and name.split(" ", 1)[-1].lower() in names:
+        if item.get("kind") == "entity" and sqlnames.key(name.split(" ", 1)[-1]) in names:
             covered.add(iid)
     return problems, used, covered

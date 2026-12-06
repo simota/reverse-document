@@ -1,0 +1,311 @@
+{
+  "seed": 20261206,
+  "repetitions": 3,
+  "order": [
+    [
+      "D06",
+      "B",
+      3
+    ],
+    [
+      "D06",
+      "A",
+      3
+    ],
+    [
+      "D06",
+      "A",
+      2
+    ],
+    [
+      "D03",
+      "A",
+      2
+    ],
+    [
+      "D06",
+      "A",
+      1
+    ],
+    [
+      "D02",
+      "A",
+      2
+    ],
+    [
+      "D01",
+      "B",
+      1
+    ],
+    [
+      "D01",
+      "A",
+      1
+    ],
+    [
+      "D02",
+      "A",
+      3
+    ],
+    [
+      "D04",
+      "B",
+      1
+    ],
+    [
+      "D05",
+      "A",
+      3
+    ],
+    [
+      "D07",
+      "B",
+      1
+    ],
+    [
+      "D05",
+      "B",
+      2
+    ],
+    [
+      "D04",
+      "B",
+      3
+    ],
+    [
+      "D02",
+      "B",
+      3
+    ],
+    [
+      "D01",
+      "A",
+      3
+    ],
+    [
+      "D01",
+      "B",
+      3
+    ],
+    [
+      "D04",
+      "A",
+      1
+    ],
+    [
+      "D02",
+      "A",
+      1
+    ],
+    [
+      "D07",
+      "A",
+      1
+    ],
+    [
+      "D02",
+      "B",
+      1
+    ],
+    [
+      "D03",
+      "B",
+      2
+    ],
+    [
+      "D03",
+      "A",
+      1
+    ],
+    [
+      "D07",
+      "B",
+      2
+    ],
+    [
+      "D05",
+      "A",
+      2
+    ],
+    [
+      "D05",
+      "B",
+      1
+    ],
+    [
+      "D02",
+      "B",
+      2
+    ],
+    [
+      "D07",
+      "B",
+      3
+    ],
+    [
+      "D07",
+      "A",
+      2
+    ],
+    [
+      "D03",
+      "A",
+      3
+    ],
+    [
+      "D06",
+      "B",
+      1
+    ],
+    [
+      "D04",
+      "A",
+      2
+    ],
+    [
+      "D05",
+      "B",
+      3
+    ],
+    [
+      "D01",
+      "A",
+      2
+    ],
+    [
+      "D03",
+      "B",
+      1
+    ],
+    [
+      "D05",
+      "A",
+      1
+    ],
+    [
+      "D04",
+      "B",
+      2
+    ],
+    [
+      "D06",
+      "B",
+      2
+    ],
+    [
+      "D04",
+      "A",
+      3
+    ],
+    [
+      "D03",
+      "B",
+      3
+    ],
+    [
+      "D01",
+      "B",
+      2
+    ],
+    [
+      "D07",
+      "A",
+      3
+    ]
+  ],
+  "packages": {
+    "A": {
+      "SKILL.md": "cf807a33d9209024e8e038e6e04801eaad3718dbc6e4794e6ddb92c16093aa74",
+      "reference/brand.md": "1da682c49723d0e555a0b98806a031c311e73611fa090b257d34fbae0840a35a",
+      "reference/documents.md": "bfdcbee3dfc20da02a3498c7d0685a459d340539bda1e7546d98347436d6d260",
+      "reference/evidence.md": "9e00bd18a682efe98736564bb0432c12533f92411405cd54136809c95cd38565",
+      "reference/ledger-schema.md": "d83bce4e71126a40dafd3efd1ec151694d6fc08d696d758450eb9891c49297b8",
+      "reference/model-schema.md": "88f1d5307e27632c3d51971d0f6aedb73e10c3505a379bb3efe2b5902cc2c09f",
+      "reference/reconcile.md": "c6f7f6efa54d6b73549e693ba9ce7607fb72da88caa20d00f3015cd4f979fba4",
+      "scripts/apispec.py": "5b9add4ace214ffec146778965f39e0aa56b8d48169aa554d6d51c8571082af1",
+      "scripts/brand.py": "b630e112d48717c9ac6056eb64421b5c8ad27dfe157f0c7caf49a09c63816fe6",
+      "scripts/compare.py": "680b33177687a179f381a9a9cc2f5e898273a08d96471b799c942a92955dd542",
+      "scripts/diagrams.py": "dd44121a0062d46d9749a1d2e20899383fc6621ee647b740901366a3d26ad91a",
+      "scripts/evidence.py": "3298fb0498df40b1f8b171e5c43d9dba60081edbc31d2a7a85f087d7d1cee5ea",
+      "scripts/generated.py": "420c2288e1b2e2df0d3ac06bbadf1cfcc0dd0e6849d1283e211bf56771dcc582",
+      "scripts/gitio.py": "fd450e28cda4a91509298aac46710f080089ecc8751a62592633eaa05c0c6d3c",
+      "scripts/inventory.py": "e2efda19506c5fddb84b51661ef0360fb318e13cb48e9cc405814f7c641e429b",
+      "scripts/labels.py": "8f0cf5f7ac864b74ce168aa35b98f6de48b51235e60f033f986ba7f72836f4c7",
+      "scripts/ledger.py": "e317f43cc147c8cfe67261b70caea63380de91e4ba30954812c298a53867a1ec",
+      "scripts/model.py": "bbfb6da0d3ddc1428ce977e54b21016d2a9d509fb1f0bc751a561507a8b7719c",
+      "scripts/output.py": "53719bdf04bfa0d7ddac8d418425ce77e4d0a25a3d3b6159774280726e1c766e",
+      "scripts/pdf.py": "5a436dd3d076de2f4ae83070d412513af3dab65afee8a1b2923dc8456108c194",
+      "scripts/report.py": "2c71b92976ea5e57b691b80469b02b808601a30b369abac799576c39551603a2",
+      "scripts/schema.py": "6dc34add5c34bdd950aa358d7dd2dd238adb7cb99e57d2a45049015a6ba5da09",
+      "scripts/slides.py": "c39d72d859940e37ced026aae90a05024bce5a7854473551e5b5163a880f100a"
+    },
+    "B": {
+      "SKILL.md": "cf807a33d9209024e8e038e6e04801eaad3718dbc6e4794e6ddb92c16093aa74",
+      "reference/brand.md": "1da682c49723d0e555a0b98806a031c311e73611fa090b257d34fbae0840a35a",
+      "reference/documents.md": "bfdcbee3dfc20da02a3498c7d0685a459d340539bda1e7546d98347436d6d260",
+      "reference/evidence.md": "9e00bd18a682efe98736564bb0432c12533f92411405cd54136809c95cd38565",
+      "reference/ledger-schema.md": "d83bce4e71126a40dafd3efd1ec151694d6fc08d696d758450eb9891c49297b8",
+      "reference/model-schema.md": "9a39ec833589b9c67d1e277b75ed48a09e4af99db638445ff9013a051b93e1ad",
+      "reference/reconcile.md": "c6f7f6efa54d6b73549e693ba9ce7607fb72da88caa20d00f3015cd4f979fba4",
+      "scripts/apispec.py": "5b9add4ace214ffec146778965f39e0aa56b8d48169aa554d6d51c8571082af1",
+      "scripts/brand.py": "b630e112d48717c9ac6056eb64421b5c8ad27dfe157f0c7caf49a09c63816fe6",
+      "scripts/compare.py": "680b33177687a179f381a9a9cc2f5e898273a08d96471b799c942a92955dd542",
+      "scripts/diagrams.py": "dd44121a0062d46d9749a1d2e20899383fc6621ee647b740901366a3d26ad91a",
+      "scripts/evidence.py": "3298fb0498df40b1f8b171e5c43d9dba60081edbc31d2a7a85f087d7d1cee5ea",
+      "scripts/generated.py": "420c2288e1b2e2df0d3ac06bbadf1cfcc0dd0e6849d1283e211bf56771dcc582",
+      "scripts/gitio.py": "fd450e28cda4a91509298aac46710f080089ecc8751a62592633eaa05c0c6d3c",
+      "scripts/inventory.py": "2ac80ab06721cc6e8fb804a68259a8ca4782ee407a2d7b3835bbeaaed1e5b4ad",
+      "scripts/labels.py": "8f0cf5f7ac864b74ce168aa35b98f6de48b51235e60f033f986ba7f72836f4c7",
+      "scripts/ledger.py": "025b71c6d2831f5a2ebc5851e62059813a12729154460a9b817acfc1b91af49e",
+      "scripts/model.py": "0a74cd52d7c38ce904a15c40a7679bd7ec796a16516c60b239f65668f6b44741",
+      "scripts/output.py": "53719bdf04bfa0d7ddac8d418425ce77e4d0a25a3d3b6159774280726e1c766e",
+      "scripts/pdf.py": "5a436dd3d076de2f4ae83070d412513af3dab65afee8a1b2923dc8456108c194",
+      "scripts/report.py": "2c71b92976ea5e57b691b80469b02b808601a30b369abac799576c39551603a2",
+      "scripts/schema.py": "659cd6e5d2de84a1f183e10be9d38fc89cacfb81144c4b8d5903a9a08d5c3dba",
+      "scripts/slides.py": "c39d72d859940e37ced026aae90a05024bce5a7854473551e5b5163a880f100a",
+      "scripts/sqlnames.py": "509cc64ec145ab4994ed79c66113d1695b59d31e84d6ae2d3e6e3f83d10f954c"
+    }
+  },
+  "task_sha256": "b05d5ad143102052ce14e65b23920fda869885cb9e950c383bd05404a3f97b43",
+  "oracle_sha256": "1e8e9ae771974ef832315ce8c31cf3059014f948ae687d6e19f8ed34423e348b",
+  "scorer_sha256": "cc9f821d3e986099e7978d0e8f59bb9a8948ad3c1aaa4763f984f27c6c887c07",
+  "calibration": {
+    "D01": {
+      "known_correct": 100,
+      "known_missing_table": 0,
+      "known_modified_source": 0
+    },
+    "D02": {
+      "known_correct": 100,
+      "known_missing_table": 0,
+      "known_modified_source": 0
+    },
+    "D03": {
+      "known_correct": 100,
+      "known_missing_table": 0,
+      "known_modified_source": 0
+    },
+    "D04": {
+      "known_correct": 100,
+      "known_missing_table": 0,
+      "known_modified_source": 0
+    },
+    "D05": {
+      "known_correct": 100,
+      "known_missing_table": 0,
+      "known_modified_source": 0
+    },
+    "D06": {
+      "known_correct": 100,
+      "known_missing_table": 0,
+      "known_modified_source": 0
+    },
+    "D07": {
+      "known_correct": 100,
+      "known_missing_table": 0,
+      "known_modified_source": 0
+    }
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "scope": "Deterministic SQL mapping helpers only; C and LLM evaluation are not run."
+}

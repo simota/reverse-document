@@ -26,13 +26,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitio import GitError, Repo  # noqa: E402
 from inventory import SKIP_DIR, TEST_PATH  # noqa: E402
 import output  # noqa: E402
+import sqlnames  # noqa: E402
 
-IDENT = r'[`"\[]?(\w+(?:\.\w+)?)[`"\]]?'
-CREATE = re.compile(r"CREATE\s+(?:TEMP(?:ORARY)?\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?" + IDENT + r"\s*\(", re.I)
+IDENT = "(" + sqlnames.NAME + ")"
+CREATE = sqlnames.CREATE
 ALTER = re.compile(r"ALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?" + IDENT + r"\s+([^;]+)(?:;|\Z)", re.I)
-DROP = re.compile(r"DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?" + IDENT, re.I)
+DROP = re.compile(r"DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?" + IDENT + r"(?=\s*(?:;|\Z|CASCADE\b|RESTRICT\b))", re.I)
 TABLE_CONSTRAINT = re.compile(r'^(?:CONSTRAINT\s+(?:"(?:[^"]|"")*"|`[^`]*`|\[[^]]*\]|\w+)\s+)?(PRIMARY\s+KEY|FOREIGN\s+KEY|UNIQUE|CHECK|INDEX|KEY|EXCLUDE)\b', re.I)
-REFERENCES = re.compile(r"REFERENCES\s+" + IDENT + r"\s*(?:\(\s*[`\"]?(\w+)[`\"]?\s*\))?", re.I)
+REFERENCES = re.compile(r"\bREFERENCES\s+" + IDENT + r"(?![\w$.\"`\[\]])", re.I)
 CHECK = re.compile(r"\bCHECK\s*(\((?:[^()]|\([^()]*\))*\))", re.I)
 COLUMN_STOP = re.compile(r"\s(NOT\s+NULL|NULL|PRIMARY|UNIQUE|DEFAULT|REFERENCES|CHECK|CONSTRAINT|GENERATED|COLLATE|AUTO_INCREMENT|AUTOINCREMENT)\b", re.I)
 PRISMA_MODEL = re.compile(r"^model\s+(\w+)\s*\{(.*?)^\}", re.M | re.S)
@@ -75,8 +76,8 @@ def quoted_end(text, start):
     return len(text)
 
 
-def sql_text(text, hide_literals=False):
-    """Mask comments (and optionally literals) without changing source offsets."""
+def sql_text(text, hide_literals=False, hide_identifiers=False):
+    """Mask comments/selected quoted tokens without changing source offsets."""
     chars = list(text)
     i = 0
     while i < len(text):
@@ -100,10 +101,25 @@ def sql_text(text, hide_literals=False):
             if end is None:
                 i += 1
                 continue
-            hidden = hide_literals and text[i] in "'$"
+            hidden = ((hide_literals and text[i] in "'$")
+                      or (hide_identifiers and text[i] in '\"`['))
         if hidden:
             chars[i:end] = ["\n" if c == "\n" else " " for c in text[i:end]]
         i = end
+    return "".join(chars)
+
+
+def top_level_sql(text):
+    """Keywords outside quoted names, literals and parenthesized expressions."""
+    syntax = sql_text(text, hide_literals=True, hide_identifiers=True)
+    chars, depth = list(syntax), 0
+    for offset, ch in enumerate(syntax):
+        if ch == "(":
+            depth += 1
+        if depth and ch != "\n":
+            chars[offset] = " "
+        if ch == ")":
+            depth = max(0, depth - 1)
     return "".join(chars)
 
 
@@ -145,6 +161,47 @@ def closing(text, open_at):
     return len(text)
 
 
+def identifier_list(text, start, path, line):
+    """A parenthesized column list, keeping delimiters inside quoted names."""
+    while start < len(text) and text[start].isspace():
+        start += 1
+    if start == len(text) or text[start] != "(":
+        return None
+    end = closing(text, start)
+    if end == len(text):
+        warning(path, line + text.count("\n", 0, start), "unclosed column list")
+        return None
+    body = text[start + 1:end]
+    names = []
+    for offset, part in split_top(body):
+        value = part.strip()
+        if not re.fullmatch(sqlnames.PART, value):
+            warning(path, line + text.count("\n", 0, start + 1 + offset), "unsupported column list")
+            return None
+        names.append(sqlnames.display(value))
+    return names, start + 1 + len(body) - len(body.lstrip()), end + 1
+
+
+def referenced_columns(text, path, line):
+    """The REFERENCES target and optional column list; None means no clause."""
+    keyword = re.search(r"\bREFERENCES\b", top_level_sql(text), re.I)
+    if keyword is None:
+        return None
+    match = REFERENCES.match(text, keyword.start())
+    if match is None:
+        warning(path, line + text.count("\n", 0, keyword.start()), "unsupported REFERENCES target")
+        return None
+    start = match.end()
+    while start < len(text) and text[start].isspace():
+        start += 1
+    if start < len(text) and text[start] == "(":
+        columns = identifier_list(text, start, path, line)
+        if columns is None:
+            return None
+        return match.group(1), columns[0]
+    return match.group(1), None
+
+
 def default_value(text, syntax):
     keyword = re.search(r"\bDEFAULT\b", syntax, re.I)
     if not keyword:
@@ -164,28 +221,55 @@ def default_value(text, syntax):
 
 
 def column(definition, path, line):
-    m = re.match(r'\s*[`"\[]?(\w+)[`"\]]?\s+(.*)', definition, re.S)
+    m = re.match(r"\s*(" + sqlnames.PART + r")\s+(.*)", definition, re.S)
     if not m:
         return None, None
-    name, rest = m.group(1), " " + m.group(2).strip()
+    name, rest = sqlnames.display(m.group(1)), " " + m.group(2).strip()
     if (definition.lstrip()[0] not in '`"[' and name.upper() in
             {"CONSTRAINT", "PRIMARY", "FOREIGN", "UNIQUE", "CHECK", "INDEX", "KEY", "EXCLUDE",
              "LIKE", "FULLTEXT", "SPATIAL", "PARTITION", "PERIOD"}):
         return None, None
-    syntax = sql_text(rest, hide_literals=True)
+    syntax = top_level_sql(rest)
     stop = COLUMN_STOP.search(syntax)
     ctype = " ".join((rest[:stop.start()] if stop else rest).split())
     primary = bool(re.search(r"\bPRIMARY\s+KEY\b", syntax, re.I))
     not_null = bool(re.search(r"\bNOT\s+NULL\b", syntax, re.I))
     keys = [k for k, hit in (("PK", primary), ("UK", re.search(r"\bUNIQUE\b", syntax, re.I)),
                              ("FK", re.search(r"\bREFERENCES\b", syntax, re.I))) if hit]
-    check = CHECK.search(syntax)
-    ref = REFERENCES.search(syntax)
+    check = CHECK.search(sql_text(rest, hide_literals=True, hide_identifiers=True))
+    ref = referenced_columns(rest, path, line)
     col = {"name": name, "type": ctype or "?", "nullable": not (not_null or primary),
            "key": ",".join(keys), "default": default_value(rest, syntax),
            "constraint": f"CHECK {rest[check.start(1):check.end(1)]}" if check else None,
            "ref": f"{path}:{line}", "meaning": None, "tags": []}
-    return col, (ref.group(1), ref.group(2)) if ref else None
+    return col, ref
+
+
+def sql_reference(name, columns, target, target_columns, ref, constraint=None):
+    """Keep target columns internally so later DDL can remove dependencies."""
+    return {"from": sqlnames.key(name), "via": columns[0], "to": sqlnames.key(target), "ref": ref,
+            "_sql": True, "_columns": columns,
+            "_target_columns": target_columns,
+            "_constraint": constraint}
+
+
+def remove_references(tables, refs, removed):
+    """Remove a dependency and its FK badge, retaining other keys and FKs."""
+    removed_ids = {id(ref) for ref in removed}
+    refs[:] = [ref for ref in refs if id(ref) not in removed_ids]
+    for ref in removed:
+        for name in ref.get("_columns", [ref["via"]]):
+            for col in tables.get(ref["from"], {}).get("columns", []):
+                if sqlnames.key(col["name"]) != sqlnames.key(name):
+                    continue
+                if not any(other["from"] == ref["from"] and sqlnames.key(name) in
+                           {sqlnames.key(value) for value in other.get("_columns", [other["via"]])}
+                           for other in refs):
+                    col["key"] = ",".join(key for key in col["key"].split(",") if key != "FK")
+                constraint = ref.get("_constraint")
+                if constraint and col.get("constraint"):
+                    col["constraint"] = "; ".join(part for part in col["constraint"].split("; ")
+                                                   if part != constraint) or None
 
 
 def sql(path, text, tables, refs):
@@ -194,10 +278,25 @@ def sql(path, text, tables, refs):
     events = [(m.start(), "create", m) for m in CREATE.finditer(syntax)]
     events += [(m.start(), "alter", m) for m in ALTER.finditer(syntax)]
     events += [(m.start(), "drop", m) for m in DROP.finditer(syntax)]
+    # DDL-looking words within a quoted identifier are not statements.
+    quoted, cursor = [], 0
+    while cursor < len(syntax):
+        end = quoted_end(syntax, cursor)
+        if end is None:
+            cursor += 1
+        else:
+            quoted.append((cursor, end))
+            cursor = end
+    events = [event for event in events if not any(a <= event[0] < b for a, b in quoted)]
+    recognized = {event[0] for event in events}
+    for candidate in re.finditer(r"\b(?:CREATE\s+(?:TEMP(?:ORARY)?\s+)?TABLE|ALTER\s+TABLE|DROP\s+TABLE)\b", syntax, re.I):
+        if candidate.start() not in recognized and not any(a <= candidate.start() < b for a, b in quoted):
+            warning(path, line_of(text, candidate.start()), "unsupported table statement")
     for _, kind, m in sorted(events, key=lambda e: e[0]):
-        name = m.group(1).split(".")[-1]
+        name = sqlnames.display(m.group(1))
+        identity = sqlnames.key(name)
         if kind == "create":
-            if name.lower() in tables and re.search(r"\bIF\s+NOT\s+EXISTS\b", m.group(0), re.I):
+            if identity in tables and re.search(r"\bIF\s+NOT\s+EXISTS\b", m.group(0), re.I):
                 continue
             open_at = m.end() - 1
             end = closing(text, open_at)
@@ -205,9 +304,9 @@ def sql(path, text, tables, refs):
                 warning(path, line_of(text, m.start()), "unclosed CREATE TABLE definition")
                 continue
             body = text[open_at + 1:end]
-            table = {"name": name, "ref": f"{path}:{line_of(text, m.start())}", "columns": []}
-            tables[name.lower()] = table
-            refs[:] = [r for r in refs if r["from"] != name.lower()]
+            table = {"name": name, "ref": f"{path}:{line_of(text, m.start(1))}", "columns": []}
+            tables[identity] = table
+            refs[:] = [r for r in refs if r["from"] != identity]
             constraints = []
             for offset, part in split_top(body):
                 stripped = part.strip()
@@ -222,24 +321,29 @@ def sql(path, text, tables, refs):
                 if col:
                     table["columns"].append(col)
                     if ref:
-                        refs.append({"from": name.lower(), "via": col["name"], "to": ref[0].split(".")[-1].lower(),
-                                     "ref": col["ref"]})
+                        refs.append(sql_reference(name, [col["name"]], ref[0], ref[1], col["ref"]))
                 else:
                     warning(path, line, "unsupported CREATE TABLE element")
             for definition, location in constraints:
                 table_constraint(definition, table, refs, name, location)
-        elif kind == "alter" and name.lower() in tables:
+        elif kind == "alter":
+            if identity not in tables:
+                warning(path, line_of(text, m.start()), f"ALTER TABLE {name} has no exact table; search_path is not resolved")
+                continue
             for offset, part in split_top(text[m.start(2):m.end(2)]):
                 line = line_of(text, m.start(2) + offset + len(part) - len(part.lstrip()))
-                alter(part.strip(), tables[name.lower()], refs, name, path, line)
+                alter(part.strip(), tables[identity], refs, name, path, line, tables)
         elif kind == "drop":
-            tables.pop(name.lower(), None)
-            refs[:] = [r for r in refs if name.lower() not in (r["from"], r["to"])]
+            if identity not in tables and not re.search(r"\bIF\s+EXISTS\b", m.group(0), re.I):
+                warning(path, line_of(text, m.start()), f"DROP TABLE {name} has no exact table; search_path is not resolved")
+            remove_references(tables, refs, [r for r in refs if identity in (r["from"], r["to"])])
+            tables.pop(identity, None)
 
 
-def alter(action, table, refs, name, path, line):
+def alter(action, table, refs, name, path, line, tables):
     add = re.match(r"ADD\s+(?:COLUMN\s+)?(IF\s+NOT\s+EXISTS\s+)?(.*)", action, re.I | re.S)
-    drop = re.fullmatch(r"DROP\s+(?:COLUMN\s+)?(?:IF\s+EXISTS\s+)?" + IDENT + r"(?:\s+(?:CASCADE|RESTRICT))?", action, re.I)
+    drop = re.fullmatch(r"DROP\s+(?:COLUMN\s+)?(?:IF\s+EXISTS\s+)?(" + sqlnames.PART + r")(?:\s+(CASCADE|RESTRICT))?", action, re.I)
+    identity = sqlnames.key(name)
     if add:
         definition = add.group(2)
         definition_line = line + action.count("\n", 0, add.start(2))
@@ -251,18 +355,35 @@ def alter(action, table, refs, name, path, line):
             return
         col, target = column(definition, path, definition_line)
         if col:
-            if add.group(1) and any(c["name"] == col["name"] for c in table["columns"]):
+            if add.group(1) and any(sqlnames.key(c["name"]) == sqlnames.key(col["name"]) for c in table["columns"]):
                 return
-            table["columns"] = [c for c in table["columns"] if c["name"] != col["name"]] + [col]
-            refs[:] = [r for r in refs if not (r["from"] == name.lower() and r["via"] == col["name"])]
+            table["columns"] = [c for c in table["columns"] if sqlnames.key(c["name"]) != sqlnames.key(col["name"])] + [col]
+            refs[:] = [r for r in refs if not (r["from"] == identity and sqlnames.key(r["via"]) == sqlnames.key(col["name"]))]
             if target:
-                refs.append({"from": name.lower(), "via": col["name"], "to": target[0].split(".")[-1].lower(),
-                             "ref": col["ref"]})
+                refs.append(sql_reference(name, [col["name"]], target[0], target[1], col["ref"]))
             return
     elif drop:
-        gone = drop.group(1)
-        table["columns"] = [c for c in table["columns"] if c["name"] != gone]
-        refs[:] = [r for r in refs if not (r["from"] == name.lower() and r["via"] == gone)]
+        gone = sqlnames.key(drop.group(1))
+        primary = [c["name"] for c in table["columns"] if "PK" in c["key"].split(",")]
+        inbound = [r for r in refs if r["to"] == identity and r.get("_sql")
+                   and gone in {sqlnames.key(c) for c in (r.get("_target_columns") or primary)}]
+        if any(r["from"] != identity for r in inbound) and (drop.group(2) or "").upper() != "CASCADE":
+            warning(path, line, "DROP COLUMN has dependent foreign keys without CASCADE; statement not applied")
+            return
+        outgoing = [r for r in refs if r["from"] == identity
+                    and gone in {sqlnames.key(c) for c in r.get("_columns", [r["via"]])}]
+        remove_references(tables, refs, inbound + outgoing)
+        for constraint in list(table.get("_constraints", [])):
+            if gone not in {sqlnames.key(c) for c in constraint["columns"]}:
+                continue
+            for col in table["columns"]:
+                if sqlnames.key(col["name"]) in {sqlnames.key(c) for c in constraint["columns"]}:
+                    if constraint["key"] == "PK":
+                        col["key"] = ",".join(k for k in col["key"].split(",") if k != "PK")
+                    col["constraint"] = "; ".join(p for p in (col.get("constraint") or "").split("; ")
+                                                   if p != constraint["text"]) or None
+            table["_constraints"].remove(constraint)
+        table["columns"] = [c for c in table["columns"] if sqlnames.key(c["name"]) != gone]
         return
     warning(path, line, "unsupported ALTER TABLE clause")
 
@@ -272,15 +393,21 @@ def table_constraint(text, table, refs, name, ref):
     if not match:
         return
     kind = " ".join(match.group(1).upper().split())
-    cols = re.search(r"\(([^)]*)\)", text)
-    names = [c.strip().strip('`"[]') for c in cols.group(1).split(",")] if cols else []
     key = {"PRIMARY KEY": "PK", "FOREIGN KEY": "FK", "UNIQUE": "UK"}.get(kind)
     if key is None:
         path, line = ref.rsplit(":", 1)
         warning(path, line, f"{kind} table constraint is not represented")
         return
+    path, line = ref.rsplit(":", 1)
+    cols = identifier_list(text, match.end(), path, int(line))
+    if cols is None:
+        warning(path, line, "table constraint needs a supported column list")
+        return
+    names, first_column, _ = cols
+    if key in ("PK", "UK") and len(names) > 1:
+        table.setdefault("_constraints", []).append({"key": key, "columns": names, "text": text})
     for c in table["columns"]:
-        if c["name"] in names and key:
+        if sqlnames.key(c["name"]) in {sqlnames.key(n) for n in names} and key:
             if key != "UK" or len(names) == 1:
                 c["key"] = ",".join(sorted(set(filter(None, c["key"].split(","))) | {key}))
             if len(names) > 1:
@@ -291,13 +418,10 @@ def table_constraint(text, table, refs, name, ref):
         if len(names) > 1:
             path, line = ref.rsplit(":", 1)
             warning(path, line, "composite foreign key needs a manual relation")
-            return
-        target = REFERENCES.search(text)
+        target = referenced_columns(text, path, int(line))
         if target:
-            path, line = ref.rsplit(":", 1)
-            offset = cols.start(1) + len(cols.group(1)) - len(cols.group(1).lstrip())
-            ref = f"{path}:{int(line) + text.count(chr(10), 0, offset)}"
-            refs.append({"from": name.lower(), "via": names[0], "to": target.group(1).split(".")[-1].lower(), "ref": ref})
+            ref = f"{path}:{int(line) + text.count(chr(10), 0, first_column)}"
+            refs.append(sql_reference(name, names, target[0], target[1], ref, text))
 
 
 def prisma(path, text, tables, refs):
@@ -605,6 +729,18 @@ def extract(repo, prefixes=()):
         if len(primary) == 1:
             unique_columns[key].update(primary)
     for r in refs:
+        if r.get("_sql") and (r["from"] not in ids or r["to"] not in ids):
+            path, line = r["ref"].rsplit(":", 1)
+            warning(path, line, f"foreign key target {r['to']} has no exact table; search_path is not resolved")
+            continue
+        if r.get("_sql") and r.get("_target_columns"):
+            target_columns = {sqlnames.key(c["name"]) for c in tables[r["to"]]["columns"]}
+            if any(sqlnames.key(c) not in target_columns for c in r["_target_columns"]):
+                path, line = r["ref"].rsplit(":", 1)
+                warning(path, line, "foreign key names an unavailable target column")
+                continue
+        if len(r.get("_columns", [])) > 1:
+            continue
         if r["from"] in ids and r["to"] in ids and (r["from"], r["via"], r["to"]) not in seen:
             seen.add((r["from"], r["via"], r["to"]))
             relations.append({"id": f"K-{len(relations) + 1:03d}", "from": ids[r["from"]], "to": ids[r["to"]],

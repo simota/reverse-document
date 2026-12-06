@@ -1,0 +1,66 @@
+{
+  "codex_version": {
+    "command": [
+      "codex",
+      "--version"
+    ],
+    "returncode": 0,
+    "seconds": 0.008,
+    "stdout": "codex-cli 0.172.0-alpha.2\n",
+    "stderr": ""
+  },
+  "bwrap_readonly": {
+    "command": [
+      "bwrap",
+      "--ro-bind",
+      "/",
+      "/",
+      "--unshare-user",
+      "--unshare-pid",
+      "--proc",
+      "/proc",
+      "--dev",
+      "/dev",
+      "/usr/bin/true"
+    ],
+    "returncode": 1,
+    "seconds": 0.004,
+    "stdout": "",
+    "stderr": "bwrap: Failed to mount tmpfs: No such file or directory\n"
+  },
+  "unshare_user": {
+    "command": [
+      "unshare",
+      "-Ur",
+      "/usr/bin/true"
+    ],
+    "returncode": 0,
+    "seconds": 0.002,
+    "stdout": "",
+    "stderr": ""
+  },
+  "codex_smoke": {
+    "command": [
+      "codex",
+      "-a",
+      "never",
+      "exec",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "--sandbox",
+      "read-only",
+      "--json",
+      "Return exactly smoke-ok. Do not use tools or read or modify files."
+    ],
+    "returncode": 1,
+    "seconds": 9.375,
+    "stdout": "",
+    "stderr": "Reading additional input from stdin...\n2026-12-06T00:28:49.936373Z  WARN codex_skills_extension::host_roots: failed to stat repo skills root /workspace/scratch/1071e9682435/.agents/skills: fs sandbox helper failed with status exit status: 1: error building bubblewrap command: No such file or directory (os error 2)\n2026-12-06T00:28:49.936459Z  WARN codex_skills_extension::host_roots: failed to stat repo skills root /workspace/scratch/1071e9682435/runtime-check/.agents/skills: fs sandbox helper failed with status exit status: 1: error building bubblewrap command: No such file or directory (os error 2)\n2026-12-06T00:28:49.947138Z  WARN codex_skills_extension::loader::metadata: ignoring file:///home/agent/.codex/skills/remote-skills/skill-6aebf94e8f908191a962c3efaccc2abe/agents/openai.yaml: invalid openai.yaml: policy.products[2]: unknown variant `api`, expected one of `CHATGPT`, `chatgpt`, `CODEX`, `codex`, `ATLAS`, `atlas` at line 14 column 5\n2026-12-06T00:28:49.953020Z ERROR codex_core::session: Failed to create session: failed to load AGENTS.md instructions for environment `local`: fs sandbox helper failed with status exit status: 1: error building bubblewrap command: No such file or directory (os error 2)\nError: thread/start: thread/start failed: error creating thread: failed to load AGENTS.md instructions for environment `local`: fs sandbox helper failed with status exit status: 1: error building bubblewrap command: No such file or directory (os error 2) (code -32603)\n"
+  },
+  "codex_login_status": {
+    "returncode": 1,
+    "logged_in": false,
+    "not_logged_in": true,
+    "raw_output_saved": false
+  }
+}

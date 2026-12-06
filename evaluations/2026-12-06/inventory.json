@@ -1,0 +1,238 @@
+{
+  "source_revision": "923fbb91a3e681fa3ae8c6cebea29c22ed63181d",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "family": "metadata/body",
+      "bytes": 20420,
+      "lines": 168,
+      "sha256": "cf807a33d9209024e8e038e6e04801eaad3718dbc6e4794e6ddb92c16093aa74",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "selected skill body"
+    },
+    {
+      "path": "reference/brand.md",
+      "family": "reference",
+      "bytes": 4001,
+      "lines": 69,
+      "sha256": "1da682c49723d0e555a0b98806a031c311e73611fa090b257d34fbae0840a35a",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "explicit phase reference, not automatically assumed loaded"
+    },
+    {
+      "path": "reference/documents.md",
+      "family": "reference",
+      "bytes": 16620,
+      "lines": 214,
+      "sha256": "bfdcbee3dfc20da02a3498c7d0685a459d340539bda1e7546d98347436d6d260",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "explicit phase reference, not automatically assumed loaded"
+    },
+    {
+      "path": "reference/evidence.md",
+      "family": "reference",
+      "bytes": 8386,
+      "lines": 142,
+      "sha256": "9e00bd18a682efe98736564bb0432c12533f92411405cd54136809c95cd38565",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "explicit phase reference, not automatically assumed loaded"
+    },
+    {
+      "path": "reference/ledger-schema.md",
+      "family": "reference",
+      "bytes": 11664,
+      "lines": 163,
+      "sha256": "d83bce4e71126a40dafd3efd1ec151694d6fc08d696d758450eb9891c49297b8",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "explicit phase reference, not automatically assumed loaded"
+    },
+    {
+      "path": "reference/model-schema.md",
+      "family": "reference",
+      "bytes": 13627,
+      "lines": 202,
+      "sha256": "88f1d5307e27632c3d51971d0f6aedb73e10c3505a379bb3efe2b5902cc2c09f",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "explicit phase reference, not automatically assumed loaded"
+    },
+    {
+      "path": "reference/reconcile.md",
+      "family": "reference",
+      "bytes": 4546,
+      "lines": 81,
+      "sha256": "c6f7f6efa54d6b73549e693ba9ce7607fb72da88caa20d00f3015cd4f979fba4",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "explicit phase reference, not automatically assumed loaded"
+    },
+    {
+      "path": "scripts/apispec.py",
+      "family": "script",
+      "bytes": 35584,
+      "lines": 834,
+      "sha256": "5b9add4ace214ffec146778965f39e0aa56b8d48169aa554d6d51c8571082af1",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/brand.py",
+      "family": "script",
+      "bytes": 11322,
+      "lines": 255,
+      "sha256": "b630e112d48717c9ac6056eb64421b5c8ad27dfe157f0c7caf49a09c63816fe6",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/compare.py",
+      "family": "script",
+      "bytes": 19874,
+      "lines": 418,
+      "sha256": "680b33177687a179f381a9a9cc2f5e898273a08d96471b799c942a92955dd542",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/diagrams.py",
+      "family": "script",
+      "bytes": 42605,
+      "lines": 825,
+      "sha256": "dd44121a0062d46d9749a1d2e20899383fc6621ee647b740901366a3d26ad91a",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/evidence.py",
+      "family": "script",
+      "bytes": 13149,
+      "lines": 300,
+      "sha256": "3298fb0498df40b1f8b171e5c43d9dba60081edbc31d2a7a85f087d7d1cee5ea",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/generated.py",
+      "family": "script",
+      "bytes": 20819,
+      "lines": 369,
+      "sha256": "420c2288e1b2e2df0d3ac06bbadf1cfcc0dd0e6849d1283e211bf56771dcc582",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/gitio.py",
+      "family": "script",
+      "bytes": 6651,
+      "lines": 166,
+      "sha256": "fd450e28cda4a91509298aac46710f080089ecc8751a62592633eaa05c0c6d3c",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/inventory.py",
+      "family": "script",
+      "bytes": 10407,
+      "lines": 178,
+      "sha256": "e2efda19506c5fddb84b51661ef0360fb318e13cb48e9cc405814f7c641e429b",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/labels.py",
+      "family": "script",
+      "bytes": 23150,
+      "lines": 286,
+      "sha256": "8f0cf5f7ac864b74ce168aa35b98f6de48b51235e60f033f986ba7f72836f4c7",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/ledger.py",
+      "family": "script",
+      "bytes": 45919,
+      "lines": 997,
+      "sha256": "e317f43cc147c8cfe67261b70caea63380de91e4ba30954812c298a53867a1ec",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/model.py",
+      "family": "script",
+      "bytes": 20791,
+      "lines": 438,
+      "sha256": "bbfb6da0d3ddc1428ce977e54b21016d2a9d509fb1f0bc751a561507a8b7719c",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/output.py",
+      "family": "script",
+      "bytes": 3616,
+      "lines": 98,
+      "sha256": "53719bdf04bfa0d7ddac8d418425ce77e4d0a25a3d3b6159774280726e1c766e",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/pdf.py",
+      "family": "script",
+      "bytes": 20367,
+      "lines": 424,
+      "sha256": "5a436dd3d076de2f4ae83070d412513af3dab65afee8a1b2923dc8456108c194",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/report.py",
+      "family": "script",
+      "bytes": 59187,
+      "lines": 957,
+      "sha256": "2c71b92976ea5e57b691b80469b02b808601a30b369abac799576c39551603a2",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/schema.py",
+      "family": "script",
+      "bytes": 30441,
+      "lines": 642,
+      "sha256": "6dc34add5c34bdd950aa358d7dd2dd238adb7cb99e57d2a45049015a6ba5da09",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    },
+    {
+      "path": "scripts/slides.py",
+      "family": "script",
+      "bytes": 50787,
+      "lines": 802,
+      "sha256": "c39d72d859940e37ced026aae90a05024bce5a7854473551e5b5163a880f100a",
+      "tokens": null,
+      "token_status": "unmeasured: target model tokenizer unavailable",
+      "load_condition": "execute without loading source; read for troubleshooting or development"
+    }
+  ],
+  "save_bytes": 493933,
+  "agent_exposure": null,
+  "agent_exposure_status": "not measured; no evaluation agent ran"
+}

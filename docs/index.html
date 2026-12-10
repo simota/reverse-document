@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reverse-document — コードから仕様を取り戻す</title>
+<meta name="description" content="Gitのリビジョンを指定すると、コード・テスト・コミット・PR・Issueから、振る舞い・業務ルール・画面・データ・変更履歴を仕様書として復元するエージェントスキル。">
+<style>
+:root{
+--paper:#f5f5f9;--sheet:#fff;--ink:#202036;--ink-2:#424257;--muted:#626277;--rule:#e2e1eb;--rule-2:#c9c8d8;--code:#f0f0f6;
+--action:#5146aa;--action-press:#3f3690;--action-soft:#f0eefb;--on-action:#fff;
+--stated:#2f5bd3;--stated-bg:#eef2fd;--unrecorded:#8a4b00;--unrecorded-bg:#fff4e0;
+--conflict:#b42318;--conflict-bg:#fdecea;--gap:#4b5563;--gap-bg:#f1f2f4;
+--sans:"Inter",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Segoe UI",sans-serif;
+--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+--t-tag:12px;--t-small:13px;--t-body:15px;--t-lead:18px;--t-h2:clamp(22px,2.6vw,30px);--t-display:clamp(36px,5.4vw,64px);
+--lh-body:1.85;--lh-head:1.3;
+--s-1:4px;--s-2:8px;--s-3:16px;--s-4:24px;--s-5:40px;--s-6:64px;--s-7:112px;
+--measure:40em;--page:1120px;--side:clamp(16px,4vw,48px);
+--r-tag:999px;--r-sheet:10px;--line:1px;
+--answer:120ms;--cite:480ms;--tick:160ms;--settle:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--t-body)/var(--lh-body) var(--sans);font-feature-settings:"palt" 1}
+a{color:var(--action);text-underline-offset:3px;transition:color var(--answer) var(--settle)}
+a:hover{color:var(--action-press)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--action);outline-offset:2px;border-radius:var(--s-1)}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:max(.86em,var(--t-tag));background:var(--code);border-radius:var(--s-1);padding:.1em .4em}
+h1,h2,h3{line-height:var(--lh-head);margin:0}
+p{margin:0}
+.wrap{max-width:var(--page);margin:0 auto;padding:0 var(--side)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-2) var(--s-4);padding-block:var(--s-3)}
+.top .name{font:700 var(--t-body) var(--mono);color:var(--ink);text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:0 var(--s-4)}
+.top nav a{color:var(--ink-2);text-decoration:none;padding-block:var(--s-2);min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{color:var(--action)}
+.tag{display:inline-block;font:700 var(--t-tag)/1.5 var(--mono);text-decoration:none;white-space:nowrap;border:var(--line) solid transparent;border-radius:var(--r-tag);padding:0 7px;margin:0 2px;vertical-align:1px;transition:background-color var(--answer) var(--settle),border-color var(--answer) var(--settle)}
+.tag.stated{color:var(--stated);background:var(--stated-bg)}
+.tag.unrecorded{color:var(--unrecorded);background:var(--unrecorded-bg);border-color:currentColor;border-style:dashed}
+.tag.conflict{color:var(--conflict);background:var(--conflict-bg);border-color:currentColor}
+.tag.gap{color:var(--gap);background:var(--gap-bg);border-color:currentColor;border-style:dotted}
+a.tag:hover{border-color:currentColor;color:var(--stated)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--s-5) var(--s-6);align-items:center;padding-block:var(--s-6) var(--s-7)}
+.hero h1{font-size:var(--t-display);font-weight:800;letter-spacing:-.01em}
+.hero .lead{font-size:var(--t-lead);color:var(--ink-2);margin-top:var(--s-4);max-width:var(--measure)}
+.hero .hosts{color:var(--muted);font-size:var(--t-small);margin-top:var(--s-3)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-4);margin-top:var(--s-5)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s-4);background:var(--action);color:var(--on-action);border-radius:var(--r-sheet);text-decoration:none;font-weight:700;transition:background-color var(--answer) var(--settle)}
+.btn:hover{background:var(--action-press);color:var(--on-action)}
+.btn:active{transform:translateY(1px)}
+.specimen{margin:0;background:var(--sheet);border:var(--line) solid var(--rule);border-radius:var(--r-sheet)}
+.specimen figcaption{font:var(--t-small) var(--mono);color:var(--muted);padding:var(--s-2) var(--s-4);border-bottom:var(--line) solid var(--rule)}
+.specimen .body{padding:var(--s-4);display:grid;gap:var(--s-3)}
+.specimen h3{font-size:var(--t-lead)}
+.specimen .tag{animation:stamp var(--cite) var(--settle) both;animation-delay:calc(var(--n) * var(--tick))}
+@keyframes stamp{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+section.part{padding-block:var(--s-6);border-top:var(--line) solid var(--rule-2)}
+.part > .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s-4) var(--s-6)}
+.part h2{font-size:var(--t-h2);font-weight:800}
+.part .say{grid-column:span 2;max-width:var(--measure);display:grid;gap:var(--s-3);color:var(--ink-2)}
+.contrast{display:grid;gap:var(--s-4)}
+.contrast p{font-size:var(--t-lead);color:var(--ink)}
+.contrast .was{color:var(--muted)}
+.contrast .label{display:block;font-size:var(--t-small);color:var(--muted);margin-bottom:var(--s-1)}
+dl.key{margin:0;display:grid;gap:var(--s-2)}
+dl.key div{display:grid;grid-template-columns:8.5em 1fr;gap:var(--s-3)}
+dl.key div.new{border-top:var(--line) solid var(--rule);padding-top:var(--s-2)}
+dl.key dt{padding-top:2px}
+dl.key dd{margin:0}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
+ol.steps li{display:grid;grid-template-columns:11em 1fr;gap:var(--s-3);padding-block:var(--s-2);border-bottom:var(--line) solid var(--rule)}
+ol.steps b{font:700 var(--t-small)/var(--lh-body) var(--mono);color:var(--action)}
+.docs{display:grid;gap:var(--s-4)}
+.docs h3{font-size:var(--t-body)}
+.docs ul{list-style:none;margin:var(--s-2) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.docs li code{display:inline-block}
+ul.plain{margin:0;padding-left:1.2em;display:grid;gap:var(--s-2)}
+pre{margin:0;background:var(--ink);color:var(--paper);border-radius:var(--r-sheet);padding:var(--s-4);font-size:var(--t-small);line-height:1.9;overflow-x:auto}
+ol.sources{margin:0;padding-left:1.4em;display:grid;gap:var(--s-3);grid-column:span 2}
+ol.sources li{padding:var(--s-2) var(--s-3);border-radius:var(--r-sheet)}
+ol.sources li:target{animation:found var(--cite) var(--settle) both;background:var(--action-soft)}
+@keyframes found{from{background:var(--stated-bg)}to{background:var(--action-soft)}}
+ol.sources .src{font:var(--t-small) var(--mono);color:var(--muted)}
+ol.sources blockquote{margin:var(--s-1) 0 0;color:var(--ink-2)}
+footer{border-top:var(--line) solid var(--rule-2);padding-block:var(--s-4);font:var(--t-small) var(--mono);color:var(--muted)}
+@media (max-width:640px){.part .say,ol.sources{grid-column:auto}ol.steps li{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){.specimen .tag,ol.sources li:target{animation:none}.btn:active{transform:none}}
+table.ledger{width:100%;border-collapse:collapse;background:var(--sheet);border:var(--line) solid var(--rule);border-radius:var(--r-sheet)}
+table.ledger caption{text-align:left;font-size:var(--t-h2);font-weight:800;line-height:var(--lh-head);padding-bottom:var(--s-4)}
+table.ledger th,table.ledger td{text-align:left;vertical-align:top;padding:var(--s-3) var(--s-4);border-top:var(--line) solid var(--rule)}
+table.ledger thead th{font:700 var(--t-small) var(--mono);color:var(--muted);border-top:0}
+table.ledger tbody th{font-size:var(--t-lead);font-weight:800;padding-top:var(--s-5);background:var(--paper);border-top:var(--line) solid var(--rule-2)}
+table.ledger td.src{width:38%;color:var(--ink-2);font-size:var(--t-small)}
+table.ledger td.src span{display:block;font-family:var(--mono);color:var(--muted)}
+table.ledger td.g{white-space:nowrap}
+table.ledger tr:target td{animation:found var(--cite) var(--settle) both;background:var(--action-soft)}
+.lists{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;margin:var(--s-2) 0 0;padding:0}
+.c-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--s-5) var(--s-6);align-items:end;padding-block:var(--s-6)}
+.c-hero h1{font-size:var(--t-display);font-weight:800;letter-spacing:-.01em}
+.c-hero .lead{font-size:var(--t-lead);color:var(--ink-2);margin-top:var(--s-4);max-width:var(--measure)}
+.c-hero .install{display:grid;gap:var(--s-3)}
+.c-hero .install h2{font-size:var(--t-body)}
+.c-body{padding-bottom:var(--s-7)}
+.example .tag{animation:stamp var(--cite) var(--settle) both;animation-delay:calc(var(--n) * var(--tick))}
+.example td{font-size:var(--t-lead)}
+@media (max-width:720px){table.ledger thead{display:none}table.ledger tr{display:grid}table.ledger td,table.ledger th{border-top:0}table.ledger tr{border-top:var(--line) solid var(--rule)}table.ledger td.src{width:auto;padding-top:0}table.ledger td.g{padding-block:0}}
+@media (prefers-reduced-motion:reduce){table.ledger tr:target td,.example .tag{animation:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+<span class="name">reverse-document</span>
+<nav aria-label="ページ内">
+<a href="#how">仕組み</a>
+<a href="#output">出力</a>
+<a href="#install">導入</a>
+<a href="https://github.com/simota/reverse-document">GitHub</a>
+</nav>
+</header>
+<main>
+<div class="wrap c-hero">
+<div>
+<h1>コードから、<br>仕様を取り戻す。</h1>
+<p class="lead">Gitのリビジョンを指定すると、コード・テスト・コミット・PR・Issueから、振る舞い・業務ルール・画面・データ・変更履歴を仕様書として復元します。すべての文に、検証済みの出典と根拠の強さが付きます。<a class="tag stated" href="#q-tags">README</a></p>
+<p class="hosts" style="color:var(--muted);font-size:var(--t-small);margin-top:var(--s-3)">Claude Code・Codex・Antigravity で使うエージェントスキルです。<a class="tag stated" href="#q-hosts">README</a></p>
+</div>
+<div class="install" id="install">
+<h2>導入</h2>
+<pre>git clone https://github.com/simota/reverse-document
+cd reverse-document
+make link              # インストール済みの全ホスト
+make link AGENT=claude # ひとつのホストだけ</pre>
+<div class="go" style="margin-top:0"><a class="btn" href="https://github.com/simota/reverse-document">GitHubで見る</a><a href="#output">出力を見る</a></div>
+</div>
+</div>
+<div class="wrap c-body">
+<table class="ledger">
+<caption>この頁の主張と、その出典</caption>
+<thead><tr><th scope="col">主張</th><th scope="col">根拠</th><th scope="col">出典</th></tr></thead>
+<tbody class="example">
+<tr><th colspan="3" scope="rowgroup">例：<code>spec/rules.md</code> の「注文の受付」</th></tr>
+<tr><td>注文は、顧客の与信が上限未満のときだけ受け付けられる。</td><td class="g"><span class="tag stated" style="--n:1">C-012</span></td><td class="src">PRや仕様書に書かれた意図</td></tr>
+<tr><td>与信の判定はサーバー側でのみ行われる。</td><td class="g"><span class="tag unrecorded" style="--n:2">C-013?</span></td><td class="src">コードだけが示す振る舞い</td></tr>
+<tr><td>PRは上限ちょうどを許可すると記すが、コードは上限ちょうどを拒否する。</td><td class="g"><span class="tag conflict" style="--n:3">D-003</span></td><td class="src">意図と実装の衝突</td></tr>
+<tr><td>通貨は記録されていない。</td><td class="g"><span class="tag gap" style="--n:4">G-005</span></td><td class="src">根拠の限界</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" scope="rowgroup">書き写すのではなく、意図を復元する。</th></tr>
+<tr id="q-restore"><td><p style="color:var(--muted)">転記：<code>OrderService.place</code> は <code>validate</code> を呼ぶ。</p><p>復元：注文は、顧客の与信が上限未満のときだけ受け付けられる。</p></td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>README.md</span>It restores intent rather than transcribing code.</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" scope="rowgroup">根拠の強さを、文ごとに。</th></tr>
+<tr id="q-invent"><td>意図をでっち上げることはありません。各文は最も強い出典で格付けされ、ゲートが引用を出典の場所で照合します。</td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>README.md</span>It never invents intent.</td></tr>
+<tr><td>人が意図を書き残している。PR、Issue、レビュー、ドキュメント。</td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span></span></td></tr>
+<tr><td>テストがその振る舞いを固定している。</td><td class="g"><span class="tag stated">pinned</span></td><td class="src"><span></span></td></tr>
+<tr><td>コードだけがそうしている。意図の記録はない。</td><td class="g"><span class="tag unrecorded">implemented</span></td><td class="src"><span></span></td></tr>
+<tr><td>複数の出典から推論した。推論の筋道を添える。</td><td class="g"><span class="tag unrecorded">inferred</span></td><td class="src"><span></span></td></tr>
+<tr id="q-conflict"><td>記録された意図とコードが食い違えば、実際の振る舞いを書いたうえで両方を示します。どの出典にもないことは、根拠の限界として言い切ります。仕様書の中に質問やレビュー依頼は残しません。</td><td class="g"><span class="tag conflict">D-003</span></td><td class="src"><span>README.md</span>Where code and recorded intent disagree, the specification identifies both. Where evidence runs out, it states the limit of what is known.</td></tr>
+</tbody>
+<tbody id="how">
+<tr><th colspan="3" scope="rowgroup">仕組み</th></tr>
+<tr id="q-modes"><td><code>system</code> アプリケーション全体の仕様／<code>feature</code> ひとつの機能に絞った仕様／<code>change</code> PRやブランチが伴うべきだった仕様の差分</td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>README.md — What it does</span><code>system</code> (the whole application), <code>feature</code> (one capability), or <code>change</code> (the spec delta a pull request, branch or range should have come with)</td></tr>
+<tr id="q-phases"><td><ol class="lists" style="display:grid;gap:var(--s-1)"><li><b class="mono">01 SCOPE</b> リビジョンのSHA、モード、範囲、読み手を固定する。</li><li><b class="mono">02 HARVEST</b> コミット、revert、PR、Issue、レビューのやり取りを集める。</li><li><b class="mono">03 MAP</b> ルート、CLI、環境変数、テーブル、APIの一覧を作る。</li><li><b class="mono">04 RESTORE</b> 強い出典から順に主張を台帳へ書き、画面やテーブルをモデル化する。</li><li><b class="mono">05 RECONCILE</b> 記録された意図とコードを比べ、衝突と根拠の限界を記録する。</li><li><b class="mono">06 WRITE</b> 台帳から仕様書を書き、図とレポートを生成する。</li><li><b class="mono">07 CHECK</b> ゲートを通るまで、引用・格付け・タグを検証する。</li><li><b class="mono">08 PDF · HAND OVER</b> 仕様書とスライドをPDFにし、全ページを確認して渡す。</li></ol></td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>SKILL.md — Phases</span>Print both PDFs, open their pages</td></tr>
+</tbody>
+<tbody id="output">
+<tr><th colspan="3" scope="rowgroup">16の仕様書と、1枚で読めるレポート</th></tr>
+<tr id="q-docs"><td>手書きの9文書と、モデルから生成する7文書。コンテキスト図、ER図、画面遷移図、状態図、シーケンス図は、各要素を根拠の強さのスタイルで描きます。<p style="margin-top:var(--s-2)">手書き 9</p><ul class="lists"><li><code>overview</code></li><li><code>glossary</code></li><li><code>requirements</code></li><li><code>rules</code></li><li><code>data-model</code></li><li><code>interfaces</code></li><li><code>non-functional</code></li><li><code>decisions</code></li><li><code>history</code></li></ul><p style="margin-top:var(--s-2)">モデルから生成 7</p><ul class="lists"><li><code>features</code></li><li><code>screens</code></li><li><code>flows</code></li><li><code>database</code></li><li><code>api</code></li><li><code>events</code></li><li><code>jobs</code></li></ul><p style="margin-top:var(--s-2)">納品物</p><ul class="lists"><li><code>report.html</code></li><li><code>specification.pdf</code></li><li><code>slides.pdf</code></li><li><code>evidence.md</code></li><li><code>ledger.json</code></li></ul></td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>README.md — What it does</span>The context diagram, ER diagram, screen transition diagram, state and sequence diagrams are drawn from the model as SVG, each box and arrow in the style of its evidence</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" scope="rowgroup">ゲートが確かめること、やらないこと</th></tr>
+<tr id="q-gate"><td><ul class="plain"><li>引用が、指定リビジョンの記載された場所に実在する</li><li>格付けが、それに見合う種類の出典に裏づけられている</li><li>出典のない段落がない</li><li>すべての文書が書かれているか、対象外の理由がある</li><li>図が手描きではなく、生成物が記録済みのハッシュと一致する</li></ul></td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>README.md — What it does</span>no diagram is drawn by hand, and the generated files match their recorded content hashes</td></tr>
+<tr id="q-readonly"><td><ul class="plain"><li>リポジトリを変更しない（読み取り専用）</li><li>コードの欠陥をレビューしない</li><li>システムが次に何をすべきかを決めない</li><li>どの出典にもない要件・数値・SLAを補わない</li><li>衝突を直さず、報告する</li></ul></td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>SKILL.md — Owns</span>It does not change the repository, review the code for defects, or decide what the system should do next. Conflicts are reported, not fixed.</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" scope="rowgroup">導入の前提</th></tr>
+<tr id="q-install"><td>スクリプトは標準ライブラリのみ（Python 3.10以上）と <code>git</code> で動きます。PRとIssueの取得には、サインイン済みの GitHub CLI（<code>gh</code>）が必要です。ない場合はコミット・テスト・コードから復元し、そのことを明記します。</td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>README.md — Install</span>without it the skill works from commits, tests and code, and says so.</td></tr>
+<tr id="q-ask"><td>エージェントには「このリポジトリの仕様書を復元して」と頼みます。</td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>README.md — Use</span>Ask the agent to "restore the spec for this service", "write the design doc this PR should have had", or "このリポジトリの仕様書を復元して".</td></tr>
+<tr id="q-tags"><td>すべての文に、検証済みの出典と根拠の強さが付きます。</td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>README.md</span>Every sentence of a restored document carries a tag that leads to a quote the gate has checked against its source, and to how strong that source is.</td></tr>
+<tr id="q-hosts"><td>Claude Code・Codex・Antigravity で使うエージェントスキルです。</td><td class="g"><span class="tag stated">stated</span></td><td class="src"><span>README.md — Install</span>every installed host: Claude Code, Codex, Antigravity</td></tr>
+</tbody>
+</table>
+</div>
+</main>
+<footer><div class="wrap">reverse-document</div></footer>
+</body>
+</html>

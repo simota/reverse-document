@@ -70,7 +70,6 @@ DIGEST = re.compile(r"<!-- reverse-document digest: ([0-9a-f]{64}) -->")
 SEPARATOR = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$")
 ITEM = re.compile(r"^([-*+]|\d+[.)])\s")
 CONTEXT = "<!-- context -->"
-# The deck script: hand-written slides for slides.html, each "## " heading a slide whose first paragraph is its message.
 DECK = "deck.md"
 DECK_IMAGE = re.compile(r"!\[[^\]]*\]\((screens/[^)\s]+)\)")
 

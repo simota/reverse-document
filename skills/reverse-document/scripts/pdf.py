@@ -46,6 +46,7 @@ SLIDE_WIDTH_PT = 960
 SLIDE_TEXT_PT = 7
 
 
+COMMIT_ID = re.compile(r"(?<![0-9A-Za-z])(?=[0-9a-f]*[a-f])(?=[0-9a-f]*[0-9])[0-9a-f]{7,40}(?![0-9A-Za-z])")
 DECK_JARGON = ledger.CODE_LIKE + [
     re.compile(r"(?<![A-Za-z0-9])(?:backend|frontend|API|DB|SQL|JSON|React|Vue|ECS|EC2|S3|CDN|CloudFront|ALB|ELB|"
                r"SMTP|SES|SQS|DLQ|AWS|GCP|Azure|Lambda|Redis|Docker|Kubernetes|HTTP|SDK|CSRF|JWT|OAuth|[Ww]ebhook|[Cc]ookie)"
@@ -56,8 +57,7 @@ DECK_JARGON = ledger.CODE_LIKE + [
                r"|環境変数|テーブル|キャッシュ|ドロワー|モーダル"),
     re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"),
     re.compile(r"[\w./-]+\.(?:c|cs|css|go|html|java|js|json|jsx|kt|md|php|py|rb|rs|scss|sql|swift|toml|ts|tsx|vue|yaml|yml)\b"),
-    # a commit ID
-    re.compile(r"(?<![0-9A-Za-z])(?=[0-9a-f]*[a-f])(?=[0-9a-f]*[0-9])[0-9a-f]{7,40}(?![0-9A-Za-z])"),
+    COMMIT_ID,
 ]
 # In a Japanese deck a word in lower-case Latin letters is a value, a key or a setting, not a word the reader uses.
 DECK_JARGON_JA = [re.compile(r"(?<![A-Za-z0-9_.-])[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![A-Za-z0-9_.-])")]

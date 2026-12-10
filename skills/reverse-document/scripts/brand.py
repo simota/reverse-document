@@ -148,8 +148,6 @@ def copy_logo(repo, brand, out):
     logo["path"] = f"brand/{target.name}"
 
 
-# Colour arithmetic, shared with the renderers.
-
 def rgb(hex_value):
     h = normal_hex(hex_value).lstrip("#")
     return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))

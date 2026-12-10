@@ -22,6 +22,10 @@ class MdxInventory(unittest.TestCase):
                 "src/app/_private/page.mdx": "# Private\n",
                 "src/app/@analytics/_private/deep/page.mdx": "# Nested private\n",
                 "src/app/docs/page.mdx": "# Docs screen\n",
+                "src/app/feed/(..)photo/[id]/page.mdx": "# Intercepted photo\n",
+                "src/app/feed/(.)story/page.mdx": "# Intercepted story\n",
+                "src/app/@modal/(...)login/page.mdx": "# Intercepted login\n",
+                "src/app/photo/[id]/page.mdx": "# Photo\n",
                 "src/app/account/page.tsx": "export default function Page() {}\n",
                 "src/app/help/teampage.mdx": "# Not a route\n",
                 "src/app/api/internal/page.mdx": "# Excluded API subtree\n",
@@ -49,6 +53,7 @@ class MdxInventory(unittest.TestCase):
                  "/index": "src/app/index/page.mdx:1",
                  "/views": "src/app/@analytics/views/page.mdx:1",
                  "/docs": "src/app/docs/page.mdx:1",
+                 "/photo/[id]": "src/app/photo/[id]/page.mdx:1",
                  "/account": "src/app/account/page.tsx:1"},
             )
             self.assertEqual(data["meta"]["existing_docs"], ["docs/guide.mdx"])

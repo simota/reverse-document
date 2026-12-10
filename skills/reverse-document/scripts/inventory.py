@@ -87,6 +87,7 @@ SCREEN_RULES = [
 ROUTER_FILE = re.compile(r"(?i)rout(er|es|ing)[^/]*$")
 NEXT_PAGE = re.compile(r"(?:^|/)app/(?!api/)(.*?)/?page\.(?:tsx|jsx|ts|js)$")
 NEXT_MDX_PAGE = re.compile(r"(?:^|/)app/(?!api/)((?:[^/]+/)*)page\.mdx$")
+NEXT_INTERCEPT = re.compile(r"\(\.{1,3}\)")
 PAGES_DIR = re.compile(r"(?:^|/)pages/(?!api/|_app|_document|_error)(.+?)\.(?:tsx|jsx|ts|js|vue)$")
 VIEW_FILE = re.compile(r"(?:^|/)app/views/(?!layouts/)([\w/]+?)/([a-z]\w*)\.html\.\w+$")
 NEXT_ROUTE = re.compile(r"(?:^|/)app/(.*?)/?route\.(?:ts|js|tsx|jsx|mjs)$")
@@ -104,7 +105,7 @@ def scan(repo, prefixes=()):
         mdx_page = NEXT_MDX_PAGE.search(p)
         if mdx_page and not TEST_PATH.search(p):
             parts = mdx_page[1].strip("/").split("/")
-            if any(part.startswith("_") for part in parts):
+            if any(part.startswith("_") or NEXT_INTERCEPT.match(part) for part in parts):
                 continue
             route = "/".join(part for part in parts
                              if part and not part.startswith("@")

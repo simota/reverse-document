@@ -138,6 +138,16 @@ as well as any response parse warnings when drafting the specification.
    TABLE ADD and DROP COLUMN, DROP TABLE, in path order), Prisma, Rails
    (`schema.rb`, migrations), Django, SQLAlchemy and TypeORM.
    `CREATE TABLE IF NOT EXISTS` leaves an existing table's definition intact.
+   SQL names retain their explicit schema components, including quoted ones;
+   `sales.orders` and `"sales.orders"` are different names. The inventory and
+   definition checks use the same identity. Quoted case is preserved because
+   no database dialect is selected. A missing exact table or an unsupported
+   table statement warns; default schemas and `search_path` are not inferred.
+   An explicit `DROP COLUMN ... CASCADE` removes recorded foreign-key
+   dependencies on that column, including the referencing columns' FK markers.
+   Without `CASCADE`, a drop with recorded inbound dependencies warns and is
+   left unapplied. Review session-dependent migrations and other dependency
+   kinds against the database; the extractor is not a SQL execution engine.
    Merge it, then fill each entity's `label`, `description` and `tags`, and each
    column's `meaning` and `tags` where a source records one. Correct a
    relation's `kind` where it is not many-to-one. ORMs it does not read are

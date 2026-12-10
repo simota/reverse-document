@@ -81,11 +81,9 @@ say, and never translate it.
 
 ## Harvesting
 
-`scripts/evidence.py harvest` writes `evidence/commits.jsonl` (sha, date,
-parents, subject, body, files, the `#N` references, the pull request number of
-a merge or squash commit, whether it is a revert) and, through the GitHub CLI,
-the referenced pull requests and issues with their threads. Useful readings of
-the result:
+`scripts/evidence.py harvest` writes `evidence/commits.jsonl` and, through
+the GitHub CLI, the referenced pull requests and issues with their threads.
+Useful readings:
 
 - **First appearance**: `git log --diff-filter=A -- <path>` or `git log -S
   '<literal>'` finds the change that introduced a behaviour; its PR is where the
@@ -98,41 +96,21 @@ the result:
 - **Blame**: `git blame -w -C <path>` on a rule's line leads to the commit, and
   from there to its PR
 
-Changed paths retain their UTF-8 names, including whitespace, tabs and
-newlines; the JSON escapes are decoded back to the original path. Control
-characters in a commit message do not split its record or fields.
-
 Without `gh`, or when the history was squashed or imported, harvest still
 writes the commits. Say what was unavailable in `meta.limitations`.
 
-Issue comments, review summaries and inline review comments are fetched across
-all REST pages. Inline entries retain their ids, URLs, code locations and reply
-ids. Each fetched conversation records `harvestedAt`; this is its collection
-time, not a claim that its current text existed at the code revision. A failed
-conversation section or diff appears in `evidence/meta.json` under `incomplete`
-and prints a warning. Copy those limits into `meta.limitations` before writing.
-
-`--range` accepts `A..B`, resolves both ends to commits and requires B to be
-reachable from `--rev`. A ranged harvest records their full IDs as
-`range_start` and `range_end` in `evidence/meta.json`. These identify the
-history that was collected. Pin `meta.base_revision` and `meta.revision`
-in the ledger to identify the two snapshots used for file quotations. When
-documenting exactly the harvested change, use the same two commits and
-verify that the start is a strict ancestor of the end.
+A conversation's `harvestedAt` is its collection time, not proof that its
+text existed at the code revision. A failed conversation section or diff is
+listed in `evidence/meta.json` under `incomplete`; copy those limits into
+`meta.limitations`. A ranged harvest (`--range A..B`) records the two commits
+it collected; pin the same two as `meta.base_revision` and `meta.revision`.
 
 ## Mapping the surface
 
-`scripts/inventory.py` scans the tracked files at the revision for routes
-(Express-style, Flask/FastAPI decorators, Spring mappings, Go handlers, Rails
-routes, Next.js route files), screens (Next.js pages, React and Vue router
-entries, Rails views, rendered templates), CLI commands and options (argparse,
-Click, Cobra, Commander), environment variables, scheduled jobs (node-cron,
-`@Scheduled`, ActiveJob, Sidekiq, Celery tasks), published and consumed
-messages (`publish`, `subscribe`, Kafka and Rabbit listeners) and persisted
-entities (SQL tables, Prisma, Django and SQLAlchemy models, Rails migrations,
-`@Entity` classes). It
-skips vendored and test paths and lists the existing documents and the number
-of test files.
+`scripts/inventory.py` scans the tracked files at the revision for routes,
+screens, CLI commands and options, environment variables, scheduled jobs,
+messages and persisted entities, skipping vendored and test paths, and lists
+the existing documents.
 
 These are regular expressions, so expect both misses and noise. Remove noise by
 marking an item `out_of_scope` with the reason ("test helper", "internal debug

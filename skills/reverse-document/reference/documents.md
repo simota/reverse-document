@@ -46,112 +46,42 @@ id (`V-001`) and tables by name rather than repeating their tables.
 
 ## Diagrams and the integrated page
 
-`scripts/ledger.py render` draws, from the model, `diagrams/context.svg` (the
-system, the people who use it and the systems around it), `diagrams/er.svg`,
-`diagrams/screens.svg` (screen transitions), `diagrams/state-<M-NNN>.svg`
-for each state machine, `diagrams/sequence-<Q-NNN>.svg` for each processing
-flow and `diagrams/chart-<W-NNN>.svg` for each decision flow, read left to right in rows. The CRUD, permission and traceability matrices are tables in `features`.
-A screen may carry an image of the running screen (`screens/<name>.png`),
-captured from the application at the documented revision; never a mock-up. Each box and arrow is drawn in the style of its
-evidence: solid for stated or pinned, dashed amber for implemented or
-inferred, red for a conflict, dotted grey for a gap. A hand-written document
-shows a diagram by linking it: `![請求書の状態](../diagrams/state-M-001.svg)`.
+`scripts/ledger.py render` draws the context, ER, screen transition, state
+(`state-<M-NNN>.svg`), sequence (`sequence-<Q-NNN>.svg`) and decision-flow
+(`chart-<W-NNN>.svg`) diagrams from the model, each box and arrow in the style
+of its evidence, and builds `report.html`, `print.html` and `slides.html` from
+the ledger and the documents. A hand-written document shows a diagram by
+linking it: `![請求書の状態](../diagrams/state-M-001.svg)`. A screen may carry a
+capture of the running application at the revision (`screens/<name>.png`),
+never a mock-up.
 
-`report.html` puts everything on one self-contained page for a reader who
-will not open folders: the context diagram and the legend, every document in
-order with its diagrams inline, the evidence limits and the sources. Every tag
-links to its entry. Follow a citation from that entry to return to the exact
-passage. Each change shows its previous behaviour when available and its
-description in this version, with a direct link to the supporting entry.
-Repeated citations in a document are numbered in reading order.
-Chapters with multiple sections have a collapsible outline. Each linked
-heading is a destination that can be bookmarked and links back to the outline.
-On smaller screens, navigation links stay in reach
-while reading. A linked box in a standalone SVG opens its evidence in the
-adjacent report, so keep the diagrams directory with the report when sharing
-those files. The report runs no script and loads nothing from the network.
+Every restoration writes the deck script `<out>/deck.md`: one `## ` heading per
+slide naming its topic, a first paragraph stating the slide's conclusion in one
+or two sentences, then one table, one model figure (`![](diagrams/<name>.svg)`)
+or at most five short list items. Order the slides as a story: what the system
+or feature is and why, what the user sees, what it decides and by which rules
+(rules as tables), personal data, what is measured, what was decided against,
+what is still open. Define a term on the slide that first uses it. Every block
+carries tags, checked like a hand-written document. A paragraph of captures
+(`![1. Caption](screens/<file>.png) … [C-NNN]`) sets them side by side. Keep
+each slide within the page: `scripts/pdf.py --slides` refuses an overflowing
+one.
 
-`print.html` is the same content as an A4 landscape client edition laid out
-as a formal specification: a cover (title, version, the approval stamp boxes
-and a table of recipient, author, version, issue date, classification, scope
-and revision), the revision history, contents to the section level with page
-numbers, then numbered chapters. The introduction describes the scope,
-exclusions and system context. Each document starts on a new page.
-Discrepancies and evidence limits are documented alongside the specification;
-the evidence appendix explains the tags, gives counts and cites sources.
-Sections (`2.1`, `2.1.1`) and figures (`図 2-1`) are
-numbered; tables are ruled; a running title and the classification head every
-page and the page number foots it. Diagrams print at up to
-their own size; `scripts/pdf.py` warns about one wider than 1140 px, whose
-smallest text would print below 8pt.
-`scripts/pdf.py` prints it to `specification.pdf` with a bookmark per heading.
-Beside each evidence tag in the text and tables, the PDF shows the page of
-its evidence entry or documented limitation. This lets a paper reader find
-the source of a specific rule or change in a long appendix.
-`slides.html` is the summary deck for the client's business side (16:9, one
-slide per page when printed): a cover titled with `meta.title` (else
-`meta.scope`) that names the documented version (and in change mode the base) by a short commit ID, the purpose with the context diagram, in system and feature mode the requirements and business rules divided by the section headings of their documents and in the documents' order (a requirement slide shows each tagged passage of `requirements` as written, so write it in the reader's words without code spans; a rule slide shows the claims of `rules`), the features as a table, the
-screen transition diagram (each group of connected screens on its own slide
-when the stack would print too small), one slide per screen (route when it has one, purpose, image if any,
-items, where it leads; items that would run off the slide continue on the
-next, and screens small enough share a slide under their names). In change mode the
-purpose of the change comes first, then the changes grouped by document
-(`requirements`, `rules`, `history`, `screens`, `non-functional`, `decisions`),
-each addition as one statement and each modification or removal beside its
-previous behaviour; a `screens` claim appears only with a previous behaviour,
-since the screen slides show the rest. Claims of `interfaces`, `data-model`,
-`database` and `glossary` stay in the specification, so write the business
-consequence of a technical change as its own claim in one of the deck's
-documents. A slide of discrepancies and evidence limits follows the changes:
-each conflict by its `summary` and each gap by its `statement`, as observations;
-questions and points marked `audience: team` are left out. Mark every claim
-that describes this change, a consequence included, with `change`. On narrow screens the slides read
-vertically, with each screen's facts above its items. Wide diagrams scroll
-within the slide. Use Contents to jump to a slide and Previous and Next to
-step through the HTML deck.
+Without a script the deck lists claims of `overview`, `requirements` and
+`rules` (in change mode the changes of `requirements`, `rules`, `history`,
+`screens`, `non-functional` and `decisions`, each modification beside its
+previous behaviour), the features, the screens, then conflicts by `summary` and
+gaps by `statement`. Claims of `interfaces`, `data-model`, `database` and
+`glossary` stay in the specification, so write the business consequence of a
+technical change as its own claim in one of the deck's documents and mark it
+with `change`.
 
-A deck generated from the ledger alone lists statements; it informs but does
-not explain, so every restoration writes the deck script
-`<out>/deck.md` (the gate refuses an output without it): one `## ` heading per slide, the heading naming its topic and
-the first paragraph stating the slide's conclusion in one or two sentences,
-then what supports it: one table, one figure drawn from the model
-(`![](diagrams/<name>.svg)`) or at most five short list items. Order the
-slides as a story: what the system or feature is and why, what the user sees,
-what it decides and by which rules (rules as tables), how it treats personal
-data, what is measured, what was decided against, and what is still open.
-Define a term on the slide that first uses it. Every block carries tags, held
-to the same checks as a hand-written document; on the slides a tag shows only
-as the chip that qualifies its statement. With a script, `slides.html` shows
-the cover, a slide listing the script's slides in order with what each chip on
-them means, the script's slides, then the screen transition diagram and the
-screens as an appendix; a script slide that links `diagrams/screens.svg`
-shows the deck's drawing of it, without screen ids, and the appendix then
-leaves the diagram out. A paragraph of screen captures
-(`![1. Caption](screens/<file>.png) … [C-NNN]`) shows them side by side, each
-above its caption (a capture under `screens/` need not belong to a screen of
-the model, and the gate refuses one that is missing), and a list followed by one capture sets the two side by
-side. A chip that ends every cell of a table column shows once, in the column's
-heading, and a column whose every value is short stays on one line. A
-script slide's lists are set as cards. A chip keeps the last characters of its
-statement on its line. On its appendix slide
-a captured screen stands beside its purpose, transitions (one a line) and its
-items in a compact table; a continuation slide shows only the remaining items.
-A transition diagram short enough to leave room has the list of screens and
-their purposes under it. The deck generated without a script, described above, is
-what `slides.html` shows while the script is still being written.
-Keep each slide within the page: `scripts/pdf.py --slides` refuses a slide
-whose content overflows.
-
-The summary deck carries no database design, API, job,
-evidence id, screen id or count by grade. Evidence labels distinguish the
-basis of each item. The
-purpose slide comes from the claims of `overview`. Every statement the deck shows is written in
-the reader's words: `scripts/pdf.py --slides` warns about code, settings, file names, system parts,
-response codes and commit IDs, and in a Japanese deck about any word in lower-case Latin letters.
-Write the hand-written documents knowing a client may read them: no internal
-jokes, names of colleagues or guesses about who caused a defect, and no talk of
-the documents being restored or reverse-engineered; they are the specification,
-and the evidence says where each statement comes from.
+Every statement on a slide is in the reader's words: `scripts/pdf.py --slides`
+warns about code, settings, file names, response codes and commit IDs, and in a
+Japanese deck about any word in lower-case Latin letters. Write the
+hand-written documents knowing a client may read them: no internal jokes,
+names of colleagues, guesses about who caused a defect, or talk of the
+documents being restored or reverse-engineered.
 
 In `system` and `feature` mode the documents state what the system does at the
 revision, not how it came to: no "added", "changed", "existing", "before" or

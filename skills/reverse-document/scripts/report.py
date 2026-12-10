@@ -635,9 +635,9 @@ def table(rows, ctx):
 
     def cell(value):
         rendered = inline(value, ctx)
-        # Keep short ledger identifiers usable for matching across a wide
-        # table, without preventing ordinary descriptions from wrapping.
-        if re.fullmatch(r"[A-Z]-\d{3,}", value):
+        # Keep ledger IDs and short standalone code names readable as a unit.
+        # Longer paths and ordinary descriptions must still be able to wrap.
+        if re.fullmatch(r"(?:[A-Z]-\d{3,}|`[A-Za-z0-9_.:/-]{1,16}`)", value):
             rendered = f'<span class="identifier">{rendered}</span>'
         return f"<td>{rendered}</td>"
 

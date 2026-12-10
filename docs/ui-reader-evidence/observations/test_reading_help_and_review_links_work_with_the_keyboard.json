@@ -1,0 +1,207 @@
+[
+  {
+    "name": "ja-reading-guide",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<summary>タグの読み方・検索</summary>"
+    }
+  },
+  {
+    "name": "ja-notation",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "#summary",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#summary",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 376
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 381
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 320
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 373
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 334
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-review",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "#open-questions",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    }
+  },
+  {
+    "name": "ja-gap-return",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "#G-001",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"entry\" id=\"G-001\" tabindex=\"-1\"><div class=\"head\"><span class=\"tag gap\">G-001</span> この点を特定できる根拠はありません。</div><ul><li>必要な理由: the rule cannot be applied without it</li><li class=\"cited\">参照箇所: <ul class=\"citation-links\"><li><a href=\"#cite-rules-G-001-1\">業務ルール</a></li><li><a href=\"#cite-data"
+    }
+  },
+  {
+    "name": "final",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "#G-001",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"entry\" id=\"G-001\" tabindex=\"-1\"><div class=\"head\"><span class=\"tag gap\">G-001</span> この点を特定できる根拠はありません。</div><ul><li>必要な理由: the rule cannot be applied without it</li><li class=\"cited\">参照箇所: <ul class=\"citation-links\"><li><a href=\"#cite-rules-G-001-1\">業務ルール</a></li><li><a href=\"#cite-data"
+    }
+  }
+]

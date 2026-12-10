@@ -1,0 +1,4094 @@
+[
+  {
+    "name": "en-390-slide-index",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#deck-contents",
+      "width": 390,
+      "height": 900,
+      "focus": "<nav class=\"deck-index\" id=\"deck-contents\" tabindex=\"-1\" aria-labelledby=\"deck-index-heading\"><h2 id=\"deck-index-heading\">Contents</h2><ol><li><a href=\"#slide-1\"><span class=\"pg\">01</span>Synthetic reader fixture</a></li><li><a href=\"#slide-2\"><span class=\"pg\">02</span>What this deck covers</a></li>"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "#deck-contents",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-390-script-agenda",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-2",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 2\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">Previous</a><a href=\"#slide-3\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>What this deck covers</h2><div "
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-390-slide-next",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-3",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-3\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 3\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">3 / 13</span><a href=\"#slide-2\">Previous</a><a href=\"#slide-4\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Order intake</h2><div class=\"bo"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "#slide-3",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-390-slide-previous",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-2",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 2\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">Previous</a><a href=\"#slide-3\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>What this deck covers</h2><div "
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-390-script-images",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-4",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-4\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 4\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">4 / 13</span><a href=\"#slide-3\">Previous</a><a href=\"#slide-5\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Two artificial images</h2><div "
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "#slide-4",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-390-script-table",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-6",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-6\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 6\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">6 / 13</span><a href=\"#slide-5\">Previous</a><a href=\"#slide-7\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Conditions with long descriptio"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "#slide-6",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-768-slide-index",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#deck-contents",
+      "width": 768,
+      "height": 900,
+      "focus": "<nav class=\"deck-index\" id=\"deck-contents\" tabindex=\"-1\" aria-labelledby=\"deck-index-heading\"><h2 id=\"deck-index-heading\">Contents</h2><ol><li><a href=\"#slide-1\"><span class=\"pg\">01</span>Synthetic reader fixture</a></li><li><a href=\"#slide-2\"><span class=\"pg\">02</span>What this deck covers</a></li>"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "en",
+      "hash": "#deck-contents",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-768-script-agenda",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-2",
+      "width": 768,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 2\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">Previous</a><a href=\"#slide-3\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>What this deck covers</h2><div "
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "en",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-768-slide-next",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-3",
+      "width": 768,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-3\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 3\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">3 / 13</span><a href=\"#slide-2\">Previous</a><a href=\"#slide-4\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Order intake</h2><div class=\"bo"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "en",
+      "hash": "#slide-3",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-768-slide-previous",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-2",
+      "width": 768,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 2\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">Previous</a><a href=\"#slide-3\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>What this deck covers</h2><div "
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "en",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-768-script-images",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-4",
+      "width": 768,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-4\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 4\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">4 / 13</span><a href=\"#slide-3\">Previous</a><a href=\"#slide-5\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Two artificial images</h2><div "
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "en",
+      "hash": "#slide-4",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-768-script-table",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-6",
+      "width": 768,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-6\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 6\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">6 / 13</span><a href=\"#slide-5\">Previous</a><a href=\"#slide-7\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Conditions with long descriptio"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "en",
+      "hash": "#slide-6",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1024-slide-index",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#deck-contents",
+      "width": 1024,
+      "height": 900,
+      "focus": "<nav class=\"deck-index\" id=\"deck-contents\" tabindex=\"-1\" aria-labelledby=\"deck-index-heading\"><h2 id=\"deck-index-heading\">Contents</h2><ol><li><a href=\"#slide-1\"><span class=\"pg\">01</span>Synthetic reader fixture</a></li><li><a href=\"#slide-2\"><span class=\"pg\">02</span>What this deck covers</a></li>"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "en",
+      "hash": "#deck-contents",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1024-script-agenda",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-2",
+      "width": 1024,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 2\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">Previous</a><a href=\"#slide-3\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>What this deck covers</h2><div "
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "en",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1024-slide-next",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-3",
+      "width": 1024,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-3\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 3\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">3 / 13</span><a href=\"#slide-2\">Previous</a><a href=\"#slide-4\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Order intake</h2><div class=\"bo"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "en",
+      "hash": "#slide-3",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1024-slide-previous",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-2",
+      "width": 1024,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 2\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">Previous</a><a href=\"#slide-3\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>What this deck covers</h2><div "
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "en",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1024-script-images",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-4",
+      "width": 1024,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-4\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 4\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">4 / 13</span><a href=\"#slide-3\">Previous</a><a href=\"#slide-5\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Two artificial images</h2><div "
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "en",
+      "hash": "#slide-4",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1024-script-table",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-6",
+      "width": 1024,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-6\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 6\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">6 / 13</span><a href=\"#slide-5\">Previous</a><a href=\"#slide-7\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Conditions with long descriptio"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "en",
+      "hash": "#slide-6",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1440-slide-index",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#deck-contents",
+      "width": 1440,
+      "height": 900,
+      "focus": "<nav class=\"deck-index\" id=\"deck-contents\" tabindex=\"-1\" aria-labelledby=\"deck-index-heading\"><h2 id=\"deck-index-heading\">Contents</h2><ol><li><a href=\"#slide-1\"><span class=\"pg\">01</span>Synthetic reader fixture</a></li><li><a href=\"#slide-2\"><span class=\"pg\">02</span>What this deck covers</a></li>"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "en",
+      "hash": "#deck-contents",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1440-script-agenda",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-2",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 2\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">Previous</a><a href=\"#slide-3\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>What this deck covers</h2><div "
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "en",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1440-slide-next",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-3",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-3\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 3\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">3 / 13</span><a href=\"#slide-2\">Previous</a><a href=\"#slide-4\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Order intake</h2><div class=\"bo"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "en",
+      "hash": "#slide-3",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1440-slide-previous",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-2",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 2\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">Previous</a><a href=\"#slide-3\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>What this deck covers</h2><div "
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "en",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1440-script-images",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-4",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-4\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 4\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">4 / 13</span><a href=\"#slide-3\">Previous</a><a href=\"#slide-5\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Two artificial images</h2><div "
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "en",
+      "hash": "#slide-4",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "en-1440-script-table",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "#slide-6",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-6\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"Page 6\"><a href=\"#deck-contents\">Contents</a><span class=\"pg\">6 / 13</span><a href=\"#slide-5\">Previous</a><a href=\"#slide-7\">Next</a></nav><section class=\"slide \"><div class=\"in\"><h2>Conditions with long descriptio"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "en",
+      "hash": "#slide-6",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-390-slide-index",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#deck-contents",
+      "width": 390,
+      "height": 900,
+      "focus": "<nav class=\"deck-index\" id=\"deck-contents\" tabindex=\"-1\" aria-labelledby=\"deck-index-heading\"><h2 id=\"deck-index-heading\">目次</h2><ol><li><a href=\"#slide-1\"><span class=\"pg\">01</span>合成テストデータ：仕様と根拠の確認</a></li><li><a href=\"#slide-2\"><span class=\"pg\">02</span>この資料の流れ</a></li><li><a href=\"#slide-3\"><spa"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#deck-contents",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-390-script-agenda",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-2",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 2\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">前へ</a><a href=\"#slide-3\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>この資料の流れ</h2><div class=\"body\"><ol class=\"agend"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-390-slide-next",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-3",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-3\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 3\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">3 / 13</span><a href=\"#slide-2\">前へ</a><a href=\"#slide-4\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Order intake</h2><div class=\"body\"><p class=\"l"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#slide-3",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-390-slide-previous",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-2",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 2\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">前へ</a><a href=\"#slide-3\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>この資料の流れ</h2><div class=\"body\"><ol class=\"agend"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-390-script-images",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-4",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-4\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 4\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">4 / 13</span><a href=\"#slide-3\">前へ</a><a href=\"#slide-5\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Two artificial images</h2><div class=\"body\"><p"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#slide-4",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-390-script-table",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-6",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-6\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 6\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">6 / 13</span><a href=\"#slide-5\">前へ</a><a href=\"#slide-7\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Conditions with long descriptions</h2><div cla"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#slide-6",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-768-slide-index",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#deck-contents",
+      "width": 768,
+      "height": 900,
+      "focus": "<nav class=\"deck-index\" id=\"deck-contents\" tabindex=\"-1\" aria-labelledby=\"deck-index-heading\"><h2 id=\"deck-index-heading\">目次</h2><ol><li><a href=\"#slide-1\"><span class=\"pg\">01</span>合成テストデータ：仕様と根拠の確認</a></li><li><a href=\"#slide-2\"><span class=\"pg\">02</span>この資料の流れ</a></li><li><a href=\"#slide-3\"><spa"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "#deck-contents",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-768-script-agenda",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-2",
+      "width": 768,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 2\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">前へ</a><a href=\"#slide-3\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>この資料の流れ</h2><div class=\"body\"><ol class=\"agend"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-768-slide-next",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-3",
+      "width": 768,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-3\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 3\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">3 / 13</span><a href=\"#slide-2\">前へ</a><a href=\"#slide-4\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Order intake</h2><div class=\"body\"><p class=\"l"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "#slide-3",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-768-slide-previous",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-2",
+      "width": 768,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 2\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">前へ</a><a href=\"#slide-3\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>この資料の流れ</h2><div class=\"body\"><ol class=\"agend"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-768-script-images",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-4",
+      "width": 768,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-4\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 4\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">4 / 13</span><a href=\"#slide-3\">前へ</a><a href=\"#slide-5\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Two artificial images</h2><div class=\"body\"><p"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "#slide-4",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-768-script-table",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-6",
+      "width": 768,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-6\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 6\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">6 / 13</span><a href=\"#slide-5\">前へ</a><a href=\"#slide-7\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Conditions with long descriptions</h2><div cla"
+    },
+    "observations": {
+      "viewport": 768,
+      "pageWidth": 753,
+      "lang": "ja",
+      "hash": "#slide-6",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 665,
+          "scrollWidth": 665
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1024-slide-index",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#deck-contents",
+      "width": 1024,
+      "height": 900,
+      "focus": "<nav class=\"deck-index\" id=\"deck-contents\" tabindex=\"-1\" aria-labelledby=\"deck-index-heading\"><h2 id=\"deck-index-heading\">目次</h2><ol><li><a href=\"#slide-1\"><span class=\"pg\">01</span>合成テストデータ：仕様と根拠の確認</a></li><li><a href=\"#slide-2\"><span class=\"pg\">02</span>この資料の流れ</a></li><li><a href=\"#slide-3\"><spa"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "#deck-contents",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1024-script-agenda",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-2",
+      "width": 1024,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 2\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">前へ</a><a href=\"#slide-3\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>この資料の流れ</h2><div class=\"body\"><ol class=\"agend"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1024-slide-next",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-3",
+      "width": 1024,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-3\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 3\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">3 / 13</span><a href=\"#slide-2\">前へ</a><a href=\"#slide-4\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Order intake</h2><div class=\"body\"><p class=\"l"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "#slide-3",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1024-slide-previous",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-2",
+      "width": 1024,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 2\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">前へ</a><a href=\"#slide-3\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>この資料の流れ</h2><div class=\"body\"><ol class=\"agend"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1024-script-images",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-4",
+      "width": 1024,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-4\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 4\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">4 / 13</span><a href=\"#slide-3\">前へ</a><a href=\"#slide-5\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Two artificial images</h2><div class=\"body\"><p"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "#slide-4",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1024-script-table",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-6",
+      "width": 1024,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-6\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 6\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">6 / 13</span><a href=\"#slide-5\">前へ</a><a href=\"#slide-7\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Conditions with long descriptions</h2><div cla"
+    },
+    "observations": {
+      "viewport": 1024,
+      "pageWidth": 1009,
+      "lang": "ja",
+      "hash": "#slide-6",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 480,
+          "height": 270,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 921,
+          "scrollWidth": 921
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1440-slide-index",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#deck-contents",
+      "width": 1440,
+      "height": 900,
+      "focus": "<nav class=\"deck-index\" id=\"deck-contents\" tabindex=\"-1\" aria-labelledby=\"deck-index-heading\"><h2 id=\"deck-index-heading\">目次</h2><ol><li><a href=\"#slide-1\"><span class=\"pg\">01</span>合成テストデータ：仕様と根拠の確認</a></li><li><a href=\"#slide-2\"><span class=\"pg\">02</span>この資料の流れ</a></li><li><a href=\"#slide-3\"><spa"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "#deck-contents",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1440-script-agenda",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-2",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 2\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">前へ</a><a href=\"#slide-3\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>この資料の流れ</h2><div class=\"body\"><ol class=\"agend"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1440-slide-next",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-3",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-3\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 3\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">3 / 13</span><a href=\"#slide-2\">前へ</a><a href=\"#slide-4\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Order intake</h2><div class=\"body\"><p class=\"l"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "#slide-3",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1440-slide-previous",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-2",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-2\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 2\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">2 / 13</span><a href=\"#slide-1\">前へ</a><a href=\"#slide-3\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>この資料の流れ</h2><div class=\"body\"><ol class=\"agend"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "#slide-2",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1440-script-images",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-4",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-4\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 4\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">4 / 13</span><a href=\"#slide-3\">前へ</a><a href=\"#slide-5\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Two artificial images</h2><div class=\"body\"><p"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "#slide-4",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-1440-script-table",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-6",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-6\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 6\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">6 / 13</span><a href=\"#slide-5\">前へ</a><a href=\"#slide-7\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Conditions with long descriptions</h2><div cla"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "#slide-6",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 418,
+          "height": 235,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Screen transition diagram · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 1136,
+          "scrollWidth": 1136
+        },
+        {
+          "label": "Order form · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 858,
+          "scrollWidth": 858
+        },
+        {
+          "label": "Synthetic landscape image · 表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 680,
+          "scrollWidth": 680
+        }
+      ]
+    }
+  },
+  {
+    "name": "final",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.88",
+    "page": {
+      "path": "script-ja/out/slides.html",
+      "hash": "#slide-6",
+      "width": 1440,
+      "height": 900,
+      "focus": "<div class=\"deck-page\" id=\"slide-6\" tabindex=\"-1\"><nav class=\"deck-tools\" aria-label=\"ページ 6\"><a href=\"#deck-contents\">目次</a><span class=\"pg\">6 / 13</span><a href=\"#slide-5\">前へ</a><a href=\"#slide-7\">次へ</a></nav><section class=\"slide \"><div class=\"in\"><h2>Conditions with long descriptions</h2><div cla"
+    }
+  }
+]

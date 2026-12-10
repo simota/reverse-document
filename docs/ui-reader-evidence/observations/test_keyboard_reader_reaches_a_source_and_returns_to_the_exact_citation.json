@@ -1,0 +1,124 @@
+[
+  {
+    "name": "en-skip-link",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">Skip to specification</a>"
+    }
+  },
+  {
+    "name": "en-mobile-contents",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "#report-index",
+      "width": 390,
+      "height": 900,
+      "focus": "<nav id=\"report-index\" tabindex=\"-1\" aria-label=\"Contents\"><h2>Contents</h2><p>Documents</p><a class=\"docl\" href=\"#doc-features\"><span>Features, CRUD and traceability</span></a><a class=\"docl\" href=\"#doc-rules\"><span>Business rules</span><span class=\"open g\" title=\"Details not established by the sou"
+    }
+  },
+  {
+    "name": "en-source",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "#C-001",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"entry\" id=\"C-001\" tabindex=\"-1\"><div class=\"head\"><span class=\"tag stated\">C-001</span> stated</div><p>An order above the credit limit is refused.</p><ul><li><code>S-001</code> pr <code>#12</code> <span class=\"quote\">“Orders above the credit limit must be refused”</span></li><li><code>S-"
+    }
+  },
+  {
+    "name": "en-returned-citation",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "#cite-rules-C-001-1",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"tag stated\" href=\"#C-001\" title=\"An order above the credit limit is refused.\" aria-label=\"C-001: stated or pinned\" id=\"cite-rules-C-001-1\">C-001</a>"
+    },
+    "observations": {
+      "id": "cite-rules-C-001-1",
+      "visible": true,
+      "top": 159.828125,
+      "bottom": 184.015625,
+      "height": 900
+    }
+  },
+  {
+    "name": "ja-skip-link",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a>"
+    }
+  },
+  {
+    "name": "ja-mobile-contents",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "#report-index",
+      "width": 390,
+      "height": 900,
+      "focus": "<nav id=\"report-index\" tabindex=\"-1\" aria-label=\"目次\"><h2>目次</h2><p>文書</p><a class=\"docl\" href=\"#doc-features\"><span>機能一覧・CRUD図・トレーサビリティ</span></a><a class=\"docl\" href=\"#doc-rules\"><span>業務ルール</span><span class=\"open g\" title=\"根拠から特定できない事項\" role=\"img\" aria-label=\"根拠から特定できない事項: 1\">? 1</span><span clas"
+    }
+  },
+  {
+    "name": "ja-source",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "#C-001",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"entry\" id=\"C-001\" tabindex=\"-1\"><div class=\"head\"><span class=\"tag stated\">C-001</span> 明記</div><p>An order above the credit limit is refused.</p><ul><li><code>S-001</code> pr <code>#12</code> <span class=\"quote\">“Orders above the credit limit must be refused”</span></li><li><code>S-002<"
+    }
+  },
+  {
+    "name": "ja-returned-citation",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "#cite-rules-C-001-1",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"tag stated\" href=\"#C-001\" title=\"An order above the credit limit is refused.\" aria-label=\"C-001: 記録・テストあり\" id=\"cite-rules-C-001-1\">C-001</a>"
+    },
+    "observations": {
+      "id": "cite-rules-C-001-1",
+      "visible": true,
+      "top": 160.21875,
+      "bottom": 184.40625,
+      "height": 900
+    }
+  },
+  {
+    "name": "final",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "#cite-rules-C-001-1",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"entry\" id=\"C-001\" tabindex=\"-1\"><div class=\"head\"><span class=\"tag stated\">C-001</span> 明記</div><p>An order above the credit limit is refused.</p><ul><li><code>S-001</code> pr <code>#12</code> <span class=\"quote\">“Orders above the credit limit must be refused”</span></li><li><code>S-002<"
+    }
+  }
+]

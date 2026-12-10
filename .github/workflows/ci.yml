@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'improve/document-reader-*']
 
 permissions:
   contents: read
@@ -33,11 +33,12 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install and verify Japanese fonts for browser evidence
         if: matrix.python == '3.14'
+        timeout-minutes: 2
         env:
           RD_UI_ARTIFACT_DIR: ${{ runner.temp }}/ui-reader-artifacts
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends fonts-noto-cjk fontconfig
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install --yes --no-install-recommends fonts-noto-cjk fontconfig
           fc-cache --force
           case "$(fc-match --format='%{family}' 'Noto Sans CJK JP:lang=ja')" in
             *'Noto Sans CJK JP'*) ;;

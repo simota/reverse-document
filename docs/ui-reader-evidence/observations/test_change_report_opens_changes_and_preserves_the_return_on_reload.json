@@ -1,0 +1,75 @@
+[
+  {
+    "name": "ja-changes",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "change/out/report.html",
+      "hash": "#delta",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#delta\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><div cla"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#delta",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        }
+      ]
+    }
+  },
+  {
+    "name": "ja-change-evidence",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "change/out/report.html",
+      "hash": "#C-003",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"entry\" id=\"C-003\" tabindex=\"-1\"><div class=\"head\"><span class=\"tag unrecorded\">C-003?</span> 実装のみ</div><p>CREDIT_LIMITを指定しない場合の上限は1000である。環境変数で変更できる。</p><ul><li><code>S-004</code> config <code>比較元リビジョン cf5433df598b706cbbdc5dad66ed5c9edd8d1b32 · src/app.js:3</code> <span class=\"quote\">“pr"
+    }
+  },
+  {
+    "name": "ja-change-reloaded",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "change/out/report.html",
+      "hash": "#cite-delta-C-003-1",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"tag unrecorded\" href=\"#C-003\" title=\"CREDIT_LIMITを指定しない場合の上限は1000である。環境変数で変更できる。\" aria-label=\"C-003?: 実装から確認・推定\" id=\"cite-delta-C-003-1\">C-003?</a>"
+    },
+    "observations": {
+      "hash": "#cite-delta-C-003-1",
+      "top": 159.765625,
+      "bottom": 183.953125,
+      "height": 900
+    }
+  },
+  {
+    "name": "final",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "change/out/report.html",
+      "hash": "#cite-delta-C-003-1",
+      "width": 390,
+      "height": 900,
+      "focus": "<a class=\"tag unrecorded\" href=\"#C-003\" title=\"CREDIT_LIMITを指定しない場合の上限は1000である。環境変数で変更できる。\" aria-label=\"C-003?: 実装から確認・推定\" id=\"cite-delta-C-003-1\">C-003?</a>"
+    }
+  }
+]

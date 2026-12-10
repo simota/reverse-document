@@ -1,0 +1,1805 @@
+{
+  "run_id": 47138964167,
+  "run_url": "https://github.com/simota/reverse-document/actions/runs/47138964167",
+  "head_sha": "5b954966cb9b7b18528827d69b843dc05f95fa9f",
+  "before_generator_sha": "7932e4ed47e615e9ffa5ba7805d99300a188b961",
+  "actual_source_sha": "967e10c979f645260c586c2633e6faf394b5004a",
+  "screenshots": "Original, unretouched browser PNG bytes; the paired data and viewport are unchanged.",
+  "pdf_review": "All pages rendered to PNG; contact sheets inspected, representative pages enlarged.",
+  "files": [
+    {
+      "path": "screenshots/before-actual-report-390-start.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/before-actual-report-390-start.png",
+      "bytes": 101394,
+      "sha256": "16c183ecef40801d9a2d5afddc6b271f9cba6c2738ba6cd1f43b5dcc6100afdb",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/after-actual-report-390-start.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/after-actual-report-390-start.png",
+      "bytes": 77841,
+      "sha256": "a8d0bcebee8b8fac0bfa12af6a58bc2712093fefad61ed8c11b1ee681f191f1b",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/before-actual-report-1440-start.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/before-actual-report-1440-start.png",
+      "bytes": 239054,
+      "sha256": "995b13983974d1723b98e321481c4c3a94f303b931a3ee2f84b3241087c430de",
+      "pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/after-actual-report-1440-start.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/after-actual-report-1440-start.png",
+      "bytes": 260105,
+      "sha256": "7bdb4fa389bc1c46feb0b19cc755d13934202ececf1354993a8b5cb1da16fc2f",
+      "pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/before-actual-print-390-start.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/before-actual-print-390-start.png",
+      "bytes": 94136,
+      "sha256": "18f2a87789ceb62baad03a2863d5f059fbf62a04889484265161875b48bdf299",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/after-actual-print-390-start.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/after-actual-print-390-start.png",
+      "bytes": 80465,
+      "sha256": "1297b5f96e5ce1e954db0fdcfe96518dfc74f972995d3454f4dfd29246aa5fa2",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/before-stress-report-390-doc-rules.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/before-stress-report-390-doc-rules.png",
+      "bytes": 75695,
+      "sha256": "a4db98da4a13caf45ca6d1dfbbda2dbb2bff9e85825e945982628da5a6b7adb8",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/after-stress-report-390-doc-rules.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/after-stress-report-390-doc-rules.png",
+      "bytes": 74649,
+      "sha256": "bfcdd0ea7cb9bb27f825eba9d94dcb875e47343f8352d5c445c4d879fe79a7ac",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/before-script-en-slides-390-two-artificial-images.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/before-script-en-slides-390-two-artificial-images.png",
+      "bytes": 50214,
+      "sha256": "07f46028e3ba1f2069ff77b94ce3331a1fc35d58fcb2438545ee0cea4e48eb61",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/after-script-en-slides-390-two-artificial-images.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/after-script-en-slides-390-two-artificial-images.png",
+      "bytes": 34588,
+      "sha256": "d6f867f59c9722ba37d64869da690b1aab13d2d3444362d8f2306efb7fd298cf",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/before-script-en-slides-390-conditions-with-long-descriptions.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/before-script-en-slides-390-conditions-with-long-descriptions.png",
+      "bytes": 67265,
+      "sha256": "4fb51ecbb74c3ad2810eddd6cfe62e3e00df0412daf81d84cbfcf449035895c4",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/after-script-en-slides-390-conditions-with-long-descriptions.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/after-script-en-slides-390-conditions-with-long-descriptions.png",
+      "bytes": 65710,
+      "sha256": "b587b9cb43ead213a28634ffd010ca102c2fd3de70c869c7af3fa8b7631be3d9",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/before-en-report-390-c-001.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/before-en-report-390-c-001.png",
+      "bytes": 58843,
+      "sha256": "93ab8eef188acc0bfb009589720269c2ca6a3b868bc8ec1978c6954b64ddf1d7",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/after-en-report-390-c-001.png",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/after-en-report-390-c-001.png",
+      "bytes": 55966,
+      "sha256": "38b5e2417124e40a284517b9f7fcbada43c1da0d68d8bd45d0b83e59fcff55aa",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/actual-390-returned.png",
+      "artifact_path": "test_actual_repository_specification_can_be_read_traced_and_printed/actual-390-returned.png",
+      "bytes": 101126,
+      "sha256": "2fd03c2424d8c65bcacde9f37aa31044cc618b6bbd319d0775dd6e8ab2ff7f16",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/actual-390-source.png",
+      "artifact_path": "test_actual_repository_specification_can_be_read_traced_and_printed/actual-390-source.png",
+      "bytes": 76963,
+      "sha256": "8a553f0067a35178f4712a912dc2d56e3a90700942d88886ceb09383d54db73c",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/actual-390-limits.png",
+      "artifact_path": "test_actual_repository_specification_can_be_read_traced_and_printed/actual-390-limits.png",
+      "bytes": 112768,
+      "sha256": "1444d0a1ba48ac8d05f21da366148193b8cbbb748ad70972eb82b24a716f5ef9",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/ja-source.png",
+      "artifact_path": "test_keyboard_reader_reaches_a_source_and_returns_to_the_exact_citation/ja-source.png",
+      "bytes": 63623,
+      "sha256": "dad94698bc0f9696256311975f0e80624ce172d4d2db5754ad73e337946a2f90",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/missing-image.png",
+      "artifact_path": "test_empty_and_missing_image_states_remain_understandable/missing-image.png",
+      "bytes": 57236,
+      "sha256": "eaca053efbc40fab619fa0303293589d13d15f990f9b0e86b9f6d43da2effa50",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/ja-empty.png",
+      "artifact_path": "test_empty_and_missing_image_states_remain_understandable/ja-empty.png",
+      "bytes": 69228,
+      "sha256": "d5ab240d35a92b21beb59cb5e88801f03048eb0a81f927eb75e074f77a441add",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/ja-reading-guide.png",
+      "artifact_path": "test_reading_help_and_review_links_work_with_the_keyboard/ja-reading-guide.png",
+      "bytes": 83716,
+      "sha256": "863c3250402f552c645dfecc48723f1f84f1af2d87ad36263fa64ad77ca4574f",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "screenshots/ja-dark.png",
+      "artifact_path": "test_colors_and_reduced_motion_keep_labels_and_keyboard_focus_visible/ja-dark.png",
+      "bytes": 68999,
+      "sha256": "d7be6704057deeb08c5c3d32f162d276d95de85dcf1b5b2e124c290d0f40a7f9",
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "pdf-review/actual-slides-contact-1.png",
+      "artifact_path": "pdf-review/actual-slides-contact-1.png",
+      "bytes": 186175,
+      "sha256": "3d74c224a78e54cf21797dfd600d68e190ab97765dea5c71bf74939bfb413c92",
+      "pixels": [
+        1440,
+        855
+      ]
+    },
+    {
+      "path": "pdf-review/actual-specification-contact-1.png",
+      "artifact_path": "pdf-review/actual-specification-contact-1.png",
+      "bytes": 270316,
+      "sha256": "6bc28c8421bf5c712934f4a1b5ca82a679b7defdfc1197062769405af1c69ef1",
+      "pixels": [
+        1440,
+        855
+      ]
+    },
+    {
+      "path": "pdf-review/actual-specification-contact-2.png",
+      "artifact_path": "pdf-review/actual-specification-contact-2.png",
+      "bytes": 170363,
+      "sha256": "707e1e9419ec28a341f68a440f055aeb067b09185f6ddfa9be9472466f6505c3",
+      "pixels": [
+        1440,
+        570
+      ]
+    },
+    {
+      "path": "pdf-review/en-slides-contact-1.png",
+      "artifact_path": "pdf-review/en-slides-contact-1.png",
+      "bytes": 88041,
+      "sha256": "a4050d6edc48375138c240fb8ea757a4a8721f33c476180bc194b75133bc1eb4",
+      "pixels": [
+        1440,
+        570
+      ]
+    },
+    {
+      "path": "pdf-review/en-specification-contact-1.png",
+      "artifact_path": "pdf-review/en-specification-contact-1.png",
+      "bytes": 189655,
+      "sha256": "907401913611d929d9d9b3a346a5f9ee85a85e7437be60ffd2c8c1ab9553bd07",
+      "pixels": [
+        1440,
+        855
+      ]
+    },
+    {
+      "path": "pdf-review/en-specification-contact-2.png",
+      "artifact_path": "pdf-review/en-specification-contact-2.png",
+      "bytes": 83446,
+      "sha256": "8ccd11b4232cec5408e126a0083a05ae4d4c357f204241d5327f56353614f309",
+      "pixels": [
+        1440,
+        570
+      ]
+    },
+    {
+      "path": "pdf-review/ja-slides-contact-1.png",
+      "artifact_path": "pdf-review/ja-slides-contact-1.png",
+      "bytes": 89059,
+      "sha256": "cf574086d02acb36bb3b6071d3194c68059ef80f8964903e1b3001ddc18d87ff",
+      "pixels": [
+        1440,
+        570
+      ]
+    },
+    {
+      "path": "pdf-review/ja-specification-contact-1.png",
+      "artifact_path": "pdf-review/ja-specification-contact-1.png",
+      "bytes": 178267,
+      "sha256": "2796f8a1e92a1bb88ad75a3bf6a780e4d7555f1e40fc353fdebd34a43f31489a",
+      "pixels": [
+        1440,
+        855
+      ]
+    },
+    {
+      "path": "pdf-review/ja-specification-contact-2.png",
+      "artifact_path": "pdf-review/ja-specification-contact-2.png",
+      "bytes": 78926,
+      "sha256": "4b63df9e297c59ee4b4aa92c70f524cd1d7b5d7f5576d67ec2c007b2f1337f2e",
+      "pixels": [
+        1440,
+        570
+      ]
+    },
+    {
+      "path": "observations/test_actual_repository_specification_can_be_read_traced_and_printed.json",
+      "artifact_path": "test_actual_repository_specification_can_be_read_traced_and_printed/observations.json",
+      "bytes": 26973,
+      "sha256": "c28f248ba94ea8d237897895cea580c4c14d8f95e08df973c4bc0e4cd0c90b0a"
+    },
+    {
+      "path": "observations/test_change_report_opens_changes_and_preserves_the_return_on_reload.json",
+      "artifact_path": "test_change_report_opens_changes_and_preserves_the_return_on_reload/observations.json",
+      "bytes": 2863,
+      "sha256": "f194396fcb8bf8d525dd4ac48645b1e561403d8109e1056c4766297dd393d1dc"
+    },
+    {
+      "path": "observations/test_colors_and_reduced_motion_keep_labels_and_keyboard_focus_visible.json",
+      "artifact_path": "test_colors_and_reduced_motion_keep_labels_and_keyboard_focus_visible/observations.json",
+      "bytes": 94702,
+      "sha256": "c2123bbd9b43730e9d82a50da50d4fc862d7e5bb1829002496256d5a9c195493"
+    },
+    {
+      "path": "observations/test_edition_links_work_at_small_medium_and_large_widths.json",
+      "artifact_path": "test_edition_links_work_at_small_medium_and_large_widths/observations.json",
+      "bytes": 196301,
+      "sha256": "9a67b4896801e9b69ed634f3c89591ae49c0b8a46e2cfc29867adddb461b39af"
+    },
+    {
+      "path": "observations/test_empty_and_missing_image_states_remain_understandable.json",
+      "artifact_path": "test_empty_and_missing_image_states_remain_understandable/observations.json",
+      "bytes": 8418,
+      "sha256": "e1bdbf2040c27f015e5b42511b890b0e83039ffa2a1a201d0aa21c483508f021"
+    },
+    {
+      "path": "observations/test_keyboard_reader_reaches_a_source_and_returns_to_the_exact_citation.json",
+      "artifact_path": "test_keyboard_reader_reaches_a_source_and_returns_to_the_exact_citation/observations.json",
+      "bytes": 4777,
+      "sha256": "91ca1f679b01f4c61ee5f8a06e3e818cbbaf50098d7e9e6e27dc192a992ea782"
+    },
+    {
+      "path": "observations/test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard.json",
+      "artifact_path": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard/observations.json",
+      "bytes": 47563,
+      "sha256": "e2b1d63cebc69a6082f9abfbd454e95abd5658e695a7e6b13a723d2ca1b75711"
+    },
+    {
+      "path": "observations/test_printed_documents_are_gated_and_retained_for_page_review.json",
+      "artifact_path": "test_printed_documents_are_gated_and_retained_for_page_review/observations.json",
+      "bytes": 2363,
+      "sha256": "c2dc54353245ab8955d310dd5ad920fc9ab642748f57f24eac4af18540bb6ce6"
+    },
+    {
+      "path": "observations/test_reading_help_and_review_links_work_with_the_keyboard.json",
+      "artifact_path": "test_reading_help_and_review_links_work_with_the_keyboard/observations.json",
+      "bytes": 6884,
+      "sha256": "d6e47fb588fef2a912e89fe05cad23cb5ec2d20e73b758f4c803063f92f22da9"
+    },
+    {
+      "path": "observations/test_scripted_slides_keep_text_and_images_at_every_reader_width.json",
+      "artifact_path": "test_scripted_slides_keep_text_and_images_at_every_reader_width/observations.json",
+      "bytes": 60366,
+      "sha256": "d27b297957d564324e6321af4c13f08508558cf3b98ca34886f5abe465db4c8e"
+    },
+    {
+      "path": "observations/test_visual_comparison_preserves_the_data_and_viewport.json",
+      "artifact_path": "test_visual_comparison_preserves_the_data_and_viewport/observations.json",
+      "bytes": 51580,
+      "sha256": "7841538d5bc991be9bfee80d46dc3033a0cf4358c3c70370123387107b785a26"
+    },
+    {
+      "path": "font-environment.txt",
+      "artifact_path": "font-environment.txt",
+      "bytes": 137,
+      "sha256": "4d3ac9d64d4aa75f99a1774dc5fc27e67ff2b21738eb1fc1dec1206ec7d4123c"
+    }
+  ],
+  "pdfs": [
+    {
+      "file": "test_actual_repository_specification_can_be_read_traced_and_printed/actual-slides.pdf",
+      "pages": 9,
+      "size": 823709,
+      "page_points": [
+        0.0,
+        0.0,
+        960.0,
+        540.0
+      ],
+      "rendered_pages": 9,
+      "sha256": "c2323590df01c82a8ae4ba1b01caa1a4649a410d29547c3bacd780473c007320"
+    },
+    {
+      "file": "test_actual_repository_specification_can_be_read_traced_and_printed/actual-specification.pdf",
+      "pages": 19,
+      "size": 1474435,
+      "page_points": [
+        0.0,
+        0.0,
+        841.91998,
+        594.95996
+      ],
+      "rendered_pages": 19,
+      "sha256": "76c7bf311867edd6ec8c7ae9a9f26845d324fd8a7a1551d94ba2d123b04cfb9d"
+    },
+    {
+      "file": "test_printed_documents_are_gated_and_retained_for_page_review/en-slides.pdf",
+      "pages": 6,
+      "size": 314128,
+      "page_points": [
+        0.0,
+        0.0,
+        960.0,
+        540.0
+      ],
+      "rendered_pages": 6,
+      "sha256": "d65b8c63157505058eb8f45bdae1ffa23303a37dcf989b2a87d3f5792a1d369e"
+    },
+    {
+      "file": "test_printed_documents_are_gated_and_retained_for_page_review/en-specification.pdf",
+      "pages": 18,
+      "size": 624409,
+      "page_points": [
+        0.0,
+        0.0,
+        841.91998,
+        594.95996
+      ],
+      "rendered_pages": 18,
+      "sha256": "e1305ea3fafd1689e1edd64fa6b56cc219f79833f62dca4c1350b3e725248d1d"
+    },
+    {
+      "file": "test_printed_documents_are_gated_and_retained_for_page_review/ja-slides.pdf",
+      "pages": 6,
+      "size": 471541,
+      "page_points": [
+        0.0,
+        0.0,
+        960.0,
+        540.0
+      ],
+      "rendered_pages": 6,
+      "sha256": "6f3ce73d66707601198a954d16fc1c9ee5bc94fd012a485b08dbbb4bdbe77fc7"
+    },
+    {
+      "file": "test_printed_documents_are_gated_and_retained_for_page_review/ja-specification.pdf",
+      "pages": 18,
+      "size": 1003818,
+      "page_points": [
+        0.0,
+        0.0,
+        841.91998,
+        594.95996
+      ],
+      "rendered_pages": 18,
+      "sha256": "52a1161c8f47d8f5c0f6c875652135bff2c87d5cdca2ea54ec341e51b04e7862"
+    }
+  ],
+  "contrast": [
+    {
+      "name": "en-light-contrast",
+      "elements": 63,
+      "minimum_ratio": 5.2712231565594,
+      "failures": 0
+    },
+    {
+      "name": "ja-light-contrast",
+      "elements": 63,
+      "minimum_ratio": 5.2712231565594,
+      "failures": 0
+    },
+    {
+      "name": "en-dark-contrast",
+      "elements": 63,
+      "minimum_ratio": 6.759437722675983,
+      "failures": 0
+    },
+    {
+      "name": "ja-dark-contrast",
+      "elements": 63,
+      "minimum_ratio": 6.759437722675983,
+      "failures": 0
+    }
+  ],
+  "keyboard_scroll": [
+    {
+      "name": "keyboard-diagram-scroll",
+      "before": 0,
+      "after": 4
+    },
+    {
+      "name": "keyboard-table-scroll",
+      "before": 0,
+      "after": 220
+    }
+  ],
+  "before_layout_observations": [
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "before-actual-report-1440-start",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "before-actual-report-390-start",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "before-actual-print-390-start",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "before-ja-report-1440-start",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "before-ja-report-390-start",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "before-ja-print-390-start",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "before-en-report-390-c-001",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "before-stress-report-390-doc-rules",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "before-script-en-slides-390-two-artificial-images",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 11,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "before-script-en-slides-390-conditions-with-long-descriptions",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 11,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    }
+  ],
+  "after_layout_observations": [
+    {
+      "test": "test_actual_repository_specification_can_be_read_traced_and_printed",
+      "name": "actual-390-report",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_actual_repository_specification_can_be_read_traced_and_printed",
+      "name": "actual-390-limits",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_actual_repository_specification_can_be_read_traced_and_printed",
+      "name": "actual-390-slides",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_actual_repository_specification_can_be_read_traced_and_printed",
+      "name": "actual-390-print",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_actual_repository_specification_can_be_read_traced_and_printed",
+      "name": "actual-1440-report",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_actual_repository_specification_can_be_read_traced_and_printed",
+      "name": "actual-1440-limits",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_actual_repository_specification_can_be_read_traced_and_printed",
+      "name": "actual-1440-slides",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_actual_repository_specification_can_be_read_traced_and_printed",
+      "name": "actual-1440-print",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_change_report_opens_changes_and_preserves_the_return_on_reload",
+      "name": "ja-changes",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_colors_and_reduced_motion_keep_labels_and_keyboard_focus_visible",
+      "name": "en-light",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_colors_and_reduced_motion_keep_labels_and_keyboard_focus_visible",
+      "name": "ja-light",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_colors_and_reduced_motion_keep_labels_and_keyboard_focus_visible",
+      "name": "en-dark",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_colors_and_reduced_motion_keep_labels_and_keyboard_focus_visible",
+      "name": "ja-dark",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_colors_and_reduced_motion_keep_labels_and_keyboard_focus_visible",
+      "name": "dark-preference-print-html",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_colors_and_reduced_motion_keep_labels_and_keyboard_focus_visible",
+      "name": "dark-preference-slides-html",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-320-report",
+      "viewport": 320,
+      "page_width": 320,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-320-slides",
+      "viewport": 320,
+      "page_width": 320,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-320-print",
+      "viewport": 320,
+      "page_width": 320,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-390-report",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-390-slides",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-390-print",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-540-report",
+      "viewport": 540,
+      "page_width": 525,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-540-slides",
+      "viewport": 540,
+      "page_width": 525,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-540-print",
+      "viewport": 540,
+      "page_width": 525,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-541-report",
+      "viewport": 541,
+      "page_width": 526,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-541-slides",
+      "viewport": 541,
+      "page_width": 526,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-541-print",
+      "viewport": 541,
+      "page_width": 526,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-768-report",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-768-slides",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-768-print",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-860-report",
+      "viewport": 860,
+      "page_width": 845,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-860-slides",
+      "viewport": 860,
+      "page_width": 845,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-860-print",
+      "viewport": 860,
+      "page_width": 845,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-861-report",
+      "viewport": 861,
+      "page_width": 846,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-861-slides",
+      "viewport": 861,
+      "page_width": 846,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-861-print",
+      "viewport": 861,
+      "page_width": 846,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-1024-report",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-1024-slides",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-1024-print",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-1440-report",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-1440-slides",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "en-1440-print",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-320-report",
+      "viewport": 320,
+      "page_width": 320,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-320-slides",
+      "viewport": 320,
+      "page_width": 320,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-320-print",
+      "viewport": 320,
+      "page_width": 320,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-390-report",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-390-slides",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-390-print",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-540-report",
+      "viewport": 540,
+      "page_width": 525,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-540-slides",
+      "viewport": 540,
+      "page_width": 525,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-540-print",
+      "viewport": 540,
+      "page_width": 525,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-541-report",
+      "viewport": 541,
+      "page_width": 526,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-541-slides",
+      "viewport": 541,
+      "page_width": 526,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-541-print",
+      "viewport": 541,
+      "page_width": 526,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-768-report",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-768-slides",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-768-print",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-860-report",
+      "viewport": 860,
+      "page_width": 845,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-860-slides",
+      "viewport": 860,
+      "page_width": 845,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-860-print",
+      "viewport": 860,
+      "page_width": 845,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-861-report",
+      "viewport": 861,
+      "page_width": 846,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-861-slides",
+      "viewport": 861,
+      "page_width": 846,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-861-print",
+      "viewport": 861,
+      "page_width": 846,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-1024-report",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-1024-slides",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-1024-print",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-1440-report",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-1440-slides",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_edition_links_work_at_small_medium_and_large_widths",
+      "name": "ja-1440-print",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_empty_and_missing_image_states_remain_understandable",
+      "name": "en-empty",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_empty_and_missing_image_states_remain_understandable",
+      "name": "en-empty-slides",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_empty_and_missing_image_states_remain_understandable",
+      "name": "ja-empty",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_empty_and_missing_image_states_remain_understandable",
+      "name": "ja-empty-slides",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_empty_and_missing_image_states_remain_understandable",
+      "name": "missing-image",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard",
+      "name": "stress-390-rules",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard",
+      "name": "stress-390-chapter",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard",
+      "name": "stress-768-rules",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard",
+      "name": "stress-768-chapter",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard",
+      "name": "stress-1024-rules",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard",
+      "name": "stress-1024-chapter",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard",
+      "name": "stress-1440-rules",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard",
+      "name": "stress-1440-chapter",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard",
+      "name": "stress-640-rules",
+      "viewport": 640,
+      "page_width": 625,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_long_evidence_reflows_and_local_regions_can_be_scrolled_by_keyboard",
+      "name": "stress-640-chapter",
+      "viewport": 640,
+      "page_width": 625,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_reading_help_and_review_links_work_with_the_keyboard",
+      "name": "ja-notation",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-390-script-agenda",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-390-script-images",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-390-script-table",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-768-script-agenda",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-768-script-images",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-768-script-table",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-1024-script-agenda",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-1024-script-images",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-1024-script-table",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-1440-script-agenda",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-1440-script-images",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "en-1440-script-table",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-390-script-agenda",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-390-script-images",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-390-script-table",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-768-script-agenda",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-768-script-images",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-768-script-table",
+      "viewport": 768,
+      "page_width": 753,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-1024-script-agenda",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-1024-script-images",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-1024-script-table",
+      "viewport": 1024,
+      "page_width": 1009,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-1440-script-agenda",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-1440-script-images",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_scripted_slides_keep_text_and_images_at_every_reader_width",
+      "name": "ja-1440-script-table",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "after-actual-report-1440-start",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "after-actual-report-390-start",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "after-actual-print-390-start",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "after-ja-report-1440-start",
+      "viewport": 1440,
+      "page_width": 1425,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "after-ja-report-390-start",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "after-ja-print-390-start",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "after-en-report-390-c-001",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "after-stress-report-390-doc-rules",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "after-script-en-slides-390-two-artificial-images",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    },
+    {
+      "test": "test_visual_comparison_preserves_the_data_and_viewport",
+      "name": "after-script-en-slides-390-conditions-with-long-descriptions",
+      "viewport": 390,
+      "page_width": 390,
+      "clipped": 0,
+      "broken_images": 0,
+      "scripts": 0,
+      "external_resources": 0
+    }
+  ]
+}

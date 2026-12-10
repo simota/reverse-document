@@ -1,0 +1,4 @@
+Noto Sans CJK JP
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+fontconfig 2.15.0-1.1ubuntu2
+fonts-noto-cjk 1:20230817+repack1-3

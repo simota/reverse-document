@@ -1,0 +1,44 @@
+{
+  "run_id": 47143043080,
+  "run_url": "https://github.com/simota/reverse-document/actions/runs/47143043080",
+  "head_sha": "cec8c06f6a294954623574d95320ef64296904df",
+  "browser": "Chrome/158.0.8127.88",
+  "artifact_id": 15745970593,
+  "artifact_zip_sha256": "6b0b54e83dec27c4357167e5841b25761031c1dfa303124a49cae7981434c840",
+  "note": "Supplemental real-input navigation check; the production UI generator is unchanged from the main comparison evidence. Images are unretouched original PNG bytes.",
+  "layout_records": 48,
+  "files": [
+    {
+      "path": "ja-390-slide-index.png",
+      "sha256": "22a72771af3607b4e0d2b00796a9485d5331bf609a351ad6698cfb99a55a9b55",
+      "bytes": 80637,
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "ja-390-slide-next.png",
+      "sha256": "2618e6883ce8ddaaeabc13b68984b0005cd209db81effb6a998fcdd8f9715221",
+      "bytes": 61014,
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "ja-390-slide-previous.png",
+      "sha256": "4af7a322fe09d2d1bf9ea73b7187f18c27544697103f67a8bae7fa169650a107",
+      "bytes": 74908,
+      "pixels": [
+        390,
+        900
+      ]
+    },
+    {
+      "path": "observations.json",
+      "sha256": "a53a1a2e5c94aa1a460cb3ee2c2efc9af4ba07b23b7877b3215a07e09c293691",
+      "bytes": 120585
+    }
+  ]
+}

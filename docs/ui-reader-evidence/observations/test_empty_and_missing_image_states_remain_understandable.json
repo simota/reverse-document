@@ -1,0 +1,267 @@
+[
+  {
+    "name": "en-empty",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "empty-en/out/report.html",
+      "hash": "#evidence",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-rules\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a hre"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "#evidence",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "en-empty-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "empty-en/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "ja-empty",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "empty-ja/out/report.html",
+      "hash": "#evidence",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-rules\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><div"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#evidence",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "ja-empty-slides",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "empty-ja/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\" aria-current=\"page\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><nav class=\"deck-index\" id=\"deck-contents\" t"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "missing-image",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "missing/out/report.html",
+      "hash": "#doc-screens",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "#doc-screens",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 328
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 405
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 427
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 370
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 339
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 650
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 411
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 490
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 557
+        }
+      ]
+    }
+  },
+  {
+    "name": "final",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "missing/out/report.html",
+      "hash": "#doc-screens",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">Skip to specification</a><nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\" aria-current=\"page\">Integrated report</a><a href=\"slides.html\">Summary</a><a "
+    }
+  }
+]

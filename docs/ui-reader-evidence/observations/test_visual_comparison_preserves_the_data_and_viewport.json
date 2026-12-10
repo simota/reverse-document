@@ -1,0 +1,1688 @@
+[
+  {
+    "name": "before-actual-report-1440-start",
+    "synthetic_test_data": false,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "before/actual/report.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-overview\">仕様本文へ移動</a><header><div class=\"inner\"><div class=\"masthead\"><div class=\"identity\"><p class=\"kicker\">仕様書</p><h1>reverse-document — 仕様を根拠から読む</h1><dl><dt>対象</dt><dd>仕様の生成・閲覧・根拠追跡・提出用出力</dd><dt>資料生成日</dt><dd>2026-12-03</dd></dl><p class=\"meta\">リビジョン <code>967"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "after-actual-report-1440-start",
+    "synthetic_test_data": false,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "actual/out/report.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-overview\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "資料を使う人と利用目的 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        }
+      ]
+    }
+  },
+  {
+    "name": "before-actual-report-390-start",
+    "synthetic_test_data": false,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "before/actual/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-overview\">仕様本文へ移動</a><header><div class=\"inner\"><div class=\"masthead\"><div class=\"identity\"><p class=\"kicker\">仕様書</p><h1>reverse-document — 仕様を根拠から読む</h1><dl><dt>対象</dt><dd>仕様の生成・閲覧・根拠追跡・提出用出力</dd><dt>資料生成日</dt><dd>2026-12-03</dd></dl><p class=\"meta\">リビジョン <code>967"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "after-actual-report-390-start",
+    "synthetic_test_data": false,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "actual/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-overview\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "資料を使う人と利用目的 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 861
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 500
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 381
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        }
+      ]
+    }
+  },
+  {
+    "name": "before-actual-print-390-start",
+    "synthetic_test_data": false,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "before/actual/print.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<main>\n<section class=\"cover\"><div class=\"cover-top\"></div><div class=\"cover-title\"><div class=\"cover-copy\"><p class=\"doctype\">仕様書</p><h1>reverse-document — 仕様を根拠から読む</h1><p class=\"subtitle\"></p></div><div class=\"cover-art\" aria-hidden=\"true\"><i></i></div></div><dl><dt>資料生成日</dt"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "after-actual-print-390-start",
+    "synthetic_test_data": false,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "actual/out/print.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "資料を使う人と利用目的 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 848
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 487
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        }
+      ]
+    }
+  },
+  {
+    "name": "before-ja-report-1440-start",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "before/ja/report.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><header><div class=\"inner\"><div class=\"masthead\"><div class=\"identity\"><p class=\"kicker\">仕様書</p><h1>合成テストデータ：仕様と根拠の確認</h1><dl><dt>対象</dt><dd>Synthetic test data: order intake, not a production specification</dd><dt>提出先</dt><dd>Synthetic fixture "
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "after-ja-report-1440-start",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 1440,
+      "pageWidth": 1425,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 902,
+          "scrollWidth": 902
+        }
+      ]
+    }
+  },
+  {
+    "name": "before-ja-report-390-start",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "before/ja/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><header><div class=\"inner\"><div class=\"masthead\"><div class=\"identity\"><p class=\"kicker\">仕様書</p><h1>合成テストデータ：仕様と根拠の確認</h1><dl><dt>対象</dt><dd>Synthetic test data: order intake, not a production specification</dd><dt>提出先</dt><dd>Synthetic fixture "
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "after-ja-report-390-start",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/report.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 376
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 381
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 320
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 373
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 334
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "before-ja-print-390-start",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "before/ja/print.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<main>\n<section class=\"cover\"><div class=\"cover-top\"><table class=\"stamps\" aria-label=\"承認\"><tbody><tr><td>Approver</td></tr><tr><td class=\"seal\"></td></tr></tbody></table></div><div class=\"cover-title\"><div class=\"cover-copy\"><p class=\"doctype\">仕様書</p><h1>合成テストデータ：仕様と根拠の確認</h1><"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "after-ja-print-390-start",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "ja/out/print.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"print\">\n<nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\" aria-current=\"page\">印刷版</a></div></nav><p class=\"print-help\">印刷版 · ブラウザの「印刷」で印刷・PD"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 623
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 335
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 347
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 418
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 587
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 410
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 322,
+          "scrollWidth": 322
+        }
+      ]
+    }
+  },
+  {
+    "name": "before-en-report-390-c-001",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "before/en/report.html",
+      "hash": "#C-001",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"entry\" id=\"C-001\" tabindex=\"-1\"><div class=\"head\"><span class=\"tag stated\">C-001</span> stated</div><p>An order above the credit limit is refused.</p><ul><li><code>S-001</code> pr <code>#12</code> <span class=\"quote\">“Orders above the credit limit must be refused”</span></li><li><code>S-"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "#C-001",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "after-en-report-390-c-001",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "en/out/report.html",
+      "hash": "#C-001",
+      "width": 390,
+      "height": 900,
+      "focus": "<div class=\"entry\" id=\"C-001\" tabindex=\"-1\"><div class=\"head\"><span class=\"tag stated\">C-001</span> stated</div><p>An order above the credit limit is refused.</p><ul><li><code>S-001</code> pr <code>#12</code> <span class=\"quote\">“Orders above the credit limit must be refused”</span></li><li><code>S-"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "#C-001",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 328
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 405
+        },
+        {
+          "label": "Screen transitions · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 427
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 370
+        },
+        {
+          "label": "Entity-relationship diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 339
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 650
+        },
+        {
+          "label": "Order · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 322
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 411
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 490
+        },
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 413
+        },
+        {
+          "label": "Context diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 557
+        }
+      ]
+    }
+  },
+  {
+    "name": "before-stress-report-390-doc-rules",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "before/stress/report.html",
+      "hash": "#doc-rules",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><header><div class=\"inner\"><div class=\"masthead\"><div class=\"identity\"><p class=\"kicker\">仕様書</p><h1>合成テストデータ：仕様と根拠の確認</h1><dl><dt>対象</dt><dd>Synthetic test data: order intake, not a production specification</dd><dt>提出先</dt><dd>Synthetic fixture "
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#doc-rules",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": []
+    }
+  },
+  {
+    "name": "after-stress-report-390-doc-rules",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "stress/out/report.html",
+      "hash": "#doc-rules",
+      "width": 390,
+      "height": 900,
+      "focus": "<body>\n<a class=\"skip\" href=\"#doc-features\">仕様本文へ移動</a><nav class=\"edition-switch\" aria-label=\"表示形式\"><div class=\"edition-inner\"><span class=\"edition-label\">表示形式</span><a href=\"report.html\" aria-current=\"page\">統合レポート</a><a href=\"slides.html\">要点サマリー</a><a href=\"print.html\">印刷版</a></div></nav><header><"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "ja",
+      "hash": "#doc-rules",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [],
+      "regions": [
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 376
+        },
+        {
+          "label": "画面遷移図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 348
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 381
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "Ordering · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 360
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "ER図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 320
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 576
+        },
+        {
+          "label": "Order · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 600
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 373
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 334
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 318
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 455
+        },
+        {
+          "label": "表（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 397
+        },
+        {
+          "label": "全体構成図 · 図（必要に応じて横にスクロール）",
+          "tabIndex": 0,
+          "width": 318,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "name": "before-script-en-slides-390-two-artificial-images",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "before/script-en/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"deck-index\" id=\"deck-contents\" tabindex=\"-1\" aria-labelledby=\"deck-index-heading\"><h2 id=\"deck-index-heading\">Contents</h2><ol><li><a href=\"#slide-1\"><span class=\"pg\">01</span>Synthetic reader fixture</a></li><li><a href=\"#slide-2\"><span class=\"pg\">02</span>What this "
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [
+        {
+          "text": "Portrait synthetic layout asset",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "Landscape synthetic layout assetobserved in the code",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "Synthetic portrait layout assetobserved in the code",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "Condition when the customer submits an order",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "Recorded result and limitations",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The total is above the configured customer credit limit at the time of submission",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The order is refused.",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The operator has not configured a different limit through CREDIT_LIMIT",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The limit defaults to 500observed in the code.",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The currency in which the configured limit is expressed",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The currency has not been recordednot recorded.",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        }
+      ],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": []
+    }
+  },
+  {
+    "name": "after-script-en-slides-390-two-artificial-images",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "before-script-en-slides-390-conditions-with-long-descriptions",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "before/script-en/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"deck-index\" id=\"deck-contents\" tabindex=\"-1\" aria-labelledby=\"deck-index-heading\"><h2 id=\"deck-index-heading\">Contents</h2><ol><li><a href=\"#slide-1\"><span class=\"pg\">01</span>Synthetic reader fixture</a></li><li><a href=\"#slide-2\"><span class=\"pg\">02</span>What this "
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [
+        {
+          "text": "Portrait synthetic layout asset",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "Landscape synthetic layout assetobserved in the code",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "Synthetic portrait layout assetobserved in the code",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "Condition when the customer submits an order",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "Recorded result and limitations",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The total is above the configured customer credit limit at the time of submission",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The order is refused.",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The operator has not configured a different limit through CREDIT_LIMIT",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The limit defaults to 500observed in the code.",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The currency in which the configured limit is expressed",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        },
+        {
+          "text": "The currency has not been recordednot recorded.",
+          "parent": "slide ",
+          "x": true,
+          "y": false
+        }
+      ],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 565,
+          "height": 318,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 182,
+          "height": 318,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": []
+    }
+  },
+  {
+    "name": "after-script-en-slides-390-conditions-with-long-descriptions",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    },
+    "observations": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "lang": "en",
+      "hash": "",
+      "brokenImages": [],
+      "scripts": 0,
+      "networkResources": [],
+      "clipped": [],
+      "images": [
+        {
+          "alt": "Portrait synthetic layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Landscape synthetic layout asset",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        },
+        {
+          "alt": "Synthetic portrait layout asset",
+          "width": 239,
+          "height": 418,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Order form",
+          "width": 240,
+          "height": 420,
+          "naturalWidth": 240,
+          "naturalHeight": 420
+        },
+        {
+          "alt": "Synthetic landscape image",
+          "width": 332,
+          "height": 187,
+          "naturalWidth": 480,
+          "naturalHeight": 270
+        }
+      ],
+      "regions": [
+        {
+          "label": "Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 630
+        },
+        {
+          "label": "Screen transition diagram · Diagram; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 334
+        },
+        {
+          "label": "Order form · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        },
+        {
+          "label": "Synthetic landscape image · Table; scroll horizontally if needed",
+          "tabIndex": 0,
+          "width": 334,
+          "scrollWidth": 416
+        }
+      ]
+    }
+  },
+  {
+    "name": "final",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "script-en/out/slides.html",
+      "hash": "",
+      "width": 390,
+      "height": 900,
+      "focus": "<body class=\"deck\">\n<nav class=\"edition-switch\" aria-label=\"Reading format\"><div class=\"edition-inner\"><span class=\"edition-label\">Reading format</span><a href=\"report.html\">Integrated report</a><a href=\"slides.html\" aria-current=\"page\">Summary</a><a href=\"print.html\">Print edition</a></div></nav><n"
+    }
+  }
+]

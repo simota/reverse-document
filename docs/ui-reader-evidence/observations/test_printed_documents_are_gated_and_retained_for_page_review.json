@@ -1,0 +1,92 @@
+[
+  {
+    "language": "en",
+    "target": "specification.pdf",
+    "record": {
+      "source": "print.html",
+      "source_sha256": "252f8bc4ecb311e859320870adff48c1eac87dcdc8d6718239ec93ac3379cdbf",
+      "pdf_sha256": "e1305ea3fafd1689e1edd64fa6b56cc219f79833f62dca4c1350b3e725248d1d",
+      "pages": 18,
+      "contents_numbered": true,
+      "browser": "Chrome/158.0.8127.36",
+      "small_text_diagrams": []
+    }
+  },
+  {
+    "language": "en",
+    "target": "slides.pdf",
+    "record": {
+      "source": "slides.html",
+      "source_sha256": "8fac9be7b9f4add7203ed906cb81b99ecb31161220a0aa05b593b72d68d1355c",
+      "pdf_sha256": "d65b8c63157505058eb8f45bdae1ffa23303a37dcf989b2a87d3f5792a1d369e",
+      "pages": 6,
+      "contents_numbered": false,
+      "browser": "Chrome/158.0.8127.36",
+      "small_text_diagrams": [],
+      "jargon": [
+        "CREDIT_LIMIT"
+      ],
+      "small_text_slides": []
+    }
+  },
+  {
+    "language": "ja",
+    "target": "specification.pdf",
+    "record": {
+      "source": "print.html",
+      "source_sha256": "124c4449fe3032a7d2283f2eceba90c2d81cbc0a01d62bee8501acad2a5c7d35",
+      "pdf_sha256": "52a1161c8f47d8f5c0f6c875652135bff2c87d5cdca2ea54ec341e51b04e7862",
+      "pages": 18,
+      "contents_numbered": true,
+      "browser": "Chrome/158.0.8127.36",
+      "small_text_diagrams": []
+    }
+  },
+  {
+    "language": "ja",
+    "target": "slides.pdf",
+    "record": {
+      "source": "slides.html",
+      "source_sha256": "ec0ecd602d22536e809150bd180513e10f70eec55ad16fdd1b444a8ac544ed5d",
+      "pdf_sha256": "6f3ce73d66707601198a954d16fc1c9ee5bc94fd012a485b08dbbb4bdbe77fc7",
+      "pages": 6,
+      "contents_numbered": false,
+      "browser": "Chrome/158.0.8127.36",
+      "small_text_diagrams": [],
+      "jargon": [
+        "CREDIT_LIMIT",
+        "above",
+        "an",
+        "and",
+        "by",
+        "credit",
+        "defaults",
+        "er",
+        "form",
+        "is",
+        "limit",
+        "open",
+        "ord",
+        "order",
+        "orders",
+        "places",
+        "set",
+        "the",
+        "to"
+      ],
+      "small_text_slides": []
+    }
+  },
+  {
+    "name": "final",
+    "synthetic_test_data": true,
+    "browser": "Chrome/158.0.8127.36",
+    "page": {
+      "path": "blank",
+      "hash": "",
+      "width": 1440,
+      "height": 900,
+      "focus": "<body></body>"
+    }
+  }
+]

@@ -102,8 +102,6 @@ def scan(repo, prefixes=()):
     code = []
     for p in paths:
         mdx_page = NEXT_MDX_PAGE.search(p)
-        # A tracked App Router page is a screen candidate, even under app/docs.
-        # Do not scan prose for code constructs or claim MDX is enabled at runtime.
         if mdx_page and not TEST_PATH.search(p):
             parts = mdx_page[1].strip("/").split("/")
             if any(part.startswith("_") for part in parts):

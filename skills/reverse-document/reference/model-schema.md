@@ -3,10 +3,10 @@
 **Read when:** MAP and RESTORE for screens, tables, state machines, features,
 permissions, flows, APIs, events, jobs and the system's surroundings; writing a
 model fragment; or fixing a `MISS` line that names an `A-`, `E-`, `K-`, `V-`,
-`T-`, `M-`, `F-`, `P-`, `Q-`, `N-`, `B-` or `J-` id.
+`T-`, `M-`, `W-`, `F-`, `P-`, `Q-`, `N-`, `B-` or `J-` id.
 
-The model is the part of the ledger the diagrams, `spec/database.md`,
-`spec/screens.md` and `report.html` are generated from. It is merged with the
+The model is the part of the ledger the diagrams, the seven generated documents
+(`reference/documents.md` §The set) and `report.html` are generated from. It is merged with the
 same fragments as the rest of the ledger (`reference/ledger-schema.md`). Every
 element carries `tags`: ids of claims, conflicts or gaps. A box or an arrow is
 a sentence in another form, so it needs evidence like one.
@@ -111,7 +111,8 @@ as well as any response parse warnings when drafting the specification.
 ## What evidence each element needs
 
 - **Tags are required** on every actor, entity, screen, screen item,
-  transition, state and state transition. A column needs tags only when it has
+  transition, state, state transition, chart step and link, feature, permission,
+  sequence step, endpoint, event and job. A column needs tags only when it has
   a `meaning`; a relation needs tags or a `ref`. A tag may be a gap: a state
   that exists in the schema but whose meaning nobody recorded is drawn dotted
   with its `[G-NNN]`
@@ -124,12 +125,13 @@ as well as any response parse warnings when drafting the specification.
 - **The style follows the tags**: any conflict draws it red; otherwise any
   `stated` or `pinned` claim draws it solid; otherwise an `implemented` or
   `inferred` claim draws it dashed amber; only gaps draw it dotted grey
-- **Claims behind generated documents** use `doc: "database"` or
-  `doc: "screens"` and are tagged by the element that cites them. A claim that
+- **Claims behind generated documents** use that document's name as `doc`
+  (`database`, `screens`, `api` and so on) and are tagged by the element that cites them. A claim that
   belongs to a hand-written document (`data-model`, `requirements`) is still
   tagged there too
 - **Coverage**: an entity covers the inventory item of the same table or
-  model automatically; screens cover inventory items through `covers`
+  model automatically; screens, endpoints, events and jobs cover inventory
+  items through `covers`
 
 ## Building the model
 

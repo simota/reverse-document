@@ -56,7 +56,7 @@ the system should do next. Conflicts are reported, not fixed.
 | Item | Fixed choice |
 |---|---|
 | Record | `<out>/ledger.json` is the single record. Write a JSON fragment with the file-write tool into scratch, then `scripts/ledger.py merge <out>/ledger.json <fragment>…`; never build it with a heredoc, `echo` or a script. Fragments of one to ten claims (`reference/ledger-schema.md`) |
-| Documents | `<out>/spec/<name>.md`, one per document in `reference/documents.md` §The set, each declared or listed in `meta.not_applicable` with a reason. Generated files (`spec/screens.md`, `spec/database.md`, `spec/open-questions.md`, `diagrams/*.svg`, `index.md`, `evidence.md`, `report.html`, `slides.html`, `print.html`) come from `scripts/ledger.py render`, never by hand |
+| Documents | `<out>/spec/<name>.md`, one per document in `reference/documents.md` §The set, each declared or listed in `meta.not_applicable` with a reason. Generated files (the seven documents that section marks as generated, `spec/open-questions.md`, `diagrams/*.svg`, `index.md`, `evidence.md`, `report.html`, `slides.html`, `print.html`) come from `scripts/ledger.py render`, never by hand |
 | Model | Screens, transitions, tables, relations, state machines, features, permissions, flows, APIs, events, jobs and actors are ledger data (`reference/model-schema.md`); diagrams are drawn from it, never as a `mermaid`/`plantuml`/`dot` fence |
 | Sources | A verbatim quote and its location. File citations use the target revision; `side: base` reads the pinned base. Commit, PR and issue references per `reference/evidence.md` §Quoting |
 | Grades | From the strongest source (`reference/evidence.md` §Grades). Never raised because a claim sounds right; behaviour only the code shows stays `implemented` |
@@ -66,7 +66,7 @@ the system should do next. Conflicts are reported, not fixed.
 | History | Read the commits and pull requests that introduced, changed or reverted each behaviour (`scripts/evidence.py harvest`) |
 | Language | `meta.lang` (`ja` or `en`): a language named in the request, else the user's language. Quotes stay in their source language |
 | Deck | `<out>/deck.md`: one `## ` slide each, its first paragraph the slide's conclusion, then a table, a model figure or a short list, every block tagged (`reference/documents.md` §Diagrams and the integrated page). `meta.title` names it |
-| PDFs | `scripts/pdf.py <out>` prints `specification.pdf`, `scripts/pdf.py <out> --slides` prints `slides.pdf` (headless Chrome, after a passing gate). Cover fields come from `meta.prepared_for`, `prepared_by`, `issued`, `document`; leave out what was not supplied. Resolve every warning. Without a working browser, report the PDFs as not produced with these commands |
+| PDFs | `scripts/pdf.py <out>` prints `specification.pdf`, `scripts/pdf.py <out> --slides` prints `slides.pdf` (headless Chrome, once the only `MISS` lines left name the two PDFs). Cover fields come from `meta.prepared_for`, `prepared_by`, `issued`, `document`; leave out what was not supplied. Resolve every warning. Without a working browser, report the PDFs as not produced with these commands |
 | Brand | `render` discovers the product's name, colours, typeface and logo; a reviewed `meta.brand` wins (`reference/brand.md`) |
 | Gate | `scripts/ledger.py check <out>` passes before HAND OVER. If it cannot pass, report its `MISS` lines as they are |
 
@@ -75,12 +75,12 @@ the system should do next. Conflicts are reported, not fixed.
 | Phase | Do |
 |---|---|
 | SCOPE | Merge a first fragment with `meta`: `repo`, `revision`, `lang`, `mode`, `scope`, `readers`, `assessor`, `documents`, `not_applicable` (and `base_revision` for a change) |
-| HARVEST | `python3 scripts/evidence.py harvest <out> --repo <checkout> --rev <sha> --prs` (add `--path` for a feature), or `--range <base>..<sha> --pr <N>` for a change. Existing documents are sources to test, not truths to copy |
+| HARVEST | `python3 scripts/evidence.py harvest <out> --repo <checkout> --rev <sha> --prs` (add `--path` for a feature), or `--rev <sha> --range <base>..<sha> --pr <N>` for a change. Existing documents are sources to test, not truths to copy |
 | MAP | `python3 scripts/inventory.py <checkout> --rev <sha> --out <scratch>/inventory.json`, plus `scripts/schema.py` (SQL, Prisma, Rails, Django, SQLAlchemy, TypeORM) and `scripts/apispec.py` (OpenAPI, GraphQL, protobuf) with the same arguments; merge them. Add what the patterns missed (consumers, jobs, screens, webhooks) |
 | RESTORE | Per document, strongest sources first: PR and issue text, review threads, tests, then schema and validation, then code. Write the "why" from rejected alternatives, reverts and review threads. Fill the model, every element tagged |
 | RECONCILE | Compare each `stated`/`pinned` claim with the code; record each disagreement as a conflict (`bug`, `spec-change`, `unknown`) and each thing no source holds as a gap (`reference/reconcile.md`) |
 | WRITE | `<out>/spec/<name>.md` per declared hand-written document and `<out>/deck.md`, from the ledger. Then `python3 scripts/ledger.py render <out>` and look at `report.html`, `slides.html` and the diagrams |
-| CHECK | `python3 scripts/ledger.py check <out>`; fix each `MISS`, render, check again. Then read the documents cold: does each section say what the system is for, not how the code is arranged? |
+| CHECK | `python3 scripts/ledger.py check <out>`; fix each `MISS`, render, check again until the only ones left name the two PDFs. Then read the documents cold: does each section say what the system is for, not how the code is arranged? |
 | PDF | Print both PDFs, open their pages: diagrams legible, no table cut or slide overflowing. Check again |
 | HAND OVER | Per *Final handoff* |
 
@@ -125,7 +125,8 @@ IDs, unavailable sources, and which observations are implementation-only.
 
 ## Done when
 
-The gate passes, the PDFs are delivered and their pages inspected (or reported
+The gate passes with the PDFs delivered and their pages inspected (without a
+working browser, only the two PDF `MISS` lines remain and the PDFs are reported
 as not produced, with the command), every screen and table the system has is in
 the model, and the cold read shows how the system behaves with recorded intent
 and evidence limits identified.

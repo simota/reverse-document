@@ -22,7 +22,9 @@ ordinary files and directories; the commands refuse links and special files.
     "readers": "engineers taking over the service",
     "assessor": "Claude Code (<model>)",
     "documents": ["overview", "glossary", "requirements", "rules", "data-model", "interfaces", "decisions", "history"],
-    "not_applicable": {"non-functional": "no source states one and the requester did not ask"},
+    "not_applicable": {"non-functional": "no source states one and the requester did not ask",
+      "features": "not requested", "screens": "no screens", "flows": "not requested", "database": "not requested",
+      "api": "not requested", "events": "no events", "jobs": "no jobs"},
     "limitations": ["pull requests before 2023 were imported without descriptions"]
   },
   "inventory": [

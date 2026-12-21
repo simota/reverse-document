@@ -58,7 +58,7 @@ never a mock-up.
 Every restoration writes the deck script `<out>/deck.md`: one `## ` heading per
 slide naming its topic, a first paragraph stating the slide's conclusion in one
 or two sentences, then one table, one model figure (`![](diagrams/<name>.svg)`)
-or at most five short list items. Order the slides as a story: what the system
+or a list short enough to fit the slide. Order the slides as a story: what the system
 or feature is and why, what the user sees, what it decides and by which rules
 (rules as tables), personal data, what is measured, what was decided against,
 what is still open. Define a term on the slide that first uses it. Every block

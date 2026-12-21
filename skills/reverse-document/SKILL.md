@@ -66,7 +66,7 @@ the system should do next. Conflicts are reported, not fixed.
 | History | Read the commits and pull requests that introduced, changed or reverted each behaviour (`scripts/evidence.py harvest`) |
 | Language | `meta.lang` (`ja` or `en`): a language named in the request, else the user's language. Quotes stay in their source language |
 | Deck | `<out>/deck.md`: one `## ` slide each, its first paragraph the slide's conclusion, then a table, a model figure or a short list, every block tagged (`reference/documents.md` §Diagrams and the integrated page). `meta.title` names it |
-| PDFs | `scripts/pdf.py <out>` prints `specification.pdf`, `scripts/pdf.py <out> --slides` prints `slides.pdf` (headless Chrome, after a passing gate). Cover fields come from `meta.prepared_for`, `prepared_by`, `issued`, `document`; leave out what was not supplied. Resolve every warning. Without a working browser, report the PDFs as not produced with these commands |
+| PDFs | `scripts/pdf.py <out>` prints `specification.pdf`, `scripts/pdf.py <out> --slides` prints `slides.pdf` (headless Chrome, once the only `MISS` lines left name the two PDFs). Cover fields come from `meta.prepared_for`, `prepared_by`, `issued`, `document`; leave out what was not supplied. Resolve every warning. Without a working browser, report the PDFs as not produced with these commands |
 | Brand | `render` discovers the product's name, colours, typeface and logo; a reviewed `meta.brand` wins (`reference/brand.md`) |
 | Gate | `scripts/ledger.py check <out>` passes before HAND OVER. If it cannot pass, report its `MISS` lines as they are |
 
@@ -80,7 +80,7 @@ the system should do next. Conflicts are reported, not fixed.
 | RESTORE | Per document, strongest sources first: PR and issue text, review threads, tests, then schema and validation, then code. Write the "why" from rejected alternatives, reverts and review threads. Fill the model, every element tagged |
 | RECONCILE | Compare each `stated`/`pinned` claim with the code; record each disagreement as a conflict (`bug`, `spec-change`, `unknown`) and each thing no source holds as a gap (`reference/reconcile.md`) |
 | WRITE | `<out>/spec/<name>.md` per declared hand-written document and `<out>/deck.md`, from the ledger. Then `python3 scripts/ledger.py render <out>` and look at `report.html`, `slides.html` and the diagrams |
-| CHECK | `python3 scripts/ledger.py check <out>`; fix each `MISS`, render, check again. Then read the documents cold: does each section say what the system is for, not how the code is arranged? |
+| CHECK | `python3 scripts/ledger.py check <out>`; fix each `MISS`, render, check again until the only ones left name the two PDFs. Then read the documents cold: does each section say what the system is for, not how the code is arranged? |
 | PDF | Print both PDFs, open their pages: diagrams legible, no table cut or slide overflowing. Check again |
 | HAND OVER | Per *Final handoff* |
 
@@ -125,7 +125,8 @@ IDs, unavailable sources, and which observations are implementation-only.
 
 ## Done when
 
-The gate passes, the PDFs are delivered and their pages inspected (or reported
+The gate passes with the PDFs delivered and their pages inspected (without a
+working browser, only the two PDF `MISS` lines remain and the PDFs are reported
 as not produced, with the command), every screen and table the system has is in
 the model, and the cold read shows how the system behaves with recorded intent
 and evidence limits identified.

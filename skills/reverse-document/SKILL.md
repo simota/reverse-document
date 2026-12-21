@@ -75,7 +75,7 @@ the system should do next. Conflicts are reported, not fixed.
 | Phase | Do |
 |---|---|
 | SCOPE | Merge a first fragment with `meta`: `repo`, `revision`, `lang`, `mode`, `scope`, `readers`, `assessor`, `documents`, `not_applicable` (and `base_revision` for a change) |
-| HARVEST | `python3 scripts/evidence.py harvest <out> --repo <checkout> --rev <sha> --prs` (add `--path` for a feature), or `--range <base>..<sha> --pr <N>` for a change. Existing documents are sources to test, not truths to copy |
+| HARVEST | `python3 scripts/evidence.py harvest <out> --repo <checkout> --rev <sha> --prs` (add `--path` for a feature), or `--rev <sha> --range <base>..<sha> --pr <N>` for a change. Existing documents are sources to test, not truths to copy |
 | MAP | `python3 scripts/inventory.py <checkout> --rev <sha> --out <scratch>/inventory.json`, plus `scripts/schema.py` (SQL, Prisma, Rails, Django, SQLAlchemy, TypeORM) and `scripts/apispec.py` (OpenAPI, GraphQL, protobuf) with the same arguments; merge them. Add what the patterns missed (consumers, jobs, screens, webhooks) |
 | RESTORE | Per document, strongest sources first: PR and issue text, review threads, tests, then schema and validation, then code. Write the "why" from rejected alternatives, reverts and review threads. Fill the model, every element tagged |
 | RECONCILE | Compare each `stated`/`pinned` claim with the code; record each disagreement as a conflict (`bug`, `spec-change`, `unknown`) and each thing no source holds as a gap (`reference/reconcile.md`) |

@@ -56,7 +56,7 @@ the system should do next. Conflicts are reported, not fixed.
 | Item | Fixed choice |
 |---|---|
 | Record | `<out>/ledger.json` is the single record. Write a JSON fragment with the file-write tool into scratch, then `scripts/ledger.py merge <out>/ledger.json <fragment>…`; never build it with a heredoc, `echo` or a script. Fragments of one to ten claims (`reference/ledger-schema.md`) |
-| Documents | `<out>/spec/<name>.md`, one per document in `reference/documents.md` §The set, each declared or listed in `meta.not_applicable` with a reason. Generated files (`spec/screens.md`, `spec/database.md`, `spec/open-questions.md`, `diagrams/*.svg`, `index.md`, `evidence.md`, `report.html`, `slides.html`, `print.html`) come from `scripts/ledger.py render`, never by hand |
+| Documents | `<out>/spec/<name>.md`, one per document in `reference/documents.md` §The set, each declared or listed in `meta.not_applicable` with a reason. Generated files (the seven documents that section marks as generated, `spec/open-questions.md`, `diagrams/*.svg`, `index.md`, `evidence.md`, `report.html`, `slides.html`, `print.html`) come from `scripts/ledger.py render`, never by hand |
 | Model | Screens, transitions, tables, relations, state machines, features, permissions, flows, APIs, events, jobs and actors are ledger data (`reference/model-schema.md`); diagrams are drawn from it, never as a `mermaid`/`plantuml`/`dot` fence |
 | Sources | A verbatim quote and its location. File citations use the target revision; `side: base` reads the pinned base. Commit, PR and issue references per `reference/evidence.md` §Quoting |
 | Grades | From the strongest source (`reference/evidence.md` §Grades). Never raised because a claim sounds right; behaviour only the code shows stays `implemented` |

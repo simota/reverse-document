@@ -59,6 +59,7 @@ ordinary files and directories; the commands refuse links and special files.
 | `meta` | `base_revision` | Pin this full commit ID for a new `change` ledger. It must resolve in the checkout and be a strict ancestor of `revision`. Older change ledgers may omit it. |
 | `meta` | `not_applicable` | Every document name in `reference/documents.md` is in exactly one of `documents` and `not_applicable`, and each one left out has a reason |
 | `meta` | `readers`, `assessor`, `limitations` | Recorded for the handoff; `limitations` lists what was not read or not reachable |
+| `meta` | `inventory_paths` | Written by `scripts/inventory.py`: the `--path` prefixes it scanned, empty for the whole tree. `check` repeats the scan within them (`reference/evidence.md` §Mapping the surface) |
 | `meta` | `prepared_for`, `prepared_by`, `issued` | Optional cover metadata. Without an issue date the covers label the render date “Generated on”. |
 | `meta` | `title` | Optional name the client uses for the subject. Both PDF covers and the context diagram use it, with `scope` as the fallback. The specification also records the full scope. |
 | `meta` | `brand`, `brand_candidates` | Optional, written by `scripts/brand.py`: `primary`, `accent`, `font`, `name` (each `value`, `ref`, `quote`) and `logo` (`ref` in the repository, `path` of its copy under `brand/`) (`reference/brand.md`) |

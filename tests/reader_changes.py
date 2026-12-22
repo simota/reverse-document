@@ -44,6 +44,8 @@ def make_changes(out, base):
     for name in data["meta"]["not_applicable"]:
         data["meta"]["not_applicable"][name] = "この合成テストは注文上限の変更と応答の確認を対象とする。"
     data["inventory"][2]["out_of_scope"] = "データベース構造はこの変更の対象外。"
+    for item in data["inventory"][3:]:
+        item["out_of_scope"] = "ジョブとイベントはこの変更の対象外。"
     old_source = next(s for s in data["sources"] if s["id"] == "S-004")
     old_source["side"] = "base"
     data["sources"].append({"id": "S-006", "kind": "config", "ref": "src/app.js:3",

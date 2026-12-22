@@ -172,6 +172,9 @@ class Inventory(unittest.TestCase):
             self.assertIn("1 route", err)
             data = json.loads(frag.read_text())
             self.assertEqual(data["meta"]["test_files"], 1)
+            self.assertEqual(data["meta"]["inventory_paths"], [])
+            run(inventory.main, [str(root), "--path", "src/", "--path", "db/", "--out", str(frag)])
+            self.assertEqual(json.loads(frag.read_text())["meta"]["inventory_paths"], ["src/", "db/"])
             self.assertTrue(all(i["out_of_scope"] is None for i in data["inventory"]))
 
 

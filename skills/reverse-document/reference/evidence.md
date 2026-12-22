@@ -119,3 +119,19 @@ route"); add what the scan cannot see: webhooks, navigation between screens,
 feature flags, outbound integrations, and jobs and messages in frameworks the
 patterns do not know. The finished inventory is the list of things a reader of the
 specification could ask about, and each one is answered by a claim or ruled out.
+
+`scripts/ledger.py check` repeats the scan at the revision:
+
+- `system`: every scanned item is in the inventory. One reworded or corrected
+  by hand still accounts for the scanned item with the same `where`, or with
+  the same `kind` and `name`
+- `feature` and `change`: the inventory may hold only the items the scope
+  touches, but it is empty only when the scan finds nothing
+
+For one product of a larger checkout, one capability or the files of a change,
+limit the scan with `--path <prefix>` (repeatable, relative to the repository
+root). The fragment records the prefixes in `meta.inventory_paths` and `check`
+repeats the scan within them, so an inventory that is empty because those files
+have no surface passes. A ledger without the key is checked against the whole
+tree; merge `{"meta": {"inventory_paths": ["services/billing/"]}}` into an
+earlier one whose scan was narrower.

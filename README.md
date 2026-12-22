@@ -61,7 +61,8 @@ is the requirement, and the skill shows where someone wrote it down.
   at its location in the designated revision, every grade is backed by a source of the
   right kind and tagged in the form it requires, no paragraph is untraced,
   every document is written or declared not applicable, every model element is
-  tagged and every schema location names its table or column, no diagram is drawn
+  tagged and every schema location names its table or column, the inventory is
+  not missing what the scan finds, no diagram is drawn
   by hand, and the generated files match their recorded content hashes and the
   current inputs and generator
 

@@ -98,6 +98,30 @@ class Inventory(unittest.TestCase):
         self.assertEqual(tests, 1)
         self.assertEqual([i["id"] for i in items], [f"I-{n:03d}" for n in range(1, len(items) + 1)])
 
+    def test_code_named_like_a_document_is_inventoried_as_code(self):
+        code = {"src/special_offers.py": "SPECIAL_KEY", "src/specs_api.py": "SPECS_KEY", "designs.py": "DESIGNS_KEY",
+                "src/SPEC.py": "SPEC_KEY", "docs/readme_server.py": "README_KEY"}
+        pages = ["ARCHITECTURE", "CHANGELOG-2025.md", "DESIGN.txt", "README", "README.ja.md", "SPEC.rst",
+                 "design-notes.md", "docs/guide.md", "docs/special_offers.md", "specification.md"]
+        with fixture.tmpdir() as tmp:
+            root = Path(tmp) / "r"
+            root.mkdir()
+            fixture.git(root, "init", "-q")
+            for rel, key in code.items():
+                fixture.write(root / rel, f"@app.route('/{key}')\ndef view():\n    return os.getenv('{key}')\n")
+            fixture.write(root / "app/views/offers/special.html.erb", "<h1>Offers</h1>\n")
+            fixture.write(root / "src/spec_helper.test.js", "app.get('/debug', f)\n")
+            for rel in pages:
+                fixture.write(root / rel, "Text\n")
+            fixture.git(root, "add", ".")
+            fixture.git(root, "commit", "-q", "-m", "x")
+            items, docs, tests = inventory.scan(Repo(root))
+        self.assertEqual({(i["kind"], i["name"]) for i in items},
+                         {("route", f"ANY /{key}") for key in code.values()}
+                         | {("config", key) for key in code.values()} | {("screen", "offers#special")})
+        self.assertEqual(docs, sorted(pages))
+        self.assertEqual(tests, 1)
+
     def test_patterns(self):
         cases = {
             "a.py": ("@app.route('/health')\nos.getenv('DB_URL')\np.add_parser('sync')\n"

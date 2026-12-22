@@ -29,6 +29,7 @@ TEST_PATH = re.compile(r"(^|/)(tests?|spec|specs|__tests__|e2e|fixtures?)/|(^|/)
 DOC_PATH = re.compile(r"(^|/)(README|CHANGELOG|CONTRIBUTING|ARCHITECTURE|DESIGN|SPEC)[^/]*$|(^|/)(docs?|adr|adrs|decisions|rfcs?)/.*\.(md|mdx|rst|txt|adoc)$", re.I)
 CODE_EXT = {".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".py", ".rb", ".go", ".java",
             ".kt", ".rs", ".php", ".cs", ".sql", ".prisma", ".ex", ".exs", ".scala"}
+SCANNED_EXT = CODE_EXT | {".vue", ".erb", ".haml", ".slim"}
 
 JS = {".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx"}
 ENV = r"([A-Z][A-Z0-9_]{1,})"
@@ -111,11 +112,11 @@ def scan(repo, prefixes=()):
                              if part and not part.startswith("@")
                              and not (part.startswith("(") and part.endswith(")")))
             add(items, seen, "screen", f"/{route}", f"{p}:1")
-        elif DOC_PATH.search(p):
+        elif DOC_PATH.search(p) and Path(p).suffix not in SCANNED_EXT:
             docs.append(p)
         elif TEST_PATH.search(p):
             tests += 1
-        elif Path(p).suffix in CODE_EXT | {".vue", ".erb", ".haml", ".slim"}:
+        elif Path(p).suffix in SCANNED_EXT:
             code.append(p)
             for pattern in (NEXT_PAGE, PAGES_DIR):
                 m = pattern.search(p)

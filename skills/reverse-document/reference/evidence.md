@@ -110,7 +110,8 @@ it collected; pin the same two as `meta.base_revision` and `meta.revision`.
 `scripts/inventory.py` scans the tracked files at the revision for routes,
 screens, CLI commands and options, environment variables, scheduled jobs,
 messages and persisted entities, skipping vendored and test paths, and lists
-the existing documents.
+the existing documents. A source file is scanned as code even when its name
+starts like a document's (`specs_api.py`, `designs.py`).
 
 These are regular expressions, so expect both misses and noise. Remove noise by
 marking an item `out_of_scope` with the reason ("test helper", "internal debug

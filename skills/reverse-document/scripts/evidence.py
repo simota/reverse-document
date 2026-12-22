@@ -6,7 +6,8 @@
 
 Writes:
   evidence/meta.json      repository, revision, range and its resolved endpoints, paths, whether gh was used,
-                          and each #N that could not be fetched, with the error
+                          each #N that could not be fetched, with the error, and under "incomplete" the
+                          conversation parts that failed and a history cut at --max
   evidence/commits.jsonl  one commit per line: sha, date, parents, subject, body,
                           files, refs (#N mentioned), revert
   evidence/prs/N.json     a pull request (title, body, comments, reviews, files,
@@ -36,6 +37,7 @@ SQUASH = re.compile(r"\(#(\d+)\)\s*$")
 PR_FIELDS = ("number,title,body,url,state,mergedAt,baseRefName,headRefName,"
              "comments,reviews,closingIssuesReferences,files")
 ISSUE_FIELDS = "number,title,body,url,state,closedAt,labels,comments"
+GIT_MAX_COUNT = 2**31 - 1
 
 
 def resolve_range(repo, rng):
@@ -224,10 +226,12 @@ def harvest(args):
         return 2
     try:
         endpoints = resolve_range(repo, args.range)
-        commits = list(commit_records(repo, endpoints, args.path, args.max))
+        commits = list(commit_records(repo, endpoints, args.path, min(args.max + 1, GIT_MAX_COUNT)))
     except (GitError, ValueError) as exc:
         print(f"error: could not read history: {exc}", file=sys.stderr)
         return 2
+    cut = len(commits) > args.max
+    del commits[args.max:]
     out.mkdir(parents=True, exist_ok=True)
     with (out / "commits.jsonl").open("w", encoding="utf-8") as fh:
         for c in commits:
@@ -237,6 +241,9 @@ def harvest(args):
             "paths": args.path, "commits": len(commits), "gh": "not requested",
             "harvested_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "fetched": {"prs": [], "issues": []}, "not_found": [], "incomplete": []}
+    if cut:
+        meta["incomplete"].append({"part": "commits",
+                                   "error": f"stopped at --max {args.max}; older commits were not read"})
     if endpoints:
         meta["range_start"], meta["range_end"] = endpoints
     wanted = {n: "pr" for n in args.pr}
@@ -245,6 +252,8 @@ def harvest(args):
         for c in commits:
             for n in c["refs"]:
                 wanted.setdefault(n, None)
+        if not wanted:
+            meta["gh"] = "not used; the commits read mention no #N"
     if wanted:
         probe, why = gh(["--version"], repo.root)
         if probe is None:
@@ -273,7 +282,8 @@ def harvest(args):
     for miss in meta["not_found"]:
         print(f"warning: #{miss['number']} not fetched: {miss['error']}", file=sys.stderr)
     for miss in meta["incomplete"]:
-        print(f"warning: #{miss['number']} {miss['part']} incomplete: {miss['error']}", file=sys.stderr)
+        part = f"#{miss['number']} {miss['part']}" if "number" in miss else miss["part"]
+        print(f"warning: {part} incomplete: {miss['error']}", file=sys.stderr)
     print(f"{len(commits)} commits, {len(meta['fetched']['prs'])} pull requests, "
           f"{len(meta['fetched']['issues'])} issues at {repo.revision[:12]} -> {out}")
     return 0
@@ -288,7 +298,7 @@ def main(argv=None):
     h.add_argument("--rev", default="HEAD")
     h.add_argument("--range", help="commit range A..B (default: all history up to --rev)")
     h.add_argument("--path", action="append", default=[])
-    h.add_argument("--max", type=int, default=5000)
+    h.add_argument("--max", type=int, default=5000, help="read at most this many commits, newest first (default: 5000)")
     h.add_argument("--prs", action="store_true", help="fetch every #N the commits mention")
     h.add_argument("--pr", type=int, action="append", default=[], help="fetch this pull request and its diff")
     h.add_argument("--issue", type=int, action="append", default=[])

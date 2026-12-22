@@ -100,10 +100,12 @@ Without `gh`, or when the history was squashed or imported, harvest still
 writes the commits. Say what was unavailable in `meta.limitations`.
 
 A conversation's `harvestedAt` is its collection time, not proof that its
-text existed at the code revision. A failed conversation section or diff is
-listed in `evidence/meta.json` under `incomplete`; copy those limits into
-`meta.limitations`. A ranged harvest (`--range A..B`) records the two commits
-it collected; pin the same two as `meta.base_revision` and `meta.revision`.
+text existed at the code revision. A failed conversation section or diff, and
+a history longer than `--max` (5000 commits, newest first), are listed in
+`evidence/meta.json` under `incomplete`. Raise `--max` to read the oldest
+commits, or copy those limits into `meta.limitations`. A ranged harvest
+(`--range A..B`) records the two commits it collected; pin the same two as
+`meta.base_revision` and `meta.revision`.
 
 ## Mapping the surface
 

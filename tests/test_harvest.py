@@ -77,6 +77,41 @@ class Harvest(unittest.TestCase):
         meta = json.loads((self.out / "evidence" / "meta.json").read_text())
         self.assertEqual(meta["not_found"][0]["number"], 99)
 
+    def harvest(self, *args):
+        with mock.patch.dict(os.environ, {"REVERSE_DOCUMENT_GH": "/nonexistent/gh"}):
+            code, out, err = run(evidence.main, ["harvest", str(self.out), "--repo", str(self.root), *args])
+        self.assertEqual(code, 0)
+        ev = self.out / "evidence"
+        commits = [json.loads(line) for line in (ev / "commits.jsonl").read_text().splitlines()]
+        return commits, json.loads((ev / "meta.json").read_text()), err
+
+    def test_a_history_cut_at_max_is_reported(self):
+        for n in (1, 2):
+            fixture.git(self.root, "commit", "-q", "--allow-empty", "-m", f"Later change {n}")
+        commits, meta, err = self.harvest("--max", "2")
+        self.assertEqual([c["subject"] for c in commits], ["Later change 2", "Later change 1"])
+        self.assertEqual(meta["commits"], 2)
+        why = "stopped at --max 2; older commits were not read"
+        self.assertEqual(meta["incomplete"], [{"part": "commits", "error": why}])
+        self.assertIn(f"warning: commits incomplete: {why}", err)
+
+    def test_a_history_of_exactly_max_commits_is_complete(self):
+        fixture.git(self.root, "commit", "-q", "--allow-empty", "-m", "Later change")
+        for args, count in ((("--max", "2"), 2), (("--max", "1", "--range", "HEAD~1..HEAD"), 1),
+                            (("--max", "1", "--path", "src/"), 1),
+                            (("--max", str(2**31 - 1)), 2), ((), 2)):
+            with self.subTest(args=args):
+                commits, meta, err = self.harvest(*args)
+                self.assertEqual((len(commits), meta["incomplete"], err), (count, [], ""))
+
+    def test_prs_without_a_reference_is_not_recorded_as_not_requested(self):
+        fixture.git(self.root, "commit", "-q", "--allow-empty", "-m", "Later change")
+        _, meta, err = self.harvest("--prs", "--range", "HEAD~1..HEAD")
+        self.assertEqual(meta["gh"], "not used; the commits read mention no #N")
+        self.assertEqual(err, "")
+        _, meta, _ = self.harvest()
+        self.assertEqual(meta["gh"], "not requested")
+
     def test_refuses_output_inside_checkout(self):
         code, _, err = run(evidence.main, ["harvest", str(self.root / "out"), "--repo", str(self.root)])
         self.assertEqual(code, 2)

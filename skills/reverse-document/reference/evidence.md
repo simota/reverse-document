@@ -100,17 +100,20 @@ Without `gh`, or when the history was squashed or imported, harvest still
 writes the commits. Say what was unavailable in `meta.limitations`.
 
 A conversation's `harvestedAt` is its collection time, not proof that its
-text existed at the code revision. A failed conversation section or diff is
-listed in `evidence/meta.json` under `incomplete`; copy those limits into
-`meta.limitations`. A ranged harvest (`--range A..B`) records the two commits
-it collected; pin the same two as `meta.base_revision` and `meta.revision`.
+text existed at the code revision. A failed conversation section or diff, and
+a history longer than `--max` (5000 commits, newest first), are listed in
+`evidence/meta.json` under `incomplete`. Raise `--max` to read the oldest
+commits, or copy those limits into `meta.limitations`. A ranged harvest
+(`--range A..B`) records the two commits it collected; pin the same two as
+`meta.base_revision` and `meta.revision`.
 
 ## Mapping the surface
 
 `scripts/inventory.py` scans the tracked files at the revision for routes,
 screens, CLI commands and options, environment variables, scheduled jobs,
 messages and persisted entities, skipping vendored and test paths, and lists
-the existing documents.
+the existing documents. A source file is scanned as code even when its name
+starts like a document's (`specs_api.py`, `designs.py`).
 
 These are regular expressions, so expect both misses and noise. Remove noise by
 marking an item `out_of_scope` with the reason ("test helper", "internal debug
@@ -118,3 +121,19 @@ route"); add what the scan cannot see: webhooks, navigation between screens,
 feature flags, outbound integrations, and jobs and messages in frameworks the
 patterns do not know. The finished inventory is the list of things a reader of the
 specification could ask about, and each one is answered by a claim or ruled out.
+
+`scripts/ledger.py check` repeats the scan at the revision:
+
+- `system`: every scanned item is in the inventory. One reworded or corrected
+  by hand still accounts for the scanned item with the same `where`, or with
+  the same `kind` and `name`
+- `feature` and `change`: the inventory may hold only the items the scope
+  touches, but it is empty only when the scan finds nothing
+
+For one product of a larger checkout, one capability or the files of a change,
+limit the scan with `--path <prefix>` (repeatable, relative to the repository
+root). The fragment records the prefixes in `meta.inventory_paths` and `check`
+repeats the scan within them, so an inventory that is empty because those files
+have no surface passes. A ledger without the key is checked against the whole
+tree; merge `{"meta": {"inventory_paths": ["services/billing/"]}}` into an
+earlier one whose scan was narrower.

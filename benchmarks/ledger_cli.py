@@ -29,6 +29,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 import fixture
+import inventory
 from gitio import Repo
 from ledger import DOCS
 
@@ -63,12 +64,14 @@ def prepare_revision(base, revision):
     repo = Repo(ROOT, revision)
     if revision != repo.revision:
         raise ValueError("--revision requires a full commit SHA")
-    data = dict(meta=dict(repo=str(ROOT), revision=revision, lang="en", mode="system",
+    prefix = "skills/reverse-document/scripts/"
+    surface = [{**item, "out_of_scope": "outside benchmark"} for item in inventory.scan(repo, [prefix])[0]]
+    data = dict(meta=dict(repo=str(ROOT), revision=revision, lang="en", mode="system", inventory_paths=[prefix],
                           scope="Implementation evidence", documents=["rules"],
                           not_applicable={name: "outside benchmark" for name in DOCS if name != "rules"}),
-                sources=[], claims=[], conflicts=[], gaps=[], inventory=[])
+                sources=[], claims=[], conflicts=[], gaps=[], inventory=surface)
     rules = ["# Implementation evidence", ""]
-    paths = (p for p in repo.paths() if p.startswith("skills/reverse-document/scripts/") and p.endswith(".py"))
+    paths = (p for p in repo.paths() if p.startswith(prefix) and p.endswith(".py"))
     for path, source in repo.read_many(paths):
         for line, text in enumerate(source.splitlines(), 1):
             if not text.startswith("def "):

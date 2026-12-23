@@ -62,7 +62,7 @@ the system should do next. Conflicts are reported, not fixed.
 | Grades | From the strongest source (`reference/evidence.md` §Grades). Never raised because a claim sounds right; behaviour only the code shows stays `implemented` |
 | Tags | Every paragraph, list item and table row of a hand-written document carries a tag; navigation text is marked `<!-- context -->` on the line before |
 | Altitude | Domain terms: actors, objects, rules, states. Code identifiers only where they are the contract (an endpoint, a field, an error code, a command), in backticks (`reference/documents.md` §Altitude) |
-| Coverage | Every `scripts/inventory.py` item is covered by a claim or a model element, or `out_of_scope` with a reason; add surface the patterns miss |
+| Coverage | Every `scripts/inventory.py` item is covered by a claim or a model element, or `out_of_scope` with a reason; add surface the patterns miss. `check` repeats the scan: a `system` inventory lacks none of its items, a `feature` or `change` one may be partial but is empty only where the scan finds nothing (`reference/evidence.md` §Mapping the surface) |
 | History | Read the commits and pull requests that introduced, changed or reverted each behaviour (`scripts/evidence.py harvest`) |
 | Language | `meta.lang` (`ja` or `en`): a language named in the request, else the user's language. Quotes stay in their source language |
 | Deck | `<out>/deck.md`: one `## ` slide each, its first paragraph the slide's conclusion, then a table, a model figure or a short list, every block tagged (`reference/documents.md` §Diagrams and the integrated page). `meta.title` names it |

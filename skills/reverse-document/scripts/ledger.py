@@ -13,7 +13,9 @@ check   is the gate: each located source resolves at its recorded revision and c
         its quote, every claim's grade matches its sources and its tag, every
         paragraph of the hand-written documents carries a tag, every element of
         the model is tagged and every schema location names its table or column,
-        every inventory item is covered or ruled out, and the generated files are current.
+        every inventory item is covered or ruled out, the inventory holds what inventory.py
+        finds (system mode) or is empty only where it finds nothing (feature and change),
+        and the generated files are current.
 
 The format is in reference/ledger-schema.md and reference/model-schema.md.
 """
@@ -32,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brand  # noqa: E402
 import diagrams  # noqa: E402
 import generated  # noqa: E402
+import inventory  # noqa: E402
 import model  # noqa: E402
 import output  # noqa: E402
 import report  # noqa: E402
@@ -119,8 +122,9 @@ def structure_problems(data):
         for key in ("repo", "revision", "base_revision", "lang", "mode", "scope", "title"):
             if key in meta and not isinstance(meta[key], str):
                 problems.append(f"meta.{key} must be a string")
-        if "documents" in meta:
-            strings(meta["documents"], "meta.documents")
+        for key in ("documents", "inventory_paths"):
+            if key in meta:
+                strings(meta[key], f"meta.{key}")
         if "not_applicable" in meta and (not isinstance(meta["not_applicable"], dict)
                 or any(not isinstance(v, str) for v in meta["not_applicable"].values())):
             problems.append("meta.not_applicable must map document names to reasons")
@@ -503,6 +507,38 @@ def missing_deliverables(out):
     return problems
 
 
+def check_inventory(meta, listed, repo, base):
+    """A system inventory holds every scanned item; a feature or change one is empty only if the scan is."""
+    if listed and meta["mode"] != "system":
+        return []
+    prefixes = meta.get("inventory_paths") or []
+    tracked = repo.paths() + (base.paths() if base else [])
+    unmatched = [p for p in prefixes if not any(path.startswith(p) for path in tracked)]
+    if unmatched:
+        return [f"meta.inventory_paths: {p!r} matches no file at {repo.revision[:12]}" for p in unmatched]
+    found, _, _ = inventory.scan(repo, prefixes)
+    if found and not listed:
+        return [f"the inventory is empty, but inventory.py finds {len(found)} item(s) ({inventory.tally(found)}) "
+                f"at {repo.revision[:12]}; merge its fragment (reference/evidence.md)"]
+
+    def key(item):
+        return inventory.identity(item.get("kind"), item.get("name"), str(item.get("where")))
+
+    known, scanned = {key(i) for i in listed}, {key(i) for i in found}
+    reworded = [i for i in listed if key(i) not in scanned]
+    named = {(i.get("kind"), i.get("name")) for i in reworded}
+    places = [m for i in reworded if (m := LOC.match(str(i.get("where"))))]
+
+    def stands(item):
+        path, line = item["where"].rsplit(":", 1)
+        return (item["kind"], item["name"]) in named or any(
+            m["path"] == path and int(m["a"]) <= int(line) <= int(m["b"] or m["a"]) for m in places)
+
+    return [f"the inventory lacks {i['kind']} {i['name']} at {i['where']}, which inventory.py finds; "
+            "add it, then cover it or mark it out_of_scope"
+            for i in found if key(i) not in known and not stands(i)]
+
+
 def check(out, repo_root=None):
     try:
         return _check(out, repo_root)
@@ -682,6 +718,8 @@ def _check_revision(out, data, repo, problems, base):
         if iid not in covered:
             miss(f"{iid} ({item.get('kind')} {item.get('name')} at {item.get('where')}): "
                  "no claim or model element covers it and it is not marked out_of_scope")
+
+    problems += check_inventory(meta, list(ids["inventory"].values()), repo, base)
 
     for sid in sources:
         if sid not in used:

@@ -168,6 +168,7 @@ class ReaderBrowser(unittest.TestCase):
             elif name.startswith("empty"):
                 data = {"meta": data["meta"], "inventory": [], "sources": [], "claims": [], "conflicts": [], "gaps": []}
                 data["meta"]["documents"] = ["rules"]
+                data["meta"]["inventory_paths"] = ["README.md"]
                 data["meta"]["not_applicable"] = {d: "Synthetic empty state" for d in ledger.DOCS if d != "rules"}
                 fixture.write(out / "spec" / "rules.md", "# Empty synthetic fixture\n\n<!-- context -->\nNo statements are available in this test fixture.\n")
                 (out / "spec" / "interfaces.md").unlink()

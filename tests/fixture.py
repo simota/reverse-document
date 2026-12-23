@@ -76,6 +76,10 @@ def ledger(root, sha):
             {"id": "I-002", "kind": "config", "name": "CREDIT_LIMIT", "where": "src/app.js:3", "out_of_scope": None},
             {"id": "I-003", "kind": "entity", "name": "table orders", "where": "db/schema.sql:1",
              "out_of_scope": "not requested"},
+            {"id": "I-004", "kind": "job", "name": "cron 0 3 * * *", "where": "src/jobs.js:1",
+             "out_of_scope": "not requested"},
+            {"id": "I-005", "kind": "event", "name": "publish order.placed", "where": "src/jobs.js:2",
+             "out_of_scope": "not requested"},
         ],
         "sources": [
             {"id": "S-001", "kind": "pr", "ref": "#12", "quote": "Orders above the credit limit must be refused"},
@@ -207,6 +211,8 @@ def with_more(data):
     meta["documents"] += ["features", "flows", "api", "events", "jobs"]
     for doc in ("features", "flows", "api", "events", "jobs"):
         del meta["not_applicable"][doc]
+    for item in data["inventory"][3:5]:
+        item["out_of_scope"] = None
     meta["document"] = {"version": "2.0", "classification": "Confidential",
                         "history": [{"version": "2.0", "date": "2026-12-01", "summary": "Second edition"}],
                         "approvals": [{"role": "Approver"}]}
@@ -222,9 +228,9 @@ def with_more(data):
                           "responses": [{"status": "422", "meaning": "over_limit"}],
                           "ref": "src/app.js:4", "tags": ["C-002"], "covers": []}]
     data["events"] = [{"id": "B-001", "name": "order.placed", "direction": "publish", "channel": "order.placed",
-                       "ref": "src/jobs.js:2", "tags": ["G-001"], "covers": []}]
+                       "ref": "src/jobs.js:2", "tags": ["G-001"], "covers": ["I-005"]}]
     data["jobs"] = [{"id": "J-001", "name": "purgeOld", "schedule": "0 3 * * *", "purpose": "Purge old orders",
-                     "ref": "src/jobs.js:1", "tags": ["G-001"], "covers": []}]
+                     "ref": "src/jobs.js:1", "tags": ["G-001"], "covers": ["I-004"]}]
     return data
 
 

@@ -8,7 +8,8 @@ HTTP routes, screens (page files, router entries, rendered templates), CLI
 commands and options, environment variables, scheduled jobs, published and
 consumed messages, and persisted
 entities (tables, models), and lists the existing documents and test files. The
-result is a ledger fragment: merge it with `ledger.py merge`. Every item is a
+result is a ledger fragment: merge it with `ledger.py merge`. It records the --path
+prefixes in meta.inventory_paths, where `ledger.py check` repeats the scan. Every item is a
 candidate; the agent confirms it, covers it with a claim, or records why it is
 out of scope. A miss here is not proof the surface is absent: frameworks the
 patterns do not know need a manual pass (reference/evidence.md).
@@ -29,6 +30,7 @@ TEST_PATH = re.compile(r"(^|/)(tests?|spec|specs|__tests__|e2e|fixtures?)/|(^|/)
 DOC_PATH = re.compile(r"(^|/)(README|CHANGELOG|CONTRIBUTING|ARCHITECTURE|DESIGN|SPEC)[^/]*$|(^|/)(docs?|adr|adrs|decisions|rfcs?)/.*\.(md|mdx|rst|txt|adoc)$", re.I)
 CODE_EXT = {".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".py", ".rb", ".go", ".java",
             ".kt", ".rs", ".php", ".cs", ".sql", ".prisma", ".ex", ".exs", ".scala"}
+SCANNED_EXT = CODE_EXT | {".vue", ".erb", ".haml", ".slim"}
 
 JS = {".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx"}
 ENV = r"([A-Z][A-Z0-9_]{1,})"
@@ -111,11 +113,11 @@ def scan(repo, prefixes=()):
                              if part and not part.startswith("@")
                              and not (part.startswith("(") and part.endswith(")")))
             add(items, seen, "screen", f"/{route}", f"{p}:1")
-        elif DOC_PATH.search(p):
+        elif DOC_PATH.search(p) and Path(p).suffix not in SCANNED_EXT:
             docs.append(p)
         elif TEST_PATH.search(p):
             tests += 1
-        elif Path(p).suffix in CODE_EXT | {".vue", ".erb", ".haml", ".slim"}:
+        elif Path(p).suffix in SCANNED_EXT:
             code.append(p)
             for pattern in (NEXT_PAGE, PAGES_DIR):
                 m = pattern.search(p)
@@ -149,8 +151,19 @@ def scan(repo, prefixes=()):
     return items, sorted(docs), tests
 
 
+def identity(kind, name, where):
+    return (kind, name) if kind in ONCE else (kind, name, where)
+
+
+def tally(items):
+    counts = {}
+    for item in items:
+        counts[item["kind"]] = counts.get(item["kind"], 0) + 1
+    return ", ".join(f"{n} {k}" for k, n in sorted(counts.items()))
+
+
 def add(items, seen, kind, name, where):
-    key = (kind, name) if kind in ONCE else (kind, name, where)
+    key = identity(kind, name, where)
     if key in seen:
         return
     seen.add(key)
@@ -171,16 +184,13 @@ def main(argv=None):
         print(f"error: {exc}", file=sys.stderr)
         return 2
     items, docs, tests = scan(repo, args.path)
-    fragment = {"meta": {"existing_docs": docs, "test_files": tests}, "inventory": items}
+    fragment = {"meta": {"existing_docs": docs, "test_files": tests, "inventory_paths": args.path}, "inventory": items}
     text = json.dumps(fragment, ensure_ascii=False, indent=2) + "\n"
     if target:
         target.write_text(text, encoding="utf-8")
     else:
         sys.stdout.write(text)
-    counts = {}
-    for item in items:
-        counts[item["kind"]] = counts.get(item["kind"], 0) + 1
-    summary = ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "no surface matched"
+    summary = tally(items) or "no surface matched"
     print(f"{summary}; {len(docs)} documents, {tests} test files at {repo.revision[:12]}", file=sys.stderr)
     return 0
 

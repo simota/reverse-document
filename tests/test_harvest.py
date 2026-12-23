@@ -77,6 +77,41 @@ class Harvest(unittest.TestCase):
         meta = json.loads((self.out / "evidence" / "meta.json").read_text())
         self.assertEqual(meta["not_found"][0]["number"], 99)
 
+    def harvest(self, *args):
+        with mock.patch.dict(os.environ, {"REVERSE_DOCUMENT_GH": "/nonexistent/gh"}):
+            code, out, err = run(evidence.main, ["harvest", str(self.out), "--repo", str(self.root), *args])
+        self.assertEqual(code, 0)
+        ev = self.out / "evidence"
+        commits = [json.loads(line) for line in (ev / "commits.jsonl").read_text().splitlines()]
+        return commits, json.loads((ev / "meta.json").read_text()), err
+
+    def test_a_history_cut_at_max_is_reported(self):
+        for n in (1, 2):
+            fixture.git(self.root, "commit", "-q", "--allow-empty", "-m", f"Later change {n}")
+        commits, meta, err = self.harvest("--max", "2")
+        self.assertEqual([c["subject"] for c in commits], ["Later change 2", "Later change 1"])
+        self.assertEqual(meta["commits"], 2)
+        why = "stopped at --max 2; older commits were not read"
+        self.assertEqual(meta["incomplete"], [{"part": "commits", "error": why}])
+        self.assertIn(f"warning: commits incomplete: {why}", err)
+
+    def test_a_history_of_exactly_max_commits_is_complete(self):
+        fixture.git(self.root, "commit", "-q", "--allow-empty", "-m", "Later change")
+        for args, count in ((("--max", "2"), 2), (("--max", "1", "--range", "HEAD~1..HEAD"), 1),
+                            (("--max", "1", "--path", "src/"), 1),
+                            (("--max", str(2**31 - 1)), 2), ((), 2)):
+            with self.subTest(args=args):
+                commits, meta, err = self.harvest(*args)
+                self.assertEqual((len(commits), meta["incomplete"], err), (count, [], ""))
+
+    def test_prs_without_a_reference_is_not_recorded_as_not_requested(self):
+        fixture.git(self.root, "commit", "-q", "--allow-empty", "-m", "Later change")
+        _, meta, err = self.harvest("--prs", "--range", "HEAD~1..HEAD")
+        self.assertEqual(meta["gh"], "not used; the commits read mention no #N")
+        self.assertEqual(err, "")
+        _, meta, _ = self.harvest()
+        self.assertEqual(meta["gh"], "not requested")
+
     def test_refuses_output_inside_checkout(self):
         code, _, err = run(evidence.main, ["harvest", str(self.root / "out"), "--repo", str(self.root)])
         self.assertEqual(code, 2)
@@ -97,6 +132,30 @@ class Inventory(unittest.TestCase):
         self.assertEqual(docs, ["README.md"])
         self.assertEqual(tests, 1)
         self.assertEqual([i["id"] for i in items], [f"I-{n:03d}" for n in range(1, len(items) + 1)])
+
+    def test_code_named_like_a_document_is_inventoried_as_code(self):
+        code = {"src/special_offers.py": "SPECIAL_KEY", "src/specs_api.py": "SPECS_KEY", "designs.py": "DESIGNS_KEY",
+                "src/SPEC.py": "SPEC_KEY", "docs/readme_server.py": "README_KEY"}
+        pages = ["ARCHITECTURE", "CHANGELOG-2025.md", "DESIGN.txt", "README", "README.ja.md", "SPEC.rst",
+                 "design-notes.md", "docs/guide.md", "docs/special_offers.md", "specification.md"]
+        with fixture.tmpdir() as tmp:
+            root = Path(tmp) / "r"
+            root.mkdir()
+            fixture.git(root, "init", "-q")
+            for rel, key in code.items():
+                fixture.write(root / rel, f"@app.route('/{key}')\ndef view():\n    return os.getenv('{key}')\n")
+            fixture.write(root / "app/views/offers/special.html.erb", "<h1>Offers</h1>\n")
+            fixture.write(root / "src/spec_helper.test.js", "app.get('/debug', f)\n")
+            for rel in pages:
+                fixture.write(root / rel, "Text\n")
+            fixture.git(root, "add", ".")
+            fixture.git(root, "commit", "-q", "-m", "x")
+            items, docs, tests = inventory.scan(Repo(root))
+        self.assertEqual({(i["kind"], i["name"]) for i in items},
+                         {("route", f"ANY /{key}") for key in code.values()}
+                         | {("config", key) for key in code.values()} | {("screen", "offers#special")})
+        self.assertEqual(docs, sorted(pages))
+        self.assertEqual(tests, 1)
 
     def test_patterns(self):
         cases = {
@@ -148,6 +207,9 @@ class Inventory(unittest.TestCase):
             self.assertIn("1 route", err)
             data = json.loads(frag.read_text())
             self.assertEqual(data["meta"]["test_files"], 1)
+            self.assertEqual(data["meta"]["inventory_paths"], [])
+            run(inventory.main, [str(root), "--path", "src/", "--path", "db/", "--out", str(frag)])
+            self.assertEqual(json.loads(frag.read_text())["meta"]["inventory_paths"], ["src/", "db/"])
             self.assertTrue(all(i["out_of_scope"] is None for i in data["inventory"]))
 
 

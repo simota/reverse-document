@@ -58,14 +58,19 @@ never a mock-up.
 Every restoration writes the deck script `<out>/deck.md`: one `## ` heading per
 slide naming its topic, a first paragraph stating the slide's conclusion in one
 or two sentences, then one table, one model figure (`![](diagrams/<name>.svg)`)
-or a list short enough to fit the slide. Order the slides as a story: what the system
+or a list short enough to fit the slide. Show rather than list: when the model
+holds a diagram or a screen capture of what the slide says, that is the slide's
+body, a comparison or a rule is a table, and a list is for what neither can
+show. Alternate them so no run of slides is text alone. Order the slides as a story: what the system
 or feature is and why, what the user sees, what it decides and by which rules
 (rules as tables), personal data, what is measured, what was decided against,
 what is still open. Define a term on the slide that first uses it. Every block
 carries tags, checked like a hand-written document. A paragraph of captures
 (`![1. Caption](screens/<file>.png) … [C-NNN]`) sets them side by side. Keep
 each slide within the page: `scripts/pdf.py --slides` refuses an overflowing
-one.
+one. Look at the rendered slides as pictures, as the client will: a slide that is
+nearly empty, crowded, or whose figure is too small to read across a table is
+recut, merged or split, then rendered and looked at again.
 
 Without a script the deck lists claims of `overview`, `requirements` and
 `rules` (in change mode the changes of `requirements`, `rules`, `history`,

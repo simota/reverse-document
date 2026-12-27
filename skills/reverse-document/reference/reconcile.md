@@ -47,7 +47,7 @@ an `implemented` claim, ask whether anyone could depend on it:
 | Observable by a caller or user and plausibly relied on: response shape, ordering of a list, an error code, a default | `implemented` claim in `interfaces` or `requirements`, with the code location supporting that behaviour |
 | Enforced on purpose but unrecorded: a constraint, a validation with its own message, a guard with a test elsewhere | `implemented` (or `pinned` if a test exists) in `rules` or `data-model` |
 | An artefact of how it was built: iteration order of an internal map, a framework default nobody set, a timeout copied from an example | Leave it out. If it affects callers, record it as an `implemented` claim with "not recorded as intended" in its statement and raise a gap |
-| Looks wrong: an off-by-one limit, a check on one path but not another | A gap or, if a source states the intent, a conflict. Never a requirement |
+| Looks wrong: an off-by-one limit, a check on one path but not another | A gap or, if a source states the intent, a conflict. Never a requirement. REVIEW examines it as a possible defect (`reference/review.md`) |
 
 ## Gaps
 

@@ -251,7 +251,7 @@ class Ledger(unittest.TestCase):
         data["sources"].append({"id": "S-006", "kind": "code", "ref": "src/app.js:1",
                                 "quote": "require('express')"})
         self.save(data)
-        self.assertMiss("S-006: no claim, conflict or screen cites it")
+        self.assertMiss("S-006: no claim, conflict, screen or finding cites it")
 
     def test_conflict_sides_and_tag(self):
         data = self.data()

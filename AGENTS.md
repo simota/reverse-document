@@ -9,4 +9,5 @@ Agent skill `reverse-document`: `skills/reverse-document/SKILL.md` (what it does
 - Paths in the skill's own docs are relative to the skill directory.
 - Labels: `scripts/labels.py` (`TEXT`, `TITLES`).
 - The model (`scripts/model.py`, `reference/model-schema.md`) feeds `scripts/generated.py` (the seven generated documents, diagram set), `scripts/diagrams.py` (SVG, no script, text escaped) and `scripts/report.py` (report.html, no script, nothing loaded from the network). Look at the rendered SVGs, `report.html` and the PDF's pages after changing layout or CSS; the tests check structure, not appearance. `scripts/pdf.py` needs Chrome; most tests use a fake browser, and the tests that print with a real one run only with `REVERSE_DOCUMENT_LIVE_CHROME=1` (run them after changing `pdf.py` or the print CSS).
+- The implementation review: `scripts/review.py` (`LENSES`, fields, `review.md`, `review.html`), `reference/review.md`, `tests/test_review.py`; `tests/test_docs.py` compares the lens tables.
 - `tests/fixture.py` builds a throwaway repository and a valid restoration of it; the failing cases in `tests/test_ledger.py` each break one rule of it.

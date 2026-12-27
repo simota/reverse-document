@@ -284,3 +284,48 @@ SLIDE_TEXT = {
 
 for _lang, _extra in SLIDE_TEXT.items():
     TEXT[_lang].update(_extra)
+
+REVIEW_TEXT = {
+    "en": {
+        "review_title": "Design and implementation review",
+        "review_about": "The implementation was read again against the restored specification. Each finding gives the "
+                        "scenario that shows the defect, the code it rests on and what was read to disprove it.",
+        "finding_list": "Findings", "finding_details": "Details", "findings": "Findings", "finding_title": "Finding",
+        "severity": "Severity", "col_kind_of": "Kind", "lens": "Lens", "confidence": "Confidence",
+        "concerns": "Concerns", "review_coverage": "What was reviewed", "examined": "Examined and outcome",
+        "examined_items": "Surface items", "not_reviewed": "Not reviewed",
+        "no_findings": "No defects are recorded. This does not establish that the implementation has none.",
+        "severities": {"high": "high", "medium": "medium", "low": "low"},
+        "finding_kinds": {"design": "design", "implementation": "implementation"},
+        "confidences": {"confirmed": "confirmed", "suspected": "suspected"},
+        "finding_fields": {"problem": "Problem", "scenario": "Scenario", "impact": "Impact",
+                           "refutation": "Attempt to disprove", "open": "What would settle it",
+                           "proposal": "Direction of a fix"},
+        "lenses": {"correctness": "Correctness of rules", "consistency": "Consistency across paths",
+                   "state": "States and transitions", "data": "Data integrity",
+                   "concurrency": "Concurrency and idempotency", "failure": "Failure handling",
+                   "access": "Access and input validation", "interface": "Interface contracts",
+                   "structure": "Structure and responsibilities", "operation": "Operation and limits"},
+    },
+    "ja": {
+        "review_title": "設計・実装レビュー",
+        "review_about": "復元した仕様と突き合わせて、実装を読み直した結果です。"
+                        "各指摘には、問題が起きる状況、根拠となるコード、反証のために確認した内容を示します。",
+        "finding_list": "指摘一覧", "finding_details": "指摘の詳細", "findings": "指摘", "finding_title": "指摘",
+        "severity": "重大度", "col_kind_of": "種別", "lens": "観点", "confidence": "確度",
+        "concerns": "関係する仕様", "review_coverage": "確認した範囲", "examined": "確認した内容と結果",
+        "examined_items": "対象の項目数", "not_reviewed": "確認していない範囲",
+        "no_findings": "登録された指摘はありません。実装に問題がないことを示すものではありません。",
+        "severities": {"high": "高", "medium": "中", "low": "低"},
+        "finding_kinds": {"design": "設計", "implementation": "実装"},
+        "confidences": {"confirmed": "確認済み", "suspected": "疑い"},
+        "finding_fields": {"problem": "問題", "scenario": "起きる状況", "impact": "影響",
+                           "refutation": "反証の確認", "open": "確定に必要なこと", "proposal": "修正の方向"},
+        "lenses": {"correctness": "ルールの正しさ", "consistency": "経路間の一貫性", "state": "状態と遷移",
+                   "data": "データの整合性", "concurrency": "並行処理と冪等性", "failure": "失敗時の処理",
+                   "access": "権限と入力検証", "interface": "インターフェースの契約",
+                   "structure": "構造と責務", "operation": "運用と上限"},
+    },
+}
+for _lang, _extra in REVIEW_TEXT.items():
+    TEXT[_lang].update(_extra)

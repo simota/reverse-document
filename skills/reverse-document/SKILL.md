@@ -1,6 +1,6 @@
 ---
 name: reverse-document
-description: "Restores the specification of a system or change at a Git revision from code, tests, commits, PRs, issues and diffs. Documents behaviour, business rules, screens, data and change history with checked sources, distinguishes implementation from recorded intent, and states evidence limits. Use when docs are missing or stale or a change needs an as-built specification."
+description: "Restores the specification of a system or change at a Git revision from code, tests, commits, PRs and issues, with checked sources: behaviour, rules, screens, data, history. Then re-reads the code against it and reports design and implementation defects. Use when docs are missing or stale, a change needs an as-built specification, or an undocumented system needs a design review."
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 
@@ -29,8 +29,13 @@ it departs from that.
 - **Give evidence limits as statements**: "The currency is not recorded
   [G-005]." No questions or review requests in the delivered documents
 
-It does not change the repository, review the code for defects, or decide what
-the system should do next. Conflicts are reported, not fixed.
+Once the documents stand, read the implementation again against them and
+report what is wrong with the design and the code in a separate deliverable,
+`review.md` and `review.html` (`reference/review.md`). The specification stays
+descriptive; judgement lives only in the review.
+
+It does not change the repository or decide what the system should do next.
+Conflicts and findings are reported, not fixed.
 
 ## Before starting
 
@@ -56,7 +61,7 @@ the system should do next. Conflicts are reported, not fixed.
 | Item | Fixed choice |
 |---|---|
 | Record | `<out>/ledger.json` is the single record. Write a JSON fragment with the file-write tool into scratch, then `scripts/ledger.py merge <out>/ledger.json <fragment>…`; never build it with a heredoc, `echo` or a script. Fragments of one to ten claims (`reference/ledger-schema.md`) |
-| Documents | `<out>/spec/<name>.md`, one per document in `reference/documents.md` §The set, each declared or listed in `meta.not_applicable` with a reason. Generated files (the seven documents that section marks as generated, `spec/open-questions.md`, `diagrams/*.svg`, `index.md`, `evidence.md`, `report.html`, `slides.html`, `print.html`) come from `scripts/ledger.py render`, never by hand |
+| Documents | `<out>/spec/<name>.md`, one per document in `reference/documents.md` §The set, each declared or listed in `meta.not_applicable` with a reason. Generated files (the seven documents that section marks as generated, `spec/open-questions.md`, `diagrams/*.svg`, `index.md`, `evidence.md`, `review.md`, `review.html`, `report.html`, `slides.html`, `print.html`) come from `scripts/ledger.py render`, never by hand |
 | Model | Screens, transitions, tables, relations, state machines, features, permissions, flows, APIs, events, jobs and actors are ledger data (`reference/model-schema.md`); diagrams are drawn from it, never as a `mermaid`/`plantuml`/`dot` fence |
 | Sources | A verbatim quote and its location. File citations use the target revision; `side: base` reads the pinned base. Commit, PR and issue references per `reference/evidence.md` §Quoting |
 | Grades | From the strongest source (`reference/evidence.md` §Grades). Never raised because a claim sounds right; behaviour only the code shows stays `implemented` |
@@ -66,6 +71,7 @@ the system should do next. Conflicts are reported, not fixed.
 | History | Read the commits and pull requests that introduced, changed or reverted each behaviour (`scripts/evidence.py harvest`) |
 | Language | `meta.lang` (`ja` or `en`): a language named in the request, else the user's language. Quotes stay in their source language |
 | Deck | `<out>/deck.md`: one `## ` slide each, its first paragraph the slide's conclusion, then a table, a model figure or a short list, every block tagged (`reference/documents.md` §Diagrams and the integrated page). `meta.title` names it |
+| Review | `reviews` (each lens, what it examined) and `findings` (each defect with its scenario, evidence and attempted refutation) in the ledger, on by default. Only a requester who wants the specification alone gets `meta.review_skipped` with that reason (`reference/review.md`) |
 | PDFs | `scripts/pdf.py <out>` prints `specification.pdf`, `scripts/pdf.py <out> --slides` prints `slides.pdf` (headless Chrome, once the only `MISS` lines left name the two PDFs). Cover fields come from `meta.prepared_for`, `prepared_by`, `issued`, `document`; leave out what was not supplied. Resolve every warning. Without a working browser, report the PDFs as not produced with these commands |
 | Brand | `render` discovers the product's name, colours, typeface and logo; a reviewed `meta.brand` wins (`reference/brand.md`) |
 | Gate | `scripts/ledger.py check <out>` passes before HAND OVER. If it cannot pass, report its `MISS` lines as they are |
@@ -80,7 +86,8 @@ the system should do next. Conflicts are reported, not fixed.
 | RESTORE | Per document, strongest sources first: PR and issue text, review threads, tests, then schema and validation, then code. Write the "why" from rejected alternatives, reverts and review threads. Fill the model, every element tagged |
 | RECONCILE | Compare each `stated`/`pinned` claim with the code; record each disagreement as a conflict (`bug`, `spec-change`, `unknown`) and each thing no source holds as a gap (`reference/reconcile.md`) |
 | WRITE | `<out>/spec/<name>.md` per declared hand-written document and `<out>/deck.md`, from the ledger. Then `python3 scripts/ledger.py render <out>` and look at `report.html`, `slides.html` and the diagrams |
-| CHECK | `python3 scripts/ledger.py check <out>`; fix each `MISS`, render, check again until the only ones left name the two PDFs. Then read the documents cold: does each section say what the system is for, not how the code is arranged? |
+| CHECK | `python3 scripts/ledger.py check <out>`; fix each `MISS`, render, check again until the only ones left name the review and the two PDFs. Then read the documents cold: does each section say what the system is for, not how the code is arranged? |
+| REVIEW | Open the code again from the finished documents, lens by lens over the whole surface (`reference/review.md`). Correct the specification where the second reading disproves it, try to disprove each candidate defect, merge `reviews` and `findings`, render, read `review.html`, and check until only the two PDFs are missing |
 | PDF | Print both PDFs, open their pages: diagrams legible, no table cut or slide overflowing. Check again |
 | HAND OVER | Per *Final handoff* |
 
@@ -95,7 +102,8 @@ the system should do next. Conflicts are reported, not fixed.
 | A behaviour looks accidental | Not a requirement. Record it `implemented` only when a caller can observe and rely on it (`reference/reconcile.md`) |
 | A test and a PR description disagree | A conflict between two records of intent; record both |
 | The requester states intent in the conversation | A `requester` source with their words and when they said it; `stated` |
-| One document requested | Declare it, the rest `not_applicable` "not requested" |
+| One document requested | Declare it, the rest `not_applicable` "not requested"; review only the surface it covers |
+| Only the design or implementation review requested | Restore first, with the documents the review needs declared: a finding is judged against the restored specification |
 | No screens or no database | Declare `screens` or `database` not applicable with that reason |
 | A screen or table no source explains | In the model with a gap tag stating its purpose is undocumented |
 | Too large to read whole | Close documents in the order readers need them; list what was not read in `meta.limitations` and as gaps. Never fill an unread area from naming alone |
@@ -112,21 +120,25 @@ the system should do next. Conflicts are reported, not fixed.
 - Grade a claim `stated` from a name or a comment that restates the code: `inferred` at best, with the reasoning
 - Describe the implementation in place of the requirement, or list functions as features
 - Treat the current implementation alone as proof that a departure from recorded intent was deliberate
+- Report a finding without a concrete scenario and an attempt to disprove it, or put one in the specification or the deck
 - Edit the code, the tests or the existing documents to remove a conflict
 
 ## Final handoff
 
 In the requester's language, first line: status and the documented revision.
 Full absolute paths to `report.html` (start here), `index.md`, `spec/`,
-`diagrams/`, `spec/open-questions.md`, `evidence.md`, `ledger.json`, `deck.md`,
+`review.html`, `review.md`, `diagrams/`, `spec/open-questions.md`,
+`evidence.md`, `ledger.json`, `deck.md`,
 `slides.html`, `specification.pdf` and `slides.pdf`, then the gate result.
 Summarize the behaviour or changes, material conflicts and limits with their
-IDs, unavailable sources, and which observations are implementation-only.
+IDs, the high-severity findings and the number at each severity, unavailable
+sources, and which observations are implementation-only.
 
 ## Done when
 
 The gate passes with the PDFs delivered and their pages inspected (without a
 working browser, only the two PDF `MISS` lines remain and the PDFs are reported
 as not produced, with the command), every screen and table the system has is in
-the model, and the cold read shows how the system behaves with recorded intent
+the model, the review applied every lens to the whole in-scope surface (or its
+omission was requested), and the cold read shows how the system behaves with recorded intent
 and evidence limits identified.

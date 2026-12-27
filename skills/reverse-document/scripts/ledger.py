@@ -8,14 +8,15 @@
 merge   adds or replaces entries by id (and drops the ids listed in "remove").
 render  writes the generated files: index.md, evidence.md, spec/open-questions.md,
         spec/database.md and spec/screens.md when declared, diagrams/*.svg from the
-        model, and report.html with everything on one page.
+        model, report.html with everything on one page, and review.md and review.html
+        when the ledger holds an implementation review.
 check   is the gate: each located source resolves at its recorded revision and contains
         its quote, every claim's grade matches its sources and its tag, every
         paragraph of the hand-written documents carries a tag, every element of
         the model is tagged and every schema location names its table or column,
         every inventory item is covered or ruled out, the inventory holds what inventory.py
         finds (system mode) or is empty only where it finds nothing (feature and change),
-        and the generated files are current.
+        the review applies every lens to the whole surface, and the generated files are current.
 
 The format is in reference/ledger-schema.md and reference/model-schema.md.
 """
@@ -38,12 +39,14 @@ import inventory  # noqa: E402
 import model  # noqa: E402
 import output  # noqa: E402
 import report  # noqa: E402
+import review  # noqa: E402
 import slides  # noqa: E402
 from gitio import GitError, Repo, file_lines  # noqa: E402
 from labels import GENERATED, TEXT, TITLES, revision_rows, source_ref  # noqa: E402
 
-ARRAYS = ("inventory", "sources", "claims", "conflicts", "gaps") + model.MODEL
-PREFIX = {"inventory": "I", "sources": "S", "claims": "C", "conflicts": "D", "gaps": "G", **model.MODEL_PREFIX}
+ARRAYS = ("inventory", "sources", "claims", "conflicts", "gaps", "reviews", "findings") + model.MODEL
+PREFIX = {"inventory": "I", "sources": "S", "claims": "C", "conflicts": "D", "gaps": "G", "reviews": "L",
+          "findings": "R", **model.MODEL_PREFIX}
 DOCS = ("overview", "glossary", "requirements", "features", "rules", "screens", "flows", "data-model", "database",
         "interfaces", "api", "events", "jobs", "non-functional", "decisions", "history")
 FROM_MODEL = tuple(model.DOC_SOURCE)
@@ -119,7 +122,7 @@ def structure_problems(data):
     if not isinstance(meta, dict):
         problems.append("meta must be an object")
     else:
-        for key in ("repo", "revision", "base_revision", "lang", "mode", "scope", "title"):
+        for key in ("repo", "revision", "base_revision", "lang", "mode", "scope", "title", "review_skipped"):
             if key in meta and not isinstance(meta[key], str):
                 problems.append(f"meta.{key} must be a string")
         for key in ("documents", "inventory_paths"):
@@ -155,6 +158,12 @@ def structure_problems(data):
             if not isinstance(entry.get("id"), str):
                 problems.append(f"{where} needs a string id")
             fields(entry, where)
+            if key in ("reviews", "findings"):
+                for field in (*review.REVIEW_TEXT, *review.FINDING_TEXT):
+                    if entry.get(field) is not None and not isinstance(entry[field], str):
+                        problems.append(f"{where}.{field} must be a string")
+                if entry.get("concerns") is not None:
+                    strings(entry["concerns"], f"{where}.concerns")
             if key == "sources" and "side" in entry and entry["side"] not in ("base", "target"):
                 problems.append(f"{where}.side must be base or target")
             if key == "features":
@@ -254,7 +263,7 @@ def page_digest(out, documents):
 PDF = "specification.pdf"
 PRINTED = {"specification.pdf": "print.html", "slides.pdf": "slides.html"}
 MANIFEST = "generated-manifest.json"
-GENERATORS = ("ledger.py", "model.py", "generated.py", "diagrams.py", "report.py", "slides.py", "labels.py", "brand.py", "output.py", "sqlnames.py")
+GENERATORS = ("ledger.py", "model.py", "generated.py", "diagrams.py", "report.py", "slides.py", "labels.py", "brand.py", "review.py", "output.py", "sqlnames.py")
 
 
 def file_sha(path):
@@ -271,6 +280,7 @@ def generator_digest():
 def generated_paths(data):
     documents = data["meta"]["documents"]
     return sorted(["index.md", "evidence.md", f"spec/{GENERATED}.md", "report.html", "print.html", "slides.html"]
+                  + review.paths(data)
                   + [f"spec/{name}.md" for name in FROM_MODEL if name in documents]
                   + [f"diagrams/{name}" for name in generated.diagram_set(data)])
 
@@ -504,7 +514,11 @@ def missing_deliverables(out):
     for name in PRINTED:
         if not (out / name).exists():
             problems.append(f"{name} is missing; run pdf.py{' --slides' if name == 'slides.pdf' else ''}")
-    return problems
+    try:
+        data = load(out / "ledger.json")
+    except (OSError, ValueError):
+        return problems
+    return problems if structure_problems(data) else problems + review.missing(data)
 
 
 def check_inventory(meta, listed, repo, base):
@@ -707,6 +721,9 @@ def _check_revision(out, data, repo, problems, base):
     problems += found
     used |= model_used
     covered |= model_covered
+    found, review_used = review.check(data, sources, IMPL_KINDS)
+    problems += found
+    used |= review_used
     for iid in model_covered - set(ids["inventory"]):
         miss(f"a model element covers unknown inventory item {iid}")
 
@@ -723,7 +740,7 @@ def _check_revision(out, data, repo, problems, base):
 
     for sid in sources:
         if sid not in used:
-            miss(f"{sid}: no claim, conflict or screen cites it")
+            miss(f"{sid}: no claim, conflict, screen or finding cites it")
 
     spec = out / "spec"
     tagged = {}
@@ -793,6 +810,7 @@ def _check_revision(out, data, repo, problems, base):
     expected = ["index.md", "evidence.md", f"spec/{GENERATED}.md"]
     expected += [f"spec/{d}.md" for d in FROM_MODEL if d in documents]
     expected += [f"diagrams/{n}" for n in diagram_names]
+    expected += review.paths(data)
     for rel in expected:
         path = out / rel
         if not path.exists():
@@ -813,6 +831,9 @@ def _check_revision(out, data, repo, problems, base):
             miss(f"{page_name} is missing or stale; run ledger.py render")
         for leak in leaks(text, meta, out):
             miss(f"{page_name} contains {leak}; it is meant to be shared")
+    if review.recorded(data) and (out / "review.html").exists():
+        for leak in leaks((out / "review.html").read_text(encoding="utf-8"), meta, out):
+            miss(f"review.html contains {leak}; it is meant to be shared")
     problems += check_manifest(out, data, repo)
     for name, source in PRINTED.items():
         pdf = out / name
@@ -827,7 +848,7 @@ def _check_revision(out, data, repo, problems, base):
 
     counts = {g: sum(1 for c in claims.values() if c.get("grade") == g) for g in GRADES}
     counts.update(conflicts=len(ids["conflicts"]), gaps=len(ids["gaps"]), inventory=len(ids["inventory"]))
-    counts.update({key: len(ids[key]) for key in model.MODEL if ids[key]})
+    counts.update({key: len(ids[key]) for key in ("reviews", "findings", *model.MODEL) if ids[key]})
     return problems, counts
 
 
@@ -913,6 +934,8 @@ def render(out):
                           if (n := sum(1 for c in mine if c.get("grade") == g)))
         index.append(f"- [{titles[name]}](spec/{name}.md)" + (f" — {tally}" if tally else ""))
     index.append(f"- [{t['evidence']}](evidence.md)")
+    if review.recorded(data):
+        index.append(f"- [{t['review_title']}](review.md)")
     if svgs:
         index += ["", f"## {t['diagrams']}", ""] + [f"- [{n}](diagrams/{n})" for n in svgs]
     na = meta.get("not_applicable") or {}
@@ -988,6 +1011,14 @@ def render(out):
     flow = generated.screen_pages(data, claims, t, slides.FLOW_BOX)
     (out / "slides.html").write_text(slides.deck(data, svgs, images, t, page_stamp, issued, pal, logo, flow, docs,
                                                  script), encoding="utf-8")
+    if review.recorded(data):
+        (out / "review.md").write_text(review.markdown(data, t, stamp), encoding="utf-8")
+        (out / "review.html").write_text(review.html_page(data, t, stamp, pal, logo), encoding="utf-8")
+    else:
+        for name in review.FILES:
+            stale = output.file(out / name)
+            if stale.is_file() and DIGEST.search(stale.read_text(encoding="utf-8")):
+                stale.unlink()
     write_manifest(out, data, detected_brand)
     print(f"rendered {out / 'report.html'}, {out / 'index.md'}, {out / 'evidence.md'}, "
           f"{len(svgs)} diagram(s) in {out / 'diagrams'}")

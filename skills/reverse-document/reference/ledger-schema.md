@@ -47,7 +47,9 @@ ordinary files and directories; the commands refuse links and special files.
     {"id": "G-001", "doc": "data-model", "question": "How long are voided invoices kept?",
      "statement": "The retention period for voided invoices is not recorded.",
      "why": "the available records do not establish when a voided invoice can be deleted"}
-  ]
+  ],
+  "reviews": [],
+  "findings": []
 }
 ```
 
@@ -64,14 +66,17 @@ ordinary files and directories; the commands refuse links and special files.
 | `meta` | `title` | Optional name the client uses for the subject. Both PDF covers and the context diagram use it, with `scope` as the fallback. The specification also records the full scope. |
 | `meta` | `brand`, `brand_candidates` | Optional, written by `scripts/brand.py`: `primary`, `accent`, `font`, `name` (each `value`, `ref`, `quote`) and `logo` (`ref` in the repository, `path` of its copy under `brand/`) (`reference/brand.md`) |
 | `meta` | `document` | Optional document control for the client edition: `version`, `classification` (printed on every page), `history` (`version`, `date`, `author`, `summary`), `approvals` (`role`, `name`; empty rows to sign) |
+| `meta` | `review_skipped` | The reason the implementation review was left out, only when the requester asked for the specification alone. Not allowed beside `reviews` or `findings` |
 | `inventory` | `kind`, `name`, `where`, `out_of_scope` | From `scripts/inventory.py`, plus items added by hand. `out_of_scope` is `null` or the reason |
 | `sources` | `kind`, `ref`, `quote`, `note`, `side` | `kind` and `ref` per `reference/evidence.md` §Quoting. `note` is required for `requester` and `external`. Only file-based sources accept `side`: `base` reads `base_revision`, `target` (the default) reads `revision`. |
 | `claims` | `doc`, `statement`, `grade`, `sources`, `covers`, `reasoning`, `change`, `before` | `doc` is the declared document whose text tags it. `statement` is the claim in plain words, as `evidence.md` will show it. `reasoning` is required for `inferred`. In `change` mode, `change` is `added`, `changed` or `removed`, and `before` (required for the last two) is the behaviour as it was |
 | `conflicts` | `summary`, `intent`, `actual`, `reading` | `intent` sources are of a written-intent kind or `test`; `actual` sources are `code`, `config`, `migration` or `ui`. `reading` is `bug`, `spec-change` or `unknown` |
 | `gaps` | `doc`, `question`, `why`, `statement`, `ask` | `question` and `why` are required for the audit record. Use the optional `statement` for the declarative description shown to readers. Older ledgers can omit it. `ask` is an optional internal contact role |
 | `conflicts`, `gaps` | `audience`, `plain` | Optional legacy metadata. `audience` accepts `client` or `team`. Old review wording in `plain` remains in the ledger; write new conflict summaries as observations about implementation and the recorded expectation |
+| `reviews` | `lens`, `examined`, `covers` | One pass of the implementation review (`reference/review.md`) |
+| `findings` | `title`, `kind`, `lens`, `severity`, `confidence`, `problem`, `scenario`, `impact`, `refutation`, `proposal`, `open`, `concerns`, `sources` | One defect of the design or implementation (`reference/review.md` §A finding) |
 
-IDs are `I-`, `S-`, `C-`, `D-` and `G-` followed by three or more digits,
+IDs are `I-`, `S-`, `C-`, `D-`, `G-`, `L-` (`reviews`) and `R-` (`findings`) followed by three or more digits,
 unique per kind. Number in any order; merge sorts them.
 
 ## Citing a change

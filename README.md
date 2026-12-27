@@ -20,7 +20,7 @@ is the requirement, and the skill shows where someone wrote it down.
 
 ## What it does
 
-`SCOPE → HARVEST → MAP → RESTORE → RECONCILE → WRITE → CHECK → HAND OVER`
+`SCOPE → HARVEST → MAP → RESTORE → RECONCILE → WRITE → CHECK → REVIEW → PDF → HAND OVER`
 
 - **Modes**: `system` (the whole application), `feature` (one capability), or
   `change` (the spec delta a pull request, branch or range should have come with)
@@ -65,6 +65,13 @@ is the requirement, and the skill shows where someone wrote it down.
   not missing what the scan finds, no diagram is drawn
   by hand, and the generated files match their recorded content hashes and the
   current inputs and generator
+- **Review** reads the implementation a second time, now against the finished
+  specification, through ten lenses (rules, consistency, states, data,
+  concurrency, failures, access, interfaces, structure, operation). Each design
+  or implementation defect is recorded with a severity, a scenario that shows
+  it, its code, what was read to disprove it and the direction of a fix. The
+  gate requires every lens and every in-scope surface item to be examined. The
+  findings go to `review.html` and `review.md`, never into the specification
 
 ## Output
 
@@ -81,6 +88,7 @@ is the requirement, and the skill shows where someone wrote it down.
   spec/open-questions.md  discrepancies and limits of the evidence (generated)
   diagrams/*.svg          context, ER, screen transition and state diagrams (generated)
   evidence.md             every claim with its sources and quotes (generated)
+  review.html, review.md  design and implementation findings, and what was examined (generated)
   ledger.json             the record everything is checked against
   generated-manifest.json content hashes, input digests and generator digest (generated)
   evidence/               harvested commits, pull requests and issues
@@ -158,6 +166,7 @@ skills/reverse-document/
     model-schema.md        screens, tables, state machines and actors as data
     brand.md               wearing the product's brand without changing what the colours of evidence mean
     reconcile.md           intent against implementation, accidental behaviour, gaps
+    review.md              the second reading: lenses, refutation, findings
     ledger-schema.md       the ledger format and what the gate enforces
   scripts/
     evidence.py            harvest commits, pull requests and issues
@@ -171,6 +180,7 @@ skills/reverse-document/
     generated.py           the screen specification, the DB design document, the diagram set
     diagrams.py            SVG layout of the context, ER, screen, state and sequence diagrams
     report.py              report.html, print.html and the Markdown converter
+    review.py              review.html and review.md, and the validation of the review
     slides.py              slides.html, the 16:9 summary deck
     pdf.py                 print.html or slides.html to PDF through headless Chrome
     labels.py              Japanese and English labels
@@ -188,6 +198,9 @@ tests/                     offline regression tests
   source means, that a grade is honest, or that a document is at the level of
   intent; that is the cold read. Requester and external sources need an
   attribution note and are not independently fetched by the gate
+- The gate checks that the review covered every lens and surface item and that each
+  finding cites code; it cannot prove that the reading was thorough. No finding
+  does not mean no defect. `compare.py` does not compare findings
 - Diagrams use a simple layered layout: readable for tens of boxes, crowded for
   hundreds. Split a large system into features (`feature` mode) to keep them legible
 - The PDF needs Chrome or Chromium on a POSIX host. Page numbers, the running

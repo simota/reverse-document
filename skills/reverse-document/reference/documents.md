@@ -37,7 +37,8 @@ or draw a diagram by hand.
 
 The generated `spec/open-questions.md` preserves the established filename
 for the record of discrepancies and evidence limits. Tag each discrepancy or
-gap in the chapter where it affects interpretation.
+gap in the chapter where it affects interpretation. Defects found by the second
+reading belong to `review.md`, outside this set (`reference/review.md`).
 
 `requirements` and `data-model` stay in words even when `screens` and
 `database` exist: the generated documents say what is there, the hand-written

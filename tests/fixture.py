@@ -80,6 +80,7 @@ def write(path, data):
 def ledger(root, sha):
     return {
         "meta": {"repo": str(root), "revision": sha, "lang": "en", "mode": "system",
+                 "review_skipped": "the requester asked for the specification alone",
                  "scope": "the shop", "documents": ["rules", "interfaces"],
                  "not_applicable": {d: "not requested" for d in
                                     ("overview", "glossary", "requirements", "features", "screens", "flows", "data-model", "database", "api", "events", "jobs",
@@ -169,6 +170,26 @@ def with_model(data):
                                          {"from": "placed", "to": "void", "event": "?", "tags": ["G-001"]}]}]
     data["actors"] = [{"id": "A-001", "name": "Customer", "kind": "person", "interaction": "places orders",
                        "tags": ["C-001"]}]
+    return data
+
+
+def with_review(data):
+    """The same restoration with its implementation review: a pass per lens and one finding."""
+    import review
+
+    del data["meta"]["review_skipped"]
+    items = [i["id"] for i in data["inventory"] if i["out_of_scope"] is None]
+    data["reviews"] = [{"id": f"L-{n:03d}", "lens": lens, "examined": f"Read the order handler for {lens}.",
+                        "covers": items} for n, lens in enumerate(review.LENSES, 1)]
+    data["findings"] = [{
+        "id": "R-001", "title": "An order without a total bypasses the limit", "kind": "implementation",
+        "lens": "correctness", "severity": "high", "confidence": "confirmed",
+        "problem": "The handler compares the total without checking that one was sent, against [C-001].",
+        "scenario": "`POST /orders` with an empty object: the comparison is false and the answer is 201.",
+        "impact": "Orders of unknown value are accepted.",
+        "refutation": "Read the handler and the test; neither validates the body.",
+        "proposal": "Refuse a total that is not a finite number.",
+        "concerns": ["C-001", "G-001"], "sources": ["S-003"]}]
     return data
 
 

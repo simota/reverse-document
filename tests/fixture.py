@@ -1,6 +1,8 @@
 """A small repository and a valid restoration of it, for the offline tests."""
+import functools
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -42,17 +44,28 @@ def git(root, *args):
                           text=True, env=GIT_ENV).stdout.strip()
 
 
-def make_repo(base):
-    root = Path(base) / "shop"
+@functools.cache
+def _template():
+    """The shop repository, built by git once per process; make_repo copies it."""
+    holder = tempfile.TemporaryDirectory()
+    root = Path(holder.name) / "shop"
     root.mkdir()
-    git(root, "init", "-q", "-b", "main")
+    git(root, "init", "-q", "-b", "main", "--template=")  # The sample hooks double the files to copy.
     for rel, text in FILES.items():
         path = root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     git(root, "add", ".")
     git(root, "commit", "-q", "-m", "Add order intake (#12)\n\nOrders above the customer's credit limit are refused.")
-    return root, git(root, "rev-parse", "HEAD")
+    return holder, root, git(root, "rev-parse", "HEAD")
+
+
+def make_repo(base):
+    """A repository of its own for each caller: tests commit to it, edit it and delete from it."""
+    _, template, sha = _template()
+    root = Path(base) / "shop"
+    shutil.copytree(template, root, symlinks=True)
+    return root, sha
 
 
 def write(path, data):

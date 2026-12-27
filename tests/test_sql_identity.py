@@ -47,7 +47,7 @@ class SqlIdentity(unittest.TestCase):
                        f"ALTER TABLE {name('shipping', 'accounts')} DROP COLUMN address;\n"
                        f"CREATE TABLE {name('billing', 'temporary')} (id INT);\n"
                        f"DROP TABLE {name('billing', 'temporary')};\n")
-                with sqlite3.connect(":memory:") as db:
+                with contextlib.closing(sqlite3.connect(":memory:")) as db:
                     for ns in ("billing", "shipping"):
                         db.execute(f"ATTACH DATABASE ':memory:' AS {ns}")
                     db.executescript(ddl)
@@ -93,7 +93,7 @@ class SqlIdentity(unittest.TestCase):
                         child = column + ' ' + clause if inline else column + f', FOREIGN KEY ({quote(local)}) ' + clause
                         ddl = (f'CREATE TABLE parent ({quote(target)} INTEGER, PRIMARY KEY ({quote(target)}));\n'
                                f'CREATE TABLE child ({child});\n')
-                        with sqlite3.connect(':memory:') as db:
+                        with contextlib.closing(sqlite3.connect(':memory:')) as db:
                             db.executescript(ddl)
                             fk = db.execute('PRAGMA foreign_key_list(child)').fetchone()
                             self.assertEqual((fk[2], fk[3], fk[4]), ('parent', local, target))
@@ -129,7 +129,7 @@ class SqlIdentity(unittest.TestCase):
                 quoted = '"' + name + '"'
                 ddl = (f'CREATE TABLE parent ({quoted} INTEGER PRIMARY KEY);\n'
                        f'CREATE TABLE child (ref INTEGER REFERENCES parent({quoted}));\n')
-                with sqlite3.connect(':memory:') as db:
+                with contextlib.closing(sqlite3.connect(':memory:')) as db:
                     db.executescript(ddl)
                     child = db.execute('PRAGMA table_info(child)').fetchone()
                     self.assertEqual((child[3], child[4], child[5]), (0, None, 0))
@@ -148,7 +148,7 @@ class SqlIdentity(unittest.TestCase):
                'references "REFERENCES ghost(id)"(id));\n'
                'CREATE TABLE other (ref INT, CONSTRAINT "REFERENCES phantom(id)" '
                'FOREIGN KEY (ref) REFERENCES "REFERENCES ghost(id)"(id));\n')
-        with sqlite3.connect(':memory:') as db:
+        with contextlib.closing(sqlite3.connect(':memory:')) as db:
             db.executescript(ddl)
             self.assertEqual(db.execute('PRAGMA foreign_key_list(child)').fetchone()[2], 'REFERENCES ghost(id)')
             self.assertEqual(db.execute('PRAGMA foreign_key_list(other)').fetchone()[2], 'REFERENCES ghost(id)')
@@ -165,7 +165,7 @@ class SqlIdentity(unittest.TestCase):
     def test_literals_and_check_expressions_do_not_become_column_flags(self):
         ddl = ('CREATE TABLE settings (value TEXT DEFAULT \'PRIMARY KEY UNIQUE NOT NULL REFERENCES ghost(id)\', '
                'observed TEXT CHECK (observed IS NOT NULL));\n')
-        with sqlite3.connect(':memory:') as db:
+        with contextlib.closing(sqlite3.connect(':memory:')) as db:
             db.executescript(ddl)
             expected = {row[1]: (row[3], row[4], row[5]) for row in db.execute('PRAGMA table_info(settings)')}
         tables, links = extract(ddl)
@@ -259,7 +259,7 @@ class SqlIdentity(unittest.TestCase):
         # drops and recreates on like-named objects in different databases.
         for seed in range(16):
             rng = random.Random(seed)
-            with self.subTest(seed=seed), sqlite3.connect(":memory:") as db:
+            with self.subTest(seed=seed), contextlib.closing(sqlite3.connect(":memory:")) as db:
                 for ns in ('west', 'east'):
                     db.execute(f"ATTACH DATABASE ':memory:' AS {ns}")
                 state, statements = {}, []

@@ -239,7 +239,13 @@ tests/                     offline regression tests
 ```sh
 make check    # tests plus skill consistency checks
 REVERSE_DOCUMENT_LIVE_CHROME=1 make check    # also print through a real Chrome/Chromium
+python3 tests/run.py test_pdf                # one module, class or test while editing
+python3 benchmarks/check_loop.py --base main # time make check against another revision
 ```
+
+The tests run in one process per available CPU; `make check JOBS=1` uses one,
+and `python3 -m unittest discover -s tests` runs the same tests without the
+runner. The runner keeps bytecode in `__pycache__`, validated by source content.
 
 After updating the generator, run `ledger.py render` again before checking old
 outputs. Keep `generated-manifest.json` with the restoration; it detects edits

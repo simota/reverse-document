@@ -2,7 +2,8 @@
 
 Agent skill `reverse-document`: `skills/reverse-document/SKILL.md` (what it does), `scripts/` (the tools), `reference/` (read by section).
 
-- `make check` before reporting done (it runs the tests).
+- `make check` before reporting done (it runs the tests). While editing, `python3 tests/run.py test_pdf` runs one module, class or test.
+- `tests/run.py` runs every test, each in any process and order: a test must not depend on another one or on a fixed port or path, and must close what it opens.
 - Change ledgers with a pinned base read historical citations through a separate base tree. Keep the documented checkout read-only. `tests/test_constraints.py` holds the script import rules (standard library only; only `gitio`, `output`, `evidence` and `pdf` start processes).
 - `scripts/ledger.py` owns the format. A change to a grade, a source kind, a tag form or a document name touches `ledger.py`, `reference/ledger-schema.md`, `reference/evidence.md` or `reference/documents.md`, and `tests/` together; `tests/test_docs.py` compares the document list in `reference/documents.md` with `ledger.DOCS`.
 - Paths in the skill's own docs are relative to the skill directory.

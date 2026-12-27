@@ -473,7 +473,7 @@ class SchemaExtraction(unittest.TestCase):
                     "CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT NOT NULL,\n"
                     "  parent_id INTEGER UNIQUE REFERENCES parents(id));\n"),
                  "migrations/002_retry.sql": "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY);\n"}
-        with sqlite3.connect(":memory:") as database:
+        with contextlib.closing(sqlite3.connect(":memory:")) as database:
             for path in sorted(files):
                 database.executescript(files[path])
             expected = {row[1] for row in database.execute("PRAGMA table_info(users)")}
@@ -492,7 +492,7 @@ class SchemaExtraction(unittest.TestCase):
         for setup in ("", "CREATE TABLE users (obsolete TEXT);\nDROP TABLE users;\n"):
             with self.subTest(setup=setup):
                 ddl = setup + "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, email TEXT);\n"
-                with sqlite3.connect(":memory:") as database:
+                with contextlib.closing(sqlite3.connect(":memory:")) as database:
                     database.executescript(ddl)
                     expected = {row[1] for row in database.execute("PRAGMA table_info(users)")}
                 columns, _ = self.extract({"schema.sql": ddl})
@@ -516,7 +516,7 @@ class SchemaExtraction(unittest.TestCase):
             with self.subTest(ending=ending):
                 ddl = ("CREATE TABLE users (id INT, obsolete TEXT);\n"
                        "ALTER TABLE users DROP COLUMN obsolete" + ending)
-                with sqlite3.connect(":memory:") as database:
+                with contextlib.closing(sqlite3.connect(":memory:")) as database:
                     database.executescript(ddl)
                     expected = {row[1] for row in database.execute("PRAGMA table_info(users)")}
                 columns, _ = self.extract({"schema.sql": ddl})
@@ -528,7 +528,7 @@ class SchemaExtraction(unittest.TestCase):
             with self.subTest(ending=ending):
                 ddl = ("CREATE TABLE users (id INT);\n"
                        "ALTER TABLE users ADD COLUMN note TEXT DEFAULT 'a;b'" + ending)
-                with sqlite3.connect(":memory:") as database:
+                with contextlib.closing(sqlite3.connect(":memory:")) as database:
                     database.executescript(ddl)
                     expected = {row[1]: row[4] for row in database.execute("PRAGMA table_info(users)")}
                 columns, _ = self.extract({"schema.sql": ddl})
@@ -614,7 +614,7 @@ class SchemaExtraction(unittest.TestCase):
 
     def test_standard_sql_backslashes_are_literal(self):
         ddl = r"CREATE TABLE t (path TEXT DEFAULT 'C:\', id INT PRIMARY KEY);"
-        with sqlite3.connect(":memory:") as connection:
+        with contextlib.closing(sqlite3.connect(":memory:")) as connection:
             connection.execute(ddl)
             expected = [row[1] for row in connection.execute("PRAGMA table_info(t)")]
         columns, _ = self.extract({"schema.sql": ddl})

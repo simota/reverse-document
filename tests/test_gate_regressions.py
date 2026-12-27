@@ -156,6 +156,17 @@ class GateRegression(unittest.TestCase):
 
 
 class GitReadingRegression(unittest.TestCase):
+    def test_only_commits_reachable_from_the_revision_are_read(self):
+        with fixture.tmpdir() as tmp:
+            root, first = fixture.make_repo(tmp)
+            fixture.git(root, "commit", "-q", "--allow-empty", "-m", "Later")
+            later = fixture.git(root, "rev-parse", "HEAD")
+            old, new = Repo(root, first), Repo(root, later)
+            self.assertIsNone(old.commit(later))
+            self.assertEqual(old.commit(first[:10])[0], first)
+            self.assertEqual(new.commit(first)[0], first)
+            self.assertEqual(new.commit(later), (later, "Later\n\n"))
+
     def test_batch_file_reads_preserve_unrestricted_evidence_at_the_pinned_revision(self):
         with fixture.tmpdir() as tmp:
             root, _ = fixture.make_repo(tmp)

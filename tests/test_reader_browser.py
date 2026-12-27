@@ -140,6 +140,10 @@ LAYOUT = r"""(() => {
 @unittest.skipUnless(os.environ.get("REVERSE_DOCUMENT_LIVE_CHROME") == "1",
                      "set REVERSE_DOCUMENT_LIVE_CHROME=1")
 class ReaderBrowser(unittest.TestCase):
+    # For tests/run.py: each test may build the fixtures again in its own process.
+    # Retained artifacts share one directory, so those runs keep one process.
+    SPLIT = not os.environ.get("RD_UI_ARTIFACT_DIR")
+
     @classmethod
     def setUpClass(cls):
         cls.tmp = fixture.tmpdir()

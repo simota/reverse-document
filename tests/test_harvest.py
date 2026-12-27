@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import fixture  # Adds the scripts directory even when this module runs alone.
 import evidence
-import fixture
 import inventory
 from gitio import Repo
 

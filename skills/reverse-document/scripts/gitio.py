@@ -161,6 +161,6 @@ class Repo:
         if result.returncode != 0:
             return None
         full = result.stdout.strip()
-        if not self.includes_commit(full):
+        if full != self.revision and not self.includes_commit(full):
             return None
         return full, self.git("log", "-1", "--format=%B", full).stdout

@@ -18,6 +18,22 @@ def checkout(path):
             if result.returncode == 0 else None)
 
 
+_known = {}
+
+
+def _known_checkout(root):
+    """checkout(root), asked of Git once: one render checks its output tree several times.
+
+    Only a found worktree is kept. A repository created later is still noticed.
+    """
+    if root not in _known:
+        found = checkout(root)
+        if found is None:
+            return None
+        _known[root] = found
+    return _known[root]
+
+
 def _repositories(repo):
     if repo is None:
         return []
@@ -30,7 +46,7 @@ def _repositories(repo):
         # A caller may identify the checkout by one of its subdirectories.
         # Keep the declared root too when the checkout is temporarily absent.
         roots.append(root)
-        actual = checkout(root)
+        actual = _known_checkout(root)
         if actual is not None:
             roots.append(actual)
     return set(roots)

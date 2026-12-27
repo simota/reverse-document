@@ -6,6 +6,8 @@
 #   make test      run offline regression tests
 #   make check     tests plus skill consistency checks
 #
+# The tests use one process per available CPU; JOBS=1 uses one.
+#
 # A host that is not installed is skipped and named. Narrowing is explicit:
 #
 #   make link AGENT=claude             # this host only
@@ -14,6 +16,7 @@
 
 NAME    := reverse-document
 PYTHON  ?= python3
+JOBS    ?= 0
 shell_quote = '$(subst ','"'"',$(1))'
 define rdoc_newline
 
@@ -111,7 +114,7 @@ status: ## show what is installed, per host
 	done
 
 test: ## run offline regression tests
-	@cd $(QREPO) && PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -m unittest discover -s tests -v
+	@cd $(QREPO) && PYTHONDONTWRITEBYTECODE=1 $(PYTHON) tests/run.py --jobs $(JOBS)
 
 check: test ## tests plus skill consistency checks
 	@skill=$(QSKILL); name=$(QNAME); fail=0; \
